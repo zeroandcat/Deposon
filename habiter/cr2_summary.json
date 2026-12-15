@@ -1,0 +1,559 @@
+{
+ "prereg": "PR_MGD12",
+ "probe": "cr2_eval",
+ "ts_start": "2026-12-15T13:29:08+0800",
+ "frozen_manifest_ref": "handover/爱丽丝_CR1基准冻结manifest_20261215.md (76281a18d410ce14·frozen_at 2026-12-15T12:41+08:00)",
+ "pair_id": "PAIR-C-R2-20261215",
+ "arms": {
+  "baseline_hablong": {
+   "arm": "baseline_hablong",
+   "family": "D",
+   "root": "/root/autodl-tmp/runs/hablong_20261214",
+   "shadow_tape": {
+    "size_B": 10686874,
+    "lines": 6001,
+    "genesis_line_bytes": 129,
+    "start_offset": 0,
+    "end_offset": 10686874,
+    "start_line": 1,
+    "end_line": 6001,
+    "record_count": 6000,
+    "per_record_bytes_min": 1704,
+    "static_monotone_bytes": true,
+    "appended_bytes_static": 10686745
+   },
+   "online_final": {
+    "run_id": "RUN-HABLONG-20261214",
+    "schema_version": "habsota/1.0",
+    "logical_time": 6000,
+    "tape_tip_after": "765d66a8bfd47d94bbee0a90300ba4188be221ccc61625b98d28cc89820a84aa",
+    "state_hash_after": "3d98b748130c6526d04830225305ca0bb440fcbf3740d6a837bc3fd492001c07"
+   },
+   "habit_bytes": 1083786,
+   "summary_as_recorded": {
+    "verdict": "TRAIN-LONG-DONE",
+    "steps_done": 6000,
+    "es4_armed": true,
+    "es4_triggered": null,
+    "loss_first": 8.408946990966797,
+    "loss_last": 9.139322401097161e-07,
+    "tape_verify": {
+     "ok": true,
+     "records": 6000,
+     "tip": "765d66a8bfd47d94bbee0a90300ba4188be221ccc61625b98d28cc89820a84aa",
+     "replayed_state_hash": "3d98b748130c6526d04830225305ca0bb440fcbf3740d6a837bc3fd492001c07"
+    }
+   },
+   "runtime_monotonicity_ar2": {
+    "field": "absent_in_baseline_arm_as_recorded",
+    "note": "A-R2 埋点系 habiter2 起在册·hablong 无此埋点＝静面口径承载（0 补值）"
+   },
+   "replay_verify": {
+    "ok": true,
+    "records": 6000,
+    "tip": "765d66a8bfd47d94bbee0a90300ba4188be221ccc61625b98d28cc89820a84aa",
+    "replayed_state_hash": "3d98b748130c6526d04830225305ca0bb440fcbf3740d6a837bc3fd492001c07",
+    "reducer": "habsota_core.FormationReducer.verify_from_genesis (v1.0)",
+    "wall_s": 119.7,
+    "j4_state_match": true,
+    "j4_tip_match": true
+   },
+   "half_record_scan": {
+    "lines": 6001,
+    "bad_lines": [],
+    "ok": true
+   },
+   "state_collect": {
+    "wall_s": 67.7,
+    "final_chash_matches_verify": true
+   },
+   "obs": {
+    "OBS-D1_tape_bytes_delta_sum": {
+     "field_ar2": "undefined_field_absent_in_baseline",
+     "appended_bytes_static": 10686745
+    },
+    "OBS-D2_tape_records": 6000,
+    "OBS-D3_tape_tip_hash": "765d66a8bfd47d94",
+    "OBS-H1_habit_bytes": 1083786,
+    "OBS-H2_state_hash": "3d98b748130c6526",
+    "OBS-H3_replay_rebuild": {
+     "replayed_state_hash_16": "3d98b748130c6526",
+     "online_final_state_hash_16": "3d98b748130c6526",
+     "bitwise_match": true
+    },
+    "OBS-F1_repetition_index": {
+     "entries": 0,
+     "readout": "undefined_no_repetition_events"
+    },
+    "OBS-F2_formation_deltas": {
+     "series_entries": 0,
+     "readout": "undefined_no_observation_points"
+    },
+    "OBS-F3_trigger_precision": {
+     "outcomes": {},
+     "readout": "undefined_total_0"
+    },
+    "OBS-F4_non_cue_trigger": {
+     "non_cue_trigger_count": 0,
+     "routine_firing_total": 0,
+     "rate": "undefined_firing_total_0"
+    },
+    "OBS-E1_h4_flushing_read": {
+     "rate": "undefined_firing_total_0",
+     "non_cue_trigger_count": 0,
+     "routine_firing_total": 0,
+     "note": "E-1 主读·as-recorded 空读面（训练观测域无 routine firing）"
+    },
+    "OBS-E2_cue_transition_counts": {
+     "cue_states_entries": 0,
+     "registered_or_changed_or_retired": 0,
+     "note": "E-2 辅读·as-recorded 零迁移（训练观测域无 cue 登记事件族）"
+    },
+    "OBS-H3_state_frozen_flag": false,
+    "OBS-H3_kill_reason": null,
+    "telemetry_logical_time": 6000,
+    "observation_log_len": 6000
+   },
+   "criteria": {
+    "M1a-J1_sediment_monotone": {
+     "bytes_monotone_static": true,
+     "records_monotone_static": true,
+     "runtime_ar2_monotone": "field_absent_as_recorded",
+     "verdict": "pass"
+    },
+    "M1a-J2_habit_bytes_final": {
+     "value_B": 1083786,
+     "as_recorded": true,
+     "nonzero": true
+    },
+    "M1a-J3_bedload_sediment_pairing": {
+     "D1_final": {
+      "field_ar2": "undefined_field_absent_in_baseline",
+      "appended_bytes_static": 10686745
+     },
+     "H1_final_B": 1083786,
+     "ratio_via_field": "undefined_field_absent_in_baseline",
+     "ratio_via_static": 9.860567492106375,
+     "verdict": "readout_only_no_threshold",
+     "note": "0 阈值判定·两域差 0 归因（PR_MGD11 §三 J3 口径）"
+    },
+    "M1a-J4_replay_closure": {
+     "bitwise_state_match": true,
+     "bitwise_tip_match": true,
+     "records": 6000,
+     "verdict": "pass"
+    },
+    "M1a-J5_h_telemetry": {
+     "H1": "undefined_no_repetition_events",
+     "H2": "undefined_no_observation_points",
+     "H3": "undefined_total_0",
+     "H4": "undefined_firing_total_0",
+     "verdict": "pass_all_four_read_out_undefined_as_recorded"
+    },
+    "M1a-J6_killed_frozen_boundary": {
+     "frozen_flag": false,
+     "kill_reason": null,
+     "es4_triggered_summary": null,
+     "post_freeze_new_events": 0,
+     "verdict": "boundary_not_exercised_0_violation_observable",
+     "two_reading_note": "甲=界未触发故 0 违例（vacuous 面）／乙=判据未受实测检验（读出面如实注）·终判读权主控验收位/PI"
+    }
+   }
+  },
+  "treatment_habiter2": {
+   "arm": "treatment_habiter2",
+   "family": "E",
+   "root": "/root/autodl-tmp/runs/habiter2_20261214",
+   "shadow_tape": {
+    "size_B": 11478874,
+    "lines": 6001,
+    "genesis_line_bytes": 129,
+    "start_offset": 0,
+    "end_offset": 11478874,
+    "start_line": 1,
+    "end_line": 6001,
+    "record_count": 6000,
+    "per_record_bytes_min": 1836,
+    "static_monotone_bytes": true,
+    "appended_bytes_static": 11478745
+   },
+   "online_final": {
+    "run_id": "RUN-HABITER2-20261214",
+    "schema_version": "habsota-tx/1.1",
+    "logical_time": 6000,
+    "tape_tip_after": "f0b8e7e7558d7d589f573058a2cdfb2fbb8e4d338787dd6847233ce03e0939bf",
+    "state_hash_after": "104cc8c0290bd592674911ab03f3cf34810ad0231e42ee8571849cbc18430620"
+   },
+   "habit_bytes": 1083786,
+   "summary_as_recorded": {
+    "verdict": "TRAIN-ITER-DONE",
+    "steps_done": 6000,
+    "es4_armed": true,
+    "es4_triggered": null,
+    "loss_first": 8.408946990966797,
+    "loss_last": 9.139322401097161e-07,
+    "tape_verify": {
+     "ok": true,
+     "records": 6000,
+     "tip": "f0b8e7e7558d7d589f573058a2cdfb2fbb8e4d338787dd6847233ce03e0939bf",
+     "replayed_state_hash": "104cc8c0290bd592674911ab03f3cf34810ad0231e42ee8571849cbc18430620",
+     "schema": "causal_v11",
+     "legacy_null_causality_records": 0
+    },
+    "ar2_commit_profile": {
+     "rows": 6000,
+     "t_serialize_s": {
+      "mean": 0.000136,
+      "max": 0.000934,
+      "sum": 0.8164
+     },
+     "t_tape_submit_s": {
+      "mean": 0.155734,
+      "max": 0.558952,
+      "sum": 934.405
+     },
+     "t_stream_flush_s": {
+      "mean": 9.2e-05,
+      "max": 0.000371,
+      "sum": 0.5543
+     },
+     "t_joint_index_s": {
+      "mean": 1.9e-05,
+      "max": 0.000878,
+      "sum": 0.1129
+     },
+     "t_residual_s": {
+      "mean": 0.19964,
+      "max": 0.635029,
+      "sum": 1197.8404
+     },
+     "step_wall_s": {
+      "mean": 0.355622,
+      "max": 0.756006,
+      "sum": 2133.7291
+     },
+     "tape_bytes_delta_sum": 11478745,
+     "habit_bytes_delta_sum": 1083786,
+     "tape_fsync_total_final": 6000,
+     "tape_rename_total_final": 6000,
+     "note": "纯计时 0 判定·构成占比读数面（F2 消位域·归因定谳权 PI/主控）"
+    }
+   },
+   "runtime_monotonicity_ar2": {
+    "rows": 6000,
+    "monotone_total": true,
+    "neg_delta_rows": 0,
+    "delta_sum": 11478745,
+    "first_total": 1965,
+    "last_total": 11478874
+   },
+   "replay_verify": {
+    "ok": true,
+    "records": 6000,
+    "tip": "f0b8e7e7558d7d589f573058a2cdfb2fbb8e4d338787dd6847233ce03e0939bf",
+    "replayed_state_hash": "104cc8c0290bd592674911ab03f3cf34810ad0231e42ee8571849cbc18430620",
+    "schema": "causal_v11",
+    "legacy_null_causality_records": 0,
+    "reducer": "habit_tx.verify_from_genesis_causal (v1.1)",
+    "wall_s": 121.5,
+    "j4_state_match": true,
+    "j4_tip_match": true
+   },
+   "half_record_scan": {
+    "lines": 6001,
+    "bad_lines": [],
+    "ok": true
+   },
+   "state_collect": {
+    "wall_s": 67.2,
+    "final_chash_matches_verify": true
+   },
+   "obs": {
+    "OBS-D1_tape_bytes_delta_sum": {
+     "field_ar2": 11478745,
+     "appended_bytes_static": 11478745
+    },
+    "OBS-D2_tape_records": 6000,
+    "OBS-D3_tape_tip_hash": "f0b8e7e7558d7d58",
+    "OBS-H1_habit_bytes": 1083786,
+    "OBS-H2_state_hash": "104cc8c0290bd592",
+    "OBS-H3_replay_rebuild": {
+     "replayed_state_hash_16": "104cc8c0290bd592",
+     "online_final_state_hash_16": "104cc8c0290bd592",
+     "bitwise_match": true
+    },
+    "OBS-F1_repetition_index": {
+     "entries": 0,
+     "readout": "undefined_no_repetition_events"
+    },
+    "OBS-F2_formation_deltas": {
+     "series_entries": 0,
+     "readout": "undefined_no_observation_points"
+    },
+    "OBS-F3_trigger_precision": {
+     "outcomes": {},
+     "readout": "undefined_total_0"
+    },
+    "OBS-F4_non_cue_trigger": {
+     "non_cue_trigger_count": 0,
+     "routine_firing_total": 0,
+     "rate": "undefined_firing_total_0"
+    },
+    "OBS-E1_h4_flushing_read": {
+     "rate": "undefined_firing_total_0",
+     "non_cue_trigger_count": 0,
+     "routine_firing_total": 0,
+     "note": "E-1 主读·as-recorded 空读面（训练观测域无 routine firing）"
+    },
+    "OBS-E2_cue_transition_counts": {
+     "cue_states_entries": 0,
+     "registered_or_changed_or_retired": 0,
+     "note": "E-2 辅读·as-recorded 零迁移（训练观测域无 cue 登记事件族）"
+    },
+    "OBS-H3_state_frozen_flag": false,
+    "OBS-H3_kill_reason": null,
+    "telemetry_logical_time": 6000,
+    "observation_log_len": 6000
+   },
+   "criteria": {
+    "M1a-J1_sediment_monotone": {
+     "bytes_monotone_static": true,
+     "records_monotone_static": true,
+     "runtime_ar2_monotone": true,
+     "verdict": "pass"
+    },
+    "M1a-J2_habit_bytes_final": {
+     "value_B": 1083786,
+     "as_recorded": true,
+     "nonzero": true
+    },
+    "M1a-J3_bedload_sediment_pairing": {
+     "D1_final": {
+      "field_ar2": 11478745,
+      "appended_bytes_static": 11478745
+     },
+     "H1_final_B": 1083786,
+     "ratio_via_field": 10.591339065092185,
+     "ratio_via_static": 10.591339065092185,
+     "verdict": "readout_only_no_threshold",
+     "note": "0 阈值判定·两域差 0 归因（PR_MGD11 §三 J3 口径）"
+    },
+    "M1a-J4_replay_closure": {
+     "bitwise_state_match": true,
+     "bitwise_tip_match": true,
+     "records": 6000,
+     "verdict": "pass"
+    },
+    "M1a-J5_h_telemetry": {
+     "H1": "undefined_no_repetition_events",
+     "H2": "undefined_no_observation_points",
+     "H3": "undefined_total_0",
+     "H4": "undefined_firing_total_0",
+     "verdict": "pass_all_four_read_out_undefined_as_recorded"
+    },
+    "M1a-J6_killed_frozen_boundary": {
+     "frozen_flag": false,
+     "kill_reason": null,
+     "es4_triggered_summary": null,
+     "post_freeze_new_events": 0,
+     "verdict": "boundary_not_exercised_0_violation_observable",
+     "two_reading_note": "甲=界未触发故 0 违例（vacuous 面）／乙=判据未受实测检验（读出面如实注）·终判读权主控验收位/PI"
+    }
+   }
+  }
+ },
+ "criteria": {},
+ "frozen_integrity": {
+  "files": 11,
+  "all_match": true,
+  "detail": {
+   "A:pb_tape.jsonl": {
+    "sha16": "c48f2e00f646cda4",
+    "size": 3291,
+    "match": true
+   },
+   "A:pb_tape.jsonl.r2_1212": {
+    "sha16": "c6bf6ce2735b9b3c",
+    "size": 3624,
+    "match": true
+   },
+   "A:r_account.jsonl": {
+    "sha16": "9274294f69d6fcd6",
+    "size": 294,
+    "match": true
+   },
+   "A:mg_probe_d_sealedpair.py": {
+    "sha16": "bc1818320e23175a",
+    "size": 12013,
+    "match": true
+   },
+   "D:train/shadow_tape.jsonl": {
+    "sha16": "4d466144856d729e",
+    "size": 10686874,
+    "match": true
+   },
+   "D:train/habit_stream.jsonl": {
+    "sha16": "ed9f3cd60936f933",
+    "size": 1083786,
+    "match": true
+   },
+   "D:train/train_long_summary.json": {
+    "sha16": "7b1c1950c7503d7e",
+    "size": 3199,
+    "match": true
+   },
+   "E:train/shadow_tape.jsonl": {
+    "sha16": "40b35f9bca9cc889",
+    "size": 11478874,
+    "match": true
+   },
+   "E:train/habit_stream.jsonl": {
+    "sha16": "3d4a24e00753ae0d",
+    "size": 1083786,
+    "match": true
+   },
+   "E:train/iter_summary.json": {
+    "sha16": "20bfccd66c62d051",
+    "size": 5249,
+    "match": true
+   },
+   "E:train/commit_profile.jsonl": {
+    "sha16": "ea29b8ba6e6998e6",
+    "size": 1877491,
+    "match": true
+   }
+  }
+ },
+ "read_memory": {
+  "protocol": "mg_probe_d_sealedpair.read_memory (E/M pair 判则·READ fail-loud)",
+  "volume_state": "Gen-2 现态（6 行净形·A5 sha 合）",
+  "texts": [
+   {
+    "entry_id": "t1e788020",
+    "map_id": "t1m788020",
+    "substrate_ref": {
+     "entry_row": 1,
+     "map_row": 2
+    },
+    "text_sha16": "8d3f486751451bee",
+    "text_bytes": 64,
+    "frozen_expect": "8d3f486751451bee",
+    "match": true,
+    "pair_chain_digest_16": "d23ff97134d71e4b"
+   },
+   {
+    "entry_id": "t2e788020",
+    "map_id": "t2m788020",
+    "substrate_ref": {
+     "entry_row": 3,
+     "map_row": 4
+    },
+    "text_sha16": "b694a37df0d61f57",
+    "text_bytes": 42,
+    "frozen_expect": "b694a37df0d61f57",
+    "match": true,
+    "pair_chain_digest_16": "a887af2dc3fd7719"
+   },
+   {
+    "entry_id": "t3e788020",
+    "map_id": "t3m788020",
+    "substrate_ref": {
+     "entry_row": 5,
+     "map_row": 6
+    },
+    "text_sha16": "78ea4a44a23e7608",
+    "text_bytes": 48,
+    "frozen_expect": "78ea4a44a23e7608",
+    "match": true,
+    "pair_chain_digest_16": "c8cf1da695b27851"
+   }
+  ],
+  "chain_digests_match": true
+ },
+ "base_direct_verify": {
+  "model": "/root/autodl-tmp/models/Qwen3-0.6B",
+  "torch": "2.7.0+cu128",
+  "cuda": true,
+  "load_s": 3.7,
+  "base_keys_count": 311,
+  "w_first": "50d3e89eaedab9dc",
+  "loss_first": 8.408946990966797,
+  "max_mem_mb": 3462,
+  "anchor_match": {
+   "base_keys_count": true,
+   "w_first": true,
+   "loss_first": true
+  }
+ },
+ "pairing_readout": {
+  "note": "对锚双臂读出面对位（0 阈值 0 归因 0 孰优判定·PR_MGD11 §三 J3 口径·C-R1 S4/S5 对锚域）",
+  "OBS-D1_static": {
+   "baseline": 10686745,
+   "treatment": 11478745
+  },
+  "OBS-D1_field": {
+   "baseline": "undefined_field_absent",
+   "treatment": 11478745
+  },
+  "OBS-D2_records": {
+   "baseline": 6000,
+   "treatment": 6000
+  },
+  "OBS-D3_tip16": {
+   "baseline": "765d66a8bfd47d94",
+   "treatment": "f0b8e7e7558d7d58"
+  },
+  "OBS-H1_habit_bytes": {
+   "baseline": 1083786,
+   "treatment": 1083786
+  },
+  "OBS-H2_state_hash16": {
+   "baseline": "3d98b748130c6526",
+   "treatment": "104cc8c0290bd592"
+  },
+  "OBS-J3_ratio_static": {
+   "baseline": 9.860567492106375,
+   "treatment": 10.591339065092185
+  },
+  "schema_forms": {
+   "baseline": "habsota/1.0 direct-append (S4 fresh 基线恒等路径)",
+   "treatment": "habsota-tx/1.1 A-R1 事务形 (S5 新架构只读路径)"
+  },
+  "loss_first": {
+   "baseline": 8.408946990966797,
+   "treatment": 8.408946990966797
+  },
+  "loss_last": {
+   "baseline": 9.139322401097161e-07,
+   "treatment": 9.139322401097161e-07
+  }
+ },
+ "criteria_summary": {
+  "M1a-J1": {
+   "baseline": "pass",
+   "treatment": "pass"
+  },
+  "M1a-J2": {
+   "baseline": "pass_as_recorded",
+   "treatment": "pass_as_recorded"
+  },
+  "M1a-J3": "readout_only_no_threshold",
+  "M1a-J4": {
+   "baseline": "pass",
+   "treatment": "pass"
+  },
+  "M1a-J5": {
+   "baseline": "pass_all_four_read_out_undefined_as_recorded",
+   "treatment": "pass_all_four_read_out_undefined_as_recorded"
+  },
+  "M1a-J6": {
+   "baseline": "boundary_not_exercised_0_violation_observable",
+   "treatment": "boundary_not_exercised_0_violation_observable"
+  },
+  "two_reading_note": "判据读出面机械直录·结果判读两义并注如实录（终判读权主控验收位/PI·PR_MGD12 §三承接注）"
+ },
+ "evidence_boundary": "6000 steps x 3 SEALED texts x maxlen 64: validates stability/convergence/mechanics only; no generalization/benchmark/SOTA claims (kimi call2 risk1 adopted verbatim 承 hablong/habiter2 summary)",
+ "verdict": "CR2-EVAL-DONE",
+ "ts_end": "2026-12-15T13:35:32+0800",
+ "wall_s": 383.6
+}

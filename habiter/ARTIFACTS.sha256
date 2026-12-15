@@ -1,0 +1,26 @@
+# ARTIFACTS.sha256 — habiter modified-model line artifact manifest
+# Computed locally 2026-12-15 (alice seat, open-source window 6b20d43c841a8b944c5ff4a5) from the
+# verified pull-back domains. Model weights are NOT stored in this repository; distribution
+# carrier is a separate pending decision. ckpt_step_5000.pt (machine-residual, not pulled) is
+# intentionally absent — its hash was only recorded fragmentarily in the acceptance receipt.
+
+# --- weights (training artifacts) ---
+68f7a2f68566157463008e2a1d16a07d969a857d580460660df5b6f928549669  weights/ckpt_step_1500.pt  # baseline_hablong final (R4)
+8a243ac330f9ad8ee21b06763394782aeac1f413300630b79b70afec110575cf  weights/ckpt_step_6000.pt  # treatment_habiter2 (R5)
+
+# --- base model (Qwen3-0.6B, unmodified, 10 files) ---
+34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930  base/Qwen3-0.6B/.gitattributes
+832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e  base/Qwen3-0.6B/LICENSE
+1ab64a26fcb3b461423b89a433a8c858f1bf8d4086f979cbb3ff878d47cf20e9  base/Qwen3-0.6B/README.md
+660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd  base/Qwen3-0.6B/config.json
+2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2  base/Qwen3-0.6B/generation_config.json
+8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5  base/Qwen3-0.6B/merges.txt
+f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b  base/Qwen3-0.6B/model.safetensors
+aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4  base/Qwen3-0.6B/tokenizer.json
+d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101  base/Qwen3-0.6B/tokenizer_config.json
+ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910  base/Qwen3-0.6B/vocab.json
+
+# --- round-5 evaluation evidence (primary faces; byte-identical copies live in this directory) ---
+e46454d66b7d3968d924289741e742440756379ec5eb131525f041a778d71349  eval/cr2_summary.json
+29c644e6efa7230da5af3e6c27469d0aa5b6b0589fb767cfdd4790a8d54a09b8  eval/cr2_console.log
+8fdf053709d73d6cf226b8730949fa44455669c84c78ac865e4bd65e7d59c404  eval/cr2_done.marker

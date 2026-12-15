@@ -1,0 +1,105 @@
+# LINEAGE — habiter modified-model line, rounds 1–5
+
+Full provenance ledger of the modified-model line ("魔改线") whose open-source face
+this directory carries. All fingerprints are SHA-256 truncated to 16 hex chars
+(`sha256_16`), computed from local bytes; artifact-level hashes live in
+`ARTIFACTS.sha256`. Governance documents referenced below live in the project's
+internal archive; this page records their identity (name + fingerprint) so any
+internal auditor can re-verify byte-for-byte.
+
+## 0. Authority chain (why this directory exists)
+
+- **PI order 2026-12-15 13:14:46** (frame archive `b1107299a4cc7a2d`), line 1, verbatim:
+  「机1双严审验收后即可将魔改模型及底座拉回与关机并开源」 — after the double strict
+  review acceptance of machine-1 work, pull back the modified model and its base,
+  shut the machine down, and open-source.
+- **Double strict review acceptance** (2026-12-15 14:2x): in-project leg (mechanical
+  five-evidence check) + external kimi leg converged to one verdict — "程序面验收收口"
+  (program-face acceptance closed; judgment doc `e009fc5829913663`, acceptance receipt
+  `8ee972338b726f8a`) → the open-source clause unlocked.
+- **Pull-back acceptance** (2026-12-15 14:4x, receipt `3973523009bbd180`): 12 artifacts
+  11,056,545,617 B pulled and verified 12/12 SHA-256 matches (`MANIFEST_pull6.sha256`
+  `e1bd62ca39f77e58`); machine shut down (TCP refused 14:41, GPU released).
+- **Open-source window** `6b20d43c841a8b944c5ff4a5` (alice seat): inventory → license /
+  README / lineage preparation → credential-scan hard gate → this commit (carrier 甲 =
+  code + documentation via the three-repo PAT path; npm publish excluded; model-weight
+  carrier deliberately left to a separate decision).
+
+## 1. Design lineage (before round 1)
+
+| Document | Role | sha256_16 |
+|---|---|---|
+| 爱丽丝_架构级真双绑魔改设计案_20261208 | architecture-level dual-bind modification design | in project archive |
+| 爱丽丝_魔改架构设计_打磨至臻定稿_20261213 | polished-final architecture design (canon-checked) | in project archive |
+| 爱丽丝_kimi主决架构设计_habitSOTA魔改与插件_20261214 | kimi-adjudicated final architecture (habitSOTA) | `9ad9c408ffb90a70` (77,842 B) |
+
+Canon constraint: all modifications stay inside the Deposon sci-fi physics baseline
+(守正创新 canon; PI order 2026-12-13 20:27:30) — the two-organ (双象器官) / true
+double-binding designs are inherited, never replaced.
+
+## 2. Exercise rounds (each: preregister → freeze → ignite → evaluate → pull → double review)
+
+| Round | Window | Date | Prereg | Exercise record | Key artifacts |
+|---|---|---|---|---|---|
+| R1 | 机1魔改实践行使窗 `6b1e72d04e580315d8b9b7a9` | 12-13 | (practice window; PI 1213 18:18:40 frame) | receipt `4fa7ea260fefab8d` | first Qwen3-0.6B modification practice |
+| — | habit-SOTA魔改实施行使窗 `6b1ecb3a4e580315d8ba1579` | 12-14 | kimi-主决 architecture (above) | receipt `55c3cf872039dfbe` | habitSOTA implementation on machine-1 |
+| R2 | 机1habitSOTA迭代轮2行使窗 | 12-14 | (iteration) | receipt `f5c50f2f8a8ee3e5` | habiter2 architecture consolidated |
+| R3 | 魔改线轮3行使窗 | 12-15 | PR_MGD9 `cde79bc0fc19d1a2` (`abl_r3_matrix.py` `eea5d48bd456ac06`) | exercise doc `4f113f5466c6d3db` | ablation matrix R3; **double-strict-review pass (R3-J1–J6 all pass)** |
+| R4 | 魔改线轮4长臂行使窗 `6b20ab00841a8b944c5fd709` | 12-15 | PR_MGD10 `a3d6369120b4712c` (`abl_r4_longarm.py` `2a6ef5f726f378f1`) | exercise doc `11341c6db7e38690` | long-arm 1500-step run; `ckpt_step_1500.pt` `68f7a2f685661574` |
+| R5 | 轮5 C-R2 评测链 | 12-15 | PR_MGD11 `fee591cb411b002d` (criteria) + PR_MGD12 `001c53eeaee5a367` (this dir) | `cr2_eval.py` `67fb09fe21f949e6` | `cr2_summary.json` `e46454d66b7d3968`; verdict `CR2-EVAL-DONE` 13:35:32 |
+
+The R3/R4 ablation drivers (`abl_r3_matrix.py`, `abl_r4_longarm.py`) and their
+configs are held in the project evidence archive (fingerprints above); they are
+referenced here rather than copied to keep this first open-source commit scoped to
+the round-5 evaluation face (scope decision recorded in the window receipt; a later
+commit may add them after owner confirmation).
+
+## 3. Frozen evaluation-data domain (round 5)
+
+- Frozen at 2026-12-15 12:41 (+08:00), before PR_MGD12 upload (13:26:44) and before
+  ignition (13:29:01) — "register-and-freeze first, exercise second" verified
+  mechanically from timestamps.
+- Frozen manifest: `76281a18d410ce14` / 27,157 B — six domains (S1–S6), 39 files
+  present-frozen (34,202,304 B), 3 domains honestly annotated absent (base-model
+  local copy, large weights, machine live-state) and later closed by the pull-back
+  acceptance.
+- The round-5 consumed set (11 files) passed the frozen-sha gate 11/11 before
+  evaluation; `read_memory` sealed texts verified 3/3; base-model direct anchors 3/3
+  (keys=311 · w_first `50d3e89eaedab9dc` · loss_first 8.408946990966797).
+
+## 4. Artifact ledger (local, verified)
+
+Pulled 2026-12-15 14:23–14:39, verified 12/12 SHA-256 matches in the open-source
+window (total 11,056,545,617 B):
+
+- `ckpt_step_1500.pt` — baseline_hablong final (R4), 2,384,327,351 B, `68f7a2f685661574`
+- `ckpt_step_6000.pt` — treatment habiter2 (R5; round-5 frozen-domain D11), 7,153,009,023 B, `8a243ac330f9ad8e`
+- `Qwen3-0.6B/` — base model, 10 files, 1,519,209,243 B (`model.safetensors f47f71177f32bcd1`; includes upstream `LICENSE`, `README.md`, tokenizer set)
+
+Machine-residual (not pulled, separate pending decision): `ckpt_step_5000.pt`
+(R5 intermediate; recorded sha256_16 prefix/suffix `b7352c9d…841d` in the
+acceptance receipt; disk-quota constraint documented there).
+
+Round-5 evaluation evidence (pulled 13:36–13:37, 12/12 matches): `cr2_summary.json`,
+`cr2_console.log`, `cr2_done.marker` (`CR2-EVAL-DONE 2026-12-15T13:35:32+0800`),
+watchdog face logs, chain-done post body — the summary face is copied verbatim into
+this directory; the console trace (`cr2_console.log`, sha256_16 `29c644e6efa7230d`)
+is fingerprinted in `ARTIFACTS.sha256` but not committed (this repository's
+`.gitignore` excludes `*.log` by convention), and the rest live in the project
+evidence archive.
+
+## 5. What the round-5 numbers mean (and do not mean)
+
+The acceptance is explicitly **program-face only** (0 value-face): the harness and
+the reviewers verified that the evaluation ran closed, frozen, anchored, and within
+caps — not that the habit layer outperforms anything. `cr2_summary.json` carries
+`evidence_boundary` verbatim: the run covers 6000 steps × 3 sealed texts × maxlen 64
+and supports stability / convergence / mechanics claims only; no SOTA or
+generalization claim is made anywhere in this directory, by design. Substantive
+reading of the numbers is a separate, deliberately-unexercised judgment.
+
+## 6. Integrity
+
+- Fingerprints in this file were computed at commit time from local bytes (0 prefilled).
+- Credential/sensitive scan over this directory: 0 hits (hard gate, token/key/password/host word-families).
+- Round-5 summary and console are byte-identical copies of machine-produced artifacts.
