@@ -1,0 +1,34 @@
+// Mermaid source — architecture comparison (qwen3-0.6B base vs Deposon habiter modified-model line)
+// Companion of architecture_comparison.svg / .png in this directory. Structural facts only;
+// no performance claims. Regenerate the rendered figure from gen_diagram.py (window archive).
+flowchart TB
+  subgraph BASE["Qwen3-0.6B — unmodified base (public config face)"]
+    EMB["Token embedding · vocab 151,936 · d_model 1,024 · bf16 · tied with LM head"] -->
+    B28["Decoder block ×28 (dense, pre-norm): RMSNorm ε=1e-06 → GQA self-attention (16 query / 8 KV heads · head_dim 128 · QK-Norm · RoPE θ=1e6) → residual → RMSNorm → SwiGLU MLP (intermediate 3,072, silu-gated) → residual"] -->
+    OUT["Final RMSNorm → LM head (tied) → logits"]
+  end
+
+  subgraph MOD["Deposon habiter modified-model line — treatment arm habiter2 (ckpt_step_6000)"]
+    B28B["Transformer stack: layer layout unchanged — habit layer inserts no layers, rewrites no parameters"]
+    W["Trained-weight face (training stream, NOT a structural edit): pre-registered dual-arm training (baseline_hablong vs treatment habiter2, 6,000 steps) · LoRA-state ckpt (pre-registered C3) · carrier keys {deployed_charge_sha256, gate, state_bf16, step} · loss 8.4089 → 9.14e-07 @ step 6000 (both arms)"]
+    subgraph HAB["habit layer — attached OUTSIDE the transformer (event-driven)"]
+      L1["L1 state carrier — HabitStateCarrier (pseudo-ternary round-trip)"] -->
+      L2["L2 cue/routine/reward protocol — CueRegistry · RoutineLedger · RewardAllocator (pure transitions, no text content)"] -->
+      L3["L3 formation-dynamics reducer — FormationReducer (ONLY committer · deterministic order · idempotent IDs · dual-presence gate)"] -->
+      L4["L4 dual-aspect adapter + execution gate — 双象 micro/macro → shared habit_context root · ⟨幻肢⟩ marker · ExecutorLayer probe"] -->
+      L5["L5 punch-tape deposition — HabitEventTape (shadow_tape.jsonl append-only · hash chains · genesis replay)"]
+      TEL["HabitTelemetry H′1–H′4 (mechanical views, no thresholds)"]
+      TX["habit_tx.py TX v1.1 — causality dual pointers, versioned forward, old tapes untouched"]
+    end
+    B28B -- "read-only structured events (cue candidates · routine results)" --> HAB
+    HAB -- "execution feedback: executor probe → execution records → reward path" --> B28B
+    W -. "weights enter via the pre-registered training stream only" .-> B28B
+  end
+
+  BASE -. "same stack, unchanged layout" .- B28B
+
+  JUDGE["Judgment face (repo): ckpt_fields.json · ARTIFACTS.sha256 · LINEAGE.md · cr2_summary.json (evidence_boundary: sealed-domain mechanics only)"]
+  PLACE["Open-source placement: GitHub zeroandcat/Deposon → habiter/ · ModelScope zeroandcat/Deposon_habiter → ckpt_step_6000.pt + Qwen3-0.6B/"]
+  HAB --> JUDGE
+  W --> JUDGE
+  JUDGE --> PLACE

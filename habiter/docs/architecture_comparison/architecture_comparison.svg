@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1309" viewBox="0 0 1760 1309">
+<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1760" height="1309" fill="#ffffff"/>
+<text x="880.0" y="34.0" font-family="WenQuanYi Zen Hei" font-size="24" fill="#1c1917" font-weight="bold" text-anchor="middle">Qwen3-0.6B base vs. the Deposon habiter modified-model line — architecture comparison</text>
+<text x="880.0" y="58.0" font-family="WenQuanYi Zen Hei" font-size="12.5" fill="#57534e" font-weight="normal" text-anchor="middle">Structural facts only · no performance claims · Panel A = model-body face · Panel B = full-line face (verification harness + open-source placement) · open-source docs face · 2026-12-16</text>
+<rect x="24" y="74" width="1712.0" height="949.6" rx="8" fill="#fafaf9" stroke="#a8a29e" stroke-width="1.6"/>
+<text x="44" y="102.0" font-family="WenQuanYi Zen Hei" font-size="17" fill="#1c1917" font-weight="bold" text-anchor="start">Panel A — model-body face: unmodified base vs. modified-model line (structural comparison)</text>
+<rect x="40" y="104" width="830.0" height="554.7" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+<rect x="890" y="104" width="846.0" height="579.0" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+<text x="60" y="122.0" font-family="WenQuanYi Zen Hei" font-size="14" fill="#1d4ed8" font-weight="bold" text-anchor="start">Qwen3-0.6B — unmodified base (public config face)</text>
+<rect x="60" y="142" width="790.0" height="40.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="70" y="175.6" font-family="WenQuanYi Zen Hei" font-size="12" fill="#1c1917" font-weight="normal" text-anchor="start">Token embedding · vocab 151,936 · d_model 1,024 · bf16 · tied with LM head</text>
+<rect x="60" y="196" width="790.0" height="294.3" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="74" y="222.7" font-family="WenQuanYi Zen Hei" font-size="13" fill="#1d4ed8" font-weight="bold" text-anchor="start">Decoder block  ×28 (dense, pre-norm)</text>
+<rect x="90" y="238.54999999999998" width="730.0" height="34.3" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="99" y="270.2" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">RMSNorm  ε = 1e-06</text>
+<rect x="90" y="280.88" width="730.0" height="50.7" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="99" y="312.5" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">Self-attention — grouped-query (GQA): 16 query heads / 8 KV heads · head_dim 128 · QK-Norm · RoPE θ =</text>
+<text x="99" y="328.9" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">1,000,000 (rope_scaling: none) · causal · attention_bias false</text>
+<text x="94" y="363.5" font-family="WenQuanYi Zen Hei" font-size="11" fill="#57534e" font-weight="normal" text-anchor="start">⊕ residual add</text>
+<rect x="90" y="363.53999999999996" width="730.0" height="34.3" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="99" y="395.2" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">RMSNorm  ε = 1e-06</text>
+<rect x="90" y="405.86999999999995" width="730.0" height="34.3" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="99" y="437.5" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">MLP — SwiGLU · intermediate 3,072 · silu-gated (hidden_act = silu · gate/up/down projection)</text>
+<text x="94" y="472.2" font-family="WenQuanYi Zen Hei" font-size="11" fill="#57534e" font-weight="normal" text-anchor="start">⊕ residual add</text>
+<rect x="60" y="504.29999999999995" width="790.0" height="40.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="70" y="537.9" font-family="DejaVu Sans" font-size="12" fill="#1c1917" font-weight="normal" text-anchor="start">Final RMSNorm → LM head (tied to embedding) → logits</text>
+<rect x="60" y="558.3" width="790.0" height="86.4" rx="8" fill="#f5f5f4" stroke="#78716c" stroke-width="1.6"/>
+<text x="70" y="581.6" font-family="DejaVu Sans" font-size="12" fill="#78716c" font-weight="bold" text-anchor="start">Public identity anchors</text>
+<text x="70" y="608.4" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">config.json (public face, HF Qwen/Qwen3-0.6B @1c2706d · local pull copy sha256 660db3b73d788119…):</text>
+<text x="70" y="624.7" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">28 layers · max_position_embeddings 40,960 · use_sliding_window false · torch_dtype bfloat16</text>
+<text x="70" y="641.0" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">weights: model.safetensors 1.52 GB · 10 files, 1,519,209,243 B total · sha256_16 f47f71177f32bcd1 · Apache-2.0</text>
+<text x="910" y="122.0" font-family="WenQuanYi Zen Hei" font-size="14" fill="#047857" font-weight="bold" text-anchor="start">Deposon habiter modified-model line — treatment arm habiter2 (ckpt_step_6000)</text>
+<rect x="910" y="142" width="200.0" height="40.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="918" y="171.7" font-family="DejaVu Sans" font-size="11" fill="#1c1917" font-weight="normal" text-anchor="start">Token embedding (tied)</text>
+<rect x="910" y="194" width="200.0" height="175.6" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="924" y="222.8" font-family="WenQuanYi Zen Hei" font-size="12" fill="#1d4ed8" font-weight="bold" text-anchor="start">Decoder block ×28</text>
+<rect x="924" y="236.8" width="172.0" height="30.9" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="932" y="265.5" font-family="DejaVu Sans" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">RMSNorm → GQA</text>
+<rect x="924" y="275.71000000000004" width="172.0" height="45.8" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="932" y="304.4" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">16Q / 8KV · head_dim 128</text>
+<text x="932" y="319.3" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">· QK-Norm · RoPE θ=1e6</text>
+<rect x="924" y="329.53000000000003" width="172.0" height="30.9" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="932" y="358.2" font-family="DejaVu Sans" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">RMSNorm → SwiGLU MLP 3,072</text>
+<rect x="910" y="381.64" width="200.0" height="40.0" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="918" y="411.3" font-family="DejaVu Sans" font-size="11" fill="#1c1917" font-weight="normal" text-anchor="start">Final RMSNorm → LM head (tied)</text>
+<rect x="910" y="435.64" width="200.0" height="92.3" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+<text x="918" y="456.0" font-family="DejaVu Sans" font-size="11.5" fill="#b45309" font-weight="bold" text-anchor="start">Backbone face</text>
+<text x="918" y="481.0" font-family="DejaVu Sans" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">Transformer stack: layer layout</text>
+<text x="918" y="495.9" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">unchanged — the habit layer</text>
+<text x="918" y="510.8" font-family="DejaVu Sans" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">inserts no layers and rewrites</text>
+<text x="918" y="525.7" font-family="DejaVu Sans" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">no parameters (read-only).</text>
+<rect x="1180" y="142" width="536.0" height="559.0" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+<text x="1194" y="162.0" font-family="WenQuanYi Zen Hei" font-size="13" fill="#047857" font-weight="bold" text-anchor="start">② habit layer — attached OUTSIDE the transformer (event-driven)</text>
+<rect x="1194" y="174" width="508.0" height="62.5" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+<text x="1202" y="194.3" font-family="DejaVu Sans" font-size="11.5" fill="#047857" font-weight="bold" text-anchor="start">L1  state carrier</text>
+<text x="1202" y="219.4" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">HabitStateCarrier · pseudo-ternary (伪三进制) value-domain round-trip · active-state</text>
+<text x="1202" y="234.3" font-family="DejaVu Sans" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">hold / load / materialize</text>
+<line x1="1434.0" y1="238.495" x2="1434.0" y2="250.495" stroke="#047857" stroke-width="2" marker-end="url(#arw)"/>
+<rect x="1194" y="254.495" width="508.0" height="62.5" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+<text x="1202" y="274.8" font-family="DejaVu Sans" font-size="11.5" fill="#047857" font-weight="bold" text-anchor="start">L2  cue / routine / reward protocol</text>
+<text x="1202" y="299.9" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">CueRegistry · RoutineLedger · RewardAllocator — pure queries &amp; transitions ·</text>
+<text x="1202" y="314.8" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">stable-ID refs · no text content in any channel</text>
+<line x1="1434.0" y1="318.99" x2="1434.0" y2="330.99" stroke="#047857" stroke-width="2" marker-end="url(#arw)"/>
+<rect x="1194" y="334.99" width="508.0" height="62.5" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+<text x="1202" y="355.3" font-family="DejaVu Sans" font-size="11.5" fill="#047857" font-weight="bold" text-anchor="start">L3  formation-dynamics reducer</text>
+<text x="1202" y="380.4" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">FormationReducer — the ONLY state-transition committer · deterministic input order ·</text>
+<text x="1202" y="395.3" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">idempotent event IDs · dual-presence 4-key gate</text>
+<line x1="1434.0" y1="399.485" x2="1434.0" y2="411.485" stroke="#047857" stroke-width="2" marker-end="url(#arw)"/>
+<rect x="1194" y="415.485" width="508.0" height="62.5" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+<text x="1202" y="435.8" font-family="DejaVu Sans" font-size="11.5" fill="#047857" font-weight="bold" text-anchor="start">L4  dual-aspect adapter + execution gate</text>
+<text x="1202" y="460.8" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">双象 micro/macro aspect sites → one shared habit_context root · ⟨幻肢⟩ marker</text>
+<text x="1202" y="475.8" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">constant · ExecutorLayer probe stub (side-effect-free domain)</text>
+<line x1="1434.0" y1="479.98" x2="1434.0" y2="491.98" stroke="#047857" stroke-width="2" marker-end="url(#arw)"/>
+<rect x="1194" y="495.98" width="508.0" height="62.5" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+<text x="1202" y="516.3" font-family="DejaVu Sans" font-size="11.5" fill="#047857" font-weight="bold" text-anchor="start">L5  punch-tape deposition</text>
+<text x="1202" y="541.3" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">HabitEventTape · shadow_tape.jsonl append-only · tmp+fsync+rename atomic generation</text>
+<text x="1202" y="556.2" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">swap · record_hash / tape_tip chains · genesis replay</text>
+<rect x="1194" y="558.475" width="508.0" height="45.8" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+<text x="1202" y="587.2" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">HabitTelemetry — H′1 repetition · H′2 automaticity series · H′3 trigger precision</text>
+<text x="1202" y="602.1" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">· H′4 non-cue rate (mechanical views, no thresholds)</text>
+<rect x="1194" y="614.2950000000001" width="508.0" height="60.7" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+<text x="1202" y="643.0" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">habit_tx.py — TX v1.1 (schema habsota-tx/1.1): causality dual pointers</text>
+<text x="1202" y="657.9" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">previous_event_hash / previous_tape_tip · versioned forward — old tapes never</text>
+<text x="1202" y="672.8" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#1c1917" font-weight="normal" text-anchor="start">rewritten · five kill-point test hooks (env-gated)</text>
+<line x1="1110" y1="208" x2="1176" y2="208" stroke="#047857" stroke-width="2" marker-end="url(#arw)"/>
+<line x1="1176" y1="641.025" x2="1110" y2="641.025" stroke="#047857" stroke-width="2" marker-end="url(#arw)"/>
+<text x="1142.0" y="200.0" font-family="DejaVu Sans" font-size="9.5" fill="#047857" font-weight="normal" text-anchor="middle">events</text>
+<text x="1142.0" y="657.0" font-family="DejaVu Sans" font-size="9.5" fill="#047857" font-weight="normal" text-anchor="middle">feedback</text>
+<rect x="910" y="691.0250000000001" width="806.0" height="100.6" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="920" y="714.1" font-family="DejaVu Sans" font-size="12.5" fill="#b91c1c" font-weight="bold" text-anchor="start">Interface contract (structural)</text>
+<text x="920" y="740.8" font-family="WenQuanYi Zen Hei" font-size="11" fill="#1c1917" font-weight="normal" text-anchor="start">→ read-only structured events to the habit layer (cue candidates · routine results) — nothing is injected into layers · ←</text>
+<text x="920" y="756.4" font-family="DejaVu Sans" font-size="11" fill="#1c1917" font-weight="normal" text-anchor="start">execution feedback: ExecutorLayer probe → execution records → reward path</text>
+<text x="920" y="772.1" font-family="WenQuanYi Zen Hei" font-size="11" fill="#1c1917" font-weight="normal" text-anchor="start">NO parameter write-back · ka_diff = 0 · no gradient-path change · conservation ledger untouched (canon X3) · ES4_NONFINITE →</text>
+<text x="920" y="787.7" font-family="DejaVu Sans" font-size="11" fill="#1c1917" font-weight="normal" text-anchor="start">KILLED_FROZEN: while frozen only ControlAudit passes (audit-only, no rollback)</text>
+<rect x="60" y="805.6300000000001" width="1676.0" height="104.2" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+<text x="70" y="829.2" font-family="WenQuanYi Zen Hei" font-size="13" fill="#b45309" font-weight="bold" text-anchor="start">① Trained-weight face — enters through the training stream only (a weight change, NOT a structural edit of the stack)</text>
+<text x="70" y="857.1" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">pre-registered dual-arm training: baseline_hablong vs treatment habiter2 · 6,000 steps each (both arms) · checkpoint save = LoRA state (pre-registered C3, 2026-12-03)</text>
+<text x="70" y="873.5" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">carrier keys {deployed_charge_sha256, gate, state_bf16, step} (ckpt_fields.json) · ontology ckpt_step_6000.pt — 7,153,009,023 B · sha256_16 8a243ac330f9ad8e (published, ModelScope)</text>
+<text x="70" y="889.8" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">loss: fresh-load anchor 8.408946990966797 (= base anchor: keys 311 · w_first 50d3e89eaedab9dc) → 9.139322401097161e-07 @ step 6000 — both arms (sealed-domain mechanics evidence; no generalization claim)</text>
+<text x="70" y="906.1" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">byte-composition split (base share vs delta share) — not yet decomposed: deep verification runs in a separate in-flight window (candidate state; adjudication: project owner)</text>
+<rect x="40" y="923.8000000000001" width="1676.0" height="87.8" rx="8" fill="#f5f5f4" stroke="#78716c" stroke-width="1.6"/>
+<text x="50" y="947.4" font-family="DejaVu Sans" font-size="13" fill="#78716c" font-weight="bold" text-anchor="start">Structural-face criterion</text>
+<text x="50" y="975.3" font-family="DejaVu Sans" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">Whether the model body is modified is judged on structure (project rule, 2026-12-16): was the network architecture directly edited by the modified architecture, or only changed through training?</text>
+<text x="50" y="991.6" font-family="DejaVu Sans" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">In this line: the habit layer sits outside the stack (read-only observation, no direct structural edit), and the weight change enters through the pre-registered training stream.</text>
+<text x="50" y="1008.0" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">A dedicated structural-verification window is in flight — its verdict is reserved to the project owner (candidate state). Interfaces above are stated from the in-repo implementation and its adjudicated design document.</text>
+<rect x="24" y="1033.64" width="1712.0" height="208.0" rx="8" fill="#fafaf9" stroke="#a8a29e" stroke-width="1.6"/>
+<text x="44" y="1061.6" font-family="WenQuanYi Zen Hei" font-size="17" fill="#1c1917" font-weight="bold" text-anchor="start">Panel B — full-line face (appendix): backbone + habit layer + verification harness + open-source placement</text>
+<rect x="40" y="1075.64" width="1120.0" height="104.2" rx="8" fill="#f8fafc" stroke="#52525b" stroke-width="1.6"/>
+<text x="50" y="1099.2" font-family="DejaVu Sans" font-size="13" fill="#52525b" font-weight="bold" text-anchor="start">Verification harness &amp; evidence face (all open-sourced in the repo)</text>
+<text x="50" y="1127.1" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">cr2_eval.py — paired dual-arm evaluation driver (frozen-sha gate · base-model direct anchors · replay-hash closure J4 · wall cap 1,800 s)</text>
+<text x="50" y="1143.5" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">rounds/ — R3 ablation matrix · R4 long-arm · R5 real-machine ablation harness (+ configs) · pre-registration chain PR_MGD9 / 10 / 12 / 13 (PR_MGD11 fingerprinted)</text>
+<text x="50" y="1159.8" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">judgment face — ckpt_fields.json (carrier keys &amp; rotation log) · ARTIFACTS.sha256 (weights + base + eval evidence) · LINEAGE.md (provenance, rounds 1–5)</text>
+<text x="50" y="1176.1" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">cr2_summary.json — evidence_boundary verbatim: sealed-domain mechanics only, no generalization / benchmark / SOTA claims</text>
+<rect x="1180" y="1075.64" width="516.0" height="169.5" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="1190" y="1099.2" font-family="DejaVu Sans" font-size="13" fill="#6d28d9" font-weight="bold" text-anchor="start">Open-source placement (current naming, unchanged)</text>
+<text x="1190" y="1127.1" font-family="DejaVu Sans" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">GitHub zeroandcat/Deposon → habiter/ (architecture/ + rounds/ + docs/, this</text>
+<text x="1190" y="1143.5" font-family="DejaVu Sans" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">figure included)</text>
+<text x="1190" y="1159.8" font-family="DejaVu Sans" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">ModelScope zeroandcat/Deposon_habiter → ckpt_step_6000.pt (7.15 GB) +</text>
+<text x="1190" y="1176.1" font-family="DejaVu Sans" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">Qwen3-0.6B/ (10 files) + docs/</text>
+<text x="1190" y="1192.5" font-family="DejaVu Sans" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">open-box rule: base + modified architecture + ontology weights = loadable;</text>
+<text x="1190" y="1208.8" font-family="DejaVu Sans" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">complete intermediate checkpoints are not published</text>
+<text x="1190" y="1225.1" font-family="DejaVu Sans" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">model-name suffix candidates: pending owner decision (naming authority: owner)</text>
+<text x="1190" y="1241.5" font-family="WenQuanYi Zen Hei" font-size="11.5" fill="#1c1917" font-weight="normal" text-anchor="start">— current placement names unchanged</text>
+<rect x="44" y="1265.13" width="18" height="12" rx="3" fill="#1d4ed8" fill-opacity="0.18" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="70" y="1275.1" font-family="DejaVu Sans" font-size="11" fill="#1c1917" font-weight="normal" text-anchor="start">unmodified base</text>
+<rect x="179.10000000000002" y="1265.13" width="18" height="12" rx="3" fill="#b45309" fill-opacity="0.18" stroke="#b45309" stroke-width="1.4"/>
+<text x="205.10000000000002" y="1275.1" font-family="DejaVu Sans" font-size="11" fill="#1c1917" font-weight="normal" text-anchor="start">trained-weight face</text>
+<rect x="337.96000000000004" y="1265.13" width="18" height="12" rx="3" fill="#047857" fill-opacity="0.18" stroke="#047857" stroke-width="1.4"/>
+<text x="363.96000000000004" y="1275.1" font-family="DejaVu Sans" font-size="11" fill="#1c1917" font-weight="normal" text-anchor="start">habit layer (structure face)</text>
+<rect x="550.2800000000001" y="1265.13" width="18" height="12" rx="3" fill="#52525b" fill-opacity="0.18" stroke="#52525b" stroke-width="1.4"/>
+<text x="576.2800000000001" y="1275.1" font-family="DejaVu Sans" font-size="11" fill="#1c1917" font-weight="normal" text-anchor="start">harness / judgment face</text>
+<rect x="732.9000000000001" y="1265.13" width="18" height="12" rx="3" fill="#6d28d9" fill-opacity="0.18" stroke="#6d28d9" stroke-width="1.4"/>
+<text x="758.9000000000001" y="1275.1" font-family="DejaVu Sans" font-size="11" fill="#1c1917" font-weight="normal" text-anchor="start">open-source placement</text>
+<text x="1716" y="1297.1" font-family="WenQuanYi Zen Hei" font-size="10.5" fill="#57534e" font-weight="normal" text-anchor="end">sha256_16 = first 16 hex of SHA-256, computed from local bytes · anchors &amp; regeneration: docs/architecture_comparison/README.md</text>
+</svg>
