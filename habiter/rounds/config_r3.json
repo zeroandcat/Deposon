@@ -1,0 +1,37 @@
+{
+  "run_id": "RUN-HABITER3-20261215",
+  "prereg": "PR_MGD9",
+  "schema": "r3-matrix/1.0",
+  "steps": 300,
+  "peak_lr": 2e-05,
+  "warmup_steps": 25,
+  "lr_floor_ratio": 0.1,
+  "maxlen": 64,
+  "ckpt_every": 300,
+  "ckpt_keep": 1,
+  "disk_gate_bytes": 27262965760,
+  "es4": {
+    "nonfinite": true,
+    "grad_consec": 5,
+    "seg_wall_s": 240,
+    "total_wall_s": 240,
+    "disk_gate": true
+  },
+  "r3": {
+    "hash_every": 25,
+    "fp_light_single_sync": true,
+    "scaler_form": "canonical_unscale_check_step_update_always",
+    "grad_consec_semantics": "consecutive_not_applied_scaler_skip",
+    "m3a_fix": "V6",
+    "m3b_fallback": "V7_interval_hash",
+    "m3c_matrix": "V8_form_x_commit_4arms"
+  },
+  "arms": [
+    {"id": "A_C2FIX_R3", "form": "C2fix", "commit": "r3", "steps": 300, "ckpt": true, "heavy_fp": false},
+    {"id": "B_C2LEGACY_CTL", "form": "C2legacy", "commit": "legacy", "steps": 300, "ckpt": false, "heavy_fp": false},
+    {"id": "C_C3_R3", "form": "C3", "commit": "r3", "steps": 300, "ckpt": false, "heavy_fp": false},
+    {"id": "D_C2FIX_HEAVYFP", "form": "C2fix", "commit": "r3", "steps": 300, "ckpt": false, "heavy_fp": true}
+  ],
+  "habit_layer": "off_single_variable_along_abl_c2_1k",
+  "evidence_boundary": "4-arm x 300-step numeric-domain ablation matrix (engineering commit-path variants only); no generalization/benchmark/SOTA claims; no promotion decision (PI); deposon design components untouched (C-14 along)"
+}

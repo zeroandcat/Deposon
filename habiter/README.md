@@ -4,8 +4,10 @@ Open-source face of the **Deposon modified-model line** ("魔改线"): a machine
 **habit layer** installed on a Qwen3-0.6B base, developed and verified under the Deposon
 research program's pre-registration / death-line methodology (prereg-first, fail-loud,
 zero fabrication, fingerprint discipline). This directory is the code + documentation
-face of the line; the model artifacts (weights) are enumerated here by SHA-256 and are
-**not stored in this repository** (see *Weights note* below).
+face of the line — **including the modified architecture itself** (`architecture/`, v2
+supplement) and its exercised round chain (`rounds/`, v2 supplement); the model artifacts
+(weights) are enumerated here by SHA-256 and are **not stored in this repository**
+(see *Weights note* below).
 
 Maintained by the alice seat (algorithm architect) of the Deposon project. Governance
 verdicts quoted verbatim in Chinese carry the project-PI's authority; everything else
@@ -34,10 +36,54 @@ Key properties enforced by the harness (`cr2_eval.py`):
 - **Prereg-first** — every exercise round is pre-registered (PR_MGD9 → PR_MGD12) and
   the registration timestamp is verified to precede ignition.
 
+## The modified architecture (habitSOTA)
+
+The line's modified architecture is the **habitSOTA habit layer** — a five-layer
+one-way reduction with an execution feedback loop, sitting *outside* the transformer
+stack (event-driven, read-only observation of the backbone, no parameter write-back)
+per the kimi-adjudicated design (`architecture/DESIGN_habitSOTA_kimi_adjudicated_20261214.md`).
+Its implementation is included verbatim:
+
+- `architecture/habsota_core.py` — the habit layer's seven modules
+  (`HabitStateCarrier` / `CueRegistry` / `RoutineLedger` / `RewardAllocator` /
+  `FormationReducer` (sole state-transition committer) / `HabitTelemetry` /
+  `HabitEventTape`), with dual-aspect (双象) machine checks, atomic persistence
+  (tmp+fsync+rename, `record_hash`/`tape_tip` chaining, genesis replay), and the
+  conservation ledger left untouched. The `dual_presence` four-key check is carried
+  verbatim from the vendor preview segment (anchor `99f2db439b346a77`).
+- `architecture/habit_tx.py` — the habit transaction / append-ledger "shadow tape"
+  read-memory semantics layer.
+- `architecture/DESIGN_*.md` — the design chain, copied verbatim (2026-12-08
+  architecture-level dual-bind design → 2026-12-13 polished-final → 2026-12-14
+  kimi-adjudicated habitSOTA final). Canon constraint (守正创新): the two-organ
+  (双象器官) / true-double-binding designs are inherited, never replaced; the
+  X1–X10 canon red lines are stated in `habsota_core.py`'s header verbatim.
+
+## Round chain (exercised drivers + preregistrations)
+
+`rounds/` carries the machine-exercised ablation/evaluation drivers and their
+pre-registrations, all verbatim copies fingerprint-identical to the project
+evidence archive:
+
+| File | Round / role |
+|---|---|
+| `rounds/PR_MGD9_round3_preregistration_20261215.md` | R3 pre-registration |
+| `rounds/abl_r3_matrix.py` + `rounds/config_r3.json` | R3 ablation-matrix driver |
+| `rounds/PR_MGD10_round4_longarm_preregistration_20261215.md` | R4 long-arm pre-registration |
+| `rounds/abl_r4_longarm.py` + `rounds/config_r4.json` | R4 long-arm driver (1500 steps) |
+| `rounds/PR_MGD13_r5_ablation_preregistration_20261215.md` | R5 real-machine ablation re-verification pre-registration |
+| `rounds/r5ablate_harness.py` | R5 ablation re-verification harness (PR_MGD13 exercise) |
+
+(The round-5 C-R2 evaluation face — `cr2_eval.py` + `PR_MGD12` — remains at this
+directory's top level, unchanged from the first open-source commit. PR_MGD11's
+original lives in the project archive; its fingerprint is recorded in `LINEAGE.md`.)
+
 ## Files in this directory
 
 | File | What it is |
 |---|---|
+| `architecture/` | The modified architecture itself (habitSOTA habit layer code + design chain, v2 supplement — see above) |
+| `rounds/` | The exercised round chain: R3/R4/R5-ablation drivers, configs, pre-registrations (v2 supplement — see above) |
 | `cr2_eval.py` | The round-5 C-R2 paired-evaluation driver (verbatim copy of the machine-exercised artifact, SHA-256 `67fb09fe21f949e6…`) |
 | `PR_MGD12_C-R2_preregistration_20261215.md` | Pre-registration for round 5 C-R2 (verbatim copy, SHA-256 `001c53eeaee5a367…`; original filename `PR_MGD12_轮5C-R2评测预注册_20261215.md`) |
 | `cr2_summary.json` | Round-5 evaluation summary produced on the training machine (SHA-256 `e46454d66b7d3968…`) |
@@ -92,6 +138,14 @@ under Apache-2.0 (inherited from the base model license) with the notices preser
   and open-source. The double-review verdict was reached (program-face acceptance
   closed); this commit exercises the open-source clause on the code + documentation
   face.
+- **v2 supplement authority**: project-PI propositions 2026-12-16 09:46:37, verbatim:
+  「模型及底座开源应包含最新魔改架构」 (the open-source model+base face should include
+  the latest modified architecture) and 「模型及底座开源不应包含无必要的训练碎片」
+  (…and should not include unnecessary training fragments). The v2 supplement commit
+  adds `architecture/` + `rounds/` under proposition 1; under proposition 2 the
+  directory carries code + documentation only — no intermediate checkpoints, logs,
+  or other training by-products (see `LINEAGE.md` for the fragment-classification
+  ledger of the offline weight carrier).
 
 ## Reproducing the evaluation
 
@@ -118,7 +172,8 @@ continues to cover the rest of this repository unchanged.
 
 - No credentials, tokens, hostnames, or secrets are contained in this directory;
   a credential/sensitive-face scan (token/key/password/host word-families) was run as
-  a hard gate before commit — 0 hits.
+  a hard gate before commit — 0 hits (re-run over the v2 supplement face with the
+  same gate — 0 true-value hits).
 - All `[computed]`-style fingerprints on this page were computed from local bytes at
   commit time; the SHA-256 manifest is machine-generated.
 - The evaluation summary is reproduced verbatim from the machine-produced artifact;

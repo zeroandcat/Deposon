@@ -27,11 +27,11 @@ internal auditor can re-verify byte-for-byte.
 
 ## 1. Design lineage (before round 1)
 
-| Document | Role | sha256_16 |
-|---|---|---|
-| 爱丽丝_架构级真双绑魔改设计案_20261208 | architecture-level dual-bind modification design | in project archive |
-| 爱丽丝_魔改架构设计_打磨至臻定稿_20261213 | polished-final architecture design (canon-checked) | in project archive |
-| 爱丽丝_kimi主决架构设计_habitSOTA魔改与插件_20261214 | kimi-adjudicated final architecture (habitSOTA) | `9ad9c408ffb90a70` (77,842 B) |
+| Document | Role | sha256_16 | Open-source face |
+|---|---|---|---|
+| 爱丽丝_架构级真双绑魔改设计案_20261208 | architecture-level dual-bind modification design | `8cf354214d9d63f7` | `architecture/DESIGN_architecture_dual_bind_20261208.md` (verbatim copy, v2) |
+| 爱丽丝_魔改架构设计_打磨至臻定稿_20261213 | polished-final architecture design (canon-checked) | `28d009867ea32bf8` | `architecture/DESIGN_polished_final_20261213.md` (verbatim copy, v2) |
+| 爱丽丝_kimi主决架构设计_habitSOTA魔改与插件_20261214 | kimi-adjudicated final architecture (habitSOTA) | `9ad9c408ffb90a70` (77,842 B) | `architecture/DESIGN_habitSOTA_kimi_adjudicated_20261214.md` (verbatim copy, v2) |
 
 Canon constraint: all modifications stay inside the Deposon sci-fi physics baseline
 (守正创新 canon; PI order 2026-12-13 20:27:30) — the two-organ (双象器官) / true
@@ -49,10 +49,30 @@ double-binding designs are inherited, never replaced.
 | R5 | 轮5 C-R2 评测链 | 12-15 | PR_MGD11 `fee591cb411b002d` (criteria) + PR_MGD12 `001c53eeaee5a367` (this dir) | `cr2_eval.py` `67fb09fe21f949e6` | `cr2_summary.json` `e46454d66b7d3968`; verdict `CR2-EVAL-DONE` 13:35:32 |
 
 The R3/R4 ablation drivers (`abl_r3_matrix.py`, `abl_r4_longarm.py`) and their
-configs are held in the project evidence archive (fingerprints above); they are
-referenced here rather than copied to keep this first open-source commit scoped to
-the round-5 evaluation face (scope decision recorded in the window receipt; a later
-commit may add them after owner confirmation).
+configs were held in the project evidence archive (fingerprints above) at the first
+open-source commit, referenced rather than copied to keep that commit scoped to the
+round-5 evaluation face (scope decision recorded in the window receipt; "a later
+commit may add them after owner confirmation").
+
+**Fulfilled — v2 supplement (2026-12-16)**: project-PI propositions 2026-12-16
+09:46:37 — 「模型及底座开源应包含最新魔改架构」 / 「模型及底座开源不应包含无必要的
+训练碎片」 — confirmed the owner side. The v2 commit adds, verbatim and
+fingerprint-identical to the archive: the habitSOTA implementation
+(`architecture/habsota_core.py` `560ffd5e06dc10e7`, `architecture/habit_tx.py`
+`450a3b620062d0ca`), the R3 driver + config (`rounds/abl_r3_matrix.py`
+`eea5d48bd456ac06` + `rounds/config_r3.json` `e73e2576611388ff`), the R4 driver +
+config (`rounds/abl_r4_longarm.py` `2a6ef5f726f378f1` + `rounds/config_r4.json`
+`bea32902882032b6`), the R5-ablation harness (`rounds/r5ablate_harness.py`
+`de8a78b56d0a29a9`, PR_MGD13 exercise), the pre-registration chain copies
+(PR_MGD9 `cde79bc0fc19d1a2` / PR_MGD10 `a3d6369120b4712c` / PR_MGD13
+`165dae2f25618808`), and the §1 design chain. The R5-ablation face (PR_MGD13
+`165dae2f25618808` + harness, exercise receipt `bee901e02c06ccdb`, window acceptance
+`a6baadf27b1538e9`) extends the §2 table above as the round-5 re-verification leg.
+PR_MGD11's original (M1-a criteria, `fee591cb411b002d`) was not reachable in the
+exercising seat's tree at commit time — honestly noted, fingerprint stands as
+recorded; its inclusion remains a separate pending item. The next exercised round
+in flight (migration smoke test, PR_MGD14) has no completed record yet and is
+deliberately NOT included (0 pre-fill).
 
 ## 3. Frozen evaluation-data domain (round 5)
 
