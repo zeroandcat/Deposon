@@ -110,6 +110,15 @@ defers to the plan-of-record).
   registers (JSON) · `paper/` manuscript sources & figures (CN/EN) ·
   `mindmap_corpus_v20.py` / `scripts/` / `run_*.py` mind-map corpus & experiment
   runners.
+- **Modified-model line (`habiter/`)**: code + documentation face of the deposon v6
+  modified-model line (habitSOTA architecture, `architecture/` + `rounds/`, and the
+  exercised R1–R5 chain). The **ontology checkpoint** `ckpt_step_6000.pt` and the
+  Qwen3-0.6B base are **published on the ModelScope model repo**
+  [`zeroandcat/Deposon_habiter`](https://www.modelscope.cn/models/zeroandcat/Deposon_habiter)
+  (PI order 2026-12-16 14:29/14:34: trim training fragments, publish the necessary
+  checkpoints — 「本体不开源叫什么开源」); training fragments were trimmed after
+  judgment-field extraction (`habiter/ckpt_fields.json`; see `habiter/README.md`
+  *Weights note*).
 - **Quick start**: `git clone https://github.com/zeroandcat/Deposon.git && cd Deposon
   && pip install -r requirements.txt`; experiment scripts are self-describing (see
   file headers); outputs land in `results/`.

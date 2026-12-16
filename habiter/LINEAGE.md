@@ -100,6 +100,26 @@ Machine-residual (not pulled, separate pending decision): `ckpt_step_5000.pt`
 (R5 intermediate; recorded sha256_16 prefix/suffix `b7352c9d…841d` in the
 acceptance receipt; disk-quota constraint documented there).
 
+### Update 2026-12-16 — publication & trim (PI 14:29:58 / 14:34:50 orders)
+
+PI ordered (verbatim): 「ckpt太大了，碎片没必要保持完整吧请处理以腾空间，开源只需要
+裁剪出必要断点吧，判读只需要提取出必要字段吧，我说的是开源端与远端仓相应readme与
+handoff更新，授权责」＋「本体不开源叫什么开源」. Exercised the same day (alice seat,
+window win_ckslim_20261216):
+
+- **Published** on ModelScope `zeroandcat/Deposon_habiter`: the ontology checkpoint
+  `ckpt_step_6000.pt` (7,153,009,023 B, remote size byte-exact vs pull manifest) and
+  the base `Qwen3-0.6B/` (10 files) — the model+base open-source face.
+- **Trimmed locally after judgment-field extraction** (`ckpt_fields.json`, new in
+  this directory): the 14 same-step resume-state twins (`ckpt_resume_*.pt`,
+  training-state redundancy — theta/rng/ledger family, judgment keys stand in the
+  field face) across the five 4B arm chains, and the baseline anchor
+  `ckpt_step_1500.pt` (2,384,327,351 B — already excluded from the public manifest
+  by the adopted 乙 policy). Freed 4,133,345,549 B. Deleted paths + full SHA-256
+  stand recorded in the window ledger; the retained 15 carriers re-verified 15/15
+  byte-identical post-trim. The fingerprints above remain the authoritative record
+  for all trimmed fragments.
+
 Round-5 evaluation evidence (pulled 13:36–13:37, 12/12 matches): `cr2_summary.json`,
 `cr2_console.log`, `cr2_done.marker` (`CR2-EVAL-DONE 2026-12-15T13:35:32+0800`),
 watchdog face logs, chain-done post body — the summary face is copied verbatim into

@@ -5,9 +5,12 @@ Open-source face of the **Deposon modified-model line** ("魔改线"): a machine
 research program's pre-registration / death-line methodology (prereg-first, fail-loud,
 zero fabrication, fingerprint discipline). This directory is the code + documentation
 face of the line — **including the modified architecture itself** (`architecture/`, v2
-supplement) and its exercised round chain (`rounds/`, v2 supplement); the model artifacts
-(weights) are enumerated here by SHA-256 and are **not stored in this repository**
-(see *Weights note* below).
+supplement) and its exercised round chain (`rounds/`, v2 supplement). The **ontology
+checkpoint** (`ckpt_step_6000.pt`, treatment terminal) and the Qwen3-0.6B base are
+**published on the ModelScope mirror**
+[`zeroandcat/Deposon_habiter`](https://www.modelscope.cn/models/zeroandcat/Deposon_habiter)
+(2026-12-16, PI order: 「本体不开源叫什么开源」); training fragments are trimmed per the
+same order (see *Artifacts* and *Weights note* below).
 
 Maintained by the alice seat (algorithm architect) of the Deposon project. Governance
 verdicts quoted verbatim in Chinese carry the project-PI's authority; everything else
@@ -89,33 +92,50 @@ original lives in the project archive; its fingerprint is recorded in `LINEAGE.m
 | `cr2_summary.json` | Round-5 evaluation summary produced on the training machine (SHA-256 `e46454d66b7d3968…`) |
 | `LINEAGE.md` | Full lineage: rounds 1–5, preregistration chain, artifacts, acceptance records |
 | `ARTIFACTS.sha256` | SHA-256 manifest of the model artifacts (weights + base + eval evidence) |
+| `ckpt_fields.json` | Judgment-field face of all checkpoint carriers (step/identity/role per artifact + training-chain rotation log + binary key structure) — the trim's companion record |
 | `LICENSE` | Apache-2.0 (this directory; see *License* below) |
 
-## Artifacts (enumerated, not stored here)
+## Artifacts (ontology published · fragments trimmed)
 
 The trained artifacts were pulled from the training machine and fingerprint-verified
 locally (12/12 SHA-256 matches, total 11,056,545,617 B; manifest
-`MANIFEST_pull6.sha256` re-verified in the open-source window):
+`MANIFEST_pull6.sha256` re-verified in the open-source window). Per the PI
+ckpt-slim-down order (2026-12-16 14:29, 「碎片没必要保持完整…请处理以腾空间」), the
+fragment face was trimmed after judgment-field extraction (`ckpt_fields.json`):
 
-| Artifact | Role | Size (B) | SHA-256 (first 16) |
-|---|---|---|---|
-| `ckpt_step_1500.pt` | baseline_hablong final checkpoint (round 4) | 2,384,327,351 | `68f7a2f685661574` |
-| `ckpt_step_6000.pt` | treatment habiter2 checkpoint (round 5) | 7,153,009,023 | `8a243ac330f9ad8e` |
-| `Qwen3-0.6B/` (10 files) | base model (unmodified) | 1,519,209,243 | `model.safetensors f47f71177f32bcd1` |
+| Artifact | Role | Size (B) | SHA-256 (first 16) | Public face |
+|---|---|---|---|---|
+| `ckpt_step_6000.pt` | **ontology checkpoint** — treatment habiter2 terminal (round 5) | 7,153,009,023 | `8a243ac330f9ad8e` | **Published** (ModelScope) |
+| `Qwen3-0.6B/` (10 files) | base model (unmodified, Apache-2.0) | 1,519,209,243 | `model.safetensors f47f71177f32bcd1` | **Published** (ModelScope, `Qwen3-0.6B/`) |
+| `ckpt_step_1500.pt` | baseline_hablong final checkpoint (round 4) | 2,384,327,351 | `68f7a2f685661574` | Excluded from public manifest (adopted policy); local copy slimmed 2026-12-16 after field extraction — fingerprint stands as the record |
 
-`ARTIFACTS.sha256` carries the full per-file hashes. One round-5 intermediate
-checkpoint (`ckpt_step_5000.pt`) remained on the training machine (disk-quota
-constraint at pull time); its pull-back is a separate pending decision and it is
-**not** covered by the manifest above.
+`ARTIFACTS.sha256` carries the full per-file hashes. Round-5 intermediate
+checkpoints (`ckpt_step_1000…5000`) were rotated in place by the training driver and
+never pulled (`ckpt_step_5000.pt` machine-residual remains a separate pending
+decision, machine now shut down — **not** covered by any public manifest, never
+published).
 
 ### Weights note
 
-Git is the wrong carrier for multi-gigabyte weights. The weights are held intact
-offline by the project; their public distribution carrier (e.g., Hugging Face /
-ModelScope upload, or Git LFS) is a pending project-owner decision and is **not**
-exercised by this commit. The base model `Qwen3-0.6B` is publicly available from the
-Qwen team. When the derived checkpoints are published, they will be redistributed
-under Apache-2.0 (inherited from the base model license) with the notices preserved.
+The public distribution carrier is the ModelScope model repo
+**[`zeroandcat/Deposon_habiter`](https://www.modelscope.cn/models/zeroandcat/Deposon_habiter)**.
+Published 2026-12-16 under the PI orders 「开源只需要裁剪出必要断点」 and
+「本体不开源叫什么开源」:
+
+- `ckpt_step_6000.pt` — the ontology checkpoint (treatment terminal, round-5 frozen
+  domain D11), 7,153,009,023 B, SHA-256 `8a243ac330f9ad8e…`, uploaded and
+  size-verified against the local pull manifest;
+- `Qwen3-0.6B/` — the unmodified base model (10 files, upstream Apache-2.0 notices
+  preserved verbatim).
+
+Not published: intermediate checkpoints (rotated), the baseline anchor
+`ckpt_step_1500.pt` (out of the public manifest per the adopted 乙 policy; local copy
+slimmed 2026-12-16 after judgment-field extraction), training logs, and resume-state
+twins. Judgment after the trim relies on the extracted field face
+(`ckpt_fields.json`: per-artifact step/identity/role + the training-chain rotation
+log) plus the manifests — no fragment binary re-read is required. The derived
+checkpoints are redistributed under Apache-2.0 (inherited from the base-model
+license) with upstream notices preserved.
 
 ## Provenance & governance (abridged)
 
@@ -146,6 +166,13 @@ under Apache-2.0 (inherited from the base model license) with the notices preser
   directory carries code + documentation only — no intermediate checkpoints, logs,
   or other training by-products (see `LINEAGE.md` for the fragment-classification
   ledger of the offline weight carrier).
+- **Publication & trim authority**: project-PI orders 2026-12-16 14:29:58 / 14:34:50,
+  verbatim: 「ckpt太大了，碎片没必要保持完整吧请处理以腾空间，开源只需要裁剪出必要断点
+  吧，判读只需要提取出必要字段吧，我说的是开源端与远端仓相应readme与handoff更新，授权责」
+  and 「本体不开源叫什么开源」. Exercised 2026-12-16: the ontology checkpoint and base
+  published on ModelScope; the fragment face (resume-state twins + the out-of-manifest
+  baseline anchor) slimmed locally after judgment-field extraction
+  (`ckpt_fields.json`).
 
 ## Reproducing the evaluation
 
@@ -172,9 +199,4 @@ continues to cover the rest of this repository unchanged.
 
 - No credentials, tokens, hostnames, or secrets are contained in this directory;
   a credential/sensitive-face scan (token/key/password/host word-families) was run as
-  a hard gate before commit — 0 hits (re-run over the v2 supplement face with the
-  same gate — 0 true-value hits).
-- All `[computed]`-style fingerprints on this page were computed from local bytes at
-  commit time; the SHA-256 manifest is machine-generated.
-- The evaluation summary is reproduced verbatim from the machine-produced artifact;
-  no value was edited, added, or "improved".
+  a hard gate before c

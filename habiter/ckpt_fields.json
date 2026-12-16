@@ -1,0 +1,398 @@
+{
+ "schema": "deposon-ckpt-fields/v1",
+ "purpose": "PI 2026-12-16 14:29 ③ judgment-field face of the modified-model line checkpoints (fragments trimmed per PI 1429 deletion authorization after this extraction; fingerprints stand as the evidence chain). Companion to ARTIFACTS.sha256.",
+ "generated": "2026-12-16",
+ "seat": "alice (algorithm architect)",
+ "window": "win_ckslim_20261216 / 队38",
+ "source_frames": [
+  "PI 1216 14:29:58 (ckpt slim-down + ontology open-source + field extraction order)",
+  "PI 1216 14:34:50 (「本体不开源叫什么开源」ontology must be open)"
+ ],
+ "ckpt_binary_key_structure": {
+  "ckpt_*.pt (weights carrier)": [
+   "deployed_charge_sha256",
+   "gate",
+   "state_bf16",
+   "step"
+  ],
+  "ckpt_resume_*.pt (resume-state twin)": [
+   "compact",
+   "exempt",
+   "ledger_prev",
+   "ledger_seq",
+   "note",
+   "rng_cpu",
+   "run_state",
+   "theta"
+  ],
+  "judgment_necessary_fields": [
+   "step",
+   "gate",
+   "deployed_charge_sha256"
+  ],
+  "training_state_redundancy_fields": [
+   "theta",
+   "rng_cpu",
+   "ledger_*",
+   "run_state",
+   "compact",
+   "exempt",
+   "note"
+  ],
+  "structure_evidence": "ckpt12_info_20261207.json (12 entries, 0.6B pairing window, verbatim key lists)"
+ },
+ "hablong_chain_log_verbatim": [
+  {
+   "free_B_before": 68509106176,
+   "sha256_16": "139417e89d25fe89",
+   "size_B": 7153009023,
+   "step": 1000,
+   "tag": "ckpt_step_1000",
+   "terminal": false,
+   "ts": "2026-12-14 11:43:58"
+  },
+  {
+   "free_B_before": 61353648128,
+   "sha256_16": "8ce47e601a8bbc8d",
+   "size_B": 7153009023,
+   "step": 2000,
+   "tag": "ckpt_step_2000",
+   "terminal": false,
+   "ts": "2026-12-14 11:49:15"
+  },
+  {
+   "free_B_before": 54198116352,
+   "sha256_16": "dce3a2c6010ffb6e",
+   "size_B": 7153009023,
+   "step": 3000,
+   "tag": "ckpt_step_3000",
+   "terminal": false,
+   "ts": "2026-12-14 11:55:16"
+  },
+  {
+   "rotated": "ckpt_step_1000.pt",
+   "step": 3000,
+   "ts": "2026-12-14 11:55:16"
+  },
+  {
+   "free_B_before": 54195666944,
+   "sha256_16": "21a95cf2adfe1807",
+   "size_B": 7153009023,
+   "step": 4000,
+   "tag": "ckpt_step_4000",
+   "terminal": false,
+   "ts": "2026-12-14 12:02:11"
+  },
+  {
+   "rotated": "ckpt_step_2000.pt",
+   "step": 4000,
+   "ts": "2026-12-14 12:02:11"
+  },
+  {
+   "free_B_before": 54193278976,
+   "sha256_16": "b7352c9d8d232783",
+   "size_B": 7153009023,
+   "step": 5000,
+   "tag": "ckpt_step_5000",
+   "terminal": false,
+   "ts": "2026-12-14 12:09:46"
+  },
+  {
+   "rotated": "ckpt_step_3000.pt",
+   "step": 5000,
+   "ts": "2026-12-14 12:09:46"
+  },
+  {
+   "free_B_before": 54190772224,
+   "sha256_16": "8a243ac330f9ad8e",
+   "size_B": 7153009023,
+   "step": 6000,
+   "tag": "ckpt_step_6000",
+   "terminal": false,
+   "ts": "2026-12-14 12:18:11"
+  },
+  {
+   "rotated": "ckpt_step_4000.pt",
+   "step": 6000,
+   "ts": "2026-12-14 12:18:11"
+  }
+ ],
+ "chain_log_note": "train_long.py rotation: only the latest checkpoint retained on machine at any time; steps 1000-5000 rotated in place (never pulled); ckpt_step_6000 is the retained terminal",
+ "carriers": [
+  {
+   "path": "experiments/17068读数拉回_鲍勃_20261201/cg4b5_night_1201/armA/ckpt_100.pt",
+   "size_B": 124920681,
+   "sha256": "9e195cc06229edaf796b8157f43ef08c67c35a424624b2a728d7b42cd370c63d",
+   "sha256_16": "9e195cc06229edaf",
+   "role": "cg4b5 chain armA periodic/final checkpoint step 100",
+   "step": 100,
+   "chain": "cg4b5_night_1201"
+  },
+  {
+   "path": "experiments/17068读数拉回_鲍勃_20261201/cg4b5_night_1201/armA/ckpt_resume_100.pt",
+   "size_B": 124929821,
+   "sha256": "14b5c2e4fdbafa4476fb3de06f475906204b43dd2fdd40038c41e7f1991ef36d",
+   "sha256_16": "14b5c2e4fdbafa44",
+   "role": "cg4b5 chain armA resume-state twin (training-state redundancy) step 100",
+   "step": 100,
+   "chain": "cg4b5_night_1201"
+  },
+  {
+   "path": "experiments/17068读数拉回_鲍勃_20261201/cg4b5_night_1201/armB/ckpt_100.pt",
+   "size_B": 124920681,
+   "sha256": "347d8941f5225d53c012091f88c3c90f1a827f7238d5eda20be4c919e31167ab",
+   "sha256_16": "347d8941f5225d53",
+   "role": "cg4b5 chain armB periodic/final checkpoint step 100",
+   "step": 100,
+   "chain": "cg4b5_night_1201"
+  },
+  {
+   "path": "experiments/17068读数拉回_鲍勃_20261201/cg4b5_night_1201/armB/ckpt_resume_100.pt",
+   "size_B": 124929821,
+   "sha256": "cebdebdbdd2783e4f089c47a4519197f1223d400bb85540a158b72fd744774e5",
+   "sha256_16": "cebdebdbdd2783e4",
+   "role": "cg4b5 chain armB resume-state twin (training-state redundancy) step 100",
+   "step": 100,
+   "chain": "cg4b5_night_1201"
+  },
+  {
+   "path": "experiments/17068读数拉回_鲍勃_20261201/cg4b5_night_1201/armC/ckpt_100.pt",
+   "size_B": 124920681,
+   "sha256": "041ecc6ed02b1c0889c9f75edd2fad4cfe7745d90ccfbb9e847f1dfc45ed04b0",
+   "sha256_16": "041ecc6ed02b1c08",
+   "role": "cg4b5 chain armC periodic/final checkpoint step 100",
+   "step": 100,
+   "chain": "cg4b5_night_1201"
+  },
+  {
+   "path": "experiments/17068读数拉回_鲍勃_20261201/cg4b5_night_1201/armC/ckpt_resume_100.pt",
+   "size_B": 124929821,
+   "sha256": "6594a313f7dcaf6f756edb6c35f0b3a2bdef0871c11aed005f9ca208083a8fa8",
+   "sha256_16": "6594a313f7dcaf6f",
+   "role": "cg4b5 chain armC resume-state twin (training-state redundancy) step 100",
+   "step": 100,
+   "chain": "cg4b5_night_1201"
+  },
+  {
+   "path": "experiments/cg4b7链毕拉回_鲍勃_20261205/cg4b7_night_1205/armA/ckpt_170.pt",
+   "size_B": 124920681,
+   "sha256": "03a5dec8c40b892f1fde394873280081a84749b42198fe488a3cf6f48ed36b43",
+   "sha256_16": "03a5dec8c40b892f",
+   "role": "cg4b7 chain armA periodic/final checkpoint step 170",
+   "step": 170,
+   "chain": "cg4b7_night_1205"
+  },
+  {
+   "path": "experiments/cg4b7链毕拉回_鲍勃_20261205/cg4b7_night_1205/armA/ckpt_resume_170.pt",
+   "size_B": 124929885,
+   "sha256": "972d318bb1e0d1832402aa89a37f5033d1a568d0d073c12f688a17199a2ec11d",
+   "sha256_16": "972d318bb1e0d183",
+   "role": "cg4b7 chain armA resume-state twin (training-state redundancy) step 170",
+   "step": 170,
+   "chain": "cg4b7_night_1205"
+  },
+  {
+   "path": "experiments/cg4b7链毕拉回_鲍勃_20261205/cg4b7_night_1205/armB/ckpt_180.pt",
+   "size_B": 124920681,
+   "sha256": "0fbb7524482c8eedb8fed9bb625e45d8b4d48e5fb60db07f208c7e534814b949",
+   "sha256_16": "0fbb7524482c8eed",
+   "role": "cg4b7 chain armB periodic/final checkpoint step 180",
+   "step": 180,
+   "chain": "cg4b7_night_1205"
+  },
+  {
+   "path": "experiments/cg4b7链毕拉回_鲍勃_20261205/cg4b7_night_1205/armB/ckpt_resume_180.pt",
+   "size_B": 124929885,
+   "sha256": "c7f7acbd1710f74ca508e7644f58974b99b4eb792cb6c9a86804b2fd5806a677",
+   "sha256_16": "c7f7acbd1710f74c",
+   "role": "cg4b7 chain armB resume-state twin (training-state redundancy) step 180",
+   "step": 180,
+   "chain": "cg4b7_night_1205"
+  },
+  {
+   "path": "experiments/cg4b7链毕拉回_鲍勃_20261205/cg4b7_night_1205/armC/ckpt_180.pt",
+   "size_B": 124920681,
+   "sha256": "463724208128dd6a7915d138574a75574928def6e046625db7dfeb6cca7429dd",
+   "sha256_16": "463724208128dd6a",
+   "role": "cg4b7 chain armC periodic/final checkpoint step 180",
+   "step": 180,
+   "chain": "cg4b7_night_1205"
+  },
+  {
+   "path": "experiments/cg4b7链毕拉回_鲍勃_20261205/cg4b7_night_1205/armC/ckpt_resume_180.pt",
+   "size_B": 124929885,
+   "sha256": "0b511f648199fdc4532d95557d53f2aded8c296a56931d4b33e8708cbe362d85",
+   "sha256_16": "0b511f648199fdc4",
+   "role": "cg4b7 chain armC resume-state twin (training-state redundancy) step 180",
+   "step": 180,
+   "chain": "cg4b7_night_1205"
+  },
+  {
+   "path": "experiments/cg4b7链毕拉回_鲍勃_20261205/fb1_4b_night_1205/armA/ckpt_170.pt",
+   "size_B": 124920681,
+   "sha256": "62de0488a90688d2a18f30776021c08746f146f88d71a67a7673e65630803e6c",
+   "sha256_16": "62de0488a90688d2",
+   "role": "fb1_4b chain armA periodic/final checkpoint step 170",
+   "step": 170,
+   "chain": "fb1_4b_night_1205"
+  },
+  {
+   "path": "experiments/cg4b7链毕拉回_鲍勃_20261205/fb1_4b_night_1205/armA/ckpt_resume_170.pt",
+   "size_B": 124929885,
+   "sha256": "8d1a8f60236d176e1b8f789233d7f8c96bc696405b6164048a7b25b7b7b87e07",
+   "sha256_16": "8d1a8f60236d176e",
+   "role": "fb1_4b chain armA resume-state twin (training-state redundancy) step 170",
+   "step": 170,
+   "chain": "fb1_4b_night_1205"
+  },
+  {
+   "path": "experiments/cg4b7链毕拉回_鲍勃_20261205/fb1_4b_night_1205/armB/ckpt_180.pt",
+   "size_B": 124920681,
+   "sha256": "bfcd6ee38be4d0dceabb947f1e3387155359fd5e6eb6099b36525a1764ca41e2",
+   "sha256_16": "bfcd6ee38be4d0dc",
+   "role": "fb1_4b chain armB periodic/final checkpoint step 180",
+   "step": 180,
+   "chain": "fb1_4b_night_1205"
+  },
+  {
+   "path": "experiments/cg4b7链毕拉回_鲍勃_20261205/fb1_4b_night_1205/armB/ckpt_resume_180.pt",
+   "size_B": 124929885,
+   "sha256": "2d20f1fb8099450ab60bf84ed1a248cab6590d1697f9f6bdca19b5b185640620",
+   "sha256_16": "2d20f1fb8099450a",
+   "role": "fb1_4b chain armB resume-state twin (training-state redundancy) step 180",
+   "step": 180,
+   "chain": "fb1_4b_night_1205"
+  },
+  {
+   "path": "experiments/机2兑付拉回_鲍勃_20261207/ab1_4b_night_1205/arm_AB1-A1/ckpt_170.pt",
+   "size_B": 124920681,
+   "sha256": "d0c2b2010325e14e6a2170c4217cb7ec7f94a72b554260b7f2041ea46bbad8d3",
+   "sha256_16": "d0c2b2010325e14e",
+   "role": "ab1_4b chain arm_AB1-A1 periodic/final checkpoint step 170",
+   "step": 170,
+   "chain": "ab1_4b_night_1205"
+  },
+  {
+   "path": "experiments/机2兑付拉回_鲍勃_20261207/ab1_4b_night_1205/arm_AB1-A1/ckpt_resume_170.pt",
+   "size_B": 124929885,
+   "sha256": "0dcfac40e770d5a2dc2da6a6cd90a5bf5bc0e2ab11568b476a7327197a7f353c",
+   "sha256_16": "0dcfac40e770d5a2",
+   "role": "ab1_4b chain arm_AB1-A1 resume-state twin (training-state redundancy) step 170",
+   "step": 170,
+   "chain": "ab1_4b_night_1205"
+  },
+  {
+   "path": "experiments/机2兑付拉回_鲍勃_20261207/ab1_4b_night_1205/arm_AB1-B1/ckpt_180.pt",
+   "size_B": 124920681,
+   "sha256": "fe3df5d44177fdb01253a54c66ed249ac201f732b996730a5f08e5f2b439eec7",
+   "sha256_16": "fe3df5d44177fdb0",
+   "role": "ab1_4b chain arm_AB1-B1 periodic/final checkpoint step 180",
+   "step": 180,
+   "chain": "ab1_4b_night_1205"
+  },
+  {
+   "path": "experiments/机2兑付拉回_鲍勃_20261207/ab1_4b_night_1205/arm_AB1-B1/ckpt_resume_180.pt",
+   "size_B": 124929885,
+   "sha256": "f5d9baaf4b9cfe7b89c4b4e94932f60e2c82ef4fac39f833c0d06e179b529c7f",
+   "sha256_16": "f5d9baaf4b9cfe7b",
+   "role": "ab1_4b chain arm_AB1-B1 resume-state twin (training-state redundancy) step 180",
+   "step": 180,
+   "chain": "ab1_4b_night_1205"
+  },
+  {
+   "path": "experiments/机2兑付拉回_鲍勃_20261207/ab1_4b_night_1205/arm_AB1-C1/ckpt_180.pt",
+   "size_B": 124920681,
+   "sha256": "2e1da9e9888ed1867c2390aec656a4ec7e696d2c23d80e60e8a2e6afafe06756",
+   "sha256_16": "2e1da9e9888ed186",
+   "role": "ab1_4b chain arm_AB1-C1 periodic/final checkpoint step 180",
+   "step": 180,
+   "chain": "ab1_4b_night_1205"
+  },
+  {
+   "path": "experiments/机2兑付拉回_鲍勃_20261207/ab1_4b_night_1205/arm_AB1-C1/ckpt_resume_180.pt",
+   "size_B": 124929885,
+   "sha256": "62ed88e7d95377066c3627568b6b9ed11cc1d9dddd912ebe781e1ac53b195ef2",
+   "sha256_16": "62ed88e7d9537706",
+   "role": "ab1_4b chain arm_AB1-C1 resume-state twin (training-state redundancy) step 180",
+   "step": 180,
+   "chain": "ab1_4b_night_1205"
+  },
+  {
+   "path": "experiments/读数拉回现态实核窗_鲍勃_20261203/cg4b6_night_1203/armA/ckpt_170.pt",
+   "size_B": 124920681,
+   "sha256": "6072802890a88a5337d5f109692498d962429b6e69196b974dbe875276ab8968",
+   "sha256_16": "6072802890a88a53",
+   "role": "cg4b6 chain armA periodic/final checkpoint step 170",
+   "step": 170,
+   "chain": "cg4b6_night_1203"
+  },
+  {
+   "path": "experiments/读数拉回现态实核窗_鲍勃_20261203/cg4b6_night_1203/armA/ckpt_resume_170.pt",
+   "size_B": 124929885,
+   "sha256": "c1655aac9b71c900fb5a889fd2f3fb7f02931a75c1572a55dea0a3580ab027a2",
+   "sha256_16": "c1655aac9b71c900",
+   "role": "cg4b6 chain armA resume-state twin (training-state redundancy) step 170",
+   "step": 170,
+   "chain": "cg4b6_night_1203"
+  },
+  {
+   "path": "experiments/读数拉回现态实核窗_鲍勃_20261203/cg4b6_night_1203/armB/ckpt_180.pt",
+   "size_B": 124920681,
+   "sha256": "06a728a8c306ae8cb6af51e0f49094b65739ed39c5ceb2ad3e38d6b7e8723484",
+   "sha256_16": "06a728a8c306ae8c",
+   "role": "cg4b6 chain armB periodic/final checkpoint step 180",
+   "step": 180,
+   "chain": "cg4b6_night_1203"
+  },
+  {
+   "path": "experiments/读数拉回现态实核窗_鲍勃_20261203/cg4b6_night_1203/armB/ckpt_resume_180.pt",
+   "size_B": 124929885,
+   "sha256": "46336c3408cb55a7fb44b8faa4247add6e32ed93d3c048537782f912e98f7e3c",
+   "sha256_16": "46336c3408cb55a7",
+   "role": "cg4b6 chain armB resume-state twin (training-state redundancy) step 180",
+   "step": 180,
+   "chain": "cg4b6_night_1203"
+  },
+  {
+   "path": "experiments/读数拉回现态实核窗_鲍勃_20261203/cg4b6_night_1203/armC/ckpt_180.pt",
+   "size_B": 124920681,
+   "sha256": "0eb174221cc1a545257a2b985cfd70e1c510373642001d0ae6f66e7b989d695c",
+   "sha256_16": "0eb174221cc1a545",
+   "role": "cg4b6 chain armC periodic/final checkpoint step 180",
+   "step": 180,
+   "chain": "cg4b6_night_1203"
+  },
+  {
+   "path": "experiments/读数拉回现态实核窗_鲍勃_20261203/cg4b6_night_1203/armC/ckpt_resume_180.pt",
+   "size_B": 124929885,
+   "sha256": "8809403af034b660923afc0901d7051f4de462a0fedd9c738156993cd9debe04",
+   "sha256_16": "8809403af034b660",
+   "role": "cg4b6 chain armC resume-state twin (training-state redundancy) step 180",
+   "step": 180,
+   "chain": "cg4b6_night_1203"
+  },
+  {
+   "path": "agents/6af675ea2ac8b49dca4b0351/win_m1pull_20261215/pull_20261215/ckpt_step_1500.pt",
+   "size_B": 2384327351,
+   "sha256": "68f7a2f68566157463008e2a1d16a07d969a857d580460660df5b6f928549669",
+   "sha256_16": "68f7a2f685661574",
+   "role": "baseline_hablong final checkpoint (round 4) — excluded from public manifest (adopted 乙 policy, 队27); deleted locally per PI 1429 slim-down authorization after field extraction",
+   "step": null,
+   "chain": null
+  },
+  {
+   "path": "agents/6af675ea2ac8b49dca4b0351/win_m1pull_20261215/pull_20261215/ckpt_step_6000.pt",
+   "size_B": 7153009023,
+   "sha256": "8a243ac330f9ad8ee21b06763394782aeac1f413300630b79b70afec110575cf",
+   "sha256_16": "8a243ac330f9ad8e",
+   "role": "treatment habiter2 terminal checkpoint (round-5 frozen domain D11) — ONTOLOGY checkpoint, published open-source",
+   "step": null,
+   "chain": null
+  }
+ ],
+ "manifest_crosscheck": {
+  "pull6 (big two)": "2/2 full-sha match vs MANIFEST_pull6.sha256 (recorded at pull, re-computed 2026-12-16)",
+  "arm ckpts": "28/28 full-sha match vs four pull-window MANIFEST.sha256 files (re-computed 2026-12-16)"
+ },
+ "judgment_resolution": "After slim-down: judgment = this field face + manifests (ARTIFACTS.sha256 / MANIFEST_pull6.sha256 / pull-window MANIFESTs) + retained binaries (14 per-arm ckpt_* finals + ckpt_step_6000.pt ontology). No binary re-read required for metric/step/identity judgment."
+}
