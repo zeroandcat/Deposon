@@ -31,7 +31,7 @@ internal auditor can re-verify byte-for-byte.
 |---|---|---|---|
 | 爱丽丝_架构级真双绑魔改设计案_20261208 | architecture-level dual-bind modification design | `8cf354214d9d63f7` | `architecture/DESIGN_architecture_dual_bind_20261208.md` (verbatim copy, v2) |
 | 爱丽丝_魔改架构设计_打磨至臻定稿_20261213 | polished-final architecture design (canon-checked) | `28d009867ea32bf8` | `architecture/DESIGN_polished_final_20261213.md` (verbatim copy, v2) |
-| 爱丽丝_kimi主决架构设计_habitSOTA魔改与插件_20261214 | kimi-adjudicated final architecture (habitSOTA) | `9ad9c408ffb90a70` (77,842 B) | `architecture/DESIGN_habitSOTA_kimi_adjudicated_20261214.md` (verbatim copy, v2) |
+| 爱丽丝_kimi主决架构设计_habitSOTA魔改与插件_20261214 | kimi-adjudicated final architecture (habit-herald) | `9ad9c408ffb90a70` (77,842 B) | `architecture/DESIGN_habit-herald_kimi_adjudicated_20261214.md` (verbatim copy, v2) |
 
 Canon constraint: all modifications stay inside the Deposon sci-fi physics baseline
 (守正创新 canon; PI order 2026-12-13 20:27:30) — the two-organ (双象器官) / true
@@ -42,7 +42,7 @@ double-binding designs are inherited, never replaced.
 | Round | Window | Date | Prereg | Exercise record | Key artifacts |
 |---|---|---|---|---|---|
 | R1 | 机1魔改实践行使窗 `6b1e72d04e580315d8b9b7a9` | 12-13 | (practice window; PI 1213 18:18:40 frame) | receipt `4fa7ea260fefab8d` | first Qwen3-0.6B modification practice |
-| — | habit-SOTA魔改实施行使窗 `6b1ecb3a4e580315d8ba1579` | 12-14 | kimi-主决 architecture (above) | receipt `55c3cf872039dfbe` | habitSOTA implementation on machine-1 |
+| — | habit-SOTA魔改实施行使窗 `6b1ecb3a4e580315d8ba1579` | 12-14 | kimi-主决 architecture (above) | receipt `55c3cf872039dfbe` | habit-herald implementation on machine-1 |
 | R2 | 机1habitSOTA迭代轮2行使窗 | 12-14 | (iteration) | receipt `f5c50f2f8a8ee3e5` | habiter2 architecture consolidated |
 | R3 | 魔改线轮3行使窗 | 12-15 | PR_MGD9 `cde79bc0fc19d1a2` (`abl_r3_matrix.py` `eea5d48bd456ac06`) | exercise doc `4f113f5466c6d3db` | ablation matrix R3; **double-strict-review pass (R3-J1–J6 all pass)** |
 | R4 | 魔改线轮4长臂行使窗 `6b20ab00841a8b944c5fd709` | 12-15 | PR_MGD10 `a3d6369120b4712c` (`abl_r4_longarm.py` `2a6ef5f726f378f1`) | exercise doc `11341c6db7e38690` | long-arm 1500-step run; `ckpt_step_1500.pt` `68f7a2f685661574` |
@@ -57,7 +57,7 @@ commit may add them after owner confirmation").
 **Fulfilled — v2 supplement (2026-12-16)**: project-PI propositions 2026-12-16
 09:46:37 — 「模型及底座开源应包含最新魔改架构」 / 「模型及底座开源不应包含无必要的
 训练碎片」 — confirmed the owner side. The v2 commit adds, verbatim and
-fingerprint-identical to the archive: the habitSOTA implementation
+fingerprint-identical to the archive: the habit-herald implementation
 (`architecture/habsota_core.py` `560ffd5e06dc10e7`, `architecture/habit_tx.py`
 `450a3b620062d0ca`), the R3 driver + config (`rounds/abl_r3_matrix.py`
 `eea5d48bd456ac06` + `rounds/config_r3.json` `e73e2576611388ff`), the R4 driver +

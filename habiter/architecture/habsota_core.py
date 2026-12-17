@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""habsota_core.py — habit-SOTA 魔改实施·habit 层七模块（机1 habitSOTA魔改实施行使窗·爱丽丝 2026-12-14）
+"""habsota_core.py — habit-herald 魔改实施·habit 层七模块（机1 habitSOTA魔改实施行使窗·爱丽丝 2026-12-14）
 
 定案件甲域实施（kimi主决窗定案件 9ad9c408ffb90a70·九度追认达 00:37:51）·条款落码 0 值面 0 阈值：
   甲-1 五层单向归约＋执行回馈闭环（transformer 外·事件驱动·对主干只读观察无参数回写）

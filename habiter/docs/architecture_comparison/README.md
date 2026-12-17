@@ -19,7 +19,7 @@ verification harness, judgment face, and the open-source placement.
 
 - **Structural facts only.** Every structural statement traces to the in-repo
   implementation (`architecture/habsota_core.py`, `architecture/habit_tx.py`), the
-  adjudicated design document (`architecture/DESIGN_habitSOTA_kimi_adjudicated_20261214.md`),
+  adjudicated design document (`architecture/DESIGN_habit-herald_kimi_adjudicated_20261214.md`),
   or the public base-model config (HF `Qwen/Qwen3-0.6B` @`1c2706d`; the local pull copy of
   `config.json` is sha256 `660db3b73d788119…`, recorded in the round-5 deployment manifest).
 - **No performance claims.** The figure and this page make no generalization, benchmark,
@@ -56,7 +56,7 @@ verification harness, judgment face, and the open-source placement.
 
 | Item | Value | Source (fingerprint sha256_16) |
 |---|---|---|
-| Habit layer | five-layer one-way reduction + execution feedback loop, transformer-external, event-driven, read-only | `DESIGN_habitSOTA…md` §T1 (`9ad9c408ffb90a70`) |
+| Habit layer | five-layer one-way reduction + execution feedback loop, transformer-external, event-driven, read-only | `DESIGN_habit-herald…md` §T1 (`9ad9c408ffb90a70`) |
 | Seven modules | `HabitStateCarrier` / `CueRegistry` / `RoutineLedger` / `RewardAllocator` / `FormationReducer` (sole committer) / `HabitTelemetry` / `HabitEventTape`; conservation ledger not included | `habsota_core.py` header (`560ffd5e06dc10e7`) |
 | Transaction face | `habit_tx.py` TX v1.1 (`habsota-tx/1.1`): causality dual pointers `previous_event_hash`/`previous_tape_tip`, versioned forward, old tapes never rewritten | `habit_tx.py` (`450a3b620062d0ca`) |
 | Persistence | `shadow_tape.jsonl` append-only, tmp+fsync+rename atomic generation swap, `record_hash`/`tape_tip` hash chains, genesis replay | `habsota_core.py` 甲-6 |

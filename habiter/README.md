@@ -39,12 +39,12 @@ Key properties enforced by the harness (`cr2_eval.py`):
 - **Prereg-first** — every exercise round is pre-registered (PR_MGD9 → PR_MGD12) and
   the registration timestamp is verified to precede ignition.
 
-## The modified architecture (habitSOTA)
+## The modified architecture (habit-herald)
 
-The line's modified architecture is the **habitSOTA habit layer** — a five-layer
+The line's modified architecture is the **habit-herald habit layer** — a five-layer
 one-way reduction with an execution feedback loop, sitting *outside* the transformer
 stack (event-driven, read-only observation of the backbone, no parameter write-back)
-per the kimi-adjudicated design (`architecture/DESIGN_habitSOTA_kimi_adjudicated_20261214.md`).
+per the kimi-adjudicated design (`architecture/DESIGN_habit-herald_kimi_adjudicated_20261214.md`).
 Its implementation is included verbatim:
 
 - `architecture/habsota_core.py` — the habit layer's seven modules
@@ -58,7 +58,7 @@ Its implementation is included verbatim:
   read-memory semantics layer.
 - `architecture/DESIGN_*.md` — the design chain, copied verbatim (2026-12-08
   architecture-level dual-bind design → 2026-12-13 polished-final → 2026-12-14
-  kimi-adjudicated habitSOTA final). Canon constraint (守正创新): the two-organ
+  kimi-adjudicated habit-herald final). Canon constraint (守正创新): the two-organ
   (双象器官) / true-double-binding designs are inherited, never replaced; the
   X1–X10 canon red lines are stated in `habsota_core.py`'s header verbatim.
 
@@ -99,7 +99,7 @@ See `structure/README.md` for the chain, gates, and out-of-box path.
 
 | File | What it is |
 |---|---|
-| `architecture/` | The modified architecture itself (habitSOTA habit layer code + design chain, v2 supplement — see above) |
+| `architecture/` | The modified architecture itself (habit-herald habit layer code + design chain, v2 supplement — see above) |
 | `rounds/` | The exercised round chain: R3/R4/R5-ablation drivers, configs, pre-registrations (v2 supplement — see above) |
 | `structure/` | The structural whitelist line: base/r1/r2 exercise forms + base-anchored patches + manifest (2026-12-17 supplement — see above) |
 | `cr2_eval.py` | The round-5 C-R2 paired-evaluation driver (verbatim copy of the machine-exercised artifact, SHA-256 `67fb09fe21f949e6…`) |
