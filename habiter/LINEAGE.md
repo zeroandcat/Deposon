@@ -143,3 +143,41 @@ reading of the numbers is a separate, deliberately-unexercised judgment.
 - Fingerprints in this file were computed at commit time from local bytes (0 prefilled).
 - Credential/sensitive scan over this directory: 0 hits (hard gate, token/key/password/host word-families).
 - Round-5 summary and console are byte-identical copies of machine-produced artifacts.
+
+## 7. Structural whitelist line (model-body branch, 2026-12-16/17)
+
+Separate sub-line of the 魔改线: structural whitelist keys registered alongside the
+Qwen3-0.6B backbone (PR_STRC preregistration chain, fingerprint `8fad7bc6f9ae6177`
+in the project archive), distinct from the habit-layer line above — no overlap of
+artifacts, carriers, or checkpoints.
+
+- **R1 (2026-12-17)**: form-C driver, keys 311→313, whitelist additions
+  `habit_carrier_state[4]` + `habit_carrier_step[]`; ignition completed 70.2 s.
+- **R2 (2026-12-17)**: deepened canonical driver (frozen design values D1–D5),
+  keys 313→314, + `habit_dual_gate[4]` (dual-presence gate face, zero-init,
+  semantics deliberately unfilled); ignition + 30 read-only observation probes ×
+  120 steps (3600 live calls, 130.1 s). Product checkpoint stays internal
+  (full-checkpoint policy; machine-side, currently unreachable — recorded, not
+  synced, per the mirror rule below).
+- **Verification face**: deterministic-domain paired replay bitwise (max|Δ|=0,
+  fail-loud exit 21); non-deterministic observation face consistent with
+  numerical noise; the formal leak reading stays open (two-reading discipline,
+  2026-12-17 adjudication: numerical noise adopted, leak reading kept in
+  parallel). Program-face only — no performance claims.
+- **Open-source face & mirror rule (2026-12-17)**: PI order 2026-12-17 14:41:53
+  (frame archive `7b70f617204b62ca`), verbatim: 「如果实机验证发现了硬缺陷，下轮在
+  dsh辅助下继续实机修复并验证，小模型实现未发现硬缺陷则开源与迁移」; two-stage
+  mirror verdict adopted the same day: **base-architecture face (keys=311) is the
+  mirror normal form, published first; the product face (keys=314) syncs as
+  per-round incremental annotations**; byte comparison anchored to the base.
+- **What `structure/` carries** (this commit, alice seat): the three driver forms
+  (`base_strc_ignite_v1.py` `7290eb020a87ad53` / `strc_edit_c_v1.py`
+  `f2462a2b325f6883` / `strc_edit_c2_v1.py` `573c1c0d89d62cfe`) and the two
+  base-anchored patches (`strc_edit_patch_c.diff` `4c3a20c8b97b77de`,
+  `strc_edit_patch_c2.diff` `8f39db595398323d`) — all verbatim copies,
+  fingerprint-identical to the project staging archive; byte-chain reproduced
+  2026-12-17 in sandbox (base+patch_c ≡ r1, base+patch_c2 ≡ r2, `cmp`
+  byte-identical ×2; patch_c2 does not apply on r1 — recorded). Round-3
+  comment-state presets remain in the project staging archive (fingerprinted,
+  unpublished) and sync only after their round is exercised.
+

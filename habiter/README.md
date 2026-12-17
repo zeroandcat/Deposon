@@ -81,12 +81,27 @@ evidence archive:
 directory's top level, unchanged from the first open-source commit. PR_MGD11's
 original lives in the project archive; its fingerprint is recorded in `LINEAGE.md`.)
 
+## Structural whitelist line (`structure/`)
+
+The model-body branch of the line: a three-key whitelist (`habit_carrier_state[4]`,
+`habit_carrier_step[]`, `habit_dual_gate[4]`) registered alongside the Qwen3-0.6B
+backbone and exercised under the ES-STRC four-arm gates (KEYMIX / BASEDRIFT /
+NONFINITE / WALL+DISK), base file read-only throughout. Two rounds exercised
+(2026-12-17: 311→313→314). Published per the two-stage mirror rule (2026-12-17
+governance verdict): the **base-architecture face (keys=311)** is the mirror
+normal form; the **product face (keys=314)** syncs as per-round incremental
+annotations, reconstructible from the base via the two base-anchored patches —
+byte-chain re-verified 2026-12-17 (`cmp` byte-identical ×2). No trained
+checkpoint is published for this branch (full-checkpoint policy, 0 placeholders).
+See `structure/README.md` for the chain, gates, and out-of-box path.
+
 ## Files in this directory
 
 | File | What it is |
 |---|---|
 | `architecture/` | The modified architecture itself (habitSOTA habit layer code + design chain, v2 supplement — see above) |
 | `rounds/` | The exercised round chain: R3/R4/R5-ablation drivers, configs, pre-registrations (v2 supplement — see above) |
+| `structure/` | The structural whitelist line: base/r1/r2 exercise forms + base-anchored patches + manifest (2026-12-17 supplement — see above) |
 | `cr2_eval.py` | The round-5 C-R2 paired-evaluation driver (verbatim copy of the machine-exercised artifact, SHA-256 `67fb09fe21f949e6…`) |
 | `PR_MGD12_C-R2_preregistration_20261215.md` | Pre-registration for round 5 C-R2 (verbatim copy, SHA-256 `001c53eeaee5a367…`; original filename `PR_MGD12_轮5C-R2评测预注册_20261215.md`) |
 | `cr2_summary.json` | Round-5 evaluation summary produced on the training machine (SHA-256 `e46454d66b7d3968…`) |
@@ -173,6 +188,15 @@ license) with upstream notices preserved.
   published on ModelScope; the fragment face (resume-state twins + the out-of-manifest
   baseline anchor) slimmed locally after judgment-field extraction
   (`ckpt_fields.json`).
+- **Structural-line open-source & mirror authority**: project-PI order 2026-12-17
+  14:41:53, verbatim: 「如果实机验证发现了硬缺陷，下轮在dsh辅助下继续实机修复并验证，
+  小模型实现未发现硬缺陷则开源与迁移」 — the small-model implementation surfaced no
+  hard defect (the ablation two-reading was adjudicated to the numerical-noise
+  reading on 2026-12-17, leak reading kept in parallel), so the open-source &
+  migration clause unlocked and this `structure/` supplement exercises it. The
+  two-stage mirror rule (base keys=311 normal form first; product keys=314 as
+  per-round incremental annotations; byte comparison anchored to the base) follows
+  the same-day governance verdict adopting the mirror-path proposal.
 
 ## Reproducing the evaluation
 

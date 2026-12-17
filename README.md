@@ -112,7 +112,10 @@ defers to the plan-of-record).
   runners.
 - **Modified-model line (`habiter/`)**: code + documentation face of the deposon v6
   modified-model line (habitSOTA architecture, `architecture/` + `rounds/`, and the
-  exercised R1–R5 chain). The **ontology checkpoint** `ckpt_step_6000.pt` and the
+  exercised R1–R5 chain; plus the **structural whitelist line** `structure/` —
+  keys 311→313→314 two-stage mirror, base-architecture face published first,
+  2026-12-17 PI order 「小模型实现未发现硬缺陷则开源与迁移」). The **ontology
+  checkpoint** `ckpt_step_6000.pt` and the
   Qwen3-0.6B base are **published on the ModelScope model repo**
   [`zeroandcat/Deposon_habiter`](https://www.modelscope.cn/models/zeroandcat/Deposon_habiter)
   (PI order 2026-12-16 14:29/14:34: trim training fragments, publish the necessary
