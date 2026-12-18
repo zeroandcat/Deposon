@@ -1,0 +1,66 @@
+[21:21:03.077] IGNITE_BEGIN work=/root/autodl-tmp/runs/strcdeep4b124_20261218
+[21:21:03.077] DISK_GATE_PRE avail=52999213056
+[21:21:03.140] GPU_PRE {"t": 1797600063.14, "gpu": "0, 1, 24564, 12.58, 29", "procs": ""}
+[21:21:04.855] SHARD_PLAN shards=3 order=['model-00001-of-00003.safetensors', 'model-00002-of-00003.safetensors', 'model-00003-of-00003.safetensors']
+[21:21:04.857] BASE_HEADER keys=398 expected=398
+[21:21:09.046] BASE_SHA_PRE model-00001-of-00003.safetensors sha16=328a91d3122359d5 bytes=3957900840
+[21:21:13.160] BASE_SHA_PRE model-00002-of-00003.safetensors sha16=6cd087b316306a68 bytes=3987450520
+[21:21:13.278] BASE_SHA_PRE model-00003-of-00003.safetensors sha16=e4bf436957184f4e bytes=99630640
+[21:21:13.290] LOAD_SD shards_merged=3 keys=398 wall=0.0s
+[21:24:10.670] STRC_EDIT_C2_4B registered buffers=3 new_keys=[habit_carrier_state, habit_carrier_step, habit_dual_gate]
+[21:24:10.671] OBS_SITE registered site=embed_tokens
+[21:24:10.671] OBS_SITE registered site=layer[0]
+[21:24:10.671] OBS_SITE registered site=layer[1]
+[21:24:10.671] OBS_SITE registered site=layer[2]
+[21:24:10.671] OBS_SITE registered site=layer[3]
+[21:24:10.671] OBS_SITE registered site=layer[4]
+[21:24:10.671] OBS_SITE registered site=layer[5]
+[21:24:10.671] OBS_SITE registered site=layer[6]
+[21:24:10.671] OBS_SITE registered site=layer[7]
+[21:24:10.671] OBS_SITE registered site=layer[8]
+[21:24:10.671] OBS_SITE registered site=layer[9]
+[21:24:10.672] OBS_SITE registered site=layer[10]
+[21:24:10.672] OBS_SITE registered site=layer[11]
+[21:24:10.672] OBS_SITE registered site=layer[12]
+[21:24:10.672] OBS_SITE registered site=layer[13]
+[21:24:10.672] OBS_SITE registered site=layer[14]
+[21:24:10.672] OBS_SITE registered site=layer[15]
+[21:24:10.672] OBS_SITE registered site=layer[16]
+[21:24:10.672] OBS_SITE registered site=layer[17]
+[21:24:10.672] OBS_SITE registered site=layer[18]
+[21:24:10.672] OBS_SITE registered site=layer[19]
+[21:24:10.672] OBS_SITE registered site=layer[20]
+[21:24:10.672] OBS_SITE registered site=layer[21]
+[21:24:10.672] OBS_SITE registered site=layer[22]
+[21:24:10.672] OBS_SITE registered site=layer[23]
+[21:24:10.672] OBS_SITE registered site=layer[24]
+[21:24:10.672] OBS_SITE registered site=layer[25]
+[21:24:10.672] OBS_SITE registered site=layer[26]
+[21:24:10.672] OBS_SITE registered site=layer[27]
+[21:24:10.672] OBS_SITE registered site=layer[28]
+[21:24:10.672] OBS_SITE registered site=layer[29]
+[21:24:10.672] OBS_SITE registered site=layer[30]
+[21:24:10.672] OBS_SITE registered site=layer[31]
+[21:24:10.672] OBS_SITE registered site=layer[32]
+[21:24:10.672] OBS_SITE registered site=layer[33]
+[21:24:10.672] OBS_SITE registered site=layer[34]
+[21:24:10.672] OBS_SITE registered site=layer[35]
+[21:24:10.672] OBS_SITE registered site=final_norm
+[21:24:10.672] OBS_SITES_TOTAL n=38 (L=36 embed=1 norm=1) OBS_REFS_CLEARED
+[21:24:14.667] GPU_LOADED {"t": 1797600254.667, "gpu": "16, 8186, 24564, 49.63, 31", "procs": "3185, 8176 MiB"} peak_cuda_mem=8101711872
+Traceback (most recent call last):
+  File "/root/autodl-tmp/runs/strcdeep4b124_20261218/strc_edit_c2_4b_v1.py", line 397, in <module>
+    main()
+  File "/root/autodl-tmp/runs/strcdeep4b124_20261218/strc_edit_c2_4b_v1.py", line 248, in main
+    losses_on = train_face(model, cfg, rec, with_struct=True, tag="MAIN")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/runs/strcdeep4b124_20261218/strc_edit_c2_4b_v1.py", line 174, in train_face
+    loss.backward()
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_tensor.py", line 648, in backward
+    torch.autograd.backward(
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/autograd/__init__.py", line 353, in backward
+    _engine_run_backward(
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/autograd/graph.py", line 824, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.16 GiB. GPU 0 has a total capacity of 23.52 GiB of which 757.75 MiB is free. Including non-PyTorch memory, this process has 22.77 GiB memory in use. Of the allocated memory 22.19 GiB is allocated by PyTorch, and 134.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
