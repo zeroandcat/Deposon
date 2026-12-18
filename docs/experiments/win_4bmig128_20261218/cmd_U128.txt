@@ -1,0 +1,13 @@
+export DEBIAN_FRONTEND=noninteractive
+apt-get update 2>&1 | tail -3
+echo "=APT_UPDATE_TAIL_DONE="
+apt-get -y -o Dpkg::Options::=--force-confold upgrade 2>&1 | tail -4
+echo "=APT_UPGRADE_TAIL_DONE="
+apt-get -y autoremove 2>&1 | tail -2
+echo "=APT_AUTOREMOVE_DONE="
+echo "===PYPROBE==="
+which python3 python pip3 2>/dev/null
+ls /root/miniconda3/bin/python* /root/miniconda3/envs 2>/dev/null
+ls /root/miniconda3/envs/*/bin/python 2>/dev/null
+echo "===PYTRY==="
+for p in /root/miniconda3/bin/python /root/miniconda3/envs/*/bin/python; do [ -x "$p" ] && echo "FOUND $p" && "$p" -c "import torch,transformers; print('torch',torch.__version__,'cuda',torch.cuda.is_available(),'tf',transformers.__version__)" && break; done

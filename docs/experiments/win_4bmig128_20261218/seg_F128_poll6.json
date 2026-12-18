@@ -1,0 +1,16 @@
+{
+ "cmd_file": "cmd_J128_state.txt",
+ "ts_start": "2026-12-18 23:56:26 +0800",
+ "tries": 1,
+ "connect": {
+  "tries": 1,
+  "ok": true,
+  "secs": 1.776
+ },
+ "exec": {
+  "rc": 0,
+  "secs": 0.31,
+  "stdout": "===PS===\n===LOG===\nSEG4 smoke step=5/20 loss=12.868653 wall=261.7\nSEG4 smoke step=10/20 loss=12.967803 wall=262.7\nSEG4 smoke step=15/20 loss=12.985332 wall=263.6\nSEG4 smoke step=20/20 loss=12.965836 wall=264.5\nSEG4 logits_shape=(1, 256, 151936) finite=True smoke_wall=4.3s step 120->140 state=[140.0, 7.5625, 4544.0, 0.0]\nSEG5 inventory files=19 ok=True\nMIG-VERIFY-DONE wall=264.6\nMIG_VERIFY_EXIT_RC=0\n===GPU===\n0, 1 MiB, 0 %, 12.11 W\n===VERDICT===\n{\n \"verdict\": \"MIG-VERIFY-DONE\",\n \"shape\": \"mig4b128_two_read_joined_v2\",\n \"fix_chain\": [\n  \"v1 FAIL_LOUD rc=21 J2B_BASE_TENSOR_DIFF (设计判据自错·fail-loud 正确拦停·留证 pull_verdict_v1.json `69b317d5f9dc6891` + log 双件 byte-exact)\",\n",
+  "stderr": ""
+ }
+}

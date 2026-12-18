@@ -1,0 +1,4 @@
+/usr/bin/nvidia-smi --query-gpu=index,memory.used,utilization.gpu,power.draw --format=csv,noheader
+/usr/bin/nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader
+echo "===SHUTDOWN==="
+/usr/bin/shutdown now

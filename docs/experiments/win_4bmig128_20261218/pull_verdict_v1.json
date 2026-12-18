@@ -1,0 +1,18 @@
+{
+ "verdict": "FAIL_LOUD",
+ "rc": 21,
+ "reason": "J2B_BASE_TENSOR_DIFF ['model.embed_tokens.weight', 'model.layers.0.mlp.down_proj.weight', 'model.layers.0.mlp.gate_proj.weight', 'model.layers.0.mlp.up_proj.weight', 'model.layers.0.post_attention_layernorm.weight']",
+ "wall_total_s": 30.77,
+ "log_tail": [
+  "[23:49:10] SEG0 disk_avail=44953956352 wall=1.6 pid=3194",
+  "[23:49:10] SEG0 SRC present bytes=8044982320",
+  "[23:49:10] SEG1 cp start bytes=8044982320",
+  "[23:49:14] SEG1 cp done 4.5s src_bytes=8044982320 dst_bytes=8044982320",
+  "[23:49:30] SEG1 J1 src_sha16=fc941bed4699e1ee dst_sha16=fc941bed4699e1ee bytes_equal=True match=True",
+  "[23:49:30] SEG2 product_keys=401 base=398 habit=3",
+  "[23:49:30] SEG2 base_keys_merged=398 shards=['model-00001-of-00003.safetensors', 'model-00002-of-00003.safetensors', 'model-00003-of-00003.safetensors']",
+  "[23:49:38] SEG2 J3 base_sha_post=['328a91d3122359d5', '6cd087b316306a68', 'e4bf436957184f4e'] identical=True",
+  "[23:49:38] SEG2 J2a added=['habit_carrier_state', 'habit_carrier_step', 'habit_dual_gate'] removed=[] executed=True added=3 removed=0",
+  "[23:49:39] SEG2 J2b base_tensor_equal=106/398 diff=['model.embed_tokens.weight', 'model.layers.0.mlp.down_proj.weight', 'model.layers.0.mlp.gate_proj.weight', 'model.layers.0.mlp.up_proj.weight', 'model.layers.0.post_attention_layernorm.weight']"
+ ]
+}

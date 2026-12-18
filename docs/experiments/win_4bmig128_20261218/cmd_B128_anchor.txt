@@ -1,0 +1,22 @@
+set -u
+echo "===PID1==="
+ps -p 1 -o lstart=,cmd=
+echo "===GPU==="
+nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu,power.draw,temperature.gpu --format=csv,noheader
+echo "===PROC==="
+nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader
+echo "===DF==="
+df -B1 /root/autodl-tmp | tail -1
+echo "===PRODUCT==="
+P=/root/autodl-tmp/runs/strcdeep4b124_20261218/strcdeep4b_product_step120.safetensors
+if [ -f "$P" ]; then echo "PRODUCT_PRESENT"; stat -c '%s %Y %n' "$P"; sha256sum "$P" | cut -c1-16; else echo "PRODUCT_ABSENT"; fi
+echo "===WORKDIR==="
+ls -la /root/autodl-tmp/runs/strcdeep4b124_20261218/ 2>/dev/null | head -30
+echo "===BASE==="
+B=/root/autodl-tmp/models/Qwen3-4B
+ls "$B" | head -20
+for f in "$B"/model-0000*.safetensors; do echo "shard: $(basename $f) $(stat -c %s "$f") sha16=$(sha256sum "$f" | cut -c1-16)"; done
+echo "===PY==="
+python3 -c "import torch,transformers; print('torch',torch.__version__,'cuda',torch.cuda.is_available(),'tf',transformers.__version__)"
+echo "===UPTIME==="
+uptime

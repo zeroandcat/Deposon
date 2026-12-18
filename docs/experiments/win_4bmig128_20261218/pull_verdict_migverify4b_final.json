@@ -1,0 +1,142 @@
+{
+ "verdict": "MIG-VERIFY-DONE",
+ "shape": "mig4b128_two_read_joined_v2",
+ "fix_chain": [
+  "v1 FAIL_LOUD rc=21 J2B_BASE_TENSOR_DIFF (设计判据自错·fail-loud 正确拦停·留证 pull_verdict_v1.json `69b317d5f9dc6891` + log 双件 byte-exact)",
+  "[fix-128a] J2b -> 差异面如实录核",
+  "[fix-128b] DST 复用门 (sha 恒等复用·0 重拷 0 覆盖)"
+ ],
+ "frozen_values": {
+  "seed": 20261218,
+  "smoke_steps": 20,
+  "batch": 1,
+  "seq": 256,
+  "lr": 1e-05,
+  "wall_cap_s": 1200.0,
+  "disk_gate_min_avail_b": 10000000000,
+  "expected_product_keys": 401,
+  "expected_base_keys": 398,
+  "key_whitelist": [
+   "habit_carrier_state",
+   "habit_carrier_step",
+   "habit_dual_gate"
+  ],
+  "src": "/root/autodl-tmp/runs/strcdeep4b124_20261218/strcdeep4b_product_step120.safetensors",
+  "dst_domain": "/root/autodl-tmp/runs/mig4b128_20261218",
+  "dst": "/root/autodl-tmp/runs/mig4b128_20261218/strcdeep4b_product_step120.safetensors",
+  "base": "/root/autodl-tmp/models/Qwen3-4B"
+ },
+ "two_reads": {
+  "A_cross_domain_migration_gpu_verify": {
+   "mode": "T-3 式跨域迁移＋GPU 验证跑通（主读）",
+   "reached": true
+  },
+  "B_a44_2_migration_face_linkage": {
+   "mode": "A.44②支迁移面 4B 位衔接验证（衔接面·盘点+对表+提取式拉回就绪态）",
+   "reached": true,
+   "inventory_files": 19,
+   "pullback_ready": true,
+   "pullback_note": "verdict+log+盘点档 sftp byte-exact 拉回由窗侧行使（K1 记录）"
+  }
+ },
+ "mig_j1_migration_integrity": {
+  "passed": true,
+  "src_sha16": "fc941bed4699e1ee",
+  "dst_sha16": "fc941bed4699e1ee",
+  "src_bytes": 8044982320,
+  "dst_bytes": 8044982320,
+  "expect_sha16": "fc941bed4699e1ee"
+ },
+ "mig_j2_key_anchor": {
+  "passed": true,
+  "product_keys": 401,
+  "base_keys": 398,
+  "added": [
+   "habit_carrier_state",
+   "habit_carrier_step",
+   "habit_dual_gate"
+  ],
+  "removed": [],
+  "base_tensor_diff_keys": 292,
+  "base_tensor_diff_max_abs_delta": 0.0016384124755859375,
+  "base_tensor_note": "diff keys = train-face product (120-step SGD) - [fix-128a] 如实录 0 判死",
+  "assemble_missing": [
+   "lm_head.weight"
+  ],
+  "assemble_unexpected": [],
+  "missing_tied_note": "missing 恰 {lm_head.weight}＝绑射 omit·state_dict 含 tied 别名（队124 v3 [fix-124b] 语义承沿）",
+  "buffers_migrated_equal": true,
+  "buffer_state": [
+   140.0,
+   7.5625,
+   4544.0,
+   0.0
+  ],
+  "buffer_step": 140,
+  "buffer_gate": [
+   120.0,
+   4320.0,
+   120.0,
+   0.0
+  ]
+ },
+ "mig_j3_base_drift": {
+  "passed": true,
+  "sha_post": [
+   "328a91d3122359d5",
+   "6cd087b316306a68",
+   "e4bf436957184f4e"
+  ],
+  "identical": true
+ },
+ "mig_j4_gpu_verify_run": {
+  "passed": true,
+  "weight_device": "cuda:0",
+  "weight_dtype": "torch.bfloat16",
+  "cuda_alloc_b": 8101711360,
+  "cuda_peak_b": 18329361920,
+  "nvidia_compute_apps": "3459, 8114 MiB",
+  "causal_forward": "smoke 20 steps (labels=input_ids causal LM loss) + 1 eval forward",
+  "logits_shape": [
+   1,
+   256,
+   151936
+  ],
+  "logits_finite": true,
+  "loss_first": 12.986616134643555,
+  "loss_last": 12.965835571289062,
+  "smoke_wall_s": 4.32,
+  "habit_step_gain": 20,
+  "write_activity": "carrier_step +20 直证"
+ },
+ "mig_j5_evidence": {
+  "passed": true,
+  "verdict_path": "/root/autodl-tmp/runs/mig4b128_20261218/verdict_migverify4b.json",
+  "log_path": "/root/autodl-tmp/runs/mig4b128_20261218/migverify_4b_log.txt",
+  "inventory_path": "/root/autodl-tmp/runs/mig4b128_20261218/invent_mig4b128.json",
+  "nonfinite": "loss/grad/logits 全有限 0 触发",
+  "wall_total_s": 264.53,
+  "wall_cap_s": 1200.0,
+  "disk_gate": "未触发",
+  "df_avail_post": 36908908544
+ },
+ "struct_edit_bit": {
+  "structural_edit_executed": true,
+  "keys_added": 3,
+  "keys_removed": 0,
+  "axes_changed": 3,
+  "note": "verify-face re-anchor from migrated product（401/398/3 白名单）"
+ },
+ "product": {
+  "sha256_16": "fc941bed4699e1ee",
+  "bytes": 8044982320,
+  "keys_count": 401,
+  "disposition": "SRC/DST 双域并存·处置候编排/PI（D5 形沿 0 擅行）"
+ },
+ "base": {
+  "dir": "/root/autodl-tmp/models/Qwen3-4B",
+  "keys_count": 398,
+  "sha_post_identical": true
+ },
+ "gpu_now": "0, 19610 MiB, 24564 MiB, 84 %, 254.59 W"
+}

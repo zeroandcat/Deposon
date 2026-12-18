@@ -1,0 +1,8 @@
+echo "===PS==="
+ps aux | grep mig_verify | grep -v grep
+echo "===LOG==="
+tail -8 /root/autodl-tmp/nohup_4bmig128_v2.log 2>/dev/null
+echo "===GPU==="
+nvidia-smi --query-gpu=index,memory.used,utilization.gpu,power.draw --format=csv,noheader
+echo "===VERDICT==="
+cat /root/autodl-tmp/runs/mig4b128_20261218/verdict_migverify4b.json 2>/dev/null | head -5

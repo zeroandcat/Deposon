@@ -1,0 +1,16 @@
+{
+ "cmd_file": "cmd_J128_state.txt",
+ "ts_start": "2026-12-18 23:55:22 +0800",
+ "tries": 1,
+ "connect": {
+  "tries": 1,
+  "ok": true,
+  "secs": 0.674
+ },
+ "exec": {
+  "rc": 0,
+  "secs": 0.24,
+  "stdout": "===PS===\nroot       3457  0.0  0.0   4364  1856 ?        S    23:51   0:00 bash -c cd /root/autodl-tmp && nohup /root/miniconda3/bin/python mig_verify_4b128_v2.py > /root/autodl-tmp/nohup_4bmig128_v2.log 2>&1 & echo \"LAUNCH_PID=$!\" sleep 3 echo \"===LOG===\" head -8 /root/autodl-tmp/nohup_4bmig128_v2.log echo \"===GPU===\" nvidia-smi --query-gpu=index,memory.used,utilization.gpu,power.draw --format=csv,noheader \nroot       3459  376  2.2 38061888 24227248 ?   Rl   23:51  14:33 /root/miniconda3/bin/python mig_verify_4b128_v2.py\n===LOG===\nSEG1 [fix-128b] DST exists sha16=fc941bed4699e1ee == EXPECT -> reuse migrated artifact (v1 seg1 已行使 0 重拷 0 覆盖)\nSEG1 cp done 8.7s src_bytes=8044982320 dst_bytes=8044982320\nSEG1 J1 src_sha16=fc941bed4699e1ee dst_sha16=fc941bed4699e1ee bytes_equal=True match=True\nSEG2 product_keys=401 base=398 habit=3\nSEG2 base_keys_merged=398 shards=['model-00001-of-00003.safetensors', 'model-00002-of-00003.safetensors', 'model-00003-of-00003.safetensors']\nSEG2 J3 base_sha_post=['328a91d3122359d5', '6cd087b316306a68', 'e4bf436957184f4e'] identical=True\nSEG2 J2a added=['habit_carrier_state', 'habit_carrier_step', 'habit_dual_gate'] removed=[] executed=True added=3 removed=0\nSEG2 J2b [fix-128a] base_tensor_equal=106/398 diff_keys=292 max_abs_delta=0.00163841 mean_abs_delta_mean=2.94759e-09 note=train-face product (120-step SGD lr=1e-5, loss 13.467259->13.123774 team124 verdict) -如实录 0 判死\n===GPU===\n0, 1 MiB, 0 %, 11.53 W\n===VERDICT===\n{\n \"verdict\": \"FAIL_LOUD\",\n \"rc\": 21,\n \"reason\": \"J2B_BASE_TENSOR_DIFF ['model.embed_tokens.weight', 'model.layers.0.mlp.down_proj.weight', 'model.layers.0.mlp.gate_proj.weight', 'model.layers.0.mlp.up_proj.weight', 'model.layers.0.post_attention_layernorm.weight']\",\n \"wall_total_s\": 30.77,\n",
+  "stderr": ""
+ }
+}

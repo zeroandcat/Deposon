@@ -1,0 +1,19 @@
+[23:51:33] SEG0 disk_avail=36908912640 wall=1.5 pid=3459
+[23:51:33] SEG0 SRC present bytes=8044982320
+[23:51:41] SEG1 [fix-128b] DST exists sha16=fc941bed4699e1ee == EXPECT -> reuse migrated artifact (v1 seg1 已行使 0 重拷 0 覆盖)
+[23:51:41] SEG1 cp done 8.7s src_bytes=8044982320 dst_bytes=8044982320
+[23:51:58] SEG1 J1 src_sha16=fc941bed4699e1ee dst_sha16=fc941bed4699e1ee bytes_equal=True match=True
+[23:51:58] SEG2 product_keys=401 base=398 habit=3
+[23:51:58] SEG2 base_keys_merged=398 shards=['model-00001-of-00003.safetensors', 'model-00002-of-00003.safetensors', 'model-00003-of-00003.safetensors']
+[23:52:06] SEG2 J3 base_sha_post=['328a91d3122359d5', '6cd087b316306a68', 'e4bf436957184f4e'] identical=True
+[23:52:06] SEG2 J2a added=['habit_carrier_state', 'habit_carrier_step', 'habit_dual_gate'] removed=[] executed=True added=3 removed=0
+[23:52:49] SEG2 J2b [fix-128a] base_tensor_equal=106/398 diff_keys=292 max_abs_delta=0.00163841 mean_abs_delta_mean=2.94759e-09 note=train-face product (120-step SGD lr=1e-5, loss 13.467259->13.123774 team124 verdict) -如实录 0 判死
+[23:55:47] SEG3 assemble missing=['lm_head.weight'] unexpected=[] tied_ok=True
+[23:55:47] SEG3 buffers migrated state=[120.0, 7.5625, 4544.0, 0.0] step=120 gate=[120.0, 4320.0, 120.0, 0.0] equal=True
+[23:55:51] SEG4 weight device=cuda:0 dtype=torch.bfloat16 alloc=8.10GB nvidia_procs='3459, 8114 MiB'
+[23:55:53] SEG4 smoke step=5/20 loss=12.868653 wall=261.7
+[23:55:54] SEG4 smoke step=10/20 loss=12.967803 wall=262.7
+[23:55:55] SEG4 smoke step=15/20 loss=12.985332 wall=263.6
+[23:55:56] SEG4 smoke step=20/20 loss=12.965836 wall=264.5
+[23:55:56] SEG4 logits_shape=(1, 256, 151936) finite=True smoke_wall=4.3s step 120->140 state=[140.0, 7.5625, 4544.0, 0.0]
+[23:55:56] SEG5 inventory files=19 ok=True

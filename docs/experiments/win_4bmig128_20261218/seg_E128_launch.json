@@ -1,0 +1,16 @@
+{
+ "cmd_file": "cmd_E128_launch.txt",
+ "ts_start": "2026-12-18 23:49:06 +0800",
+ "tries": 1,
+ "connect": {
+  "tries": 1,
+  "ok": true,
+  "secs": 1.859
+ },
+ "exec": {
+  "rc": 0,
+  "secs": 31.71,
+  "stdout": "LAUNCH_PID=3192\n  3192 Fri Dec 18 23:49:08 2026 bash -c cd /root/autodl-tmp && nohup /root/miniconda3/bin/python mig_verify_4b128.py > /root/autodl-tmp/nohup_4bmig128.log 2>&1 & echo \"LAUNCH_PID=$!\" sleep 3 ps -p $! -o pid=,lstart=,cmd= 2>/dev/null || ps aux | grep mig_verify_4b128 | grep -v grep echo \"===LOG_HEAD===\" head -5 /root/autodl-tmp/nohup_4bmig128.log echo \"===GPU===\" nvidia-smi --query-gpu=index,memory.used,utilization.gpu,power.draw --format=csv,noheader \n===LOG_HEAD===\nSEG0 disk_avail=44953956352 wall=1.6 pid=3194\nSEG0 SRC present bytes=8044982320\nSEG1 cp start bytes=8044982320\n===GPU===\n0, 1 MiB, 0 %, 11.60 W\n",
+  "stderr": ""
+ }
+}
