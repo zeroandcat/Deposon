@@ -1,0 +1,11 @@
+echo "=PID1="; ps -o lstart= -p 1
+echo "=HOST="; hostname
+echo "=GPU="; nvidia-smi --query-gpu=name,memory.total,memory.used,utilization.gpu,power.draw,temperature.gpu,driver_version --format=csv,noheader
+echo "=COMPUTE_PROCS="; nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader
+echo "=DF="; df -B1 /root/autodl-tmp | tail -1
+echo "=MEM="; free -b | awk 'NR==2{print "mem_total",$2,"mem_used",$3}'
+echo "=PY="; /root/miniconda3/bin/python3 -c "import torch,transformers;print('torch',torch.__version__,'cuda_ok',torch.cuda.is_available(),'tf',transformers.__version__)"
+echo "=QWEN4B="; du -sb /root/autodl-tmp/models/Qwen3-4B; ls -la /root/autodl-tmp/models/Qwen3-4B/ | head -14
+echo "=RUNS="; ls /root/autodl-tmp/runs/ 2>/dev/null
+echo "=GUARD="; ps aux | grep -E "watchdog|guard|callout" | grep -v grep | head -8
+echo "=UPTIME="; uptime

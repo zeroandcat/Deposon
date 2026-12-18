@@ -1,0 +1,15 @@
+mkdir -p /root/autodl-tmp/runs/strcdeep4b124_20261218
+cd /root/autodl-tmp/runs/strcdeep4b124_20261218
+export WDKEY=__WDKEY__
+export TURL=__TURL__
+nohup /root/miniconda3/bin/python3 strc_edit_c2_4b_v1.py > nohup_4b.log 2>&1 &
+echo EXERCISE_PID=$!
+nohup bash wd_machine_face124.sh > /dev/null 2>&1 &
+echo MF_PID=$!
+nohup bash wd_chain_face124.sh > /dev/null 2>&1 &
+echo CF_PID=$!
+sleep 3
+echo "=PS_CHECK="
+ps aux | grep -E "strc_edit_c2_4b_v1|wd_machine_face124|wd_chain_face124" | grep -v grep
+echo "=LOG_HEAD="
+head -5 nohup_4b.log

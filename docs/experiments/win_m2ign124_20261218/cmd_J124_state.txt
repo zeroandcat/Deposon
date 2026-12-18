@@ -1,0 +1,1 @@
+echo "=STATE_T="; date "+%F %T"; echo "=UPTIME="; uptime; echo "=SHUTDOWN_PS="; ps aux | grep -iE "shutdown|systemctl|poweroff|init 0" | grep -v grep | head -6; echo "=WD_PS="; ps aux | grep -E "wd_machine|wd_chain|strc_edit" | grep -v grep | head -5; echo "=GPU="; nvidia-smi --query-gpu=utilization.gpu,memory.used,power.draw --format=csv,noheader,nounits

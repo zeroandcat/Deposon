@@ -1,0 +1,6 @@
+cd /root/autodl-tmp/runs/strcdeep4b124_20261218
+echo "=POLL_T="; date "+%F %T"
+echo "=PS="; ps aux | grep -E "strc_edit_c2_4b_v3|wd_machine|wd_chain" | grep -v grep | awk "{print \$2,\$3,\$4,\$11,\$12}"
+echo "=GPU="; nvidia-smi --query-gpu=utilization.gpu,memory.used,power.draw,temperature.gpu --format=csv,noheader,nounits
+echo "=LOG_TAIL="; tail -14 nohup_4b_v3.log
+echo "=VERDICT="; ls -la verdict_deep4b.json 2>/dev/null || echo VERDICT_ABSENT

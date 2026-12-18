@@ -1,0 +1,8 @@
+cd /root/autodl-tmp/runs/strcdeep4b124_20261218
+export WDKEY=__WDKEY__
+export TURL=__TURL__
+nohup /root/miniconda3/bin/python3 strc_edit_c2_4b_v2.py > nohup_4b_v2.log 2>&1 &
+echo EXERCISE_PID=$!
+sleep 3
+ps aux | grep -E "strc_edit_c2_4b_v2" | grep -v grep
+head -3 nohup_4b_v2.log

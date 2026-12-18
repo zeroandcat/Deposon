@@ -1,0 +1,16 @@
+{
+ "cmd_file": "cmd_F3.txt",
+ "ts_start": "2026-12-18 21:41:57 +0800",
+ "tries": 1,
+ "connect": {
+  "tries": 1,
+  "ok": true,
+  "secs": 1.479
+ },
+ "exec": {
+  "rc": 0,
+  "secs": 0.19,
+  "stdout": "=POLL_T=\n2026-12-18 21:41:59\n=PS=\n3186 0.0 0.0 bash wd_machine_face124.sh\n4548 176 0.9 /root/miniconda3/bin/python3 strc_edit_c2_4b_v3.py\n=GPU=\n0, 522, 12.73, 30\n=LOG_TAIL=\n[21:38:45.997] STRC_C2_4B_CALL step=100 carrier_state=[100.0, 7.5625, 3808.0, 0.0] carrier_step=100 dual_gate=[100, 3600, 100, 0] obs_total=3800\n[21:38:46.151] STEP_MAIN 100/120 loss=12.990288 gpu=33, 20256, 24564, 380.54, 58 wall=28.0s\n[21:38:48.853] STRC_C2_4B_CALL step=110 carrier_state=[110.0, 7.5625, 4192.0, 0.0] carrier_step=110 dual_gate=[110, 3968, 110, 0] obs_total=4180\n[21:38:51.559] STRC_C2_4B_CALL step=120 carrier_state=[120.0, 7.5625, 4544.0, 0.0] carrier_step=120 dual_gate=[120, 4320, 120, 0] obs_total=4560\n[21:38:51.686] STEP_MAIN 120/120 loss=13.123774 gpu=87, 20256, 24564, 380.51, 55 wall=33.5s\n[21:38:51.686] TRAIN_MAIN_DONE steps=120 loss_first=13.467259 loss_last=13.123774 wall=33.5s\n[21:38:51.789] GPU_POST_TRAIN {\"t\": 1797601131.789, \"gpu\": \"0, 20256, 24564, 342.64, 53\", \"procs\": \"4548, 20246 MiB\"} peak_cuda_mem=18513900544\n[21:38:51.789] DISK_GATE_SAVE_PRE avail=52999012352\n[21:39:05.666] KEYMIX_TIED_ALIAS_DROPPED key=lm_head.weight tie=True base_has=False (0.6B-line semantics kept)\n[21:39:05.666] KEYMIX_POST_TRAIN new=3 gone=0 in_whitelist=3 outside=0\n[21:39:20.346] PRODUCT_SAVED /root/autodl-tmp/runs/strcdeep4b124_20261218/strcdeep4b_product_step120.safetensors sha16=fc941bed4699e1ee bytes=8044982320 kept=WORK_DOMAIN disposition候编排/PI\n[21:39:20.350] PRODUCT_HEADER keys=401 axes_diff_vs_base=3\n[21:39:20.351] STRUCT_EDIT_BIT added=3 removed=0 axes=3 executed=True (deep-4B key-adaptation face)\n[21:39:21.794] MAIN_INSTANCE_FREED cuda_cache_cleared\n=VERDICT=\nVERDICT_ABSENT\n",
+  "stderr": ""
+ }
+}

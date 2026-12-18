@@ -1,0 +1,99 @@
+{
+ "verdict": "IGNITE_DONE",
+ "shape": "C2_deepening_4B_key_adaptation_round",
+ "frozen_values": {
+  "seed": 20261218,
+  "steps": 120,
+  "batch": 2,
+  "seq": 512,
+  "lr": 1e-05,
+  "ema_alpha": 0.1,
+  "wall_cap_s": 1500.0,
+  "disk_gate_b": 10000000000,
+  "expected_base_keys": 398,
+  "work_domain": "/root/autodl-tmp/runs/strcdeep4b124_20261218",
+  "optimizer": "SGD",
+  "precision": "BF16",
+  "key_whitelist": [
+   "habit_carrier_state",
+   "habit_carrier_step",
+   "habit_dual_gate"
+  ]
+ },
+ "base": {
+  "dir": "/root/autodl-tmp/models/Qwen3-4B",
+  "keys_count": 398,
+  "shards": [
+   "model-00001-of-00003.safetensors",
+   "model-00002-of-00003.safetensors",
+   "model-00003-of-00003.safetensors"
+  ],
+  "sha_pre": {
+   "model-00001-of-00003.safetensors": "328a91d3122359d5",
+   "model-00002-of-00003.safetensors": "6cd087b316306a68",
+   "model-00003-of-00003.safetensors": "e4bf436957184f4e"
+  },
+  "sha_post_identical": true
+ },
+ "product": {
+  "sha256_16": "fc941bed4699e1ee",
+  "bytes": 8044982320,
+  "keys_count": 401,
+  "discarded": false,
+  "disposition": "kept in WORK domain·处置候编排/PI（D5 待裁位形沿 0 触 0 擅行）"
+ },
+ "struct_edit_bit": {
+  "keys_added": 3,
+  "keys_removed": 0,
+  "axes_changed": 3,
+  "structural_edit_executed": true,
+  "structural_edit_shape_note": "see strcdeep4b_j2_product_diff.json"
+ },
+ "callchain": {
+  "sites_registered": 38,
+  "carrier_step_writes": 120,
+  "site_calls_sum": 4560
+ },
+ "ablation": {
+  "steps_paired": 120,
+  "max_abs_delta": 0.008434295654296875,
+  "mean_abs_delta": 0.001475079854329427,
+  "bitwise_equal": false,
+  "inputs_match": true
+ },
+ "ablation_fail_flag": true,
+ "loss_first_main": 13.467259407043457,
+ "loss_last_main": 13.123773574829102,
+ "loss_first_abl": 13.467259407043457,
+ "loss_last_abl": 13.131046295166016,
+ "gpu_pre": {
+  "t": 1797600904.664,
+  "gpu": "0, 1, 24564, 12.14, 30",
+  "procs": ""
+ },
+ "gpu_loaded": {
+  "t": 1797601098.149,
+  "gpu": "9, 8140, 24564, 50.25, 31",
+  "procs": "4548, 8130 MiB"
+ },
+ "gpu_post_train": {
+  "t": 1797601131.789,
+  "gpu": "0, 20256, 24564, 342.64, 53",
+  "procs": "4548, 20246 MiB"
+ },
+ "gpu_post_abl": {
+  "t": 1797601381.549,
+  "gpu": "0, 20276, 24564, 348.52, 53",
+  "procs": "4548, 20266 MiB"
+ },
+ "gpu_post": {
+  "t": 1797601390.135,
+  "gpu": "0, 20276, 24564, 56.24, 45",
+  "procs": "4548, 20266 MiB"
+ },
+ "peak_cuda_mem_B": 18513900544,
+ "wall_total_s": 485.64,
+ "df_avail_pre": 52999016448,
+ "df_avail_save_pre": 52999012352,
+ "df_avail_post": 44954001408
+}
