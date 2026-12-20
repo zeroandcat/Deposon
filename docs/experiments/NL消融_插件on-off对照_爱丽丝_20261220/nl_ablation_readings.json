@@ -1,0 +1,230 @@
+{
+  "window": "team-170 nl ablation (plugin on/off)",
+  "t0": "2026-12-20T21:07:55+08:00",
+  "ops": 500,
+  "seed": 20261220,
+  "settle_every": 40,
+  "prompt_lines": {
+    "PL_ON": "The habit cells are folded and active in the last layer.",
+    "PL_IRR": "The weather cells are folded and active in the last layer.",
+    "PL_SHUF": "cells layer. and The active the are in last folded habit"
+  },
+  "prompt_lines_meta": {
+    "note": "PL_SHUF＝PL_ON 词序打乱（生成规则：固定随机种子 164 的 numpy permutation）",
+    "PL_IRR_TOKEN_MATCH": "长度与分词匹配＝跑前由 runner 以 tokenizer 核 token 数并登记（不等则如实注）"
+  },
+  "arms": [
+    "off",
+    "on"
+  ],
+  "cells": {
+    "off|PL_ON": {
+      "run1": {
+        "injected_rows": 117,
+        "live_rows": 117,
+        "phantoms": 0,
+        "phi": null,
+        "R": null,
+        "D": 0,
+        "U": null,
+        "E0": null,
+        "conservation_core": "ABSENT",
+        "conservation_checks": 0,
+        "settle_epochs": 0,
+        "ops": 500,
+        "reads": 356,
+        "rows": 11931,
+        "chars": 917378,
+        "specific": 169,
+        "found": 103
+      },
+      "run2_digest_equal": true,
+      "digest": "0adcb214225796f3",
+      "missing": []
+    },
+    "off|PL_IRR": {
+      "run1": {
+        "injected_rows": 117,
+        "live_rows": 117,
+        "phantoms": 0,
+        "phi": null,
+        "R": null,
+        "D": 0,
+        "U": null,
+        "E0": null,
+        "conservation_core": "ABSENT",
+        "conservation_checks": 0,
+        "settle_epochs": 0,
+        "ops": 500,
+        "reads": 356,
+        "rows": 11931,
+        "chars": 941240,
+        "specific": 169,
+        "found": 103
+      },
+      "run2_digest_equal": true,
+      "digest": "4cfdae8acaf1dd96",
+      "missing": []
+    },
+    "off|PL_SHUF": {
+      "run1": {
+        "injected_rows": 117,
+        "live_rows": 117,
+        "phantoms": 0,
+        "phi": null,
+        "R": null,
+        "D": 0,
+        "U": null,
+        "E0": null,
+        "conservation_core": "ABSENT",
+        "conservation_checks": 0,
+        "settle_epochs": 0,
+        "ops": 500,
+        "reads": 356,
+        "rows": 11931,
+        "chars": 917378,
+        "specific": 169,
+        "found": 103
+      },
+      "run2_digest_equal": true,
+      "digest": "0adcb214225796f3",
+      "missing": []
+    },
+    "on|PL_ON": {
+      "run1": {
+        "injected_rows": 144,
+        "reads": 356,
+        "rows": 1573,
+        "chars": 117105,
+        "specific": 169,
+        "found": 93,
+        "phantom_felt": 10,
+        "phantom_lines": 310,
+        "conservation_core": "SELF-CONSISTENT",
+        "conservation_checks": 369,
+        "settle_epochs": 13,
+        "thermo": {
+          "verdict": "SELF-CONSISTENT",
+          "tick": 513,
+          "epoch": 13,
+          "E0": 316800,
+          "phi": 157300,
+          "R": 15500,
+          "D": 113440,
+          "U": 30560,
+          "live_rows": 48,
+          "phantoms": 96,
+          "util_A": 0.7877777777777778,
+          "util_U": 0.21222222222222223,
+          "util_T": 0.9103009259259259,
+          "util_R": 0.08969907407407407,
+          "n_reads": 356,
+          "n_tx": 1573,
+          "n_rj": 7037,
+          "n_ph": 310
+        }
+      },
+      "run2_digest_equal": true,
+      "digest": "497f8d8d73d44284",
+      "missing": []
+    },
+    "on|PL_IRR": {
+      "run1": {
+        "injected_rows": 144,
+        "reads": 356,
+        "rows": 1573,
+        "chars": 120251,
+        "specific": 169,
+        "found": 93,
+        "phantom_felt": 10,
+        "phantom_lines": 310,
+        "conservation_core": "SELF-CONSISTENT",
+        "conservation_checks": 369,
+        "settle_epochs": 13,
+        "thermo": {
+          "verdict": "SELF-CONSISTENT",
+          "tick": 513,
+          "epoch": 13,
+          "E0": 316800,
+          "phi": 157300,
+          "R": 15500,
+          "D": 113440,
+          "U": 30560,
+          "live_rows": 48,
+          "phantoms": 96,
+          "util_A": 0.7877777777777778,
+          "util_U": 0.21222222222222223,
+          "util_T": 0.9103009259259259,
+          "util_R": 0.08969907407407407,
+          "n_reads": 356,
+          "n_tx": 1573,
+          "n_rj": 7037,
+          "n_ph": 310
+        }
+      },
+      "run2_digest_equal": true,
+      "digest": "84096135fc4f2e06",
+      "missing": []
+    },
+    "on|PL_SHUF": {
+      "run1": {
+        "injected_rows": 144,
+        "reads": 356,
+        "rows": 1573,
+        "chars": 117105,
+        "specific": 169,
+        "found": 93,
+        "phantom_felt": 10,
+        "phantom_lines": 310,
+        "conservation_core": "SELF-CONSISTENT",
+        "conservation_checks": 369,
+        "settle_epochs": 13,
+        "thermo": {
+          "verdict": "SELF-CONSISTENT",
+          "tick": 513,
+          "epoch": 13,
+          "E0": 316800,
+          "phi": 157300,
+          "R": 15500,
+          "D": 113440,
+          "U": 30560,
+          "live_rows": 48,
+          "phantoms": 96,
+          "util_A": 0.7877777777777778,
+          "util_U": 0.21222222222222223,
+          "util_T": 0.9103009259259259,
+          "util_R": 0.08969907407407407,
+          "n_reads": 356,
+          "n_tx": 1573,
+          "n_rj": 7037,
+          "n_ph": 310
+        }
+      },
+      "run2_digest_equal": true,
+      "digest": "497f8d8d73d44284",
+      "missing": []
+    }
+  },
+  "judge": {
+    "J1_conservation": true,
+    "J2_settlement_alive": true,
+    "J3_content_invariance": true,
+    "J4_determinism": true,
+    "J0_value_absent": true
+  },
+  "pins_pre": {
+    "/home/z/my-project/repos/dsh-plugin-deposon/mcp/thermo_core.py": "c6cca72307528988",
+    "/home/z/my-project/repos/dsh-plugin-deposon/mcp/nl_ablation.py": "a192730dd3e15191",
+    "/home/z/my-project/repos/dsh-plugin-deposon/mocks/nl_ablation_prompt_lines.json": "d67f11cf62235c5e"
+  },
+  "pins_post": {
+    "/home/z/my-project/repos/dsh-plugin-deposon/mcp/thermo_core.py": "c6cca72307528988",
+    "/home/z/my-project/repos/dsh-plugin-deposon/mcp/nl_ablation.py": "a192730dd3e15191",
+    "/home/z/my-project/repos/dsh-plugin-deposon/mocks/nl_ablation_prompt_lines.json": "d67f11cf62235c5e"
+  },
+  "pin_drift": [],
+  "wall_s": 28.993,
+  "budget_s": 600,
+  "cells_digest": "15d1f59343c30a41",
+  "verdict": "SELF-CONSISTENT"
+}

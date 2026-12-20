@@ -1,0 +1,22 @@
+% figure_caption_en.tex — paper-ready caption for the team-168 architecture comparison figure
+% Seat: Dave (format seat), team-168 window, example 210; PI frame 2026-12-20 10:43:34 ("first prepare the architecture comparison figure").
+% Candidate state (CELL-a design: final say on modified structure reserved to PI); MVP-V1 = smoke-scale run (3-step cap, mechanism-existence only).
+% No superiority claim is made by this caption or by the figure. Values (k, thresholds, a/b, hysteresis, clustering) are pinned at pre-registration only.
+%
+% Usage (LaTeX, graphicx loaded):
+%   \input{figure_caption_en.tex}   % inside a figure* environment of your choice, or copy the \caption below
+% Vector files: arch_compare_base_vs_cell_alpha_en_paper7in.pdf (7in wide; fonts embedded) / .svg (editable source)
+
+\caption{%
+Base architecture (Qwen3-0.6B) versus the CELL-a / MVP-V1 trunk-level modification (working name \texttt{habit-cell-deposon}, candidate state).
+\textbf{Panel A}: the public Qwen3-0.6B decoder as released (28 layers, hidden size 1{,}024, GQA with 16 query / 8 KV heads, SwiGLU MLP of width 3{,}072, vocabulary 151{,}936; 311 state-dict keys, each weight node carried one-to-one; no structure-edit site).
+\textbf{Panel B}: CELL-a keeps the backbone key-for-key untouched (kill line \textsc{basedrift}: base-file sha256 identical before and after exercise; kill line \textsc{keymix}: added keys restricted to the cell-membrane whitelist; MVP-V1 run: 5 buffers added, 0 removed, 0 new parameters) and side-mounts four parts:
+(i) the \emph{cell nucleus}, a bundle-level carrier set mounted through \texttt{register\_buffer};
+(ii) the \emph{cell membrane}, the bundle-boundary key whitelist;
+(iii) the \emph{cell cytoplasm}, the bundle member rows bound many-to-one to one carrier (C1 = r0..r3, C2 = r4..r7 of the last-layer \texttt{mlp.down\_proj.weight}; k = 2 bundles, rank 1), modulated in the forward pass as $W_{\mathrm{eff}}[i] = s_i \cdot c_k$;
+(iv) the \emph{pressure governor} $p_t = \alpha\,|\mathrm{loss}_t - \mathrm{loss}_{t-1}| + \beta\,\mathrm{KL}(p^{\mathrm{logit}}_t \,\|\, p^{\mathrm{logit}}_{\mathrm{base}})$, computed from internal state only (external labels trigger the \textsc{cell-abort} kill line), which drives the wither/flourish state machine (\textsc{folded} $\leftrightarrow$ \textsc{unfolded}, at most one switch per hysteresis window, \textsc{cell-osc}), together with an append-only credit ledger (per-node contribution rows plus off-ledger interaction rows, coupled to the conservation ledger).
+Blue parts mark inherited Deposon canon that is carried over without rewriting any definition (A.27): the habit layer (channels / deposition; cells are a channel-bundle organisation form, no new layer), the append-only conservation ledger (cell abolition = bundle release, not ledger erasure), the scattering law $T + R + A = 1$ observed read-only in the settlement lane, the dual-aspect organs and the true double binding (definitions untouched; the cell is a bundle-level intermediate condensed-phase candidate), the C-14 ablation canon (giving the \textsc{cell-null} kill line: a form whose switch produces no observable change is not established), and the inherited numeric regime.
+The dashed blue frame is the external harness plug-in line (active face; outside the backbone and identical in A and B).
+Lanes show the forward / settlement / backward data flow. Bottom strip: pre-registered criteria J-CELL-1..3 and kill lines ES-CELL, with the MVP-V1 minimal slice PR-CELL-1 (Qwen3-0.6B $\times$ 3 steps, four cells G1--G4, pinned before the run).
+Smoke-scale readings and verdicts are reported elsewhere (team-152 K1 and master acceptance receipt 9b9000236dfc5977); this figure asserts no new structure and loads no readings.}
+\label{fig:arch-base-vs-cell-alpha}

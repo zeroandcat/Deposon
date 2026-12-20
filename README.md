@@ -62,6 +62,7 @@ README face are the v6-carried surfaces in this repo.
 |---|---|---|
 | **deposon v5** | rev4.18 FREEZE v15 + 0.6B/4B experiment chains + v3 domain + four theme chains + `Deposon-V5-exec` repo domain | 「deposon v5同时合并推进」 — merged-forward (see §4 for the per-line register) |
 | **deposon v6** | habit-herald strategic upgrade + theory-line dynamics (理论线动基) + Ningzi worldview container (凝子世界观容器) + line-wide memory→habit rename | 「此即deposon v6」 — current verdict (PI 1213 14:04:09) |
+| **habit-cell-deposon** (working name · candidate) | model-side modification line of the CELL design (队147 K1 `cf4aca333089bf6e` §七: habit layer made cellular, carried from `habit-herald-deposon`; PI ratification recorded by 队168 K1) — the external harness plugin line (`dsh-plugin-deposon`) is a separate, non-substituting surface (plugin README §8 / alignment-map) | candidate state; **not yet open-sourced**; criterion when exercised: weights + modification architecture, usable out of the box; a full checkpoint is not open-sourced (队174 gate) |
 
 Working-ledger version lines (v3.x / v7.x on the project governance surface) continue
 unchanged (0 mixing); the deposon version verdict above is the program-version face.
