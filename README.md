@@ -62,7 +62,7 @@ README face are the v6-carried surfaces in this repo.
 |---|---|---|
 | **deposon v5** | rev4.18 FREEZE v15 + 0.6B/4B experiment chains + v3 domain + four theme chains + `Deposon-V5-exec` repo domain | 「deposon v5同时合并推进」 — merged-forward (see §4 for the per-line register) |
 | **deposon v6** | habit-herald strategic upgrade + theory-line dynamics (理论线动基) + Ningzi worldview container (凝子世界观容器) + line-wide memory→habit rename | 「此即deposon v6」 — current verdict (PI 1213 14:04:09) |
-| **habit-cell-deposon** (working name · candidate) | model-side modification line of the CELL design (队147 K1 `cf4aca333089bf6e` §七: habit layer made cellular, carried from `habit-herald-deposon`; PI ratification recorded by 队168 K1) — the external harness plugin line (`dsh-plugin-deposon`) is a separate, non-substituting surface (plugin README §8 / alignment-map) | candidate state; **not yet open-sourced**; criterion when exercised: weights + modification architecture, usable out of the box; a full checkpoint is not open-sourced (队174 gate) |
+| **habit-cell-deposon** (working name · pre-modification package open-sourced) | model-side modification line of the CELL design (队147 K1 `cf4aca333089bf6e` §七: habit layer made cellular, carried from `habit-herald-deposon`; PI ratification recorded by 队168 K1) — the external harness plugin line (`dsh-plugin-deposon`) is a separate, non-substituting surface (plugin README §8 / alignment-map) | **pre-modification open-source package open-sourced 2026-12-20** (open-source window 队174; PI 2026-12-20 11:18:58 frame 「…通过双审与各项测试后即可开源」; criterion = weights + modification architecture, usable out of the box; a full checkpoint is not open-sourced): package **`habit-cell-deposon/`** in this repo (CELL-α code, PR_STRC structure-edit patches, fix195 runner, pre-registration files, two-host probe readings; weights / full checkpoints not included — the Qwen3-0.6B official base is self-provided and sha-pinned at start-up). **Verified scope = start-up chain only** (two GPU-less CPU hosts: integrity → pre-registration pin → tokenizer load → full-load feasibility pre-check, honest exit); model-touching ablation (G1–G4) / training / full model load / strata engine GPU start / 35B-family cross-version tokenizer probe / patch semantics = **not verified** (package README 「未验证项」; GPU-required items carried as conditions). 0 SOTA claim. Working name carried (ratification-batch; PI one-line reversal reserved) |
 
 Working-ledger version lines (v3.x / v7.x on the project governance surface) continue
 unchanged (0 mixing); the deposon version verdict above is the program-version face.
@@ -123,6 +123,17 @@ defers to the plan-of-record).
   checkpoints — 「本体不开源叫什么开源」); training fragments were trimmed after
   judgment-field extraction (`habiter/ckpt_fields.json`; see `habiter/README.md`
   *Weights note*).
+- **CELL line (`habit-cell-deposon/`)**: open-source package of the pre-modification
+  (CELL-α) model-side line, open-sourced 2026-12-20 (queue 174; PI 2026-12-20 11:18:58
+  frame 「…通过双审与各项测试后即可开源」). Contents: CELL-α / MVP-V1 skeleton
+  (`prestrc150/`), PR_STRC structure-edit patches (`pr_strc/`), the fix195 runner
+  (`mvpv1/run_mvp152_fix195.py`, all paths env-overridable; `MVP152_BASE_DIR` required),
+  pre-registration files, two-host start-up-chain probe readings, and a package README
+  with an explicit 「未验证项」 (not-verified) list — **only the start-up chain is
+  verified**; effect faces are not verified and 0 effect claim is made. Weights and
+  full checkpoints are not included (base = Qwen3-0.6B official, self-provided,
+  sha-pinned at start-up). Start here: `habit-cell-deposon/README.md`; integrity:
+  `cd habit-cell-deposon && sha256sum -c MANIFEST.sha256`.
 - **Quick start**: `git clone https://github.com/zeroandcat/Deposon.git && cd Deposon
   && pip install -r requirements.txt`; experiment scripts are self-describing (see
   file headers); outputs land in `results/`.

@@ -1,0 +1,105 @@
+--- base_strc_ignite_v1.py	2026-12-17 02:14:30.770198803 +0800
++++ strc_edit_c_v1.py	2026-12-17 02:17:33.695584839 +0800
+@@ -1,15 +1,17 @@
+ #!/usr/bin/env python3
+ # -*- coding: utf-8 -*-
+ """strc_ignite_v1.py — 队55 结构级魔改实机点火行使窗·训变/验证面行使器（值面随窗冻结·0 按结果调线）
+-PR_STRC 槽位行使（PI 2128+2107 帧沿乙读生效）·0 结构源码编辑·结构编辑位如实录（队42 定性沿）
++队62 结构级预魔改窗·候选形丙 结构编辑行使器候选稿（结构化状态参数形·PR_STRC §二 丙·预置态 0 本窗应用）
++丙形＝carrier 入模最小位·register_buffer 族入模型 state_dict→键面新增 habit_carrier_*（2 位·0 新参数·0 主干布局变化）
++活跃状态面＝H′ 四件对位（四维状态向量）＋logical_time 提交序时钟对位（甲-5 沿·PR_STRC §二 丙 canon 锚 T1 河道/沉积分立）
+ ES-STRC 四族武装：KEYMIX/BASEDRIFT/NONFINITE/WALL+DISK（载体现测钉定·PR_STRC §六 0 预填槽本窗钉定）
+-写面白名单域＝/root/autodl-tmp/runs/strcign_20261216/（与 models/·kimi_agent 域 0 交叠）
++写面白名单域＝/root/autodl-tmp/runs/strcedit62_c_20261217/（与 models/·kimi_agent 域 0 交叠·预魔改预置稿域形沿）
+ 底座文件全程只读（STRC-J4 行使前后文件 sha 恒等硬断言）·产物指纹先录后弃置（PR_STRC §七 回滚面②）
+ """
+ import os, sys, json, time, hashlib, subprocess, random, datetime
+ 
+ BASE_DIR = "/root/autodl-tmp/models/Qwen3-0.6B"
+-WORK = "/root/autodl-tmp/runs/strcign_20261216"
++WORK = "/root/autodl-tmp/runs/strcedit62_c_20261217"  # STRC-EDIT-C 白名单域（PR_STRC §七① 沿·与 models/ 域 0 交叠）
+ 
+ SEED = 20261216
+ STEPS = 120
+@@ -96,9 +98,16 @@
+     log("LOAD missing=%d unexpected=%d missing_set=%s wall=%.1fs" % (len(missing), len(unexpected), sorted(missing)[:5], time.time()-t0))
+     if unexpected: kill("UNEXPECTED_KEYS %s" % sorted(unexpected)[:5], 12)
+     if set(missing) - {"lm_head.weight"}: kill("MISSING_KEYS %s" % sorted(missing)[:5], 13)
++    # --- STRC-EDIT-C BEGIN（候选形丙·结构化状态参数形·PR_STRC §二 丙·最小结构位） ---
++    model.register_buffer("habit_carrier_state",
++        torch.zeros(4, dtype=torch.float32))   # carrier 活跃状态最小面（H′ 四件对位：重复计数/自动性时序/触发精度/误触发率 维度对位·0 预填语义·仅占位零形）
++    model.register_buffer("habit_carrier_step",
++        torch.zeros((), dtype=torch.long))     # logical_time 提交序时钟对位（甲-5 沿）
++    log("STRC_EDIT_C registered buffers=2 new_keys=[habit_carrier_state, habit_carrier_step]")
++    # --- STRC-EDIT-C END ---
+     model = model.to("cuda").to(torch.bfloat16)
+     model.train()
+-    opt = torch.optim.SGD(model.parameters(), lr=LR)
++    opt = torch.optim.SGD(model.parameters(), lr=LR)   # buffers 0 进 parameters（丙形 0 新参数·键面新增＝buffer 面）
+     snap1 = gpu_snap(); log("GPU_LOADED %s peak_cuda_mem=%d" % (json.dumps(snap1), torch.cuda.max_memory_allocated()))
+ 
+     # 4) train-face exercise (GPU 实用燃卡·ES-STRC-NONFINITE 每10步)
+@@ -115,6 +124,10 @@
+             if bad: kill("NONFINITE_GRAD %s" % bad[:3], 15)
+         opt.step(); opt.zero_grad(set_to_none=True)
+         losses.append(float(loss.item()))
++        if step % 10 == 0:   # STRC-EDIT-C 活跃状态写点（J3 调用链实录·buffer 活体性直证·非静置注册）
++            model.habit_carrier_state[0] += 1.0          # 重复计数对位面（实录占位语义·0 判据值面）
++            model.habit_carrier_step += 1                # logical_time 时钟推进（甲-5 对位）
++            log("STRC_C_CALL step=%d carrier_state=%s carrier_step=%d" % (step, model.habit_carrier_state.tolist(), int(model.habit_carrier_step)))
+         if step % 20 == 0:
+             snap = gpu_snap()
+             log("STEP %d/%d loss=%.6f gpu=%s wall=%.1fs" % (step, STEPS, losses[-1], snap["gpu"], time.time()-t_train))
+@@ -128,9 +141,14 @@
+     if av2 < DISK_GATE_B + 2_000_000_000: kill("DISK_GATE_SAVE", 17)
+     sd_out = {k: v.detach().to("cpu").clone() for k,v in model.state_dict().items()}
+     out_keys = set(sd_out.keys()); base_keys = set(keys)
++    # ES-STRC-KEYMIX 结构面重钉（PR_STRC §六·预魔改预置稿语义改形如实注）：
++    #   新增结构键必须 ⊆ 白名单族 STRUCT_KEY_WHITELIST ∧ 新增键 ∩ 底座311键段 = ∅（0 混入·DESIGN T4 第一段1 硬线）
++    #   ∧ 底座键段 0 缺（gone=0）·白名单外新增键即 kill
+     keymix_new = sorted(out_keys - base_keys); keymix_gone = sorted(base_keys - out_keys)
+-    log("KEYMIX_POST_TRAIN new=%d gone=%d" % (len(keymix_new), len(keymix_gone)))
+-    if keymix_new or keymix_gone: kill("KEYMIX %s%s" % (keymix_new[:3], keymix_gone[:3]), 18)
++    STRUCT_KEY_WHITELIST = ["habit_carrier_state", "habit_carrier_step"]
++    wl_out = [k for k in keymix_new if not any(k == w or k.startswith(w + ".") for w in STRUCT_KEY_WHITELIST)]
++    log("KEYMIX_POST_TRAIN new=%d gone=%d in_whitelist=%d outside=%d" % (len(keymix_new), len(keymix_gone), len(keymix_new) - len(wl_out), len(wl_out)))
++    if keymix_gone or wl_out: kill("KEYMIX gone=%s outside=%s" % (keymix_gone[:3], wl_out[:3]), 18)
+     prod = os.path.join(WORK, "strcign_product_step%d.safetensors" % STEPS)
+     save_file(sd_out, prod, metadata={"format":"pt"})
+     sha1p, n1p = file_sha256(prod)
+@@ -148,11 +166,12 @@
+     struct_edit = {"keys_added_vs_base": sorted(set(pk)-set(keys)),
+                    "keys_removed_vs_base": sorted(set(keys)-set(pk)),
+                    "axes_changed_vs_base": axes_new,
+-                   "structural_edit_executed": False}
++                   "structural_edit_executed": True,
++                   "structural_edit_shape_note": "shape C: structured-state buffers (habit_carrier_*) - buffer write-points logged - minimal structural face"}
+     json.dump({"product": prod, "sha256_16": sha1p[:16], "bytes": n1p, "keys_count": len(pk),
+                "strc_j2_diff": struct_edit},
+               open(os.path.join(WORK,"strc_j2_product_diff.json"),"w"), ensure_ascii=False)
+-    log("STRUCT_EDIT_BIT added=%d removed=%d axes=%d executed=False" % (
++    log("STRUCT_EDIT_BIT added=%d removed=%d axes=%d executed=True (shape preset face)" % (
+         len(struct_edit["keys_added_vs_base"]), len(struct_edit["keys_removed_vs_base"]), len(struct_edit["axes_changed_vs_base"])))
+ 
+     # 7) base drift check (STRC-J4·行使后底座文件 sha 恒等硬断言)
+@@ -178,13 +197,19 @@
+         "struct_edit_bit": {"keys_added": len(struct_edit["keys_added_vs_base"]),
+                             "keys_removed": len(struct_edit["keys_removed_vs_base"]),
+                             "axes_changed": len(struct_edit["axes_changed_vs_base"]),
+-                            "structural_edit_executed": False},
++                            "structural_edit_executed": True,
++                            "structural_edit_shape_note": "see strc_j2_product_diff.json"},
+         "loss_first": losses[0], "loss_last": losses[-1],
+         "gpu_pre": snap0, "gpu_loaded": snap1, "gpu_post_train": snap2, "gpu_post": snap3,
+         "peak_cuda_mem_B": int(torch.cuda.max_memory_allocated()),
+         "wall_total_s": round(time.time()-t_start, 2),
+         "df_avail_pre": int(av), "df_avail_post": int(av3),
+     }
++    json.dump({"shape": "C_structured_state_buffers", "key_whitelist": ["habit_carrier_state", "habit_carrier_step"],
++               "buffer_writes": int(model.habit_carrier_step), "minimal_face_note": "2 new keys, 0 new params, 0 trunk layout change",
++               "canon_note": "PR_STRC §二 丙 T1 riverbed/deposit separation preset"},
++              open(os.path.join(WORK,"strc_j3_callchain.json"),"w"), ensure_ascii=False, indent=1)
++    json.dump(verdict, open(os.path.join(WORK,"verdict.json"),"w"), ensure_ascii=False, indent=1)
+     json.dump(verdict, open(os.path.join(WORK,"verdict.json"),"w"), ensure_ascii=False, indent=1)
+     with open(os.path.join(WORK,"ignite_log.txt"),"w") as f: f.write("\n".join(LOGL)+"\n")
+     log("IGNITE_DONE wall=%.1fs" % verdict["wall_total_s"])
