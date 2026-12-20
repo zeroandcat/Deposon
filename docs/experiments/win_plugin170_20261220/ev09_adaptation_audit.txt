@@ -1,0 +1,55 @@
+# ev09 dsh 适配门核（上游 rc.4 源级对读）
+9e7a0955 Merge pull request #10732 from deepseek-harness/worktree-sync-release-dsh-0.3.0-0.3.0-rc.4-to-master
+9e7a0955
+## npm dist (npm view @deepseek-ai/dsh, 2026-12-20)
+{"version":"0.3.0-rc.4","dist-tags":{"alpha":"0.3.0-alpha.1","latest":"0.3.0-rc.4","next":"0.3.0-rc.4"}}
+## engines.dsh 满足性（npm 自带 semver 复算）
+0.3.0-rc.4 default: false inclPre: true
+0.3.0 default: true inclPre: true
+## semver 判定源（dsh 自身）
+function satisfies(runtimeVersion: string, range: string): boolean {
+  return range.trim() !== '' && semver.satisfies(runtimeVersion, range, { includePrerelease: true })
+## node engines 上游
+    "node": "^24.22.3 || >=26.13.1"
+## mcpManager.register 形
+  ctx.mcpManager.register(serverName, entry)
+## ToolDefinition
+export interface ToolDefinition extends ToolSchema {
+  /** Mandatory canonical output declaration. */
+  readonly output: ToolOutputDefinition
+  /**
+## CommandDefinition
+export interface CommandDefinition {
+  /** Stable plugin-owned identity; absent for definitions without identity-based client behavior. */
+  readonly definitionId?: CommandDefinitionId
+  /** Lowercase command name without the leading slash. */
+  readonly name: string
+  /** Human-readable summary used in discovery UI. */
+  readonly description: string
+  /** Optional free-form input hint advertised to capable clients. */
+  readonly input?: CommandInputDescriptor
+  /**
+   * Whether `command/run` records `rawInput`. Defaults to true. A command
+   * whose domain event owns the payload sets this false to avoid duplicating
+   * that payload in the session log.
+   */
+  readonly recordInput?: boolean
+  /** Execute against the receiving agent without sending the command to the model. */
+  readonly handler: (invocation: CommandInvocation) => CommandResult | Promise<CommandResult>
+}
+## systemPrompt options
+  readonly text: string | ((context: AssembleContext) => string)
+  /** Whether to interpolate prompt variables. Defaults to true; false preserves literal text. */
+  readonly interpolate?: boolean
+  /**
+  readonly text: string | ((context: AssembleContext) => string)
+  /** Whether to interpolate prompt variables. Defaults to true; false preserves literal text. */
+  readonly interpolate?: boolean
+  /** Keep this operational context when optional runtime context is disabled. */
+  readonly required?: boolean
+}
+## Standard Schema Config 消费面（测试夹具形）
+    ['config schema', 'export const Config = { "~standard": { version: 1, vendor: "app-boot-test", validate() { return { issues: [{ message: "schema failure" }] } } } }\nexport function apply() {}\n',
+## ctx.effect
+      ctx.effect(() => this.inspectRegistry.register(provider), `cordis-host-runner: inspect ${provider.manifest.id}`)
+## 本地 node v24.21.0（低于上游 ^24.22.3 线＝rc.4 主机实载 0 行使如实注）

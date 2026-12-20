@@ -1,0 +1,21 @@
+PASS packaging integrity (npm pack --dry-run) (0.8s)
+PASS compile all Python sources (0.2s)
+PASS gate arithmetic self-test (incl. preview.5/7/8/9 interfaces) (0.4s)  | test_gates: preview.9 interface G completeness-validator assertions passed
+PASS judgment-line v1.1 interfaces (0.0s)  | judgment_v11 gate: ALL PASS (14/14)
+PASS judge-strictness gauge (0.0s)  | judgment_strictness gate: ALL PASS (7/7)
+PASS six-family linkage (0.0s)  | family_linkage gate: ALL PASS (6/6)
+PASS slot-space caliber gauge (0.0s)  | slot_space_caliber gate: ALL PASS (9/9)
+PASS slot-space caliber Lean mirror cross-check (0.1s)  | slot_space_crosscheck: ALL PASS (8/8)
+PASS f3 judge calibration face (0.0s)  | descrev_calibration gate: ALL PASS (11/11)
+PASS readings-package completeness validator (0.3s)  | readout_completeness gate: ALL PASS (8 cases)
+PASS habit harness MCP self-test (stdio; preview.10 thermo segments) (0.9s)  | 段零本体直调＋三段自测＋换模不丢强证明＋热力学段（五/六/七）＋era握手/依赖探测段（八）：SELFTEST-PASS · 30/30 断言 · 0.9s · 0 网络 0 计费
+PASS ledger dual-implementation cross-check (0.1s)  | ledger_crosscheck: ALL PASS
+PASS thermo ledger Lean<->Python cross-check (preview.10) (0.0s)  | thermo_crosscheck: ALL PASS (15/15)
+PASS thermo before/after frozen readings (preview.10, --check) (4.0s)
+PASS DeposonThermo.lean axiom audit (static; compiles if lean on PATH) (0.0s)
+PASS dsh plugin load smoke (mock Cordis context; thermo face round trip) (1.6s)  | plugin load smoke: all checks passed
+QUICKCHECK: ALL PASS (16 steps, /home/z/my-project/repos/dsh-plugin-deposon)
+
+real	0m8.682s
+user	0m6.699s
+sys	0m0.776s
