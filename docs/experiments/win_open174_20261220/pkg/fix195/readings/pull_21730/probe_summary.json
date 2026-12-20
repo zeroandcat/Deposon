@@ -1,0 +1,33 @@
+{
+ "tag": "nm",
+ "base_dir": "/root/autodl-tmp/models/Qwen3-0.6B",
+ "run_rc": 1,
+ "phases": [
+  "device_cpu_probe_mode",
+  "base_pin_ok",
+  "tokenizer_loaded",
+  "cpu_load_preflight"
+ ],
+ "tokenizer_loaded": true,
+ "fail_loud_head": "CPU_FULL_LOAD_INFEASIBLE",
+ "verdict": "启动链通(进入配置/模型加载阶段·全量加载不可行如实退出)",
+ "preflight": {
+  "phase": "cpu_load_preflight",
+  "ts": "2026-12-20T22:16:29",
+  "safetensors_b": 1503300328,
+  "est_need_b": 3275036112,
+  "cgroup_memory_max_b": 2147483648,
+  "mem_available_b": 589597360128,
+  "avail_cap_b": 2147483648
+ },
+ "pin": {
+  "phase": "base_pin_ok",
+  "ts": "2026-12-20T22:16:28",
+  "base_dir": "/root/autodl-tmp/models/Qwen3-0.6B",
+  "model_sha256_16": "f47f71177f32bcd1",
+  "prereg_sha256_16": "782b156a9e18446a",
+  "prestrc": "/root/autodl-tmp/premod172/prestrc150",
+  "device": "cpu"
+ },
+ "log_sha16": "3ca71ab9f53324bc"
+}

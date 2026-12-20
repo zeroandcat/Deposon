@@ -1,0 +1,160 @@
+--- bundle_src/bundle/mvpv1/run_mvp152.py	2026-12-20 13:10:44.000000000 +0800
++++ fix195/mvpv1/run_mvp152_fix195.py	2026-12-20 22:12:44.513839748 +0800
+@@ -1,10 +1,22 @@
+ # -*- coding: utf-8 -*-
+-"""run_mvp152.py — 队152 机1 MVP-V1 实机行使窗编排件（PR-CELL-1 四格实跑＋J-CELL 三判据＋ES-CELL 五族＋A.55 双保留）
++"""run_mvp152_fix195.py — 队195 开源包 runner 自洽修复副本（爱丽丝-算法架构师·第 216 例）
+ 
+-预注册: /root/autodl-tmp/work_cell152/prereg/PR_CELL_1_prereg_m152.json（先钉后跑 mtime 硬序·运行启动时戳必晚于预注册件 mtime）
++底本＝队152 实跑 runner run_mvp152.py（dbb6e99bdc0b155c·在档 0 触）·本件＝独立副本·改动逐处标 [队195 F#]·
++判据/读数口径/预注册件/CELL-α 机制面原文 0 改（F1–F5 全为启动路径/配置面）。
++  F1 预注册件路径包内相对化（HERE/PR_CELL_1_prereg_m152.json＝premod172 包布局）＋指纹钉定 782b156a9e18446a 启动即核
++     （原 HERE/prereg/ 子目录包内缺位＝队173 Q5 机1「预注册件路径不存在」之因）
++  F2 PRESTRC 去机1 硬编码（原 /root/autodl-tmp/work_cell150/prestrc150＝新机 ModuleNotFoundError: cell_alpha 之因）
++     →缺省＝包内相对 ../prestrc150·cell_alpha/es_cell 在位核缺位即 fail-loud
++  F3 底座目录须显式配置 MVP152_BASE_DIR（原机1 硬编码→0 缺省机器专属绝对路径）·缺位/缺件/指纹≠f47f71177f32bcd1 即 fail-loud
++  F4 A.55 双保留目录与 OUT/PT_DIR 缺省包内相对·env 可覆写（原 work_cell150/{latest_pt,a55_best_pt} 机1 硬编码）
++  F5 设备门配置化 MVP152_DEVICE（缺省 cuda＝生产行为 0 变·不可达即 fail-loud）；cpu 档＝启动链探针/非 GPU 读数面如实标注
++     ＋CPU 全量加载可行性预检（cgroup memory.max／MemAvailable vs 估算需量·不可行即 fail-loud 如实退出·替代 OOM SIGKILL）
++  路径覆写形制＝env 径（参照 run_pr_cell181.py PROFILE 可覆写形制·取更简 env 形＝队150 pr_cell_runner CELL150_BASE_DIR 既有先例）
++  ---- 以下为队152 原注（承引·路径事实以 F1–F5 修复后为准） ----
++预注册: PR_CELL_1_prereg_m152.json（先钉后跑 mtime 硬序·运行启动时戳必晚于预注册件 mtime）
+ 读数纪律: 全读数运行时现算 0 预填·凡落盘皆〔实算〕·fail-loud。
+ 设计 canon: 队147 K1 cf4aca333089bf6e（CELL-α·PI 2113 追认达定案·0 改）·流程底本＝队151 练手窗 run_pr151.py（实机判定面首行使·练手≠判定面〔A.31〕沿）。
+-预置件复用: /root/autodl-tmp/work_cell150/prestrc150/{cell_alpha.py,es_cell.py}（队150 预置·机面 sha 门 8 OK〔实算 00:52〕·CellRegistry/CreditLedger append-only 面＋ES-CELL 五族实现复用·0 重传 0 改；j_cell.py 骨架判读面按 prereg 钉定形制以 torch 实算承载·如实注）。
++预置件复用: prestrc150/{cell_alpha.py,es_cell.py}（队150 预置·a567c77d8eea50ec／82f4fa78ea567fea·CellRegistry/CreditLedger append-only 面＋ES-CELL 五族实现复用·0 重传 0 改；j_cell.py 骨架判读面按 prereg 钉定形制以 torch 实算承载·如实注）。
+ """
+ import json
+ import math
+@@ -16,13 +28,22 @@
+ START_TS = time.time()
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-PRESTRC = "/root/autodl-tmp/work_cell150/prestrc150"
+-PREREG_PATH = os.path.join(HERE, "prereg", "PR_CELL_1_prereg_m152.json")
+-OUT = os.path.join(HERE, "readings")
+-PT_DIR = os.path.join(HERE, "pt")
+-A55_LATEST = "/root/autodl-tmp/work_cell150/latest_pt"
+-A55_BEST = "/root/autodl-tmp/work_cell150/a55_best_pt"
+-BASE_DIR = "/root/autodl-tmp/work_cell150/base_qwen3_06b"
++# [队195 F2] PRESTRC 去机1 硬编码→缺省＝包内相对 ../prestrc150（premod172 包布局：mvpv1/ 与 prestrc150/ 同包并列）·env MVP152_PRESTRC 可覆写
++PRESTRC = os.environ.get("MVP152_PRESTRC") or os.path.normpath(os.path.join(HERE, os.pardir, "prestrc150"))
++# [队195 F1] 预注册件路径包内相对化（包内 mvpv1/ 直放·原 HERE/prereg/ 子目录包内缺位）·env MVP152_PREREG 可覆写·指纹钉定见 PREREG_SHA16_PIN
++PREREG_PATH = os.environ.get("MVP152_PREREG") or os.path.join(HERE, "PR_CELL_1_prereg_m152.json")
++PREREG_SHA16_PIN = "782b156a9e18446a"   # [队195 F1] 在册预注册件指纹（队152/172/173 在册值）·启动即核·漂移 fail-loud
++# [队195 F4] 输出目录缺省包内相对·env MVP152_OUT／MVP152_PT_DIR 可覆写（探针副本域 0 污染包内）
++OUT = os.environ.get("MVP152_OUT") or os.path.join(HERE, "readings")
++PT_DIR = os.environ.get("MVP152_PT_DIR") or os.path.join(HERE, "pt")
++# [队195 F4] A.55 双保留目录缺省包内相对（原 work_cell150/latest_pt、a55_best_pt 机1 硬编码）·env 可覆写
++A55_LATEST = os.environ.get("MVP152_A55_LATEST") or os.path.join(HERE, "a55", "latest_pt")
++A55_BEST = os.environ.get("MVP152_A55_BEST") or os.path.join(HERE, "a55", "best_pt")
++# [队195 F3] 底座目录须显式配置（原 /root/autodl-tmp/work_cell150/base_qwen3_06b 机1 硬编码→0 缺省机器专属绝对路径）·缺位即 fail-loud 提示设置
++BASE_DIR = os.environ.get("MVP152_BASE_DIR") or None
++BASE_SHA16_PIN = "f47f71177f32bcd1"      # [队195 F3] 官方 model.safetensors 指纹（队162/172 在册值）·加载前核·漂移 fail-loud
++# [队195 F5] 设备门配置化：缺省 cuda＝生产行为 0 变；cpu＝启动链探针/非 GPU 读数面（须显式给出·如实标注）
++DEVICE = os.environ.get("MVP152_DEVICE", "cuda")
+ 
+ os.environ["HF_HUB_OFFLINE"] = "1"
+ os.environ["TRANSFORMERS_OFFLINE"] = "1"
+@@ -31,6 +52,10 @@
+ import torch
+ import torch.nn.functional as F
+ 
++# [队195 F2] 预置件在位核（原版径直 import→新机 ModuleNotFoundError: cell_alpha）·缺位即 fail-loud 并给出设置径
++for _f in ("cell_alpha.py", "es_cell.py"):
++    if not os.path.isfile(os.path.join(PRESTRC, _f)):
++        raise RuntimeError(f"[fail-loud] 预置件缺位 {os.path.join(PRESTRC, _f)}（PRESTRC={PRESTRC}）·请设 MVP152_PRESTRC 指向含 cell_alpha.py/es_cell.py 的 prestrc150 目录")
+ sys.path.insert(0, PRESTRC)
+ import cell_alpha as ca          # 队150 预置件（CellRegistry/CreditLedger append-only 面）
+ import es_cell as esc            # 队150 预置件（ES-CELL 五族）
+@@ -287,6 +312,10 @@
+     # 先钉后跑 mtime 硬序（ALG-P2 沿）
+     if not os.path.exists(PREREG_PATH):
+         fail(f"预注册件缺位 {PREREG_PATH}")
++    # [队195 F1] 预注册件指纹钉定（在册件一致核·漂移即 fail-loud·0 带病续跑）
++    _prereg_sha16 = sha256_file(PREREG_PATH)[:16]
++    if _prereg_sha16 != PREREG_SHA16_PIN:
++        fail(f"预注册件指纹漂移 sha16={_prereg_sha16}≠钉定 {PREREG_SHA16_PIN}（path={PREREG_PATH}）")
+     if os.path.getmtime(PREREG_PATH) >= START_TS:
+         fail("预注册件 mtime 不早于运行启动（mtime 硬序 fail-loud）")
+ 
+@@ -298,14 +327,63 @@
+ 
+     torch.manual_seed(seed)
+     torch.cuda.manual_seed_all(seed)
+-    if not torch.cuda.is_available():
+-        fail("cuda unavailable（实机行使窗 GPU 域 fail-loud）")
+-    dev = "cuda"
+-    gpu_name = torch.cuda.get_device_name(0)
++    if DEVICE not in ("cuda", "cpu"):
++        fail(f"MVP152_DEVICE 仅 cuda|cpu（现值={DEVICE}）")
++    if DEVICE == "cuda":
++        if not torch.cuda.is_available():
++            fail("cuda unavailable（实机行使窗 GPU 域 fail-loud）")
++        dev = "cuda"
++        gpu_name = torch.cuda.get_device_name(0)
++    else:
++        # [队195 F5] cpu 档＝启动链探针/非 GPU 读数面（预注册件 GPU 域读数口径 0 改·本档产出 0 入 experiments 读数面）
++        dev = "cpu"
++        gpu_name = "cpu(队195 F5 启动链探针档·非 GPU 读数面)"
++        summary_log.write({"phase": "device_cpu_probe_mode", "ts": now_iso(),
++                           "note": "MVP152_DEVICE=cpu＝启动链探针档·非 GPU 读数面·产出 0 入 experiments 读数面"})
+ 
+     from transformers import AutoTokenizer, AutoModelForCausalLM
++    # [队195 F3] 底座目录显式配置核（缺位/缺件/指纹漂移即 fail-loud）
++    if not BASE_DIR:
++        fail("MVP152_BASE_DIR 未设（队195 F3：底座目录须显式配置·0 缺省机器专属绝对路径）·export MVP152_BASE_DIR=<Qwen3-0.6B 本地目录>")
++    for _f in ("model.safetensors", "config.json", "tokenizer.json"):
++        if not os.path.isfile(os.path.join(BASE_DIR, _f)):
++            fail(f"底座目录缺件 {os.path.join(BASE_DIR, _f)}（MVP152_BASE_DIR={BASE_DIR}）")
++    _base_sha16 = sha256_file(os.path.join(BASE_DIR, "model.safetensors"))[:16]
++    if _base_sha16 != BASE_SHA16_PIN:
++        fail(f"底座指纹漂移 model.safetensors sha16={_base_sha16}≠钉定 {BASE_SHA16_PIN}")
++    summary_log.write({"phase": "base_pin_ok", "ts": now_iso(), "base_dir": BASE_DIR,
++                       "model_sha256_16": _base_sha16, "prereg_sha256_16": PREREG_SHA16_PIN,
++                       "prestrc": PRESTRC, "device": dev})
+     tok = AutoTokenizer.from_pretrained(BASE_DIR, local_files_only=True)
++    # [队195 F5] 配置/分词器阶段达成直证（探针判据＝越过路径/模块错误阶段进入配置/模型加载阶段）
++    summary_log.write({"phase": "tokenizer_loaded", "ts": now_iso(), "base_dir": BASE_DIR,
++                       "vocab_size": int(len(tok)), "device": dev})
+     t0_load = time.time()
++    if DEVICE == "cpu":
++        # [队195 F5] CPU 全量加载可行性预检（cgroup 限核／MemAvailable vs 估算需量＝fp32 权重 2×safetensors 字节＋256 MiB 余量）
++        #   不可行即 fail-loud 如实退出（替代 OOM SIGKILL rc=137 之形·队173 T4 全量加载 SKIP_INFEASIBLE 同因）·生产 cuda 档 0 触
++        _st_b = os.path.getsize(os.path.join(BASE_DIR, "model.safetensors"))
++        _need_b = 2 * _st_b + (256 << 20)
++        _cg_max = None
++        for _p in ("/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory/memory.limit_in_bytes"):
++            if os.path.isfile(_p):
++                _raw = open(_p).read().strip()
++                if _raw.isdigit():
++                    _cg_max = int(_raw); break
++        _mem_av = None
++        with open("/proc/meminfo") as _f:
++            for _l in _f:
++                if _l.startswith("MemAvailable:"):
++                    _mem_av = int(_l.split()[1]) * 1024; break
++        _caps = [x for x in (_cg_max, _mem_av) if x is not None]
++        _avail_b = min(_caps) if _caps else None
++        summary_log.write({"phase": "cpu_load_preflight", "ts": now_iso(),
++                           "safetensors_b": _st_b, "est_need_b": _need_b,
++                           "cgroup_memory_max_b": _cg_max, "mem_available_b": _mem_av,
++                           "avail_cap_b": _avail_b})
++        if _avail_b is not None and _need_b > _avail_b:
++            fail(f"CPU_FULL_LOAD_INFEASIBLE 全量加载不可行：估算需 ≈{_need_b} B > 可用上限 {_avail_b} B"
++                 f"（cgroup memory.max={_cg_max} B·MemAvailable={_mem_av} B）·如实退出 0 加载（队195 F5·需放宽 cgroup 或有卡机）")
+     model = AutoModelForCausalLM.from_pretrained(BASE_DIR, torch_dtype=torch.float32,
+                                                  local_files_only=True).to(dev)
+     model.eval()
+@@ -347,7 +425,10 @@
+                        "weight_shape": [holder.n_out, holder.n_in]})
+ 
+     rec = {"prereg_id": prereg["prereg_id"], "ts_start": now_iso(), "device": dev,
+-           "gpu": gpu_name, "fp32_params": n_params, "fresh_eval0_ce": ce_fresh}
++           "gpu": gpu_name, "fp32_params": n_params, "fresh_eval0_ce": ce_fresh,
++           "runnable_meta": {"runner": "run_mvp152_fix195.py", "base_sha256_16": _base_sha16,   # [队195 F1/F3/F5] 启动配置面登记
++                             "prereg_sha256_16": _prereg_sha16, "prestrc": PRESTRC,
++                             "readings_face": "非 GPU 读数面（启动链探针档·0 入 experiments）" if DEVICE == "cpu" else "GPU 实机读数面"}}
+ 
+     # ================================================= G1 基线臂（fresh·无细胞·成员行梯度掩码）
+     for p in model.parameters():
