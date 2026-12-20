@@ -1,0 +1,7 @@
+cd /root/autodl-tmp/runs/strccomp127_20261218
+export OPENAI_BASE_URL=__TURL__
+export OPENAI_API_KEY=__TKEY__
+nohup /root/miniconda3/bin/python3 kdsh127_ask.py ask ask_req127.md ask_ans127.md ask_log127.json > ask_nohup127.log 2>&1 &
+echo "ASK_PID=$!"
+sleep 2
+ls -la ask_nohup127.log

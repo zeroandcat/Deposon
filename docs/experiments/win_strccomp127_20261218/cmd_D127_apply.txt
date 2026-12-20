@@ -1,0 +1,13 @@
+cd /root/autodl-tmp/runs/strccomp127_20261218
+mkdir -p apply_comp
+cp base_comp_frame_c2.py apply_comp/base_comp_frame_c2.py
+cd apply_comp
+patch -p0 < ../strc_edit_patch_comp.diff
+echo "PATCH_RC=$?"
+cmp base_comp_frame_c2.py ../strc_edit_comp_v1.py
+echo "CMP_RC=$?"
+cd ..
+/root/miniconda3/bin/python3 -m py_compile strc_edit_comp_v1.py
+echo "PYCOMPILE_RC=$?"
+rm -rf apply_comp __pycache__
+sha256sum strc_edit_comp_v1.py base_comp_frame_c2.py

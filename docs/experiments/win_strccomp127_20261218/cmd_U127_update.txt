@@ -1,0 +1,7 @@
+export DEBIAN_FRONTEND=noninteractive
+apt-get update 2>&1 | tail -3
+echo "=APT_UPDATE_TAIL_DONE="
+apt-get -y -o Dpkg::Options::=--force-confold upgrade 2>&1 | tail -6
+echo "=APT_UPGRADE_TAIL_DONE="
+apt-get -y autoremove 2>&1 | tail -2
+echo "=APT_AUTOREMOVE_DONE="

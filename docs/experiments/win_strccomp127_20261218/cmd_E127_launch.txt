@@ -1,0 +1,14 @@
+cd /root/autodl-tmp/runs/strccomp127_20261218
+export WDKEY=__WDKEY__
+export TURL=__TURL__
+setsid nohup bash wd_machine_face127.sh > /dev/null 2>&1 &
+echo "WD_MACHINE_PID=$!"
+setsid nohup bash wd_chain_face127.sh > /dev/null 2>&1 &
+echo "WD_CHAIN_PID=$!"
+sleep 1
+nohup /root/miniconda3/bin/python3 strc_edit_comp_v1.py > nohup_comp_v1.log 2>&1 &
+echo "EXERCISE_PID=$!"
+sleep 12
+ps aux | grep -E "strc_edit_comp_v1|wd_machine_face127|wd_chain_face127" | grep -v grep
+echo "=LOG_HEAD="
+head -6 nohup_comp_v1.log

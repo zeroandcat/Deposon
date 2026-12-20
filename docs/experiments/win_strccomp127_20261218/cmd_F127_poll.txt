@@ -1,0 +1,6 @@
+cd /root/autodl-tmp/runs/strccomp127_20261218
+echo "=POLL_T="; date "+%F %T"
+echo "=PS="; ps aux | grep -E "strc_edit_comp_v1|wd_machine_face127|wd_chain_face127" | grep -v grep | awk "{print \$2,\$3,\$11,\$12}"
+echo "=GPU="; nvidia-smi --query-gpu=utilization.gpu,memory.used,power.draw,temperature.gpu --format=csv,noheader,nounits
+echo "=LOG_TAIL="; tail -12 nohup_comp_v1.log
+echo "=VERDICT="; ls -la verdict_comp.json 2>/dev/null || echo VERDICT_ABSENT
