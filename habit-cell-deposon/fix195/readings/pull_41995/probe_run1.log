@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/premod172/mvpv1/run_mvp152_fix195.py", line 937, in <module>
+    main()
+  File "/root/autodl-tmp/premod172/mvpv1/run_mvp152_fix195.py", line 385, in main
+    fail(f"CPU_FULL_LOAD_INFEASIBLE 全量加载不可行：估算需 ≈{_need_b} B > 可用上限 {_avail_b} B"
+  File "/root/autodl-tmp/premod172/mvpv1/run_mvp152_fix195.py", line 65, in fail
+    raise RuntimeError(f"[fail-loud] {msg}")
+RuntimeError: [fail-loud] CPU_FULL_LOAD_INFEASIBLE 全量加载不可行：估算需 ≈3275036112 B > 可用上限 2147483648 B（cgroup memory.max=2147483648 B·MemAvailable=885446000640 B）·如实退出 0 加载（队195 F5·需放宽 cgroup 或有卡机）

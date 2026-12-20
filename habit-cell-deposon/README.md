@@ -4,20 +4,20 @@
 >
 > **English summary.** Open-source package of the model-side modification line, working name `habit-cell-deposon` (carried from `habit-herald-deposon`): CELL-α architecture code, PR_STRC structure-edit patches, the MVP-V1 runner (fix195 revision), pre-registration files, startup / usage notes and probe readings. **Status: only the start-up chain is verified** (two GPU-less CPU hosts: integrity gate → pre-registration fingerprint pin → tokenizer load → full-load feasibility pre-check, honest exit). **Effect faces are NOT verified** — see 「未验证项」 below; nothing in this package is claimed as validated beyond that scope. Weights and full checkpoints are not included. 0 SOTA claim.
 
-## 一、包内容清点（31 件含本 README 与 MANIFEST）
+## 一、包内容清点（32 件＝30 清单件〔含本 README〕＋2 份 MANIFEST〔根与 `prestrc150/`·均不自列〕）
 
 | 目录 / 件 | 内容 | 来源（原件 0 改） |
 |---|---|---|
 | `mvpv1/run_mvp152_fix195.py` | **本包唯一 runner**（修复版·sha256 `9d5b3cd704341dfa…`·全路径 env 可覆写·0 机器专属绝对路径缺省） | 队195 修复件 |
 | `mvpv1/PR_CELL_1_prereg_m152.json` | MVP-V1 预注册件（sha256 前 16 位 `782b156a9e18446a`·runner 启动即核·漂移即 fail-loud） | 队152 原件 |
 | `mvpv1/鲍勃_PR_CELL正式环预注册_20261220.md` | PR-CELL 正式环预注册件（markdown 原件·对应正式环 runner **未入本包**） | 队163 原件 |
-| `prestrc150/`（8 件） | CELL-α / MVP-V1 骨架：`cell_alpha.py`（CellRegistry / CreditLedger append-only 面＋ES-CELL 五族）、`es_cell.py`、`j_cell.py`、`pr_cell_runner.py`、`setup_env.sh`、`pull_base_06b.sh`、`check_35b_ready.sh`、`a55_best_pt_README.md`＋其 `MANIFEST.sha256`（8/8） | 队150 预置件 v3 原样 |
+| `prestrc150/`（9 件＝骨架 8 件＋其 `MANIFEST.sha256`） | CELL-α / MVP-V1 骨架：`cell_alpha.py`（CellRegistry / CreditLedger append-only 面＋ES-CELL 五族）、`es_cell.py`、`j_cell.py`、`pr_cell_runner.py`、`setup_env.sh`、`pull_base_06b.sh`、`check_35b_ready.sh`、`a55_best_pt_README.md`＋其 `MANIFEST.sha256`（8/8） | 队150 预置件 v3 原样 |
 | `pr_strc/`（9 件） | PR_STRC 结构编辑 patch 三候选形 a / b / c_v1＋4B 键位形 c2＋4 diff＋验证计划（**丙形 c_v1＝已裁达形**） | 队62 / 88 原件 |
 | `fix195/run_mvp152_fix195.diff`＋`修复说明_fix195.md` | 原 runner → 修复版的逐处改动（F1–F5）与修复说明 | 队195 |
 | `fix195/readings/pull_41995/`、`pull_21730/`（各 3 件） | 两机启动链探针原始读数（`probe_summary.json`＋`probe_run1.log`＋`m152_progress.jsonl`）——机 1 汇总件字段误标见 §六 | 队195 拉回件原件 |
 | `README_ROLLBACK.md` | 预置包（premod172）部署 / 回滚记录件（原预置机口径·见 §五） | 队172 原件 |
 
-- 校验＝包根 `sha256sum -c MANIFEST.sha256`（全件）＋`cd prestrc150 && sha256sum -c MANIFEST.sha256`（8/8）。
+- 校验＝包根 `sha256sum -c MANIFEST.sha256`（30 件·两份 MANIFEST 不自列）＋`cd prestrc150 && sha256sum -c MANIFEST.sha256`（8/8）。
 - **不入包**＝原 runner `run_mvp152.py`（缺陷版：预注册路径读包内不存在的 `prereg/` 子目录＋PRESTRC / BASE_DIR 机 1 硬编码→两机均不能从包布局启动·队173 Q5 检出·已由修复版取代）＋原 `BUNDLE_MANIFEST.sha256`（其清单含原 runner·本包改以根 `MANIFEST.sha256` 为准）。原件在项目内部档 0 触。
 
 ## 二、未验证项（需卡未测·本包不声称已验证）
@@ -52,7 +52,7 @@
 ## 五、机器专属字面注（原件 0 改）
 
 - `pr_strc/*.py`、`prestrc150/*.sh`、`prestrc150/pr_cell_runner.py`、`README_ROLLBACK.md`＝预置 / 部署记录面原件，内含预置机路径常量（`/root/autodl-tmp/…`；`prestrc150/*.sh` 另设 `CELL150_WORK` 环境变量径）——**跨机使用须自行改路径 / 设环境变量**；`mvpv1/run_mvp152_fix195.py` 是唯一全路径 env 可覆写、缺省不含机器专属绝对路径的 runner。
-- `README_ROLLBACK.md` 所述「22 件」「`BUNDLE_MANIFEST.sha256`」为原预置包口径（该清单含本包已取代的原 runner）——本包以根 `MANIFEST.sha256` 为准（31 件）。
+- `README_ROLLBACK.md` 所述「22 件」「`BUNDLE_MANIFEST.sha256`」为原预置包口径（该清单含本包已取代的原 runner）——本包以根 `MANIFEST.sha256` 为准（32 件）。
 - `prestrc150/pull_base_06b.sh` 的 token 仅经环境变量注入（`MODELSCOPE_TOKEN`／`HF_TOKEN`）——本包 0 凭据件。
 
 ## 六、读数件说明（勘正注·随包理由）
