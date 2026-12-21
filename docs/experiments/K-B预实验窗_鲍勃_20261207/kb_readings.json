@@ -1,0 +1,1128 @@
+{
+ "schema": "kb_preexperiment_readings_v1",
+ "seat": "鲍勃-实验分析师",
+ "window": "K-B 预实验窗",
+ "date": "2026-12-07",
+ "ts0": "2026-12-07 01:50:22",
+ "pins": {
+  "irreversible_executor.py": "d2189f2c4f1e",
+  "thermo_core.py": "f47d4ab7700c"
+ },
+ "pins_expect": {
+  "irreversible_executor.py": "d2189f2c4f1e",
+  "thermo_core.py": "f47d4ab7700c"
+ },
+ "baseline_cfg": {
+  "Q": 1000,
+  "c_A": 10,
+  "c_P": 50,
+  "c_T": 100,
+  "cap": 256,
+  "g_policy": "p1",
+  "horizon": 12,
+  "k_max": 8,
+  "lam": 1,
+  "phantom_k": 3,
+  "phantom_ttl": 1000
+ },
+ "pinned_rule_ref": "experiments/K-B预实验窗_鲍勃_20261207/预注册_PR_KB_鲍勃_K-B预实验_20261207_正式.md（双审一致定谳·kimi Q1-Q6 同意＋机械腿六位实证）",
+ "probe_digests": {
+  "(100, 0)": "0e86f6b58bec48d9",
+  "(100, 2)": "35e55c59edd11543",
+  "(25, 2)": "4d55ba0609895d8a"
+ },
+ "anchor_registered": "7c074aebae6bded5",
+ "runs": [
+  {
+   "run_id": "R00_detA",
+   "axis": "det",
+   "nominal_eta_alpha": {
+    "eta": 0.1,
+    "alpha": 100.0
+   },
+   "overrides": {},
+   "eff_eta_alpha": {
+    "eta": 0.1,
+    "alpha": 100.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 10,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205563,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "7c074aebae6bded5",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.73,
+   "note": "基线位＝DEFAULTS 落位 (100,10)·det A",
+   "crosscheck": {
+    "equals_registered_anchor": true
+   }
+  },
+  {
+   "run_id": "R01_eta0",
+   "axis": "eta_general",
+   "nominal_eta_alpha": {
+    "eta": 0.0,
+    "alpha": 100.0
+   },
+   "overrides": {
+    "c_T": 100,
+    "c_A": 0
+   },
+   "eff_eta_alpha": {
+    "eta": 0.0,
+    "alpha": 100.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 0,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205573,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "0e86f6b58bec48d9",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.8,
+   "note": "v1 极限解析位·c_A=0 整数",
+   "crosscheck": {
+    "equals_probe_digest": true
+   }
+  },
+  {
+   "run_id": "R02_eta0025",
+   "axis": "eta_general",
+   "nominal_eta_alpha": {
+    "eta": 0.025,
+    "alpha": 100.0
+   },
+   "overrides": {
+    "c_T": 100,
+    "c_A": 2
+   },
+   "eff_eta_alpha": {
+    "eta": 0.02,
+    "alpha": 100.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 2,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205571,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "35e55c59edd11543",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.75,
+   "note": "候选 v1 candidate_run_point·钳位 2.5→2",
+   "crosscheck": {
+    "equals_probe_digest": true
+   }
+  },
+  {
+   "run_id": "R03_eta005",
+   "axis": "eta_general",
+   "nominal_eta_alpha": {
+    "eta": 0.05,
+    "alpha": 100.0
+   },
+   "overrides": {
+    "c_T": 100,
+    "c_A": 5
+   },
+   "eff_eta_alpha": {
+    "eta": 0.05,
+    "alpha": 100.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 5,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205568,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "e79f57738183a6ab",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.81,
+   "note": "",
+   "crosscheck": {}
+  },
+  {
+   "run_id": "R04_eta02",
+   "axis": "eta_general",
+   "nominal_eta_alpha": {
+    "eta": 0.2,
+    "alpha": 100.0
+   },
+   "overrides": {
+    "c_T": 100,
+    "c_A": 20
+   },
+   "eff_eta_alpha": {
+    "eta": 0.2,
+    "alpha": 100.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 20,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205553,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "0ce846547971f0fa",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.94,
+   "note": "",
+   "crosscheck": {}
+  },
+  {
+   "run_id": "R05_eta04",
+   "axis": "eta_general",
+   "nominal_eta_alpha": {
+    "eta": 0.4,
+    "alpha": 100.0
+   },
+   "overrides": {
+    "c_T": 100,
+    "c_A": 40
+   },
+   "eff_eta_alpha": {
+    "eta": 0.4,
+    "alpha": 100.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 40,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205533,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "447b30e907672216",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.77,
+   "note": "",
+   "crosscheck": {}
+  },
+  {
+   "run_id": "R06_eta05",
+   "axis": "eta_general",
+   "nominal_eta_alpha": {
+    "eta": 0.5,
+    "alpha": 100.0
+   },
+   "overrides": {
+    "c_T": 100,
+    "c_A": 50
+   },
+   "eff_eta_alpha": {
+    "eta": 0.5,
+    "alpha": 100.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 50,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205523,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "c4feda128a0f8578",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.86,
+   "note": "η=ETA_REF 参照位",
+   "crosscheck": {}
+  },
+  {
+   "run_id": "R07_ext2",
+   "axis": "eta_ext",
+   "nominal_eta_alpha": {
+    "eta": 2.0,
+    "alpha": 100.0
+   },
+   "overrides": {
+    "c_T": 100,
+    "c_A": 200
+   },
+   "eff_eta_alpha": {
+    "eta": 2.0,
+    "alpha": 100.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 200,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205373,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "086f807db6c931c0",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.95,
+   "note": "η→∞ 方向槽",
+   "crosscheck": {}
+  },
+  {
+   "run_id": "R08_ext5",
+   "axis": "eta_ext",
+   "nominal_eta_alpha": {
+    "eta": 5.0,
+    "alpha": 100.0
+   },
+   "overrides": {
+    "c_T": 100,
+    "c_A": 500
+   },
+   "eff_eta_alpha": {
+    "eta": 5.0,
+    "alpha": 100.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 500,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205073,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "6a358655e1ebe128",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.73,
+   "note": "η→∞ 方向槽",
+   "crosscheck": {}
+  },
+  {
+   "run_id": "R09_ext10",
+   "axis": "eta_ext",
+   "nominal_eta_alpha": {
+    "eta": 10.0,
+    "alpha": 100.0
+   },
+   "overrides": {
+    "c_T": 100,
+    "c_A": 1000
+   },
+   "eff_eta_alpha": {
+    "eta": 10.0,
+    "alpha": 100.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 1000,
+     "decay": 35685,
+     "evict": 16000,
+     "horizon": 204600,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 1,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 240,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "818dbc520965d060",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.79,
+   "note": "η→∞ 方向槽",
+   "crosscheck": {}
+  },
+  {
+   "run_id": "R10_ext20",
+   "axis": "eta_ext",
+   "nominal_eta_alpha": {
+    "eta": 20.0,
+    "alpha": 100.0
+   },
+   "overrides": {
+    "c_T": 100,
+    "c_A": 2000
+   },
+   "eff_eta_alpha": {
+    "eta": 20.0,
+    "alpha": 100.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 1000,
+     "decay": 35685,
+     "evict": 16000,
+     "horizon": 204600,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 1,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 240,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "818dbc520965d060",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.87,
+   "note": "η→∞ 方向锚位·v2 极限跑主位",
+   "crosscheck": {}
+  },
+  {
+   "run_id": "R11_a25",
+   "axis": "alpha_general",
+   "nominal_eta_alpha": {
+    "eta": 0.1,
+    "alpha": 25.0
+   },
+   "overrides": {
+    "c_T": 25,
+    "c_A": 2
+   },
+   "eff_eta_alpha": {
+    "eta": 0.08,
+    "alpha": 25.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 13175,
+    "E0": 285175,
+    "phi": 375,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.028462998102466792,
+    "util_R": 0.9715370018975332,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 2,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205571,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "4d55ba0609895d8a",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.76,
+   "note": "α 轴·钳位 2.5→2",
+   "crosscheck": {
+    "equals_probe_digest": true
+   }
+  },
+  {
+   "run_id": "R12_a50",
+   "axis": "alpha_general",
+   "nominal_eta_alpha": {
+    "eta": 0.1,
+    "alpha": 50.0
+   },
+   "overrides": {
+    "c_T": 50,
+    "c_A": 5
+   },
+   "eff_eta_alpha": {
+    "eta": 0.1,
+    "alpha": 50.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 13550,
+    "E0": 285550,
+    "phi": 750,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.055350553505535055,
+    "util_R": 0.9446494464944649,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 5,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205568,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "e5436f9d3246afd3",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.79,
+   "note": "",
+   "crosscheck": {}
+  },
+  {
+   "run_id": "R13_a200",
+   "axis": "alpha_general",
+   "nominal_eta_alpha": {
+    "eta": 0.1,
+    "alpha": 200.0
+   },
+   "overrides": {
+    "c_T": 200,
+    "c_A": 20
+   },
+   "eff_eta_alpha": {
+    "eta": 0.1,
+    "alpha": 200.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 15800,
+    "E0": 287800,
+    "phi": 3000,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.189873417721519,
+    "util_R": 0.810126582278481,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 20,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205553,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "750ed7727b70ddf8",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.82,
+   "note": "",
+   "crosscheck": {}
+  },
+  {
+   "run_id": "R14_a400",
+   "axis": "alpha_general",
+   "nominal_eta_alpha": {
+    "eta": 0.1,
+    "alpha": 400.0
+   },
+   "overrides": {
+    "c_T": 400,
+    "c_A": 40
+   },
+   "eff_eta_alpha": {
+    "eta": 0.1,
+    "alpha": 400.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 18800,
+    "E0": 290800,
+    "phi": 6000,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.3191489361702128,
+    "util_R": 0.6808510638297872,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 40,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205533,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "610c892497dbb09e",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.73,
+   "note": "",
+   "crosscheck": {}
+  },
+  {
+   "run_id": "R15_detB",
+   "axis": "det",
+   "nominal_eta_alpha": {
+    "eta": 0.1,
+    "alpha": 100.0
+   },
+   "overrides": {},
+   "eff_eta_alpha": {
+    "eta": 0.1,
+    "alpha": 100.0
+   },
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 10,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205563,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "digest": "7c074aebae6bded5",
+   "verdict": "SELF-CONSISTENT",
+   "wall_s": 9.65,
+   "note": "基线位 det B（尾位复跑确定性核）",
+   "crosscheck": {
+    "equals_registered_anchor": true
+   }
+  }
+ ],
+ "mech_face": {
+  "det_equal": true,
+  "detA_equals_anchor": true,
+  "detB_equals_anchor": true,
+  "probe_crosschecks_all_pass": true,
+  "all_verdict_self_consistent": true,
+  "n_runs": 16,
+  "probe_crosscheck_detail": {
+   "R00_detA": {
+    "equals_registered_anchor": true
+   },
+   "R01_eta0": {
+    "equals_probe_digest": true
+   },
+   "R02_eta0025": {
+    "equals_probe_digest": true
+   },
+   "R11_a25": {
+    "equals_probe_digest": true
+   },
+   "R15_detB": {
+    "equals_registered_anchor": true
+   }
+  },
+  "diff_R01_eta0__R02_eta0025clamp_fields": {
+   "D_by": {
+    "eta0": {
+     "reject": 0,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205573,
+     "supersede": 0,
+     "close": 0
+    },
+    "eta0025clamp": {
+     "reject": 2,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205571,
+     "supersede": 0,
+     "close": 0
+    }
+   }
+  },
+  "diff_n_fields": 1
+ },
+ "ts1": "2026-12-07 01:52:59"
+}

@@ -1,0 +1,93 @@
+{
+ "schema": "s4_cl1_readings_v1",
+ "seat": "鲍勃-实验分析师",
+ "window": "S-4 claude 两可测预言执行面",
+ "mode": "--selftest",
+ "pinned": {
+  "gi": 1.0,
+  "r_grid": "logspace(-3,3,601)",
+  "detunes": [
+   0.0,
+   0.25,
+   0.5,
+   1.0,
+   2.0,
+   5.0
+  ],
+  "ls_grid": "linspace(-10,10,2001)",
+  "r_lines": [
+   0.1,
+   0.5,
+   1.0,
+   2.0,
+   10.0
+  ],
+  "kk_w": 400.0,
+  "kk_n": 200001,
+  "delta_grid": "linspace(-10,10,2001)",
+  "seed": 20261207,
+  "b_boot": 2000,
+  "thresholds": {
+   "nonmono": 0.1,
+   "basesep": 0.1,
+   "qhat": 0.5,
+   "phase": 0.05,
+   "kk_rmse": 0.02,
+   "conv": 1e-06,
+   "tail": 1e-08
+  }
+ },
+ "env": {
+  "python": "3.12.14",
+  "numpy": "2.1.3",
+  "scipy": "1.14.1",
+  "machine": "x86_64",
+  "node": "bj2-qingyan-claw-v9"
+ },
+ "selftest": {
+  "S1_t2_closed_vs_complex_maxerr": 4.440892098500626e-16,
+  "S2_t2_plus_a2_minus1_maxerr": 4.440892098500626e-16,
+  "S3_t_infty_check": 0.0,
+  "S4_synth_recovery": {
+   "0.0": {
+    "q_hat": 1.0281108390909253e-16,
+    "err": 1.0281108390909253e-16,
+    "rmse": 8.250190682897295e-17
+   },
+   "2.0": {
+    "q_hat": 2.0,
+    "err": 0.0,
+    "rmse": 3.826331355104256e-16
+   },
+   "5.0": {
+    "q_hat": 5.000000000000001,
+    "err": 8.881784197001252e-16,
+    "rmse": 1.1029397701455904e-15
+   }
+  },
+  "S5_kk_sign_convention": {
+   "r": 0.5,
+   "rmse_plus(claude件原式)": 0.39269846158233757,
+   "rmse_minus": 0.00014907483281268634,
+   "matched": "minus"
+  },
+  "S6_grid_halving_maxdtheta": 6.432493426800079e-13,
+  "S8_pv_decomposition": {
+   "A_subtracted_form": -0.05621870875432445,
+   "B_direct_pv_form": -0.05626334965572958,
+   "PV_truncated_W_analytic": 0.0025000713057440195,
+   "PV_half_infinite_analytic": 0.0,
+   "identity_residual": 2.014839683983638e-12,
+   "note": "P∫₀^∞dx/(δ²−x²)=0 系解析恒等（F(∞)=F(0)=0）；截断域 PV_W=F(W)≠0 如实录·积分实现用减除式不依赖该项"
+  }
+ },
+ "cl1f": {},
+ "cl1k": {},
+ "impl_face": {},
+ "cost": {
+  "wall_selftest_s": 6.02,
+  "gateway_calls_run": 0,
+  "gpu": 0,
+  "machine_deploy": 0
+ }
+}

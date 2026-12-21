@@ -1,0 +1,33 @@
+===== 机1-41995 update&upgrade 开始 01:04:53 =====
+--- [pre-env验证] rc=0
+PY=/root/miniconda3/bin/python
+torch 2.7.0+cu128
+tf 5.24.1
+pa 26.0.1
+crypto 42.0.5
+cuda_avail True
+--- [disk-pre] rc=0
+overlay          30G   21G  9.4G  69% /
+--- [apt update] rc=0
+Hit:10 https://packagecloud.io/github/git-lfs/ubuntu jammy InRelease
+Get:12 https://repo.huaweicloud.com/ubuntu jammy-updates/universe amd64 Packages [1648 kB]
+Fetched 15.5 MB in 2s (6389 kB/s)
+Reading package lists...
+--- [apt upgrade] rc=0
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Calculating upgrade...
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+--- [disk-post] rc=0
+overlay          30G   21G  9.4G  69% /
+--- [post-env验证] rc=0
+PY=/root/miniconda3/bin/python
+torch 2.7.0+cu128
+tf 5.24.1
+pa 26.0.1
+crypto 42.0.5
+cuda_avail True
+--- [post-gpu] rc=0
+GPU 0: NVIDIA GeForce RTX 4090 (UUID: GPU-b57b77f5-464f-56cf-ac91-c5b474e01e8d)
+===== 机1-41995 upgrade 完 01:05:07 =====

@@ -1,0 +1,208 @@
+{
+ "probe": "habsota_train_iter",
+ "prereg": "PR_MGD7",
+ "ts_start": "2026-12-14 21:10:47",
+ "verdict": "TRAIN-ITER-DONE",
+ "schema": "habsota-tx/1.1",
+ "numeric_domain": {
+  "form": "C3",
+  "detail": "fp32 params raw AdamW（九度采认·C-01 standing 域内行使）"
+ },
+ "run_id": "RUN-HABITER2-20261214",
+ "config": {
+  "run_id": "RUN-HABITER2-20261214",
+  "prereg": "PR_MGD8",
+  "schema": "habsota-tx/1.1",
+  "numeric_domain": {
+   "form": "C3",
+   "dtype": "fp32",
+   "scaler": "none",
+   "optimizer": "AdamW"
+  },
+  "steps": 6000,
+  "peak_lr": 2e-05,
+  "warmup_steps": 150,
+  "lr_floor_ratio": 0.1,
+  "maxlen": 64,
+  "ckpt_every": 1000,
+  "ckpt_keep": 1,
+  "disk_gate_bytes": 27262965760,
+  "es4": {
+   "nonfinite": true,
+   "grad_consec": 5,
+   "seg_wall_s": 900,
+   "total_wall_s": 3600,
+   "disk_gate": true
+  },
+  "ar1": {
+   "tx_form": "tmp+fsync+atomic_rename+dir_fsync",
+   "causality_forward_enable": true,
+   "schema_version": "habsota-tx/1.1",
+   "old_tape_policy": "0_backfill_0_rewrite_sealed_v10_untouched",
+   "verify": "verify_from_genesis_causal"
+  },
+  "ar2": {
+   "segments": [
+    "serialize",
+    "tape_submit",
+    "stream_flush",
+    "joint_index"
+   ],
+   "io_scale": [
+    "tape_bytes_delta",
+    "habit_bytes_delta",
+    "tape_fsync_count",
+    "tape_rename_count"
+   ],
+   "envelope_residual": true,
+   "timing_source": "time.perf_counter"
+  },
+  "br4": {
+   "step_wall_source": "time.perf_counter",
+   "replaces": "time.time"
+  },
+  "evidence_boundary": "6000 steps x 3 SEALED texts x maxlen 64 (TX v1.1 A-R1/A-R2/B-R4 form): validates stability/convergence/mechanics + transaction/causality/instrumentation engineering only; no generalization/benchmark/SOTA claims (kimi call2 risk1 adopted)"
+ },
+ "load_s": 3.5,
+ "base_keys_count": 311,
+ "steps_done": 6000,
+ "applied_chain_true": 6000,
+ "applied_chain_false": 0,
+ "gnc_skip_steps": [],
+ "loss": {
+  "first": 8.408946990966797,
+  "last": 9.139322401097161e-07,
+  "min": 9.11283109417127e-07,
+  "max": 8.408946990966797,
+  "tail50_mean": 9.146739660081948e-07
+ },
+ "ckpt_records": [
+  {
+   "tag": "ckpt_step_1000",
+   "step": 1000,
+   "terminal": false,
+   "sha256_16": "1a43e082894e69f5",
+   "size_B": 7153009471,
+   "free_B_before": 39865044992,
+   "ts": "2026-12-14 20:33:57"
+  },
+  {
+   "tag": "ckpt_step_2000",
+   "step": 2000,
+   "terminal": false,
+   "sha256_16": "d72e33e003656127",
+   "size_B": 7153009471,
+   "free_B_before": 32709009408,
+   "ts": "2026-12-14 20:39:08"
+  },
+  {
+   "tag": "ckpt_step_3000",
+   "step": 3000,
+   "terminal": false,
+   "sha256_16": "e5a7142dcc04d354",
+   "size_B": 7153009471,
+   "free_B_before": 32706179072,
+   "ts": "2026-12-14 20:45:07"
+  },
+  {
+   "tag": "ckpt_step_4000",
+   "step": 4000,
+   "terminal": false,
+   "sha256_16": "283f41a9ad983c3c",
+   "size_B": 7153009471,
+   "free_B_before": 32703188992,
+   "ts": "2026-12-14 20:52:08"
+  },
+  {
+   "tag": "ckpt_step_5000",
+   "step": 5000,
+   "terminal": false,
+   "sha256_16": "4a70fc769a8c655d",
+   "size_B": 7153009471,
+   "free_B_before": 32700493824,
+   "ts": "2026-12-14 21:00:00"
+  },
+  {
+   "tag": "ckpt_step_6000",
+   "step": 6000,
+   "terminal": false,
+   "sha256_16": "60b295c87fdcf59d",
+   "size_B": 7153009471,
+   "free_B_before": 32697466880,
+   "ts": "2026-12-14 21:08:44"
+  }
+ ],
+ "es4": {
+  "armed": true,
+  "triggered": null
+ },
+ "telemetry_after": {
+  "observation_log_len": 6000,
+  "logical_time": 6000
+ },
+ "ar1_verify": {
+  "tape_verify_causal": {
+   "ok": true,
+   "records": 6000,
+   "tip": "f0b8e7e7558d7d589f573058a2cdfb2fbb8e4d338787dd6847233ce03e0939bf",
+   "replayed_state_hash": "104cc8c0290bd592674911ab03f3cf34810ad0231e42ee8571849cbc18430620",
+   "schema": "causal_v11",
+   "legacy_null_causality_records": 0
+  },
+  "half_record_scan": {
+   "lines": 6001,
+   "bad_lines": [],
+   "ok": true
+  },
+  "tx_schema": "habsota-tx/1.1"
+ },
+ "ar2_commit_profile": {
+  "rows": 6000,
+  "t_serialize_s": {
+   "mean": 0.000136,
+   "max": 0.000934,
+   "sum": 0.8164
+  },
+  "t_tape_submit_s": {
+   "mean": 0.155734,
+   "max": 0.558952,
+   "sum": 934.405
+  },
+  "t_stream_flush_s": {
+   "mean": 9.2e-05,
+   "max": 0.000371,
+   "sum": 0.5543
+  },
+  "t_joint_index_s": {
+   "mean": 1.9e-05,
+   "max": 0.000878,
+   "sum": 0.1129
+  },
+  "t_residual_s": {
+   "mean": 0.19964,
+   "max": 0.635029,
+   "sum": 1197.8404
+  },
+  "step_wall_s": {
+   "mean": 0.355622,
+   "max": 0.756006,
+   "sum": 2133.7291
+  },
+  "tape_bytes_delta_sum": 11478745,
+  "habit_bytes_delta_sum": 1083786,
+  "tape_fsync_total_final": 6000,
+  "tape_rename_total_final": 6000,
+  "note": "纯计时 0 判定·构成占比读数面（F2 消位域·归因定谳权 PI/主控）"
+ },
+ "tape_verify": {
+  "ok": true,
+  "records": 6000,
+  "tip": "f0b8e7e7558d7d589f573058a2cdfb2fbb8e4d338787dd6847233ce03e0939bf",
+  "replayed_state_hash": "104cc8c0290bd592674911ab03f3cf34810ad0231e42ee8571849cbc18430620",
+  "schema": "causal_v11",
+  "legacy_null_causality_records": 0
+ },
+ "wall_s": 2481.43,
+ "ts_end": "2026-12-14 21:10:47",
+ "evidence_boundary": "6000 steps x 3 SEALED texts x maxlen 64 (TX v1.1 A-R1/A-R2/B-R4 form): validates stability/convergence/mechanics + transaction/causality/instrumentation engineering only; no generalization/benchmark/SOTA claims (kimi call2 risk1 adopted)"
+}

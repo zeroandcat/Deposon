@@ -1,0 +1,666 @@
+{
+ "schema": "k_a_cover_supplement_reading_v1",
+ "seat": "鲍勃-实验分析师",
+ "window": "二B线兑付执行窗（PI 2026-12-06 20:33:58 帧二.B-2 位②「补覆盖」兑付）",
+ "date": "2026-12-06",
+ "meta": {
+  "cfg_06b_source": "/home/z/my-project/repos/handover_bob_20261128/b_seat_expline_1126/srv_ro/qwen3_06b_config.json",
+  "cfg_06b_sha16": "660db3b73d788119",
+  "ka_reading_source": "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/kseries_reopen_20261206/K-A_对表读数_20261206.json",
+  "ka_reading_sha16": "31c05ce2be1938e5",
+  "ka_reading_touch": "0 触（只读承引）",
+  "ka_receipt_source": "/home/z/my-project/handover/回执_鲍勃_K系重开窗_20261206.md",
+  "ka_receipt_sha16": "b8bde710b92bea1f",
+  "d33_source": "/home/z/my-project/repos/dsh-plugin-deposon/harness/deepen_r33.py",
+  "d33_sha16": "335082d86437e8b8",
+  "d33_role": "lin_tern/exempt 划分逻辑同构承引（L546–578 只读直证·0 动）",
+  "threshold": "覆盖 100%＋例外清单=∅（承录态 0 改 0 重钉——PI 二.B-2 位② 0 改阈令沿）",
+  "discipline": "0 改阈 0 代拟例外清单——例外面身份系在册 BIND exempt=114 双跑实录锚定＋K-A 原读数逐名恒等承引；补覆盖口径系新增读数候选态·判定权 PI·本席 0 自判"
+ },
+ "bind_anchor": {
+  "run_2": "theta=196 exempt=114 双跑同值实录（[BIND][START_POINT] warm-start 行·L3）",
+  "run_4": "theta=196 exempt=114 双跑同值实录（[BIND][START_POINT] warm-start 行·L3）"
+ },
+ "cross_checks": [
+  {
+   "anchor": "theta=196（BIND 双跑实录）",
+   "constructed": 196,
+   "hit": true
+  },
+  {
+   "anchor": "exempt=114（BIND 双跑实录）",
+   "constructed": 114,
+   "hit": true
+  },
+  {
+   "anchor": "exempt=embed(1)+113 norm 算术合",
+   "constructed": 114,
+   "hit": true
+  },
+  {
+   "anchor": "R2 审计面 197=196 Linear+embed(tied)（charge_sha256_note 承引）",
+   "constructed": 197,
+   "hit": true
+  },
+  {
+   "anchor": "全节点 310=196+114 自洽",
+   "constructed": 310,
+   "hit": true
+  },
+  {
+   "anchor": "登记面 197+113=310 无交无隙",
+   "constructed": 310,
+   "hit": true
+  },
+  {
+   "anchor": "K-A 原口径例外清单 113 名＝豁免保留注册面逐名恒等（身份承引）",
+   "constructed": 113,
+   "hit": true
+  }
+ ],
+ "coverage_supplemented": {
+  "status": "候选态（新增覆盖读数·非钉定非判定——判定权 PI 沿 K-A 判死线位）",
+  "coverage_caliber": "补覆盖口径＝魔改产物面（R2 审计 197·ternary/三值面）＋豁免保留注册面（113·BIND exempt 面·原值保留逐名登记）",
+  "total_nodes": 310,
+  "covered_modified": 197,
+  "exempt_preserved": 113,
+  "exception_list_supplemented": [],
+  "coverage_reading": "310/310＝100%（补覆盖口径候选态读数）",
+  "exception_verdict_raw_supplemented": "EXCEPTION_EMPTY（补覆盖口径候选态）——达不达标判读权 PI·0 自判",
+  "role_histogram": {
+   "input_layernorm": 28,
+   "post_attention_layernorm": 28,
+   "q_norm": 28,
+   "k_norm": 28,
+   "final_norm": 1
+  }
+ },
+ "coverage_original_kept": {
+  "note": "原口径读数（R2-only 覆盖口径）承录 0 动 0 擦·两口径并录",
+  "exception_count_original": 113,
+  "exception_verdict_raw_original": "EXCEPTION_NONEMPTY（例外清单≠∅·候选阈未达）——判读权 PI 0 代裁",
+  "exception_list_source": "agents/6af676c5ba1be9017e5fe8c7/kseries_reopen_20261206/K-A_对表读数_20261206.json diff_06b.exception_list（0 触）"
+ },
+ "exempt_preserved_registry": [
+  {
+   "name": "model.layers.0.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.0.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.0.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.0.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.1.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.1.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.1.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.1.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.10.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.10.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.10.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.10.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.11.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.11.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.11.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.11.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.12.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.12.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.12.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.12.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.13.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.13.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.13.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.13.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.14.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.14.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.14.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.14.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.15.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.15.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.15.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.15.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.16.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.16.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.16.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.16.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.17.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.17.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.17.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.17.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.18.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.18.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.18.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.18.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.19.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.19.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.19.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.19.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.2.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.2.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.2.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.2.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.20.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.20.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.20.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.20.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.21.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.21.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.21.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.21.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.22.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.22.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.22.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.22.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.23.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.23.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.23.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.23.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.24.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.24.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.24.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.24.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.25.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.25.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.25.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.25.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.26.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.26.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.26.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.26.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.27.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.27.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.27.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.27.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.3.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.3.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.3.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.3.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.4.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.4.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.4.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.4.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.5.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.5.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.5.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.5.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.6.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.6.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.6.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.6.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.7.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.7.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.7.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.7.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.8.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.8.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.8.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.8.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.9.input_layernorm.weight",
+   "role": "input_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.9.post_attention_layernorm.weight",
+   "role": "post_attention_layernorm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.9.self_attn.k_norm.weight",
+   "role": "k_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.layers.9.self_attn.q_norm.weight",
+   "role": "q_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  },
+  {
+   "name": "model.norm.weight",
+   "role": "final_norm",
+   "preservation": "BIND exempt 面（deepen_r33 exempt 划分·原值保留不三值化）"
+  }
+ ],
+ "diff_4b_struct_supplement": {
+  "linear_face_total": 252,
+  "lora_covered": 238,
+  "linear_face_exception_original": 14,
+  "exempt_preserved_linear_registry": "L0/L1 全冻结豁免面 14 件（W-1 帧豁免锚＋[4B-BIND] log「基座全冻结」实录承引·键名级候机窗同 0.6B 径）",
+  "coverage_supplemented_candidate": "Linear 面 252/252＝100%（238 LoRA 覆盖＋14 豁免保留·补覆盖口径候选态）",
+  "nonlinear_face": "非 Linear 面（embed＋LN×2/层＋q_norm/k_norm/层＋final norm＋lm_head tie 值）键名级构造候机窗（4B config.json 内容本地缺位如实注·与 K-A 原读数候机窗同位 0 变）",
+  "verdict_raw_supplemented": "候选态待机窗键名级补全·判定权 PI·0 自判"
+ },
+ "pending_machine_window": [
+  "0.6B/4B 产物 ckpt state_dict 键名级穷举终验（真权重文件级·留机）",
+  "4B config.json 内容读取（冻结面仅录 sha256）→ 4B 非 Linear 面键名级清单补全",
+  "底座清单 digest 径对表（binding_face_b·0 权重改动红线域 0 触沿）"
+ ],
+ "discipline_notes": "0 开机 0 GPU 0 SSH 0 凭据 0 web｜0 动已验代码（六件承引源只读）｜0 编造（七交叉锚先算后写·任一不中不落盘）｜判定权 PI（补覆盖口径是否满足 K-A 判死线＝PI 判定位·本席 0 自判 0 代裁）"
+}

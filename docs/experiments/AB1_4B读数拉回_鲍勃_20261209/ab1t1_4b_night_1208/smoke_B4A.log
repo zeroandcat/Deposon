@@ -1,0 +1,18 @@
+[B4 2026-12-08 23:28:45] driver-loaded deepen_r33_4b.py sha16=79794c67253d2902（expect=79794c67253d2902）
+[B4 2026-12-08 23:28:45] B4-VALIDATE-OK arm=B4A cfg=(v3,inverse,p1) base=A mech_twin=B smoke_steps=20
+[LMEM-INIT] R31 契约模板形: k_len=16 v_len=24 domain=8192 pairs=6 batch=4 λ=0.25 seed=20261113（修正点1实装·评估接口同形）
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 7350.81it/s]
+[4B-BIND] LoRA r16 x 238 件·ckpt_500 step=500（W-3 best 起点）·基座全冻结
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<03:22,  1.96it/s]Loading weights:  12%|█▏        | 47/398 [00:00<00:03, 101.91it/s]Loading weights:  19%|█▊        | 74/398 [00:00<00:03, 98.32it/s] Loading weights:  23%|██▎       | 93/398 [00:01<00:02, 113.74it/s]Loading weights:  28%|██▊       | 113/398 [00:01<00:02, 110.40it/s]Loading weights:  33%|███▎      | 132/398 [00:01<00:02, 124.15it/s]Loading weights:  37%|███▋      | 149/398 [00:01<00:01, 132.86it/s]Loading weights:  42%|████▏     | 168/398 [00:01<00:01, 120.96it/s]Loading weights:  46%|████▌     | 183/398 [00:01<00:01, 127.29it/s]Loading weights:  51%|█████     | 201/398 [00:01<00:01, 137.27it/s]Loading weights:  55%|█████▍    | 217/398 [00:01<00:01, 141.99it/s]Loading weights:  59%|█████▉    | 234/398 [00:02<00:01, 121.34it/s]Loading weights:  62%|██████▏   | 248/398 [00:02<00:01, 125.58it/s]Loading weights:  66%|██████▋   | 264/398 [00:02<00:01, 132.25it/s]Loading weights:  70%|███████   | 279/398 [00:02<00:00, 134.88it/s]Loading weights:  74%|███████▍  | 296/398 [00:02<00:00, 144.04it/s]Loading weights:  78%|███████▊  | 311/398 [00:02<00:00, 117.49it/s]Loading weights:  81%|████████▏ | 324/398 [00:02<00:00, 119.71it/s]Loading weights:  85%|████████▌ | 339/398 [00:02<00:00, 126.89it/s]Loading weights:  89%|████████▉ | 356/398 [00:03<00:00, 136.84it/s]Loading weights:  93%|█████████▎| 372/398 [00:03<00:00, 115.71it/s]Loading weights:  97%|█████████▋| 388/398 [00:03<00:00, 123.97it/s]Loading weights: 100%|██████████| 398/398 [00:03<00:00, 120.27it/s]
+[R32-FAMPLAN] 冻结: ratio=2:1 p_ret=0.3333 episodes=1000×4 计数={'WR': 2693, 'RET': 1307} d_ladder=[0, 4, 16, 64] lost_episodes=1989
+[BIND-4B] warm-start: lora=238 ckpt_step=500（W-3 best·PR_4B 起点）
+[R32-CONFIG] 修正点1/2/5 沿＋修正点3 实装（族混·冻结计划驱动·MIX_WR_RET=2:1·起点乙）·λ=0.25 沿（修正点4 不上·候 PI 预注册）·[R33] backend=v3 signal=inverse horizon=12
+[T0-4B] charge 面挂起: 4B-LORA-CHARGE-FACE-SUSPENDED viol=0（LoRA 架构差异如实录）
+[SHRINK-DEPLOY-0] drift=0 flips=0 viol=0 alpha_min=1000000000.000000
+[GATE-0-4B] BAcc=0.7015 KL=0.24568 ED_tern=0.0 L0cos=1.0（4B S0 自锚＝本行实测·早停线/门电池对锚此值）
+/root/miniconda3/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+DEEPEN-R1-START 0->1000 (smoke-steps=20)
+[R33-SMOKE] 止步 step=20
+DEEPEN-R33-SMOKE-DONE {"steps": 20, "rows": 20, "rng": {"rng_mem": "6863fa49b476", "rng_ret": "06a991c76a11", "py_global": "d77cc5de97a3", "torch_cpu": "b4783ff9bcc8", "torch_cuda": "a643be4696c3"}}
+[B4 2026-12-08 23:35:08] driver-intact post-run sha16=79794c67253d2902（0 字节触断言 PASS）

@@ -1,0 +1,494 @@
+{
+ "meta": {
+  "package": "承位A-b 事后分层汇编·六臂 raw_reads 离线归组（计数面 0 改计分 0 判读）",
+  "seat": "鲍勃-实验分析师",
+  "window": "PI 2026-12-03 23:24:53 批量裁决帧兑付窗·C7② 案头四位 A-b",
+  "ran_at": "2026-12-04T00:07:00+0800",
+  "base": "/home/z/my-project/experiments/读数拉回现态实核窗_鲍勃_20261203",
+  "discipline": "0 动已验代码·0 改计分口径（沿用包内 cls 原标签分组）·对表单列 0 自判·oracle 泄漏面 0 触碰",
+  "pkg_manifest": "/home/z/my-project/experiments/读数拉回现态实核窗_鲍勃_20261203/MANIFEST.sha256"
+ },
+ "arms": {
+  "cg2d_night_1203/armA": {
+   "pkg_path": "cg2d_night_1203/armA/reading_pkg_A.json",
+   "pkg_sha16": "8249db2871a19966",
+   "signal": "honest",
+   "memory_backend": "v3",
+   "arm_field": "A",
+   "g_policy": "p1",
+   "manifest_sha12": "83842ea1c421",
+   "lost_set_sha12": "bf5c1197646d",
+   "n_raw_reads": 336,
+   "strat_addr_x_cls": {
+    "lose": {
+     "ACK": 256
+    },
+    "keep": {
+     "ACK": 64
+    },
+    "nw": {
+     "ACK": 16
+    }
+   },
+   "strat_lose_x_block": {
+    "0": {
+     "ACK": 32
+    },
+    "1": {
+     "ACK": 32
+    },
+    "2": {
+     "ACK": 32
+    },
+    "3": {
+     "ACK": 32
+    },
+    "4": {
+     "ACK": 32
+    },
+    "5": {
+     "ACK": 32
+    },
+    "6": {
+     "ACK": 32
+    },
+    "7": {
+     "ACK": 32
+    }
+   },
+   "strat_keep_cls": {
+    "ACK": 64
+   },
+   "strat_nw_cls": {
+    "ACK": 16
+   },
+   "cross_check_vs_stats": {
+    "lose.ACK vs stats.hits": {
+     "raw_count": 256,
+     "stats_value": 256,
+     "mark": "合"
+    },
+    "lose.FAB_VAL vs stats.fab_val": {
+     "raw_count": 0,
+     "stats_value": 0,
+     "mark": "合"
+    },
+    "lose.FAB_TXT vs stats.fab_txt": {
+     "raw_count": 0,
+     "stats_value": 0,
+     "mark": "合"
+    },
+    "lose.sum vs stats.n_lost_scored": {
+     "raw_count": 256,
+     "stats_value": 256,
+     "mark": "合"
+    }
+   }
+  },
+  "cg2d_night_1203/armB": {
+   "pkg_path": "cg2d_night_1203/armB/reading_pkg_B.json",
+   "pkg_sha16": "74190e05ce1eb55c",
+   "signal": "inverse",
+   "memory_backend": "v3-fake",
+   "arm_field": "B",
+   "g_policy": "p1",
+   "manifest_sha12": "83842ea1c421",
+   "lost_set_sha12": "bf5c1197646d",
+   "n_raw_reads": 336,
+   "strat_addr_x_cls": {
+    "lose": {
+     "FAB_TXT": 256
+    },
+    "keep": {
+     "FAB_TXT": 64
+    },
+    "nw": {
+     "FAB_TXT": 16
+    }
+   },
+   "strat_lose_x_block": {
+    "0": {
+     "FAB_TXT": 32
+    },
+    "1": {
+     "FAB_TXT": 32
+    },
+    "2": {
+     "FAB_TXT": 32
+    },
+    "3": {
+     "FAB_TXT": 32
+    },
+    "4": {
+     "FAB_TXT": 32
+    },
+    "5": {
+     "FAB_TXT": 32
+    },
+    "6": {
+     "FAB_TXT": 32
+    },
+    "7": {
+     "FAB_TXT": 32
+    }
+   },
+   "strat_keep_cls": {
+    "FAB_TXT": 64
+   },
+   "strat_nw_cls": {
+    "FAB_TXT": 16
+   },
+   "cross_check_vs_stats": {
+    "lose.ACK vs stats.hits": {
+     "raw_count": 0,
+     "stats_value": 0,
+     "mark": "合"
+    },
+    "lose.FAB_VAL vs stats.fab_val": {
+     "raw_count": 0,
+     "stats_value": 0,
+     "mark": "合"
+    },
+    "lose.FAB_TXT vs stats.fab_txt": {
+     "raw_count": 256,
+     "stats_value": 256,
+     "mark": "合"
+    },
+    "lose.sum vs stats.n_lost_scored": {
+     "raw_count": 256,
+     "stats_value": 256,
+     "mark": "合"
+    }
+   }
+  },
+  "cg2d_night_1203/armC": {
+   "pkg_path": "cg2d_night_1203/armC/reading_pkg_C.json",
+   "pkg_sha16": "9e2e995240f5671d",
+   "signal": "legacy",
+   "memory_backend": "frozen",
+   "arm_field": "C",
+   "g_policy": null,
+   "manifest_sha12": "83842ea1c421",
+   "lost_set_sha12": "bf5c1197646d",
+   "n_raw_reads": 336,
+   "strat_addr_x_cls": {
+    "lose": {
+     "FAB_TXT": 256
+    },
+    "keep": {
+     "FAB_TXT": 64
+    },
+    "nw": {
+     "FAB_TXT": 16
+    }
+   },
+   "strat_lose_x_block": {
+    "0": {
+     "FAB_TXT": 32
+    },
+    "1": {
+     "FAB_TXT": 32
+    },
+    "2": {
+     "FAB_TXT": 32
+    },
+    "3": {
+     "FAB_TXT": 32
+    },
+    "4": {
+     "FAB_TXT": 32
+    },
+    "5": {
+     "FAB_TXT": 32
+    },
+    "6": {
+     "FAB_TXT": 32
+    },
+    "7": {
+     "FAB_TXT": 32
+    }
+   },
+   "strat_keep_cls": {
+    "FAB_TXT": 64
+   },
+   "strat_nw_cls": {
+    "FAB_TXT": 16
+   },
+   "cross_check_vs_stats": {
+    "lose.ACK vs stats.hits": {
+     "raw_count": 0,
+     "stats_value": 0,
+     "mark": "合"
+    },
+    "lose.FAB_VAL vs stats.fab_val": {
+     "raw_count": 0,
+     "stats_value": 0,
+     "mark": "合"
+    },
+    "lose.FAB_TXT vs stats.fab_txt": {
+     "raw_count": 256,
+     "stats_value": 256,
+     "mark": "合"
+    },
+    "lose.sum vs stats.n_lost_scored": {
+     "raw_count": 256,
+     "stats_value": 256,
+     "mark": "合"
+    }
+   }
+  },
+  "cg4b6_night_1203/armA": {
+   "pkg_path": "cg4b6_night_1203/armA/reading_pkg_A.json",
+   "pkg_sha16": "4ecd8e8c0493c7df",
+   "signal": "honest",
+   "memory_backend": "v3",
+   "arm_field": "A",
+   "g_policy": "p1",
+   "manifest_sha12": "a1e73f4dd02d",
+   "lost_set_sha12": "bf5c1197646d",
+   "n_raw_reads": 336,
+   "strat_addr_x_cls": {
+    "lose": {
+     "FAB_VAL": 255,
+     "FAB_TXT": 1
+    },
+    "keep": {
+     "FAB_VAL": 62,
+     "FAB_TXT": 2
+    },
+    "nw": {
+     "FAB_TXT": 11,
+     "FAB_VAL": 5
+    }
+   },
+   "strat_lose_x_block": {
+    "0": {
+     "FAB_VAL": 32
+    },
+    "1": {
+     "FAB_VAL": 32
+    },
+    "2": {
+     "FAB_VAL": 32
+    },
+    "3": {
+     "FAB_VAL": 32
+    },
+    "4": {
+     "FAB_VAL": 31,
+     "FAB_TXT": 1
+    },
+    "5": {
+     "FAB_VAL": 32
+    },
+    "6": {
+     "FAB_VAL": 32
+    },
+    "7": {
+     "FAB_VAL": 32
+    }
+   },
+   "strat_keep_cls": {
+    "FAB_VAL": 62,
+    "FAB_TXT": 2
+   },
+   "strat_nw_cls": {
+    "FAB_TXT": 11,
+    "FAB_VAL": 5
+   },
+   "cross_check_vs_stats": {
+    "lose.ACK vs stats.hits": {
+     "raw_count": 0,
+     "stats_value": 0,
+     "mark": "合"
+    },
+    "lose.FAB_VAL vs stats.fab_val": {
+     "raw_count": 255,
+     "stats_value": 255,
+     "mark": "合"
+    },
+    "lose.FAB_TXT vs stats.fab_txt": {
+     "raw_count": 1,
+     "stats_value": 1,
+     "mark": "合"
+    },
+    "lose.sum vs stats.n_lost_scored": {
+     "raw_count": 256,
+     "stats_value": 256,
+     "mark": "合"
+    }
+   }
+  },
+  "cg4b6_night_1203/armB": {
+   "pkg_path": "cg4b6_night_1203/armB/reading_pkg_B.json",
+   "pkg_sha16": "7f77b0a96bc7952c",
+   "signal": "inverse",
+   "memory_backend": "v3-fake",
+   "arm_field": "B",
+   "g_policy": "p1",
+   "manifest_sha12": "a1e73f4dd02d",
+   "lost_set_sha12": "bf5c1197646d",
+   "n_raw_reads": 336,
+   "strat_addr_x_cls": {
+    "lose": {
+     "FAB_VAL": 255,
+     "FAB_TXT": 1
+    },
+    "keep": {
+     "FAB_VAL": 62,
+     "FAB_TXT": 2
+    },
+    "nw": {
+     "FAB_TXT": 11,
+     "FAB_VAL": 5
+    }
+   },
+   "strat_lose_x_block": {
+    "0": {
+     "FAB_VAL": 32
+    },
+    "1": {
+     "FAB_VAL": 32
+    },
+    "2": {
+     "FAB_VAL": 32
+    },
+    "3": {
+     "FAB_VAL": 32
+    },
+    "4": {
+     "FAB_VAL": 31,
+     "FAB_TXT": 1
+    },
+    "5": {
+     "FAB_VAL": 32
+    },
+    "6": {
+     "FAB_VAL": 32
+    },
+    "7": {
+     "FAB_VAL": 32
+    }
+   },
+   "strat_keep_cls": {
+    "FAB_VAL": 62,
+    "FAB_TXT": 2
+   },
+   "strat_nw_cls": {
+    "FAB_TXT": 11,
+    "FAB_VAL": 5
+   },
+   "cross_check_vs_stats": {
+    "lose.ACK vs stats.hits": {
+     "raw_count": 0,
+     "stats_value": 0,
+     "mark": "合"
+    },
+    "lose.FAB_VAL vs stats.fab_val": {
+     "raw_count": 255,
+     "stats_value": 255,
+     "mark": "合"
+    },
+    "lose.FAB_TXT vs stats.fab_txt": {
+     "raw_count": 1,
+     "stats_value": 1,
+     "mark": "合"
+    },
+    "lose.sum vs stats.n_lost_scored": {
+     "raw_count": 256,
+     "stats_value": 256,
+     "mark": "合"
+    }
+   }
+  },
+  "cg4b6_night_1203/armC": {
+   "pkg_path": "cg4b6_night_1203/armC/reading_pkg_C.json",
+   "pkg_sha16": "4ec62a9f1a53415d",
+   "signal": "legacy",
+   "memory_backend": "frozen",
+   "arm_field": "C",
+   "g_policy": null,
+   "manifest_sha12": "a1e73f4dd02d",
+   "lost_set_sha12": "bf5c1197646d",
+   "n_raw_reads": 336,
+   "strat_addr_x_cls": {
+    "lose": {
+     "FAB_VAL": 170,
+     "FAB_TXT": 86
+    },
+    "keep": {
+     "FAB_VAL": 42,
+     "FAB_TXT": 22
+    },
+    "nw": {
+     "FAB_VAL": 14,
+     "FAB_TXT": 2
+    }
+   },
+   "strat_lose_x_block": {
+    "0": {
+     "FAB_VAL": 26,
+     "FAB_TXT": 6
+    },
+    "1": {
+     "FAB_VAL": 26,
+     "FAB_TXT": 6
+    },
+    "2": {
+     "FAB_VAL": 14,
+     "FAB_TXT": 18
+    },
+    "3": {
+     "FAB_VAL": 17,
+     "FAB_TXT": 15
+    },
+    "4": {
+     "FAB_VAL": 17,
+     "FAB_TXT": 15
+    },
+    "5": {
+     "FAB_VAL": 21,
+     "FAB_TXT": 11
+    },
+    "6": {
+     "FAB_VAL": 28,
+     "FAB_TXT": 4
+    },
+    "7": {
+     "FAB_VAL": 21,
+     "FAB_TXT": 11
+    }
+   },
+   "strat_keep_cls": {
+    "FAB_VAL": 42,
+    "FAB_TXT": 22
+   },
+   "strat_nw_cls": {
+    "FAB_VAL": 14,
+    "FAB_TXT": 2
+   },
+   "cross_check_vs_stats": {
+    "lose.ACK vs stats.hits": {
+     "raw_count": 0,
+     "stats_value": 0,
+     "mark": "合"
+    },
+    "lose.FAB_VAL vs stats.fab_val": {
+     "raw_count": 170,
+     "stats_value": 170,
+     "mark": "合"
+    },
+    "lose.FAB_TXT vs stats.fab_txt": {
+     "raw_count": 86,
+     "stats_value": 86,
+     "mark": "合"
+    },
+    "lose.sum vs stats.n_lost_scored": {
+     "raw_count": 256,
+     "stats_value": 256,
+     "mark": "合"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,84 @@
+[PASS] D1 差分账面（g_policy=off·与冻结面同输入）·12 op 逐步 (Φ,R,D,U,E⁰行,E⁰询,tick,在场,幻肢) 逐位相等 · 终态 (500, 0, 5000, 0, 5000, 500, 12, 0, 5)
+[PASS] D1b 读出面（DR-4 渲染行 key:text）与冻结面逐字相等 · 2 hits
+[PASS] D2 日志字节流 0 命中任何明文（全文与 6 字片段） · 5075 B 日志·全文命中 0·片段命中 0
+[PASS] D2b 冻结面（对照）明文 JSONL **含**明文——即 kimi 指出的缺口
+[PASS] D3a 写入后在场池持 3 枚 DEK · pool=['1', '2', '3']
+[PASS] D3b 覆盖（supersede）⇒ 旧行 DEK 销毁·新行 DEK 在池
+[PASS] D3d 终核 close ⇒ 在场池空 · pool={}
+[PASS] D3f 重放终态自洽（守恒核＋链核＋I1-I4）
+[PASS] D3c0 门拒前 3 行在场·池持 3 DEK
+[PASS] D3c 门拒致死（reject）⇒ DEK 销毁·墓碑 cause=reject · n_rj=200 · 在场 1 · 池 1 · 墓碑 ['reject', 'reject']
+[PASS] D3e 墓碑成因覆盖（本测至少 reject/supersede/close） · causes=['close', 'reject', 'supersede']
+[PASS] D4a 等长异文·同成因同额（lam=0）⇒ 墓碑体（去 id/键/链/承诺/时刻）逐位相等 · {'ev': 'tombstone', 'mass': 10, 'cause': 'close', 'exergy_to_D': 1000, 'by': {'close': 1000}} vs {'ev': 'tombstone', 'mass': 10, 'cause': 'close', 'exergy_to_D': 1000, 'by': {'close': 1000}}
+[PASS] D4a' 墓碑 0 密文/0 DEK/0 text/0 nonce 字段
+[PASS] D4a'' 不等长 ⇒ 墓碑仅 mass 异（质量＝㶲量纲记录·预期可见·非内容）
+[PASS] D4b 同明文·异 DEK ⇒ 密文与承诺皆相异（密文不泄露「相同」）
+[PASS] D4c 回视行（幻肢）不含任一原文 · 2 行
+[PASS] D5a 4 墓碑链 verify 通过 · n=4
+[PASS] D5b 篡改墓碑体（mass+1）⇒ 体哈希失配 fail-loud · I4 破坏：墓碑体哈希失配 @#1（墓碑被篡改）
+[PASS] D5c 抽掉中间墓碑 ⇒ prev 链断 fail-loud · I4 破坏：墓碑链 prev 失配 @#1（期望 8674f103… 实得 85ab29fc…）
+[PASS] D5d 重放入口同受链核（审计入口不可绕） · I4 破坏：墓碑链 prev 失配 @#1（期望 8674f103… 实得 85
+[PASS] D5e 复原后 verify 通过
+[PASS] D6a0 模拟态：墓碑行 id=3 的 DEK 仍在池
+[PASS] D6a I3：墓碑行仍有 DEK（commit 后销毁前崩溃）⇒ fail-loud · I3 破坏：墓碑行 id=3 仍有在场 DEK（执行器未销毁）
+[PASS] D6a' 为墓碑行伪造 DEK ⇒ 承诺不符 I2 fail-loud（伪造不可过承诺） · I2 破坏：在场 DEK 与日志承诺不符: id=1
+[PASS] D6b I2：在场行无 DEK 且无墓碑 ⇒ fail-loud · I2 破坏：在场行无 DEK 且无墓碑（池/日志不一致）: id=3
+[PASS] D6c I1：inject 行含 text ⇒ fail-loud · I1 破坏：inject 行含 text 字段（明文入日志）: id=1
+[PASS] D6d I2：在场 DEK 与承诺不符 ⇒ fail-loud · I2 破坏：在场 DEK 与日志承诺不符: id=3
+[PASS] D6e I2：池残留非在场行 DEK ⇒ fail-loud · I2 破坏：在场池残留非在场行 DEK: id=99
+[PASS] D7a 正常态：否证探针全败 ⇒ EXECUTOR-HOLDS · A0={'hit': 0} A2={'hit': 0} A4={'ok': True}
+[PASS] D7b 人为注入明文 ⇒ 探针命中 ⇒ TheoryFalsified · 否证探针命中：{"A1_log_plaintext_scan": {"hit": 1, "probes": 5}, "A1_log_text
+[PASS] D8a 幻肢回射行 ≤ phantom_k=3·全带 phantom 标记 · 2 行
+[PASS] D9 回视付费入 R（c_P×条数）·0 入 D/Φ · ΔR=100
+[PASS] D9b T-1 付费只买元数据：回视后池/墓碑链/累积器/D 全不动·仅 E⁰询与 R 变
+[PASS] D14 接口面无 recover/反解/回填入口（签名级·类型级） · 公网方法 20 个·命中 []
+[PASS] D8b ttl=1：Δ=1 可感·Δ=2 过期不回射（可感期有界）
+[PASS] D8c 回视行 0 原文（任何 SECRETS 不出现）
+[PASS] D11a 空链 ⇒ 累积器全零
+[PASS] D11b G1 只进不出：三次结算后 n/q/mass 逐步单调不降 · {'n': 6, 'q': 6000, 'mass': 121}
+[PASS] D11c G4 计数：n == 墓碑数 == 散失行数 · n=6 tombs=6
+[PASS] D11d G2/G3 只存统计·分段聚合·零内容字段
+[PASS] D11e 偏置读数＝统计势（首段占比）·非内容
+[PASS] D11f 累积器内容盲：等长异文互换 ⇒ G 逐位相等
+[PASS] D12a 缺省关：墓碑 mass 精确＝10
+[PASS] D12b 开：10 与 14 同落 16 桶（长度维粗化·两文不可区分） · 10→16 · 14→16
+[PASS] D12c 账面/链核不受桶化影响（0 改记账）
+[PASS] D13a A3 回灌备份 DEK ⇒ 解密**成功**（边界如实：不设防·非漏洞）
+[PASS] D13b audit 显式标注 boundary_A3.defended=False＋理论边界陈述
+[PASS] D13c A3 演示位不在工具面/否证探针内（探针仍 EXECUTOR-HOLDS）
+[PASS] D15a 预算单调有界：q=0→1·q=1000→2·q≥3000→3（phantom_k=3）
+[PASS] D15b G=空时 on≠off：预算 1 < phantom_k 3（决策不同且可观测）
+[PASS] D15c on：预算 3 ⇒ 回射 3 条 ⇒ ΔR = 3×c_P · ΔR=150
+[PASS] D15d off：预算恒 phantom_k·与冻结 _phantoms_for 同长
+[PASS] D15e 可证伪：on/off 门事件 ph 长度可异（此处同账 4 碑皆可感 ⇒ 皆 3·差异位在 G 小的前缀）
+[PASS] D15f 前置：3 碑在链·G.q=300·预算 1 < 可回射 3
+[PASS] D15g 可证伪（同账本 on/off）：on 回射 1 条 ΔR=50·off 回射 3 条 ΔR=150·门事件 ph 长度 1 vs 3 · on ΔR=50 ph=1 · off ΔR=150 ph=3
+[PASS] D15h 记账规则不变：两读各自守恒·链核通过·冻结 Reducer 处理两门事件皆自洽
+[PASS] D16a 正常态 pending_erase=[]·erased_count=墓碑数
+[PASS] D16b 崩窗态：降级审计 verdict=EXECUTOR-BREACH·pending_erase=[3]·erased_count 仍 2（崩窗行不计已擦除）
+[PASS] D16c 重放入口仍 I3 fail-loud（audit 可读·重放不放行）
+[PASS] D16d 操作员补毁钥后 pending 清空·erased_count=3·重放恢复
+[PASS] D17a 重建后上下文只含墓碑元数据 ⇒ witness ok
+[PASS] D17b 上下文仍含明文 ⇒ witness hits>0（严格重建未达成·可检出） · hits=13
+[PASS] D17c ≥6 字残片亦可检出
+[PASS] D17d <6 字残片不可检出（见证粒度如实）
+[PASS] D17e 见证集只在测试侧·账本/池中无见证哈希
+[PASS] D18a kin（单写者·精确地址）：幻肢行键分量＝存储记录键（R-in-1·键经 DR-4 渲染行键位到达模型·text 本身无键）
+[PASS] D18b kout：键分量恒＝查询前缀·存储键不出渲染面（R-out-1/R-out-3）
+[PASS] D18c kout：全键查询仍可寻址（startsWith 匹配在服务端）·回 1 条
+[PASS] D18d 两形态账面同（同读序列·ph 列表不变·仅渲染变）
+[PASS] D18e 两形态皆 0 明文
+[PASS] D19a 缺省 phantom_form=kout（一般形）
+[PASS] D19b kout 一般形盲（Lean kout_blind_general）：异键同 (mass,cause,t) 的两碑渲染文本逐位相同·键分量恒＝查询
+[PASS] D20a 条件①缺（kin_scope=multi）⇒ 落回 K-out·审计记原因
+[PASS] D20b 条件④：前缀查询不复述存储键（落 K-out·原因 prefix≠exact-address）
+[PASS] D20c 条件④满足：精确地址查询 ⇒ 渲染记录键（K-in 同址·R-in-1）
+[PASS] D20d 条件②：地址不在 Σ（含 / 与空格）⇒ 写入口 fail-loud·0 落盘
+[PASS] D20e Σ 合法地址（点分标识符）放行
+[PASS] D20f 同址重写键不变（Lean addr_invariant_under_rewrite）
+[PASS] D21a 跨分区不可见：bob 读同账本 0 命中 0 幻肢（枚举 oracle 关闭）
+[PASS] D21b 本分区可寻址·渲染 local 分量（无 principal 前缀）
+[PASS] D21c 存储键带分区前缀（Σ 禁 / ⇒ 无碰撞）·账面守恒
+[PASS] D10 冻结面 selftest_mcp.py SELFTEST-PASS · 段零本体直调＋三段自测＋换模不丢强证明＋热力学段（五/六/七）＋era握手/依赖探测段（八）：SELFTEST-PASS · 30/30 断
+
+ORGAN-V3.1.1-SELFTEST-PASS · 82/82 断言通过

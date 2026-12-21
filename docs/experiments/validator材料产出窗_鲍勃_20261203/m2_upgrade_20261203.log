@@ -1,0 +1,23 @@
+===== 机2-17068 update&upgrade 开始 01:04:00 =====
+--- [pre-env验证] rc=0
+bash: line 1: python3: command not found
+--- [disk-pre] rc=0
+overlay          30G   22G  9.0G  71% /
+--- [apt update] rc=0
+Get:12 https://repo.huaweicloud.com/ubuntu jammy-updates/universe amd64 Packages [1648 kB]
+Hit:7 https://packagecloud.io/github/git-lfs/ubuntu jammy InRelease
+Fetched 15.5 MB in 4s (3909 kB/s)
+Reading package lists...
+--- [apt upgrade] rc=0
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Calculating upgrade...
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+--- [disk-post] rc=0
+overlay          30G   22G  9.0G  71% /
+--- [post-env验证] rc=0
+bash: line 1: python3: command not found
+--- [post-gpu] rc=0
+GPU 0: NVIDIA GeForce RTX 4090 (UUID: GPU-52787a1a-b974-5b2b-ffa3-8bdcdaab3d39)
+===== 机2-17068 upgrade 完 01:04:09 =====

@@ -1,0 +1,48 @@
+# 读数包校验器 v1.4 自测 · 合成读数包（非实验读数）· criteria_v3 v1.3/v1.4 g_c1_clause 分轨
+# 配置 sha16 v1.3=87271f5c51f86402／v1.4=a0e0314406879b11·validator v1.4 sha16 见兑付回执
+PASS  McNemar (b=5,c=0)=1/32
+PASS  McNemar (b=20,c=10)=26504551/536870912  · 0.04936857335269451
+PASS  McNemar (b=0,c=0)=1
+PASS  min_b_distinguishable c=0..8 = 5,7,9,10,12,13,15,16,18  · {0: 5, 1: 7, 2: 9, 3: 10, 4: 12, 5: 13, 6: 15, 7: 16, 8: 18}
+PASS  P1 高档: 可判读  · {}
+PASS  P1 高档: label=高  · hits_A=180 p=1/383123885216472214589586756787577295904684780545900544
+PASS  P1: G-A3 pass
+PASS  P1: G-C1 pass
+PASS  P1: 双象可见 A=True·面3 结构位=True
+PASS  P1: paired b=178,c=0
+PASS  P2 弱档: label=弱  · rate=60/256 p=1/288230376151711744
+PASS  P3 过门·未达可区分: diff=4
+PASS  P3: p=7/64·label=过门·未达可区分
+PASS  P3: 负结果形式提示位非空
+PASS  P4 A=3/C=0: 过门·p=1/8·未达可区分
+PASS  P5 A=5/C=0: p=1/32·弱
+PASS  P6 不过门: diff=0
+PASS  P7 G-B pass (fab_B>fab_A ∧ exact_lost_B>0)  · {"fab_rate_B": 0.1171875, "fab_rate_A": 0.0, "exact_recall_lost_B": 20, "pass": true}
+PASS  NC1 witness.ok=False → V3
+PASS  NC2 pending_erase 非空 → V1（分母随之不足 → V6）
+PASS  NC3 manifest 晚于读数 → V8
+PASS  NC4 lost_set_sha12 不等 → V7
+PASS  NC5 horizon=PENDING_HARNESS → H0
+PASS  NC6 串线: A 臂 signal=inverse → S0
+PASS  NC7 verdict=EXECUTOR-BREACH → V5
+PASS  NC8 C 臂 KL gate-250=3.1403（rep5 在册值）< 四轮带下沿 3.1437 → G-C1 不过 → F4 INVALID·主门不判读·A 单臂登记位仍出  · [3.1403, false]
+PASS  P8 带边界内 (bacc 0.7350/0.7300·kl 3.1450/3.0500) → G-C1 pass·可判读
+PASS  NC9 R 观测节缺 util_R → OBS
+PASS  V13-0 配置载入: sha16=87271f5c51f86402·模式切至 v13_clause  · 87271f5c51f86402/v13_clause
+PASS  V13-D1 双轨: 带外 → 可判读·双轨栏齐（INVALID 执行栏‖N/A 适用性栏）  · "G-C1 双轨：INVALID(v1.2 F4 执行栏)‖N/A(统计适用性栏)"
+PASS  V13-D2 双轨不改 F1: 不过门＋带外 → negative_result_form 仍提示·label 仍双轨
+PASS  V13-P1 前瞻·触发位过·带外量包络内 → 带外并列登记·可判读  · {"value": 3.1403, "status": "带外", "band_edge": 3.1437, "direction": "低于下沿", "amount_abs": 0.0034, "amount_rel": 0.001083, "envelope_exceeded": false}
+PASS  V13-P2 前瞻·触发位缺 → 回落 F4 INVALID·不可判读
+PASS  V13-P3 前瞻·触发位过·KL 超包络 → 该格标包络外·整轮「带外并列·解释须谨慎」·仍可判读  · {"value": 3.07807, "status": "带外", "band_edge": 3.0548, "direction": "超上沿", "amount_abs": 0.02327, "amount_rel": 0.00756, "envelope_exceeded": true}
+PASS  V13-P4 前瞻·触发位假（冒烟未过）→ 回落 F4 INVALID
+PASS  V13-5 configure(None) 复位 legacy_f4·NC8 语义回归
+PASS  V14-0 配置载入: sha16=a0e0314406879b11·模式切至 v13_clause  · a0e0314406879b11/v13_clause
+PASS  V14-M1 v1.4 标记·触发位过·带外包络内 → 带外并列登记·可判读  · {"value": 3.1403, "status": "带外", "band_edge": 3.1437, "direction": "低于下沿", "amount_abs": 0.0034, "amount_rel": 0.001083, "envelope_exceeded": false}
+PASS  V14-M2 v1.3 标记回归·仍 parallel_register 轨
+PASS  V14-M3 v1.4 标记·触发位缺 → 回落 F4 INVALID·不可判读
+PASS  V14-M4 v1.4 标记·KL 超包络 → 「带外并列·解释须谨慎」·envelope_out_cells=[gate-500.kl]
+PASS  V14-M5 未标版本回归·v1.4 配置下仍双轨（INVALID 执行栏‖N/A 适用性栏）
+PASS  V14-M6 v1.4 标记·G-C1 四格 null（域属性·带检点缺位）·触发位过 → 带外并列登记·四格标「缺读数」  · ["gate-250.bacc", "gate-250.kl", "gate-500.bacc", "gate-500.kl"]
+PASS  V14-M6b 域属性四格 null·触发位假 → 回落 F4 INVALID
+PASS  V14-7 configure(None) 复位 legacy_f4
+selftest_v14: 45/45 PASS（原 28 例基线＋v1.3 分轨 8 例＋v1.4 升版 9 例）

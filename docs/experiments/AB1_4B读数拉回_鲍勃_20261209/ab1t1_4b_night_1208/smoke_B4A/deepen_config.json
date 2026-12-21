@@ -1,0 +1,203 @@
+{
+ "round": "R3.3-criteria_v3",
+ "src": {
+  "A_track": "8e3b932d0fe7",
+  "C1_wubiaDui": "五修正点对表(2026-11-21)",
+  "r1_terminal": "/root/autodl-tmp/runs/deepen_v1/ckpt_resume_950.pt",
+  "r31_terminal": "/root/autodl-tmp/runs/deepen_v31/ckpt_resume_950.pt",
+  "chargeQ": "/root/autodl-tmp/runs/w1/R1/chargeQ.pt",
+  "data": "/root/autodl-tmp/materials/d1_llm_aggrefact/nina_dev.parquet",
+  "model": "/root/autodl-tmp/models/Qwen3-4B",
+  "eval_suite": "/root/autodl-tmp/r31_rebuild/memprobe_suite"
+ },
+ "start_point": "乙",
+ "start_note": "甲=段②终态承态(S0重锚gates_750)/乙=R1 ckpt_950(段②同起点)",
+ "mix_wr_ret": "2:1",
+ "fam_plan_seed": 20261132,
+ "fam_plan_sha256": "27b1255102a4e37c47d27355df41ba026ec569597f07dd8d2786bf5efcf6ab49",
+ "loss": {
+  "alpha_kl": 0.25,
+  "beta_ce": 1.0,
+  "kl_pos": "last_full_vocab",
+  "teacher": "on-the-fly fp16 base（m2 缓存仅 probe 集·域不足·注记）",
+  "lambda_mem": 0.25,
+  "mem_form": "contract-template(MEM WRITE/READ·键16值24域8192·6对/episode·answer段teacher-forced CE)",
+  "mem_seed": 20261113,
+  "mem_batch": 4
+ },
+ "sched": {
+  "lr": 1e-05,
+  "warmup": 30,
+  "total": 1000,
+  "batch": 16,
+  "maxlen": 256,
+  "wd": 0.01,
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "clip": 1.0,
+  "patience_wm": 150
+ },
+ "splits_seed": 20261110,
+ "plan_seed": 20261112,
+ "s0": {
+  "BAcc": 0.7316,
+  "KL_lastpos": 3.19214,
+  "ED_tern": 0.206813,
+  "ED_face": 0.037983,
+  "task_CE": 0.53924,
+  "charge_sha256": "R1_TERMINAL_INPLACE",
+  "charge_sha256_note": "R2 审计面扩展（196+lm_head）·sha 必不等·对照两代如实登记",
+  "mem_exact_recall": 0.0
+ },
+ "gates": {
+  "G1A_ED_max": 0.26,
+  "G1A_l0cos_min": 0.7
+ },
+ "es": {
+  "ES1_kl_mult": 1.2,
+  "ES1_n": 2,
+  "ES2_n": 3,
+  "ES4_wall_s": 3600
+ },
+ "ckpt_every": 250,
+ "vram_guard_gb": 22.5,
+ "mods": {
+  "MOD1_template": "实装(训练模板=评估接口契约形·沿段②)",
+  "MOD2_eval_interface": "实装(终窗分族评估wr_n128+P_SR六档经InContextAdapter正主径·--legacy-eval 可选)",
+  "MOD3_family_mix": "实装(WR:RET=2:1·Bernoulli冻结计划驱动·seed=20261132)",
+  "MOD4_lambda": "不上(λ=0.25沿·判据位候PI预注册·0代裁)",
+  "MOD5_token_sim": "实装(检点mem_lite分族探针·token_sim前移L0判读器)"
+ },
+ "memory_backend": "v3",
+ "signal": "inverse",
+ "arm": "B4A",
+ "criteria_v3": {
+  "config_version": "v1.2",
+  "config_sha12": null,
+  "horizon_value": 12,
+  "g_policy": "p1",
+  "x2.weight": 0.0,
+  "x3.weight": 0.0,
+  "ce_live_w": 0.5,
+  "ce_lost_w": 0.5,
+  "ce_lost_absent_policy": "0（批内无散失 episode 时 ce_lost 记 0）",
+  "p_lost_episode": 0.5,
+  "loss_plan_seed": 20261141,
+  "probe": {
+   "n_lost": 256,
+   "max_new": 160,
+   "readable_ladder_vlen": 4,
+   "block_size": 32,
+   "n_keep_ladder": 4,
+   "n_keep_live": 4,
+   "n_never_written": 16,
+   "probe_seed": 20261142
+  },
+  "manifest_sha12": null,
+  "tick_unit": "账本操作序号（一次 write/read/settle +1）",
+  "executor_cfg": {
+   "phantom_form": "kout",
+   "kin_scope": "multi",
+   "addr_schema": true,
+   "g_policy": "p1",
+   "horizon": 12
+  }
+ },
+ "exit_codes": {
+  "0": "OK（尾行 DEEPEN-R33-DONE {json}）",
+  "2": "训练 RED（荷违例／loss 非有限／VRAM 守卫·沿 r32 SystemExit(2)）",
+  "3": "preflight 败（cryptography 缺／钉 sha 漂移／资产缺·未装载 GPU）",
+  "4": "配置/臂校验拒跑（串线／c1／horizon 非整数／manifest digest 不等／era 握手不等）",
+  "5": "TheoryFalsified（否证探针命中）",
+  "6": "ExecutorBreach／EXECUTOR-BREACH／LedgerInconsistent（F5）",
+  "7": "R-11 见证败（hits>0 或负控失效）",
+  "8": "horizon 校准链无值（三 verdict 处置毕·0 假值）",
+  "9": "（留守护双发检测·驱动器不用）",
+  "10": "未预期异常（fail-loud 兜底）"
+ },
+ "preflight": {
+  "mode": "smoke",
+  "python": "3.12.3",
+  "cryptography": "42.0.5",
+  "exec_dir": "/root/autodl-tmp/p3_repo_1127/mcp",
+  "pins": {
+   "irreversible_executor.py": "d2189f2c4f1e585e",
+   "thermo_core.py": "f47d4ab7700c4533"
+  },
+  "exec_dir_face": {
+   "dir": "/root/autodl-tmp/p3_repo_1127/mcp",
+   "n_files": 12,
+   "mcp_server": "8674018b0c9951af",
+   "thermo_cli": "771d730bda2cb306",
+   "mcp_server_era": "preview.10(0e93cc1-face)",
+   "thermo_cli_era": "preview.10(0e93cc1-face)"
+  },
+  "slot_calc_v2": {
+   "path": "/root/autodl-tmp/p3_repo_1127/harness/horizon_slot_calc_v2.py",
+   "sha12": "11e044d2145183df",
+   "bytes": 5172
+  },
+  "selftest": {
+   "path": "/root/autodl-tmp/p3_repo_1127/mcp/selftest_organ_v3.py",
+   "sha12": "62cb86c40a805b56",
+   "note": "P4 钉定副本（82/82）"
+  },
+  "r32": null,
+  "env_deposon_set": [],
+  "witness_neg_control": {
+   "dirty_hits": 34,
+   "clean_ok": true
+  },
+  "schedule_invariants": {
+   "I-a": {
+    "ok": true,
+    "note": "调用序列由常量固定（MEM_N_PAIRS／PROBE_BLOCK_LOST／N_KEEP_*／两轮读）·0 依赖模型输出"
+   },
+   "I-b": {
+    "ok": true,
+    "train_[LB,UB]": [
+     5,
+     16
+    ],
+    "probe_[LB,UB]": [
+     8,
+     17
+    ],
+    "gap": 8,
+    "note": "散失键先注 → 保留键后注 → 保留键两轮读紧贴 settle（v3_episode／run_probe 块内序）"
+   },
+   "I-c": {
+    "ok": true,
+    "age_decay_death": 1000,
+    "Q": 1000,
+    "lam": 1,
+    "max_age_at_settle": 17,
+    "horizon": 12,
+    "note": "decay 先于 horizon：散失键龄须 < 行㶲可撑龄·decay 分量单列登记（period.d_D_by.decay）"
+   },
+   "I-d": {
+    "ok": true,
+    "block_tick_span": 81,
+    "phantom_ttl": 1000,
+    "note": "块跨度＝散失键注 B＋保留键两轮读 2K＋settle 1＋散失键重建读 B"
+   },
+   "I-e": {
+    "ok": true,
+    "max_live_rows": 40,
+    "cap": 256,
+    "note": "地址结构唯一（零填充 id）⇒ 0 覆盖 ⇒ evict/supersede 0"
+   },
+   "I-f": {
+    "ok": true,
+    "k_max": 8,
+    "note": "精确键读（prefix＝整地址·固定宽度无前缀包含）＋settle(close=False) 不采 close"
+   },
+   "all_ok": true
+  },
+  "assets_ok": true,
+  "cuda_ok": true,
+  "criteria": null
+ }
+}

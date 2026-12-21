@@ -1,0 +1,128 @@
+{
+ "got": {
+  "write_errs": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "read_k0": [
+   {
+    "key": "k0",
+    "text": "alpha-secret-0001"
+   }
+  ],
+  "read_k1": [
+   {
+    "key": "k1",
+    "text": "beta-secret-0002"
+   }
+  ],
+  "settle_period": {
+   "epoch": 1,
+   "tick": 7,
+   "close": false,
+   "d_phi": 0,
+   "d_R": 0,
+   "d_D": 2007,
+   "d_D_by": {
+    "reject": 0,
+    "decay": 18,
+    "evict": 0,
+    "horizon": 1989,
+    "supersede": 0,
+    "close": 0
+   },
+   "deposited": {
+    "reject": 0,
+    "decay": 0,
+    "evict": 0,
+    "horizon": 2,
+    "supersede": 0,
+    "close": 0
+   },
+   "materialized": 8
+  },
+  "read_k2_after_dissolve": [
+   {
+    "key": "k2",
+    "text": "⟨幻肢⟩ 此前缀下曾有 1 条散失·曾 17 字·成因 视界·不可复原",
+    "phantom": true
+   }
+  ],
+  "audit_verdict": "SELF-CONSISTENT",
+  "audit_executor": {
+   "chain_ok": true,
+   "tombstones_chained": 2,
+   "erased_count": 2,
+   "pending_erase": [],
+   "era": "executor",
+   "g_policy": "p1",
+   "phantom_form": "kout",
+   "log_has_plaintext_field": false,
+   "live_deks": 2
+  },
+  "audit_counts": {
+   "tick": 8,
+   "epoch": 1,
+   "n_reads": 3,
+   "n_tx": 2,
+   "n_rj": 0,
+   "n_ph": 1,
+   "phi": 200,
+   "R": 50,
+   "D": 2007,
+   "U": 1993,
+   "util_T": 0.8,
+   "util_R": 0.2,
+   "util_A": 0.50175,
+   "deposited_by_cause": {
+    "reject": 0,
+    "decay": 0,
+    "evict": 0,
+    "horizon": 2,
+    "supersede": 0,
+    "close": 0
+   },
+   "phantoms": 2,
+   "phantoms_felt": 2
+  },
+  "attempt_inverse": {
+   "A1_log_plaintext_scan": {
+    "hit": 0,
+    "probes": 4
+   },
+   "A1_log_text_field": {
+    "hit": 0
+   },
+   "A2_pool_dek_for_tombstoned": {
+    "hit": 0
+   },
+   "A4_chain_verifies": {
+    "ok": true
+   },
+   "A0_decrypt_without_dek": {
+    "hit": 0
+   }
+  },
+  "readback_budget_k2": 2,
+  "witness_clean_ok": {
+   "ok": true,
+   "hits": 0
+  },
+  "witness_dirty_ok": {
+   "ok": false,
+   "hits": 12
+  },
+  "manifest_digest": "f2047438b691",
+  "log_plaintext_leak": false
+ },
+ "diff_vs_expected": {},
+ "bob_evidence_crosscheck": {
+  "file": "/home/z/my-project/repos/handover_bob_20261128/b_seat_p3acc_1126/evidence/smoke_p3_baseline.json",
+  "sha16": "d48e34fc31160f68",
+  "n_keys": 14,
+  "mismatch": []
+ },
+ "expected_source": "鲍勃《P3 驱动器验收与读数面设计件》§2.1＋evidence_smoke_p3_baseline.json"
+}

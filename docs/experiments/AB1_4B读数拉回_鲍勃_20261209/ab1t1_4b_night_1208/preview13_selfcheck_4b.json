@@ -1,0 +1,694 @@
+{
+  "P1": {
+    "DeposonMode_count": 4,
+    "DeposonMode_names": [
+      "BLOCKING",
+      "TUNNELING",
+      "GENERAL",
+      "ADAPTIVE"
+    ],
+    "DeposonMode_values": [
+      "blocking",
+      "tunneling",
+      "general",
+      "adaptive"
+    ],
+    "contains_adaptive": true,
+    "feature_dims": {
+      "CongelonField": 64,
+      "CongelonField_v2": 64,
+      "DeposonField": 64
+    },
+    "methods": {
+      "CongelonField": {
+        "add_congelon": true,
+        "block": true,
+        "compute_orthogonality": true,
+        "freeze_mode": true,
+        "train": true
+      },
+      "CongelonField_v2": {
+        "can_tunnel": true,
+        "compute_dark_matter_density": true,
+        "find_conjugate_pairs": true,
+        "inject_nodes": true,
+        "spawn_congelon": true
+      },
+      "DeposonField": {
+        "find_conjugates": true,
+        "get_budget_report": true,
+        "interact": true,
+        "process_path": true,
+        "set_mode": true,
+        "spawn": true
+      }
+    },
+    "ok": true
+  },
+  "P2": {
+    "criterion": "trans_v1_res < tunnel_v2_far",
+    "energy_detuning_included": true,
+    "far_energy_detuning": 3.0,
+    "far_photon_energy": 3.0,
+    "feature_dim": 64,
+    "n_congelon_centers": 2,
+    "n_far_samples": 4,
+    "n_resonance_candidates": 4,
+    "near_photon_energy": 0.0,
+    "near_resonance_energy": 0.0,
+    "ok": true,
+    "seed": 20261142,
+    "train_feature_count": 8,
+    "trans_v1_far": 0.0,
+    "trans_v1_res": 0.9231163462943242,
+    "tunnel_v2_far": 0.9931034551248463,
+    "tunnel_v2_res": 0.0,
+    "v1_far_transmissions": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "v1_mercer_trunc": 8,
+    "v1_method": "mercer",
+    "v1_near_transmissions": [
+      0.9231163462943242,
+      0.9231163462943242,
+      0.9231163462943242,
+      0.9231163462943242
+    ],
+    "v2_far_tunnel_probabilities": [
+      0.9931034551248463,
+      0.9931034551248463,
+      0.9931034551248463,
+      0.9931034551248463
+    ],
+    "v2_near_tunnel_probabilities": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "P3": {
+    "blocking_dissipated": 0.0,
+    "blocking_fate": "blocked",
+    "blocking_reflected": 7.18698932094372,
+    "blocking_transmitted": 3.3135773505299724e-16,
+    "criteria": [
+      "blocking_reflected >= blocking_transmitted",
+      "tunneling_reflected < tunneling_transmitted"
+    ],
+    "energy_budget_reset_before_tunneling": true,
+    "limit1_blocking": true,
+    "limit2_tunneling": true,
+    "n_deposons": 2,
+    "n_nodes": 8,
+    "ok": true,
+    "path": [
+      "n0",
+      "n1",
+      "n2",
+      "n3",
+      "n4",
+      "n5",
+      "n6",
+      "n7"
+    ],
+    "path_energy": 1.0,
+    "seed": 20261142,
+    "spawn_g_couple": 3,
+    "tunneling_dissipated": 1.9906776816816918,
+    "tunneling_fate": "tunneling",
+    "tunneling_reflected": 0.0044176849649859955,
+    "tunneling_transmitted": 0.11810625492251221
+  },
+  "P4": {
+    "criterion": "max_devpos <= 1e-6",
+    "energy_range": [
+      -3.0,
+      3.0
+    ],
+    "g_aether_values": [
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "g_couple_range": [
+      0.1,
+      5.0
+    ],
+    "groups": {
+      "g_aether_eq_0": {
+        "count": 7,
+        "max_dev": 0.4999997471274945,
+        "samples": [
+          {
+            "deviation": 0.3180959495777689,
+            "g_aether": 0.0,
+            "g_couple": 1.3358040069231862,
+            "index": 8,
+            "photon_energy": 2.096780017677923,
+            "unitary_sum": 0.6819040504222311
+          },
+          {
+            "deviation": 0.28178001891908444,
+            "g_aether": 0.0,
+            "g_couple": 1.6220769711034746,
+            "index": 13,
+            "photon_energy": 2.63390109586401,
+            "unitary_sum": 0.7182199810809156
+          },
+          {
+            "deviation": 0.09667025647736172,
+            "g_aether": 0.0,
+            "g_couple": 0.45266729697702557,
+            "index": 15,
+            "photon_energy": 2.7268217679940783,
+            "unitary_sum": 0.9033297435226383
+          },
+          {
+            "deviation": 0.48145250885447866,
+            "g_aether": 0.0,
+            "g_couple": 4.955881145134795,
+            "index": 19,
+            "photon_energy": 2.5140159343966717,
+            "unitary_sum": 0.5185474911455213
+          },
+          {
+            "deviation": 0.4999997471274945,
+            "g_aether": 0.0,
+            "g_couple": 2.5050210045661494,
+            "index": 23,
+            "photon_energy": 1.2282452805515938,
+            "unitary_sum": 0.5000002528725055
+          },
+          {
+            "deviation": 0.3964087967243415,
+            "g_aether": 0.0,
+            "g_couple": 4.424790702548607,
+            "index": 24,
+            "photon_energy": 0.8103536185618898,
+            "unitary_sum": 0.6035912032756585
+          },
+          {
+            "deviation": 0.16114564852954238,
+            "g_aether": 0.0,
+            "g_couple": 0.6432369678715312,
+            "index": 28,
+            "photon_energy": 2.373701956026663,
+            "unitary_sum": 0.8388543514704576
+          }
+        ]
+      },
+      "g_aether_gt_0": {
+        "count": 25,
+        "max_dev": 2.220446049250313e-16,
+        "samples": [
+          {
+            "deviation": 0.0,
+            "g_aether": 5.0,
+            "g_couple": 1.6872686909885544,
+            "index": 0,
+            "photon_energy": 0.11850760125157445,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 1.1102230246251565e-16,
+            "g_aether": 1.0,
+            "g_couple": 1.478231051784463,
+            "index": 1,
+            "photon_energy": 0.22850383487570802,
+            "unitary_sum": 0.9999999999999999
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 5.0,
+            "g_couple": 2.884459294628652,
+            "index": 2,
+            "photon_energy": -0.7834700946076545,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 1.0,
+            "g_couple": 3.082039290706828,
+            "index": 3,
+            "photon_energy": -0.1330311539686484,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 2.0,
+            "g_couple": 1.583401613896454,
+            "index": 4,
+            "photon_energy": -2.0843277602476196,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 2.0,
+            "g_couple": 0.6978127885768359,
+            "index": 5,
+            "photon_energy": -0.9345412572532386,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 5.0,
+            "g_couple": 3.2686886252285414,
+            "index": 6,
+            "photon_energy": 0.870137142128562,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 1.0,
+            "g_couple": 1.3938515540141412,
+            "index": 7,
+            "photon_energy": 2.6896636749378597,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 2.0,
+            "g_couple": 1.2908545565514478,
+            "index": 9,
+            "photon_energy": 2.8414768921362743,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 5.0,
+            "g_couple": 4.435361815905975,
+            "index": 10,
+            "photon_energy": 0.3726229116300228,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 1.0,
+            "g_couple": 4.420445837879251,
+            "index": 11,
+            "photon_energy": -0.31793217829410203,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 5.0,
+            "g_couple": 1.534480966122004,
+            "index": 12,
+            "photon_energy": -0.875789053893202,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 0.5,
+            "g_couple": 3.7903392571071883,
+            "index": 14,
+            "photon_energy": 1.9732890232838773,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 2.0,
+            "g_couple": 3.8543600206584343,
+            "index": 16,
+            "photon_energy": 1.1949700995722559,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 2.220446049250313e-16,
+            "g_aether": 2.0,
+            "g_couple": 4.961258397272114,
+            "index": 17,
+            "photon_energy": 1.3940061548897962,
+            "unitary_sum": 1.0000000000000002
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 5.0,
+            "g_couple": 4.625638045937279,
+            "index": 18,
+            "photon_energy": -1.9752663779864856,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 5.0,
+            "g_couple": 1.9966329796170357,
+            "index": 20,
+            "photon_energy": -2.3704293246703854,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 2.0,
+            "g_couple": 2.280305051885465,
+            "index": 21,
+            "photon_energy": -1.8238196649712317,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 2.0,
+            "g_couple": 3.7965385126705566,
+            "index": 22,
+            "photon_energy": -1.4681531389955274,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 1.0,
+            "g_couple": 1.5640747325643847,
+            "index": 25,
+            "photon_energy": -2.8685734117855413,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 1.0,
+            "g_couple": 2.9577665951675534,
+            "index": 26,
+            "photon_energy": -1.6728680693649949,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 2.0,
+            "g_couple": 1.5203236752822755,
+            "index": 27,
+            "photon_energy": 2.5047162475551783,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 5.0,
+            "g_couple": 1.8533475829921668,
+            "index": 29,
+            "photon_energy": -2.454318849899309,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 5.0,
+            "g_couple": 3.592750997688924,
+            "index": 30,
+            "photon_energy": 0.22333580711917556,
+            "unitary_sum": 1.0
+          },
+          {
+            "deviation": 0.0,
+            "g_aether": 1.0,
+            "g_couple": 1.388983572401515,
+            "index": 31,
+            "photon_energy": -1.0473794619500865,
+            "unitary_sum": 1.0
+          }
+        ]
+      }
+    },
+    "max_dev": 0.4999997471274945,
+    "max_dev0": 0.4999997471274945,
+    "max_devpos": 2.220446049250313e-16,
+    "ok": true,
+    "sample_count": 32,
+    "samples": [
+      {
+        "deviation": 0.0,
+        "g_aether": 5.0,
+        "g_couple": 1.6872686909885544,
+        "index": 0,
+        "photon_energy": 0.11850760125157445,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 1.1102230246251565e-16,
+        "g_aether": 1.0,
+        "g_couple": 1.478231051784463,
+        "index": 1,
+        "photon_energy": 0.22850383487570802,
+        "unitary_sum": 0.9999999999999999
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 5.0,
+        "g_couple": 2.884459294628652,
+        "index": 2,
+        "photon_energy": -0.7834700946076545,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 1.0,
+        "g_couple": 3.082039290706828,
+        "index": 3,
+        "photon_energy": -0.1330311539686484,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 2.0,
+        "g_couple": 1.583401613896454,
+        "index": 4,
+        "photon_energy": -2.0843277602476196,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 2.0,
+        "g_couple": 0.6978127885768359,
+        "index": 5,
+        "photon_energy": -0.9345412572532386,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 5.0,
+        "g_couple": 3.2686886252285414,
+        "index": 6,
+        "photon_energy": 0.870137142128562,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 1.0,
+        "g_couple": 1.3938515540141412,
+        "index": 7,
+        "photon_energy": 2.6896636749378597,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.3180959495777689,
+        "g_aether": 0.0,
+        "g_couple": 1.3358040069231862,
+        "index": 8,
+        "photon_energy": 2.096780017677923,
+        "unitary_sum": 0.6819040504222311
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 2.0,
+        "g_couple": 1.2908545565514478,
+        "index": 9,
+        "photon_energy": 2.8414768921362743,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 5.0,
+        "g_couple": 4.435361815905975,
+        "index": 10,
+        "photon_energy": 0.3726229116300228,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 1.0,
+        "g_couple": 4.420445837879251,
+        "index": 11,
+        "photon_energy": -0.31793217829410203,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 5.0,
+        "g_couple": 1.534480966122004,
+        "index": 12,
+        "photon_energy": -0.875789053893202,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.28178001891908444,
+        "g_aether": 0.0,
+        "g_couple": 1.6220769711034746,
+        "index": 13,
+        "photon_energy": 2.63390109586401,
+        "unitary_sum": 0.7182199810809156
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 0.5,
+        "g_couple": 3.7903392571071883,
+        "index": 14,
+        "photon_energy": 1.9732890232838773,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.09667025647736172,
+        "g_aether": 0.0,
+        "g_couple": 0.45266729697702557,
+        "index": 15,
+        "photon_energy": 2.7268217679940783,
+        "unitary_sum": 0.9033297435226383
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 2.0,
+        "g_couple": 3.8543600206584343,
+        "index": 16,
+        "photon_energy": 1.1949700995722559,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 2.220446049250313e-16,
+        "g_aether": 2.0,
+        "g_couple": 4.961258397272114,
+        "index": 17,
+        "photon_energy": 1.3940061548897962,
+        "unitary_sum": 1.0000000000000002
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 5.0,
+        "g_couple": 4.625638045937279,
+        "index": 18,
+        "photon_energy": -1.9752663779864856,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.48145250885447866,
+        "g_aether": 0.0,
+        "g_couple": 4.955881145134795,
+        "index": 19,
+        "photon_energy": 2.5140159343966717,
+        "unitary_sum": 0.5185474911455213
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 5.0,
+        "g_couple": 1.9966329796170357,
+        "index": 20,
+        "photon_energy": -2.3704293246703854,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 2.0,
+        "g_couple": 2.280305051885465,
+        "index": 21,
+        "photon_energy": -1.8238196649712317,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 2.0,
+        "g_couple": 3.7965385126705566,
+        "index": 22,
+        "photon_energy": -1.4681531389955274,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.4999997471274945,
+        "g_aether": 0.0,
+        "g_couple": 2.5050210045661494,
+        "index": 23,
+        "photon_energy": 1.2282452805515938,
+        "unitary_sum": 0.5000002528725055
+      },
+      {
+        "deviation": 0.3964087967243415,
+        "g_aether": 0.0,
+        "g_couple": 4.424790702548607,
+        "index": 24,
+        "photon_energy": 0.8103536185618898,
+        "unitary_sum": 0.6035912032756585
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 1.0,
+        "g_couple": 1.5640747325643847,
+        "index": 25,
+        "photon_energy": -2.8685734117855413,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 1.0,
+        "g_couple": 2.9577665951675534,
+        "index": 26,
+        "photon_energy": -1.6728680693649949,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 2.0,
+        "g_couple": 1.5203236752822755,
+        "index": 27,
+        "photon_energy": 2.5047162475551783,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.16114564852954238,
+        "g_aether": 0.0,
+        "g_couple": 0.6432369678715312,
+        "index": 28,
+        "photon_energy": 2.373701956026663,
+        "unitary_sum": 0.8388543514704576
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 5.0,
+        "g_couple": 1.8533475829921668,
+        "index": 29,
+        "photon_energy": -2.454318849899309,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 5.0,
+        "g_couple": 3.592750997688924,
+        "index": 30,
+        "photon_energy": 0.22333580711917556,
+        "unitary_sum": 1.0
+      },
+      {
+        "deviation": 0.0,
+        "g_aether": 1.0,
+        "g_couple": 1.388983572401515,
+        "index": 31,
+        "photon_energy": -1.0473794619500865,
+        "unitary_sum": 1.0
+      }
+    ],
+    "seed": 20261142,
+    "tolerance": 1e-06,
+    "two_readings": {
+      "implementation": "g_aether=0时代码采用t=1/(1+g_eff)、r=g_eff/(1+g_eff)、a=0，未对振幅平方和归一；该组偏差逐点如实记录，但不替代开放以太组判据。",
+      "narrative": "v1封闭极限的叙述面为幺正。"
+    },
+    "unitary_sum_definition": "|t|² + |r|² + |a|²"
+  },
+  "P5": {
+    "first_snapshot": "{\"P2\":{\"criterion\":\"trans_v1_res < tunnel_v2_far\",\"energy_detuning_included\":true,\"far_energy_detuning\":3.0,\"far_photon_energy\":3.0,\"feature_dim\":64,\"n_congelon_centers\":2,\"n_far_samples\":4,\"n_resonance_candidates\":4,\"near_photon_energy\":0.0,\"near_resonance_energy\":0.0,\"ok\":true,\"seed\":20261142,\"train_feature_count\":8,\"trans_v1_far\":0.0,\"trans_v1_res\":0.9231163462943242,\"tunnel_v2_far\":0.9931034551248463,\"tunnel_v2_res\":0.0,\"v1_far_transmissions\":[0.0,0.0,0.0,0.0],\"v1_mercer_trunc\":8,\"v1_method\":\"mercer\",\"v1_near_transmissions\":[0.9231163462943242,0.9231163462943242,0.9231163462943242,0.9231163462943242],\"v2_far_tunnel_probabilities\":[0.9931034551248463,0.9931034551248463,0.9931034551248463,0.9931034551248463],\"v2_near_tunnel_probabilities\":[0.0,0.0,0.0,0.0]},\"P3\":{\"blocking_dissipated\":0.0,\"blocking_fate\":\"blocked\",\"blocking_reflected\":7.18698932094372,\"blocking_transmitted\":3.3135773505299724e-16,\"criteria\":[\"blocking_reflected >= blocking_transmitted\",\"tunneling_reflected < tunneling_transmitted\"],\"energy_budget_reset_before_tunneling\":true,\"limit1_blocking\":true,\"limit2_tunneling\":true,\"n_deposons\":2,\"n_nodes\":8,\"ok\":true,\"path\":[\"n0\",\"n1\",\"n2\",\"n3\",\"n4\",\"n5\",\"n6\",\"n7\"],\"path_energy\":1.0,\"seed\":20261142,\"spawn_g_couple\":3,\"tunneling_dissipated\":1.9906776816816918,\"tunneling_fate\":\"tunneling\",\"tunneling_reflected\":0.0044176849649859955,\"tunneling_transmitted\":0.11810625492251221}}",
+    "flow": "P2+P3",
+    "identical": true,
+    "ok": true,
+    "runs": 2,
+    "second_snapshot": "{\"P2\":{\"criterion\":\"trans_v1_res < tunnel_v2_far\",\"energy_detuning_included\":true,\"far_energy_detuning\":3.0,\"far_photon_energy\":3.0,\"feature_dim\":64,\"n_congelon_centers\":2,\"n_far_samples\":4,\"n_resonance_candidates\":4,\"near_photon_energy\":0.0,\"near_resonance_energy\":0.0,\"ok\":true,\"seed\":20261142,\"train_feature_count\":8,\"trans_v1_far\":0.0,\"trans_v1_res\":0.9231163462943242,\"tunnel_v2_far\":0.9931034551248463,\"tunnel_v2_res\":0.0,\"v1_far_transmissions\":[0.0,0.0,0.0,0.0],\"v1_mercer_trunc\":8,\"v1_method\":\"mercer\",\"v1_near_transmissions\":[0.9231163462943242,0.9231163462943242,0.9231163462943242,0.9231163462943242],\"v2_far_tunnel_probabilities\":[0.9931034551248463,0.9931034551248463,0.9931034551248463,0.9931034551248463],\"v2_near_tunnel_probabilities\":[0.0,0.0,0.0,0.0]},\"P3\":{\"blocking_dissipated\":0.0,\"blocking_fate\":\"blocked\",\"blocking_reflected\":7.18698932094372,\"blocking_transmitted\":3.3135773505299724e-16,\"criteria\":[\"blocking_reflected >= blocking_transmitted\",\"tunneling_reflected < tunneling_transmitted\"],\"energy_budget_reset_before_tunneling\":true,\"limit1_blocking\":true,\"limit2_tunneling\":true,\"n_deposons\":2,\"n_nodes\":8,\"ok\":true,\"path\":[\"n0\",\"n1\",\"n2\",\"n3\",\"n4\",\"n5\",\"n6\",\"n7\"],\"path_energy\":1.0,\"seed\":20261142,\"spawn_g_couple\":3,\"tunneling_dissipated\":1.9906776816816918,\"tunneling_fate\":\"tunneling\",\"tunneling_reflected\":0.0044176849649859955,\"tunneling_transmitted\":0.11810625492251221}}",
+    "sort_keys": true
+  },
+  "ok_all": true
+}

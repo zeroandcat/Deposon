@@ -1,0 +1,7 @@
+SEQ_MAX="${FUSE_SEQ_MAX:-2}"                 # 动作全序列有界 ≤2 遍（kimi finding#6）
+VERIFY_N="${FUSE_VERIFY_N:-3}"               # 动作后存活自证复核轮数
+ROUNDS="${FUSE_TEST_ROUNDS:-1}"
+
+mkdir -p "$O" || { echo "preflight: O dir 不可建 fail-loud" >&2; exit 10; }
+4cf08e90c5d1696148cebf466051b9f2b634c058076661511e2ec6af358e4fbd  guard_v43/fuse_breaker_v43.sh
+guard_v43/fuse_breaker_v43.sh|27175|2026-12-03 01:06:40.064156499 +0800

@@ -1,0 +1,94 @@
+机1（41995·容器 autodl-container-75c54eac1e-9cd3893b）实测留痕
+——机窗读数拉回窗·鲍勃-实验分析师·2026-11-30 09:5x–10:0x（机侧 0 删 0 动只读·全部命令面＝date/hostname/uptime/df/ls/find/du/stat/sha256sum/ps/cat·0 写 0 删 0 安装 0 GPU 类触碰）
+——凭据＝群史 PI 2026-11-30 00:05:56 帧真源·env 注入即用即弃（0 落盘 0 复述 0 回显·本件 0 凭据值）
+
+【实① 连通与现态核（10:01:08 机侧时钟）】
+命令面：date "+%F %T %z"; hostname; uptime; df -h / /root/autodl-tmp; ls -ld /root/autodl-tmp/a1_piii_1130
+输出原样：
+2026-11-30 10:01:08 +0800
+autodl-container-75c54eac1e-9cd3893b
+ 10:01:08 up 419 days, 21:07,  0 users,  load average: 11.76, 12.26, 12.22
+---
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          30G   20G   11G  65% /
+/dev/md0         80G   30G   51G  38% /root/autodl-tmp
+---
+drwxr-xr-x 4 root root 4096 Nov 30 04:08 /root/autodl-tmp/a1_piii_1130
+〔如实注〕uptime/loadavg 系容器所读宿主面值（419 天·11.76）·非容器代际证据·0 判读 0 外推；df 80G/38% 与 A1 PR §三前置核值逐位合。
+
+【实② 工作目录全树清点（10:0x）】
+命令面：cd /root/autodl-tmp/a1_piii_1130 && pwd; ls -laR .; find . -type f -printf "%s\t%TY-%Tm-%Td %TH:%TM:%TS\t%p\n" | sort -k3; du -sb .; find . -type f | wc -l
+输出要点（全树 22 文件·总量 302,846 B·run_1/ 为空目录 0 文件）：
+389	2026-11-30 04:05:53	./T0_在册事件形.jsonl
+590	2026-11-30 04:08:22	./chain_ledger.log
+0	2026-11-30 04:08:17	./chain_nohup.out
+4784	2026-11-30 04:05:40	./compute_floor_a1.py
+124345	2026-11-30 04:05:35	./deepen_r33.py
+197	2026-11-30 04:08:19	./env_probe.json
+0	2026-11-30 04:08:17	./env_probe.stderr.log
+861	2026-11-30 04:10:04	./guard_a1.log
+2344	2026-11-30 04:05:43	./guard_a1.sh
+0	2026-11-30 04:06:03	./guard_nohup.out
+4610	2026-11-30 04:05:39	./horizon_slot_calc_v1.py
+5172	2026-11-30 04:05:38	./horizon_slot_calc_v2.py
+46859	2026-11-30 04:08:20	./mcp/__pycache__/irreversible_executor.cpython-312.pyc
+37748	2026-11-30 04:08:20	./mcp/__pycache__/thermo_core.cpython-312.pyc
+37303	2026-11-30 04:05:35	./mcp/irreversible_executor.py
+26276	2026-11-30 04:05:36	./mcp/thermo_core.py
+824	2026-11-30 04:08:22	./run_1.stderr.log
+84	2026-11-30 04:08:22	./run_1.stdout.log
+2483	2026-11-30 04:05:42	./run_chain_a1.sh
+2806	2026-11-30 04:05:41	./t05_recheck.py
+770	2026-11-30 04:08:20	./t05_recheck_result.json
+102	2026-11-30 04:08:20	./t05_stdout.log
+du -sb . = 302846；find . -type f | wc -l = 22
+〔关键如实录〕floor_report.json 不存在＝工作目录无此件（find 全树 22 件清单核）·smoke_train.json/train_log.jsonl/deepen_ledger.jsonl 均不存在·run_1/ 空目录——与 A1 PR §十二「RUN-1 rc=10 boot 期失败·N≥5 未完成」一致。
+
+【实③ 机侧 sha256 全量实算（22/22·10:0x）】
+命令面：cd /root/autodl-tmp/a1_piii_1130 && find . -type f -print0 | sort -z | xargs -0 sha256sum
+输出原样（64 位全值·逐件）：
+1531c9ab5f406ea2a32f6081416c029cbcddd076695516357169775493ebcfa5  ./T0_在册事件形.jsonl
+94b7228d1475fa3bd70e93a25748b090b0944c730c216c09e84bcf403f60f2c7  ./chain_ledger.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./chain_nohup.out
+1a5f00acd1d675b551c273a5ad413e6bdfdb34176927f61c9cd8d5f1a9599f87  ./compute_floor_a1.py
+335082d86437e8b8e5565eb8fbd673dd189084860d995be80cb03cdccb41567f  ./deepen_r33.py
+060547dc4589eac191a0f0cd6cf69e531d239d40faddf2a56f39e5ec5848d1f7  ./env_probe.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./env_probe.stderr.log
+89078af18e2aa5e2061e16432ea101fc4fe3f756ca6b902c4ca1b17deb7bc582  ./guard_a1.log
+c6824627f095b83c697fb3ac2fa29e02ccb94b3be988a41b8b196dc819446e53  ./guard_a1.sh
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./guard_nohup.out
+34a8537ba3c44f4d1c7d3668104acb53becfe0accba6fb79995662d7d73944a7  ./horizon_slot_calc_v1.py
+11e044d2145183df6c36c7d82c3e7ae3d19fd537583c23d57bcdd0f0297bdea9  ./horizon_slot_calc_v2.py
+2d476ef2a0ecc5f38bbfd2e4f01445eb75e88f7ac0da8e2810184ee914e38ff9  ./mcp/__pycache__/irreversible_executor.cpython-312.pyc
+4b965ef2f613b115edddf55463929a87c08d0255068d5d65472941c2296b14b9  ./mcp/__pycache__/thermo_core.cpython-312.pyc
+d2189f2c4f1e585e4f9774af7b9ee61c70adcfc5036690a89e5514aab7c51e9b  ./mcp/irreversible_executor.py
+f47d4ab7700c453362014aa53c99fd4893fa67bd05469491295578d848b5b26c  ./mcp/thermo_core.py
+62ea52b558425aa8663883f142cf0fa7f8bd2378315fa4a59d28183ea0db1f84  ./run_1.stderr.log
+1c83ed0ee0817b33d3353d26019bd2572be8b7008f0b5b46cd77f5e8bab2b2fb  ./run_1.stdout.log
+d1d289af43f759dc58bd4dcb49979fa8d2e1e69169c9d56ccd7ff6ee5e4890b3  ./run_chain_a1.sh
+7c97d4142d355e0ff6ec7de11f2db68b0de6af9eb07d01c9579d5992cbcc69eb  ./t05_recheck.py
+c7f9948770400b3514f24269e5d4a45f755145cac304b05a492f148ff624b765  ./t05_recheck_result.json
+74f6f412ecd8bfa560c8f4e32026e633117d7111a132d08e8a43597c2444478c  ./t05_stdout.log
+〔在册锚对表·本席实算核〕deepen_r33.py＝`335082d86437e8b8`／irreversible_executor.py＝`d2189f2c4f1e585e`／thermo_core.py＝`f47d4ab7700c4533`／horizon_slot_calc_v1.py＝`34a8537ba3c44f4d`／horizon_slot_calc_v2.py＝`11e044d2145183df`／T0_在册事件形.jsonl＝`1531c9ab5f406ea2`／guard_a1.sh＝`c6824627f095b83c`／run_chain_a1.sh＝`d1d289af43f759dc`——八件与在册钉定值逐位同（A1 PR §三/§七＋C5-a 采信锚）。
+
+【实④ /tmp 旁证检查（10:0x）】
+命令面：ls -la /tmp/shutdown_record.log /tmp/guard_a1* /tmp/chain*; ls -lat /tmp | head -20
+输出原样：
+ls: cannot access '/tmp/shutdown_record.log': No such file or directory
+ls: cannot access '/tmp/guard_a1*': No such file or directory
+ls: cannot access '/tmp/chain*': No such file or directory
+（/tmp 现存＝.tensorboard-info（09:35 平台）／autodl.sh.log／supervisor.sock／supervisord.pid（09:34 平台·今日开机产物）＋b7_e2_audit_m1_20261130.log（2,483B·03:24）／b7_m1_prep_20261130.log（944B·03:22）／b7_b3gpuarm_e2_20261130.tgz（127,505B·03:22）＝爱丽丝序1 窗 B7 部署留痕·本窗 0 触）
+〔如实录〕机1 侧无 shutdown_record.log——A1 窗关机留痕位＝guard_a1.log（工作目录内）·凝子窗 ANTI_IDLE 留痕位＝机2 /tmp/shutdown_record.log（另件拉回）。
+
+【实⑤ 拉回（SFTP get 22 件·10:0x）】
+22/22 GET OK·远端↔本地字节数逐件同（详见 MANIFEST_指纹清单.tsv）
+拉回后本地 sha256 全量实算·与机侧实测 22/22 逐位一致（mismatch=0）——逐位比对核验执行于 10:0x（remote=22 local=22 match=22 mismatch=[]）。
+本地副本＝experiments/机窗读数拉回_鲍勃_20261130/a1_piii_1130_m1/（树镜像·run_1/ 以空目录占位·MANIFEST 注记）。
+
+【实⑥ 窗终态核（10:0x）】
+命令面：ps aux | grep -E "deepen|guard_a1|run_chain|python" | grep -v grep; ls -la /root/（杂散件面）; stat a1_piii_1130
+输出要点：
+- 进程面＝仅平台服务（jupyter-lab 09:34／tensorboard 09:34–09:35·今日开机产物）·deepen/guard_a1/run_chain/实验进程 0——A1 窗 0 在航执行件
+- /root/ 无 A1 窗杂散件（仅系统 dotfiles）
+- stat：/root/autodl-tmp/a1_piii_1130 mtime＝2026-11-30 04:08:22.113 +0800（末次写＝chain_ledger RUN-1 END 后·guard 关机前·与 A1 PR §十二时序合）
+〔窗态〕机1＝SSH 可达·df 80G/38%·GPU 类 0 尝试（nvidia-smi/torch.cuda/CUDA 全程未触·PI 09:35:02「已无卡开机」声明采信·卡面 0 探测 0 假定）·窗毕 0 关机（关机权 PI·候一行）。

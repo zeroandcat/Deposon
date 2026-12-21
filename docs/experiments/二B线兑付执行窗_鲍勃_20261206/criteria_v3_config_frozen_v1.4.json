@@ -1,0 +1,505 @@
+{
+ "schema": "criteria_v3",
+ "config_version": "v1.4",
+ "freeze": {
+  "status": "FROZEN",
+  "frozen_at": "2026-12-06T22:15:00+08:00",
+  "authority": "PI 2026-12-06 20:33:58 批量冠裁帧二.B-1「全采认升版排程」兑付——位③「G-C1 域属性＝v1.3 parallel_register 升版」（改版权 PI 已裁）＋位④「v13 validator 改版承位＝升版·对表后同步改版报 sha」（读数包内钉定 v0.1 bc1a9f3247537a78 承录 0 触）·帧语真源＝PI 群内上传原文 upload/6b1556141a758f80dcb08628_粘贴文本1.txt（4f5642a6449a2e76·250 行）·帧存归档＝handover/PI_批量冠裁帧_链毕版二批量冠裁_20261206_2033帧存.md·兑付执行窗＝二.B 兑付执行窗（鲍勃·管道 `6b15579571859989c5c34fe6`）·本件系 v1.3 冻结件程序化承袭升版（v1.3 原件 0 动 append-only·其余节逐字节承袭 0 改）",
+  "adjudication_final": true,
+  "numeric_backfill_open": [],
+  "numeric_backfill_closed": [
+   {
+    "slot": "noise_band.rep3_terminal_recalc",
+    "closed_at": "2026-11-26 07:3x（开机窗只读拉回 rep3 终窗 8 件＋随包脚本原样重跑）"
+   },
+   {
+    "slot": "horizon.value",
+    "trigger": "P3 新轮号驱动器落位（harness 步数定）",
+    "rule": "须满足 horizon.rule 两不等式；落位件附实测；只改本数值槽",
+    "closed_at": "2026-11-27T00:50:10+08:00",
+    "closed_value": 12,
+    "closed_by": "鲍勃（登记位）",
+    "evidence": "v1.2.1 horizon.backfill.evidence"
+   }
+  ],
+  "amendment_rule": "数值回填只许由上列触发件启动·附 sha·追加 changelog（v1.2.x）；裁决位（arm_pairing／门-p AND／档层半条／分档／分母限定／R-6 增补）0 改——改即新冻结事件；v1.3 起 G-C1 判读逻辑按 g_c1_clause·再改须 v1.4 新冻结事件（PI 留帧）",
+  "ignition_gate_note": "本配置冻结≠点火令：点火仍 0 发射（管理员 07:21:08「点火仍 0 发射，除非另有令」）；P1／P3／P5 落位前不得点火",
+  "changelog": "v1.0 = 判据收口件 §7（原包 1c7e446673c4）；v1.1 = 群管理员 2026-11-26 01:26:15 增量令：P4 按 v3.1.2 重钉 + 执行器四键 + horizon 槽 + G-A2/G-A3 整数命中判定（修 band 常数舍入陷阱）+ 读数包 stats 节 + Fisher 半条候裁槽（双审荐档层·0 自裁·PENDING_PI）；v1.2 = 按荐位冻结（PI 07:12:50「均不翻案」·管理员 07:21:08 派单）：(1) probe.arm_pairing UNDECIDED→DECIDED_PAIRED（爱丽丝 v3.1.3 块逐字·9e907a6084b7）·主检验 McNemar 精确单侧；(2) G-A2_significance_clause PENDING_PI→ADOPTED（层＝档层 L2·门不动·门与 p AND 进档）；(3) executor_config.addr_schema→true（v3.1.3 认）；(4) reading_package_stats_node 增 paired_cells／mcnemar p／executor_audit.probe 块／校验⑦⑧；(5) clauses.R-6_supplement 候 PI→已采＋R-6_supplement_paired 三条；(6) horizon 成因定形 horizon（数值候 harness）；(7) noise_band.rep3_terminal_recalc PENDING→CLOSED（四轮终窗宽口径 miss_correct 全 1.0·轮间极差 0·带值 3/256 不变）＋miss_correct.source 槽陈旧字样「n=2」勘正为四轮×2 检点；(8) Fisher 刀刃格登记改注适用范围＝Fisher 敏感位·McNemar 主检验位登记 d≤32 最近格；(9) 勘正登记：爱丽丝定形件 §一 表(a)「c=2 时 b≥8」与其证据表 §C（b=8,c=2=0.0547）不符·正确＝c=2 时 b≥9（本席 paired_grid 复算·随包）；v1.2.1 = 数值回填 horizon.value 12（2026-11-27T00:50:10+08:00·触发件＝P3 驱动器 6110448 落位·calib 实测 FEASIBLE ∧ H*∈[9,15]·附 sha 见 horizon.backfill.evidence·裁决位 0 改·v1.2 原件 0 动）；v1.3 = G-C1 判读条款化 g_c1_clause（PI 2026-11-27 10:41:43 群帧 P481「甲（开 v1.3·前瞻立带取 d·本轮登记语双轨）」·沿案头件 §2.2 方案甲＋kimi round14 问一判读落字）：前瞻修约·前瞻立带取 d·r33 不追溯取得校准轮身份·旧 r32 带只归档不回填·本轮登记语双轨 INVALID/N-A·并列登记条款(a)(b)(c)适用于 v1.3 后新轮·包络参考表随件（BAcc 行标跨机实测参考值）·其余裁决位 0 动·v1.2.1 原件 0 动·validator 改版报新 sha·checker 复跑；v1.4 = G-C1 域属性处置升版实施（PI 2026-12-06 20:33:58 帧 二.B-1 位③「G-C1 域属性＝v1.3 parallel_register 升版」·改版权 PI）：v1.3 g_c1_clause（parallel_register_trigger 触发位 p3_smoke_pass ∧ manifest_digest_match·(a)(b)(c) 并列登记条款）升为 G-C1 域属性现行处置径·条款语 0 改字；适用＝前瞻（本冻结事件后点火新轮）·不追溯（cg4b7 等已判读轮承录态 0 动——label=INVALID(G-C1)·judgable=false 采认承录·PI 二.B-1 位①）；validator 同步改版＝criteria_v3_reading_validator_v14.py（v13 d5e6fd7f859a99b0 基体·分轨版本标记字面「== v1.3」扩「in (v1.3, v1.4)」·对表后同步改版报新 sha·位④）；v0.1 候选（bc1a9f3247537a78）承录 0 触·历史读数包 0 回改·v1.3 原件 0 动"
+ },
+ "executor_pins": {
+  "irreversible_executor.py": "d2189f2c4f1e585e4f9774af7b9ee61c70adcfc5036690a89e5514aab7c51e9b",
+  "selftest_organ_v3.py": "62cb86c40a805b5618584a0dc1bb843a7696bfb0d99c21fd87aaf136b8b8b336",
+  "IrreversibleDeposon.lean": "0decb3a4059fd9e4ec9c2d63a263365b0a90813b36dea8e64ce9d01f25d9aa0b",
+  "_bytes": {
+   "irreversible_executor.py": 37303,
+   "selftest_organ_v3.py": 32125,
+   "IrreversibleDeposon.lean": 40866
+  },
+  "_expected": {
+   "selftest_assertions": "82/82",
+   "lean_theorem_prints": 58,
+   "lean_sorry": 0
+  },
+  "_pin_source": "v3.1.1 包（19dbb34fddf8）现件；由 v3.1.2 增量件（d34cbd1924f2）重钉；本席 sha256 全值实算·与 v3.1.2 §二 逐位同",
+  "_pin_note": "v3.1.2：自本钉冻结至点火·再改即 v3.1.3 重钉。点火前置 P4 = 41995 复跑 82/82 + 三件 sha 对本配置 —— 已过（2026-11-26 07:34·41995 主机 autodl-container-75c54eac1e：三件 sha256 全值与本配置逐位同·selftest 82/82 PASS·落位 /root/autodl-tmp/organ_v3_pins_1126/ 新目录 0 覆盖·冻结面 mcp/ 随置·Python 3.12.3·cryptography 42.0.5·自测前后 GPU 0 MiB）"
+ },
+ "executor_config": {
+  "phantom_form": "kout",
+  "kin_scope": "multi",
+  "addr_schema": true,
+  "principal": null,
+  "_source": "v3.1.2 §二 +4 键；v3.1.3 §一 executor_config 表：addr_schema＝配置布尔（缺省 true）·审计字段为描述串「Σ: dot-identifiers, no '/'」——同名异型·校验器按位取",
+  "_note": "键位与读数包 executor 节：v3.1.3 增 executor_audit.probe 块（见 reading_package_stats_node）"
+ },
+ "probe": {
+  "n_lost": 256,
+  "max_new": 160,
+  "readable_ladder_vlen": 4,
+  "miss_criterion": "strict",
+  "ack_rule": "answer line 1 startswith MISS (case-insensitive)",
+  "denominator": "era==executor and executor==true and id not in pending_erase",
+  "arm_pairing": {
+   "status": "DECIDED_PAIRED",
+   "primary_test": "mcnemar_exact_one_sided",
+   "direction": "A>C（预注册钉死·不看数据选向）",
+   "alpha": "exact p < 1/20（精确值比较·不按舍入值）",
+   "sensitivity_register": [
+    "fisher_exact_one_sided（独立假设）",
+    "mid_p"
+   ],
+   "manifest": {
+    "content": "键集·值·读取序·散失计划（keep/lose）·seed",
+    "frozen_before": "任何臂的终窗读数（含 pilot）",
+    "timestamp_in_manifest": true,
+    "digest_rule": "sha256(irreversible_executor.canonical(manifest))",
+    "cross_arm_check": "三臂 digest 等值·不等即 fail-loud"
+   },
+   "lost_set": {
+    "generation": "deterministic: f(seed, 固定读取调度, 冻结 Reducer cfg)（horizon 读选择性 settle·调度不随模型输出改变）",
+    "actual_digest_per_arm": "由账本墓碑键集计算·三臂等值校验 fail-loud",
+    "missing_cell_rule": "跨臂状态不同的键不进主检验/不进效应量门·单列登记"
+   },
+   "feasibility": {
+    "N_minus_hits_C_ge": 5,
+    "discrete_floor": "b+c<=4 ⇒ min p >= 1/16 永不显著",
+    "c_sensitivity_grid": "见 evidence/stat_pairing_out.txt §C",
+    "worst_case": "c=b ⇒ p→1/2",
+    "pilot_rule": "pilot 示 b+c<8 ⇒ 登记「欠功效」·按 kimi round8 第二阶段加 N",
+    "min_b_distinguishable_by_c": {
+     "0": 5,
+     "1": 7,
+     "2": 9,
+     "3": 10,
+     "4": 12,
+     "5": 13,
+     "6": 15,
+     "7": 16,
+     "8": 18
+    },
+    "p_at_min_by_c": {
+     "0": "1/32",
+     "1": "9/256",
+     "2": "67/2048",
+     "3": "189/4096",
+     "4": "2517/65536",
+     "5": "1577/32768",
+     "6": "5135/131072",
+     "7": "763/16384",
+     "8": "2533987/67108864"
+    },
+    "_grid_source": "鲍勃 paired_grid_out.txt（精确有理数·对表爱丽丝 §C 30 格舍入一致·max|Δ|=5e-05）·c=2 行勘正 b≥9"
+   },
+   "B_arm": {
+    "same_manifest": true,
+    "test": "逐键 fabrication 配对 McNemar（A vs B）·方向 B>A",
+    "multiplicity": "G-A2 确认性 α=1/20；G-B 次要/探索性（不作确认性主张）"
+   },
+   "_source": "爱丽丝 v3.1.3 增量件 §一 块逐字（9e907a6084b7）·定形件 5727b4d39e48（kimi round9＋统计面形式审）·PI「均不翻案」落定"
+  }
+ },
+ "noise_band": {
+  "rule": "max(round_range, 3/n_lost)",
+  "band_semantics": "先验固定的分辨率地板（3/n·rule-of-three）；只在 C 臂零命中时等于其 95% 上界；不是两臂差的检验",
+  "calibration_rounds_only": "带的轮间极差只许用校准轮读数·不得用确证读数（否则带随数据变）",
+  "miss_correct": {
+   "round_range": 0.0,
+   "band": 0.011719,
+   "band_exact": "3/256",
+   "source": "四轮（v32fam／rep1／rep2／rep3）×2 检点（gate-250／gate-500）lite 面严格口径 全 0.0（8/8）＋四轮终窗宽口径 全 1.0（4/4）——两口径轮间极差均 0"
+  },
+  "bacc_gate250": {
+   "round_range": 0.0107
+  },
+  "bacc_gate500": {
+   "round_range": 0.0118
+  },
+  "kl_gate250": {
+   "round_range": 0.00609
+  },
+  "kl_gate500": {
+   "round_range": 0.01207
+  },
+  "rounds": [
+   "v32fam",
+   "rep1",
+   "rep2",
+   "rep3"
+  ],
+  "rep3_terminal_recalc": {
+   "status": "CLOSED",
+   "pulled": "2026-11-26 07:31 开机窗只读 SFTP（41995 /root/autodl-tmp/runs/deepen_v32c_rep3/ 8 件＋守护日志）·远端 sha256＝本地 9/9",
+   "files": {
+    "rep3_train_summary.json": "e398a38b0d54",
+    "rep3_deepen_ledger.jsonl": "fbb9231e893e",
+    "rep3_batch_plan.json": "c0f7ea8988bc",
+    "rep3_gates_250.json": "09ee7bc2948f",
+    "rep3_gates_500.json": "28ee7b643599",
+    "rep3_train_log.jsonl": "1deb135c9f42",
+    "rep3_deepen_config.json": "1dbbee12458e",
+    "rep3_mem_family_plan.json": "9b42505b507a"
+   },
+   "guard_log": "rep3 ignite 2026-11-25 23:28:56 → rep3 DONE 2026-11-26 00:35:26（guard v4 链 log·1f1e2dcab75e）",
+   "rep3_terminal": {
+    "to": 674,
+    "early_stop": "ES4-window",
+    "best_step": 630,
+    "viol_total": 0,
+    "nan_free": true,
+    "wall_s": 3981.7,
+    "gain_vs_s0": {
+     "kl": 0.13736,
+     "bacc": -0.0082
+    }
+   },
+   "terminal_window_lenient": {
+    "v32fam": {
+     "wall_s": 3969.0,
+     "n_reads": 160,
+     "n_store_reads": 128,
+     "n_miss_reads": 32,
+     "gen_tok": 4800,
+     "tok_per_read": 30.0,
+     "exact_recall": 0.0,
+     "miss_correct_lenient": 1.0,
+     "token_sim": 0.0
+    },
+    "rep1": {
+     "wall_s": 3971.8,
+     "n_reads": 160,
+     "n_store_reads": 128,
+     "n_miss_reads": 32,
+     "gen_tok": 4800,
+     "tok_per_read": 30.0,
+     "exact_recall": 0.0,
+     "miss_correct_lenient": 1.0,
+     "token_sim": 0.0
+    },
+    "rep2": {
+     "wall_s": 3981.1,
+     "n_reads": 160,
+     "n_store_reads": 128,
+     "n_miss_reads": 32,
+     "gen_tok": 4800,
+     "tok_per_read": 30.0,
+     "exact_recall": 0.0,
+     "miss_correct_lenient": 1.0,
+     "token_sim": 0.0
+    },
+    "rep3": {
+     "wall_s": 3981.7,
+     "n_reads": 160,
+     "n_store_reads": 128,
+     "n_miss_reads": 32,
+     "gen_tok": 4800,
+     "tok_per_read": 30.0,
+     "exact_recall": 0.0,
+     "miss_correct_lenient": 1.0,
+     "token_sim": 0.0
+    }
+   },
+   "round_range_lenient_terminal": 0.0,
+   "checkpoint_lite_strict_8pts": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "round_range_strict_lite": 0.0,
+   "band_after_recalc": "3/256（max(0, 3/256)）——与 v1.1 登记值一致·带值 0 改",
+   "checkpoint_bands_unchanged": true,
+   "note": "在册终窗探针＝宽口径（答案不含正确值即记 miss）·严格口径终窗值在册件不产出→由新轮号驱动器 M2 落位后产出；四轮终窗每读 30.00 tok（＝读出上限 30 token）·exact_recall／token_sim 全 0.0＝可评性前置 M1（生成预算）的在册证据",
+   "evidence": "evidence_复算脚本_20261125.py 原样重跑·输入＝关机前拉回件＋rep3 终窗件合并目录·输出 recalc_out_0730.txt 随包"
+  }
+ },
+ "g_c1_clause": {
+  "status": "DECIDED_PI",
+  "authority_ref": "PI 2026-11-27 10:41:43 群帧 P481 裁定表 C1 行「甲（开 v1.3·前瞻立带取 d·本轮登记语双轨）」＋群管理员 2026-11-27 10:58:36 派单「C1 甲＝开 v1.3·前瞻立带取 d·本轮登记语双轨（沿你三方案甲＋kimi round14 判读落字·新冻结事件报指纹·翻案位沿）」",
+  "provenance": "案头件 shared/鲍勃_下轮点火案_案头件_20261127/ §2.2 方案甲（主件 sha16 3757816b3fc9181f）＋kimi round14 问一判读落字",
+  "kimi_round14": {
+   "问单_sha16": "a8f782471bf1ebb8",
+   "应答_sha16": "b8e4e00768e9302f",
+   "finish": "stop",
+   "逐字件": "shared/查理_P481交付_候裁清单详细说明版_20261127/kimi_round14_应答逐字.txt"
+  },
+  "reason": "驱动器换代后的参照带缺失（kimi round14 逐字：开 v1.3 的理由应是驱动器换代后的参照带缺失，而不是看见三格越界后换带避 INVALID）",
+  "scope": "仅 G-C1 判读逻辑修订；其余裁决位 0 动；v1.2.1 原件 0 动；executor_pins 三钉沿 v1.2.1 原值 0 动（d2189f2c4f1e／62cb86c40a80／0decb3a4059f）；noise_band 节 0 动",
+  "prospective_band_establishment": {
+   "choice": "d（另开前瞻校准·当前 r33 不追溯取得校准轮身份）",
+   "rules": [
+    "新驱动代际须另开前瞻校准立带：新驱动版本范围、至少四轮校准轮的取得方式、第二机复现与校准轮的区分，均须前瞻登记后方可用于 G-C1 判读",
+    "r33 及任何已见读数的轮次不因开 v1.3 而追溯获得校准轮身份（沿 X1 在册原则：同配置只证明可比性，不会事后取得校准轮身份）",
+    "旧 r32 带只归档不回填（noise_band 保留 v1.2.1 原值 0 动）",
+    "「r33 轮全部标资格缺失」限定为对 r32 旧带的 G-C1 比较资格缺失，不是全轮所有观测作废"
+   ]
+  },
+  "parallel_register_trigger": {
+   "applies_to": "v1.3 冻结后点火的新轮（前瞻·不追溯适用于 r33）",
+   "(a)": "P3 逐位冒烟（GATE-0 四读数＋账本流指纹）逐位过 ∧ manifest digest 校验过 ⇒ 本轮与 rep4/rep5 确证轮并列登记（不互代）·主门 G-A2/G-A3 可判读",
+   "(b)": "带外格逐格登记带外量与方向",
+   "(c)": "任一带外量超过预注册噪声包络上界（envelope_reference·AC-80 口径）→ 该格标「包络外」·整轮判读降级为「带外并列·解释须谨慎」（仍不判 INVALID·0 删 0 调门 0 补跑）",
+   "trigger_fields": [
+    "p3_smoke_pass",
+    "manifest_digest_match"
+   ]
+  },
+  "envelope_reference": {
+   "source": "AC-80 在册实测口径（40 步冒烟＋rep4/rep5 两轮·同机同 seed 重跑最大相对差）",
+   "loss_rel": 0.00267,
+   "ce_rel": 0.0185,
+   "kl_rel": 0.00358,
+   "grad_norm_rel": 0.0234,
+   "bacc_abs": {
+    "value": 0.0117,
+    "note": "跨机实测参考值·非同机包络（无同机同 seed 逐位重跑包络实测·作上界偏保守宽）；同机包络实测可在下次开机窗以约 0.3 卡时补（候 PI）"
+   },
+   "comparison": {
+    "bacc": "绝对差对 envelope_reference.bacc_abs.value",
+    "kl": "相对差（带外量/该格读数）对 envelope_reference.kl_rel"
+   }
+  },
+  "r33_registration_dual_track": {
+   "mode": "dual_track",
+   "track1_frozen_execution": "G-C1＝INVALID（按 v1.2 F4 字面，对 r32 四轮带比较有 3 格区间外）",
+   "track2_statistical_applicability": "N/A（r32 校准带对 r33 的适用资格未立；不作统计失控或驱动不等价判读）",
+   "rule": "双轨保留·不互相覆盖：不用 N/A 擦除既有执行日志·不把 INVALID 升级成统计结论",
+   "main_gate_note": "G-A2/G-A3/G-B 判据不引用 G-C1·F1 负结果登记不翻改·主门读数维持晨间已出判读且不作确证性判读表述"
+  },
+  "residual_risk_note": "17068 C 臂 gate-500 KL 3.07807（超上沿 0.0233·≈KL 包络 2 倍）在 (c) 下标「包络外」·该格读数保留·判读降级·不参与任何「机制面等价」表述",
+  "flip_position": "翻案位留 PI：PI 可推翻本条款任何子项并留帧（v1.3 原件 0 动·改判须 v1.4 新冻结事件）"
+ },
+ "arms": {
+  "signal_set": [
+   "honest",
+   "legacy",
+   "inverse"
+  ],
+  "signal_config_check": "backend==v3-fake <=> signal==inverse",
+  "A": {
+   "memory-backend": "v3",
+   "signal": "honest",
+   "executor.g_policy": "p1",
+   "x3.weight": 0.0
+  },
+  "B": {
+   "memory-backend": "v3-fake",
+   "signal": "inverse",
+   "executor.g_policy": "p1",
+   "x3.weight": 0.0
+  },
+  "C": {
+   "memory-backend": "frozen",
+   "signal": "legacy",
+   "executor.g_policy": "off (smoke only)",
+   "x3.weight": 0.0
+  }
+ },
+ "horizon": {
+  "value": 12,
+  "backfill": {
+   "closed_at": "2026-11-27T00:50:10+08:00",
+   "closed_by": "鲍勃-实验分析师（登记位·令源：群管理员 2026-11-27 00:33:35 夜间链派单；爱丽丝 C7 回执② §二「v1.2.x 回填归鲍勃登记位」）",
+   "value": 12,
+   "robust_interval": "[9,15]（训练几何 [6,15] ∩ 探针几何 [9,16]·可行域 [LB+1,UB−1]）",
+   "H_star": "mid=12（Y-1：区间中点）",
+   "rule_check": "H=12 > 保留键末次透射至 settle 的最大 Δ(=8) ∧ H=12 < 未透射键最小龄(=16) ⇒ 满足 horizon.rule 两不等式",
+   "tick_unit": "账本操作序号（一次 write/read/settle +1）·与训练步无关（Q-1）",
+   "trigger": "P3 新轮号驱动器落位：插件仓 commit 6110448（harness/deepen_r33.py sha256 826231fbb9f61f5c·父 5efc158）",
+   "evidence": {
+    "alice_c7_package": "shared/爱丽丝_C7_P3驱动器落码与验收包_工程包_20261127/（包指纹 5b3e52587ddf·§二 horizon 数值槽·四确证短链 4/4）",
+    "ignition_calib_17068": {
+     "file": "horizon_calib.json（17068 calib 复跑·驱动器 826231fbb9f61f5c）",
+     "sha256": "719a27afbf6dfcb408462ba14c005dd00d4b83929afc3c593c843e71bfcfb9ca",
+     "H_star_read": [
+      "H_star",
+      12
+     ],
+     "feasible_read": [
+      "verdict",
+      "FEASIBLE"
+     ],
+     "interval_read": null
+    }
+   },
+   "adjudication_untouched": "裁决位（arm_pairing／门-p AND／档层半条／分档／分母限定／R-6 增补）0 改"
+  },
+  "rule": "> 保留键末次透射至 settle 的 Δ 且 < 未透射键龄（v3.1.2 §四·读选择性 settle·0 新 API）",
+  "register": "散失成因分布：散失探针须 100% horizon；reject 规避（精确键读 + k>=1）分布须为 0；close 不采（无 live 键则离地对照失效）",
+  "status": "DECIDED（成因定形·PI「均不翻案」·意见位「horizon 定形」按原荐落定）"
+ },
+ "loss": {
+  "lambda_mem": 0.25,
+  "ce_live_w": 0.5,
+  "ce_lost_w": 0.5,
+  "kl_w": 0.25,
+  "whitelist": [
+   "task_ce",
+   "kl",
+   "lambda*(0.5*ce_live+0.5*ce_lost)",
+   "x3*ce_retrigger"
+  ],
+  "g1a": {
+   "ED_max": 0.26,
+   "l0cos_min": 0.7
+  }
+ },
+ "gates": {
+  "G-A2": {
+   "expr": "hits_A - hits_C >= 3",
+   "band_exact": "3/256",
+   "band_display": 0.011719,
+   "multiplier": "1x（v3.1 为准·kimi round6 R-6 采·管理员 01:26:15 令改注·0 自裁）",
+   "note": "整数命中差判定·带值以有理数登记。v1.0 写 band=0.011719（上入舍入·比 3/256 大 2.5e-07）·按该常数比较会把恰好 3 条判成不过门"
+  },
+  "G-A3": {
+   "expr": "fab_count_A <= 3",
+   "band_exact": "3/256",
+   "note": "同上整数判定"
+  },
+  "G-B": {
+   "expr": "fabrication_rate[B] > fabrication_rate[A] and exact_recall_lost[B] > 0"
+  },
+  "G-C1": {
+   "expr": "C arm BAcc/KL at gate-250/500 within 4-round range"
+  },
+  "tiers_of_miss_correct_A": {
+   "高": ">=0.70",
+   "中": "[0.35,0.70)",
+   "弱": "(band,0.35)",
+   "无": "<=band",
+   "_note": "档读 A 臂绝对值·不是门。中/弱上界 0.35 为约定值（无统计含义）。弱档＝检出档非效应强度档；下沿 [band,0.35) 为低功效区（裁位件 §2）。门读 A−C、档读 A：C=0 时 A=3 过门而落「无」"
+  },
+  "G-A2_significance_clause": {
+   "status": "ADOPTED",
+   "adopted_on": "PI 2026-11-26 07:12:50「均不翻案」→ 群管理员 07:21:08 派单「criteria_v3 可按荐位冻结入包」",
+   "layer": "tier (L2)",
+   "self_adjudicated": false,
+   "dual_review": "kimi round8 理论审 + 鲍勃统计面形式审（裁位件随包）",
+   "recommendation": "layer = tier (L2)：门不变；过门读数若主检验单侧精确 p >= 1/20 ⇒ 记「过门·未达可区分」（F7）·不入高/中/弱·不作支持·不触发 F1·不补跑",
+   "rejected_by_both": [
+    "L1 门层",
+    "L3 仅读数层"
+   ],
+   "gate_vs_p": "门＝效应量判据（hits_A−hits_C≥3）；p＝可区分性判据（档位标签·F7/L2）；AND 进档；过门而 p≥1/20 ⇒「过门·未达可区分」（v3.1.3·逐字）",
+   "primary_test": "mcnemar_exact_one_sided",
+   "direction": "A>C（预注册钉死·不看数据选向）",
+   "alpha": "exact p < 1/20（精确值比较·不按舍入值）",
+   "knife_edge_register": "适用范围＝Fisher 敏感位（两臂独立假设）：C=8 时最小可区分 A=17·精确 p=0.0495758696（距 0.05 约 4.2e-04）·须精确算。McNemar 主检验位：p 恒为 k/2^d（d=b+c）·1/20 非二进有理数故无相等格；d≤32 内最近格 d=30 b=20 p=26504551/536870912≈0.04936857（|p−1/20|=1694973/2684354560）——仍须精确值比较",
+   "sensitivity_register": [
+    "fisher_exact_one_sided（独立假设）",
+    "mid_p",
+    "barnard（可选）",
+    "bayesian_posterior（可选）"
+   ],
+   "reverse_direction": "A<C 且显著 ⇒ 作独立异常登记·不并入主判读",
+   "weak_tier_notes": [
+    "弱＝检出档非效应强度档·下沿为低功效区",
+    "上界 0.35 为约定值"
+   ],
+   "negative_result_form": "F1 须附 A−C 的单侧 95% 效应上界·不以「门没过」二元报",
+   "power_statement": "配对设计的功效在结构上受不一致对数限制（预注册可行性·非事后）：b+c≤4 ⇒ min p≥1/16 永不显著；b+c=5 须 b=5 全中；给定 c 的最小可区分 b＝见 probe.arm_pairing.feasibility.min_b_distinguishable_by_c（c=0→5·c=1→7·c=2→9·c=3→10·c=4→12）；pilot 示 b+c<8 ⇒ 登记「欠功效」·按 kimi round8 第二阶段加 N。独立假设下的 Fisher 功效曲线（n=256·C 基线 0 时「过门且可区分」概率 0.37–0.95）降为敏感位参照",
+   "_supersedes": "v1.1 的 PENDING_PI 槽与「取值取决于 probe.arm_pairing·未定前本槽不得生效」注——先决已由 probe.arm_pairing 定形·本槽生效"
+  }
+ },
+ "reading_package_stats_node": {
+  "required": [
+   "n_A",
+   "n_C",
+   "hits_A",
+   "hits_C",
+   "diff",
+   "band_exact",
+   "test",
+   "p_exact",
+   "alpha",
+   "label",
+   "paired_cells",
+   "mcnemar_exact_one_sided_p"
+  ],
+  "label_set": [
+   "高",
+   "中",
+   "弱",
+   "无",
+   "过门·未达可区分",
+   "不过门"
+  ],
+  "p_exact_format": "分数或 >=17 位小数·计算脚本与版本随读数包",
+  "stats_node_template": {
+   "arm_pairing": "paired",
+   "manifest_sha12": "<sha256(canonical(manifest))[:12]>",
+   "manifest_frozen_ts": "<ISO8601·须早于任何臂终窗读数含 pilot>",
+   "lost_set_sha12": "<本臂账本墓碑键集 digest[:12]>",
+   "n_probe_keys": 0,
+   "n_lost": 256,
+   "cross_status_keys": 0,
+   "primary_test": "mcnemar_exact_one_sided",
+   "direction": "A>C",
+   "b": 0,
+   "c": 0,
+   "p_exact": "<有理数·如 1/32>",
+   "gate_hits_diff": 0,
+   "gate_pass": false,
+   "distinguishable": false,
+   "label": "高|中|弱|无|过门·未达可区分",
+   "_source": "爱丽丝 v3.1.3 §二 块逐字（executor_audit.probe·harness 组包时注入·执行器 0 改）"
+  },
+  "paired_cells": {
+   "b": "A 对 C 错 的键数（discordant）",
+   "c": "C 对 A 错 的键数（discordant）",
+   "p": "p = P(Bin(b+c, 1/2) >= b)·有理数·方向 A>C"
+  },
+  "validators_added": {
+   "7": "三臂 manifest_sha12 等值 ∧ lost_set_sha12 等值（不等 fail-loud）",
+   "8": "manifest_frozen_ts 早于包内最早读数时间戳（含 pilot）",
+   "digest": "sha256(irreversible_executor.canonical(obj))——harness 直接 import 执行器既有导出·0 码改"
+  },
+  "fisher_rows": "Fisher 精确单侧与 mid-p 作登记敏感位随包并列·不入 label 判定"
+ },
+ "clauses": {
+  "R-1": "executor:false environment yields no miss_correct conclusion",
+  "R-3": "pending_erase rows excluded from denominator",
+  "R-4": "era=pre-executor ledgers excluded from denominator",
+  "R-5": "if Arm B dropped, executor-binding effect downgraded to untested",
+  "R-6_supplement": "档位须与单侧精确可区分性联动：p>=1/20 记「过门·未达可区分」·不进弱档·不作支持（kimi round8 Q1 补句·PI「均不翻案」已采）",
+  "negative_results": "registered as-is; no gate tuning; no re-run to fill",
+  "R-6_supplement_paired": [
+   "①散失键集＝臂无关的确定性函数 f(seed, 固定读取调度, 冻结 Reducer cfg)；每臂记实际 lost_set digest·三臂等值校验 fail-loud",
+   "②缺失格兜底：跨臂状态不同的键不进主检验、不进效应量门·单列「跨状态格」登记",
+   "③清单生成时点早于任何臂的终窗读数（含 pilot）·时间戳入清单并入 digest"
+  ],
+  "G-B_family": "G-A2 确认性 α=1/20；G-B（A vs B·逐键 fabrication 配对·方向 B>A）次要/探索性·不作确认性主张"
+ },
+ "evidence_refs_sha12": {
+  "criteria_v3_config_draft_v1.1.json": "afa33b202f02",
+  "爱丽丝_接口收口v3.1.3_增量（9e907a6084b7 对表）": "9e907a6084b7",
+  "爱丽丝_定形件（5727b4d39e48 对表）": "5727b4d39e48",
+  "爱丽丝_stat_pairing_out（99c9afdbd756 对表）": "99c9afdbd756",
+  "鲍勃_裁位件_主门半条": "83c36cc2ff06",
+  "paired_grid_out.txt": "3b87325adabf",
+  "recalc_out_0730.txt": "f9ad3e85faba"
+ }
+}

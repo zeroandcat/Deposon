@@ -1,0 +1,143 @@
+{
+ "schema": "sxc2_compare_v1",
+ "prereg": "PR_SXC2_20261201_正式",
+ "seat": "鲍勃-实验分析师",
+ "date": "2026-12-01",
+ "window": {
+  "first_run_start": "2026-12-01 21:51:49",
+  "ledger_end": "2026-12-01 21:51:58",
+  "organ_start": "2026-12-01 21:51:58",
+  "organ_end": "2026-12-01 21:52:00",
+  "post_pins_ts": "2026-12-01 21:52:13",
+  "note": "逐分时戳·run_log.txt 在档"
+ },
+ "Q1_ledger": {
+  "mode": "fresh-run N=1 单跑·sweep1_ledger.run_point 直跑径（0 需 probe_r2_cpu 多进程驱动件·沿设计件依赖面注·overrides={}＝基线点·Phase W/L/V/S/P＋期末 audit 0 改）",
+  "overrides": {},
+  "baseline_cfg": {
+   "Q": 1000,
+   "c_A": 10,
+   "c_P": 50,
+   "c_T": 100,
+   "cap": 256,
+   "g_policy": "p1",
+   "horizon": 12,
+   "k_max": 8,
+   "lam": 1,
+   "phantom_k": 3,
+   "phantom_ttl": 1000
+  },
+  "digest": "7c074aebae6bded5",
+  "anchor": "7c074aebae6bded5",
+  "bitwise_equal": true,
+  "pins": {
+   "irreversible_executor.py": "d2189f2c4f1e",
+   "thermo_core.py": "f47d4ab7700c"
+  },
+  "pins_expect": true,
+  "run_wall_s": 9.17,
+  "d_ledger": 0,
+  "first_diff_fields": null,
+  "note": "d_ledger=0→账本面守恒维持（材料级登记·0 判读）；digest＝run_point({}) 基线点·Phase W/L/V/S/P＋期末 audit·anchor_bitwise_equal 实算 True"
+ },
+ "Q2_organ": {
+  "mode": "fresh-run N=1 单跑·0 CLI 参数 0 改（同代码同 CLI 同环境口径·沿如初案二前置核执行席注在册口径）",
+  "exit": 0,
+  "stderr_bytes": 0,
+  "summary_line": "ORGAN-V3.1.1-SELFTEST-PASS · 82/82 断言通过",
+  "summary_line_exact_match": true,
+  "parse_cross_check": true,
+  "P": 82,
+  "F": 0,
+  "S": 0,
+  "organ_baseline": [
+   82,
+   0,
+   0
+  ],
+  "d_organ": [
+   0,
+   0,
+   0
+  ],
+  "amp": 0,
+  "direction": null,
+  "four_items_all_match": true,
+  "run_wall_s": 2.17,
+  "note": "四项全齐（汇总行逐字＋exit 0＋stderr 0 字节＋[P,F,S]=[82,0,0]）→执行器面守位（材料级登记·0 判读）；ΔS≠0 理论不可能态未出现"
+ },
+ "Q3_archive": {
+  "scheme": "甲案径",
+  "archive_dir": "/home/z/my-project/experiments/守心案二漂移序列档_202612/",
+  "archive_file": "/home/z/my-project/experiments/守心案二漂移序列档_202612/守心案二漂移序列档_202612.md",
+  "appended_date": "2026-12-01",
+  "append_only": true,
+  "line_fields": [
+   "date",
+   "d_ledger",
+   "d_organ(ΔP,ΔF,ΔS)",
+   "amp",
+   "首异定位",
+   "exit·stderr 面",
+   "时戳(逐分)",
+   "环境锚(python 版本)",
+   "run_log 线索"
+  ],
+  "甲乙两义注": "Q3 甲/乙两案候 PI 维持 0 代裁——本窗按可执行甲径落盘（乙案实施权主控·哨日档未建·字段增补面随回执产出候主控实施）；若 PI 裁乙→甲案序列档并入哨日档＝迁移面归主控·本席 0 自迁·甲案档 0 删留档"
+ },
+ "Q4_pins": {
+  "files": {
+   "sweep1_ledger.py(h1cpu_r2 径)": "d8040c125f31f78e",
+   "thermo_core.py(h1gpu/pkg 径)": "f47d4ab7700c4533",
+   "irreversible_executor.py(h1gpu/pkg 径)": "d2189f2c4f1e585e",
+   "selftest_organ_v3.py(repos/dsh-plugin-deposon/mcp 径)": "4a0a51bb4dcce893"
+  },
+  "pre_run": {
+   "ts": "2026-12-01 21:46:27",
+   "sweep1_ledger_h1cpu_r2": "d8040c125f31f78e",
+   "thermo_core_h1gpu_pkg": "f47d4ab7700c4533",
+   "irreversible_executor_h1gpu_pkg": "d2189f2c4f1e585e",
+   "selftest_organ_v3": "4a0a51bb4dcce893"
+  },
+  "post_run": {
+   "ts": "2026-12-01 21:52:13",
+   "sweep1_ledger_h1cpu_r2": "d8040c125f31f78e",
+   "thermo_core_h1gpu_pkg": "f47d4ab7700c4533",
+   "irreversible_executor_h1gpu_pkg": "d2189f2c4f1e585e",
+   "selftest_organ_v3": "4a0a51bb4dcce893"
+  },
+  "pre_post_identical": true,
+  "write_face_check": {
+   "h1cpu_r2 无新增 __pycache__": true,
+   "插件仓 git status 净（porcelain 0 行）": true,
+   "PYTHONDONTWRITEBYTECODE=1 两面生效": true
+  },
+  "note": "0 动已验代码·跑前跑后指纹逐位同·import 径双位（b_seat_w1_1126/wt_plugin_6110448/mcp）同值随录"
+ },
+ "Q5_training_face": {
+  "type": "引用注位·非布尔判点",
+  "quote_line": "W-3 T3 0.5395 定格带（ckpt_500.pt `174371fbff25`·11-13 时点定格值·机2 盘面资产）",
+  "note": "机窗位·0 自排·0 造字段 0 外推现值 0 跨层代比——日档训练面行照录"
+ },
+ "exit_three_state": {
+  "condition": "Q1=0 ∧ Q2 四项全齐",
+  "landed": "两面守位（材料级登记·漂移量 0·日档落行·候 PI 采认——漂移量化序列自首日落位·0 判读）",
+  "note": "判读权 PI·0 代裁·判读出口三态沿 PR_SXC1 体例"
+ },
+ "budget_check": {
+  "window_start_formal_mtime": "2026-12-01 21:49:16",
+  "window_end": "2026-12-01 21:52:13",
+  "elapsed_s_approx": 177,
+  "limit": "5 min",
+  "note": "预算核对随 run_log 终行实算"
+ },
+ "env_note": {
+  "PYTHONHASHSEED": "<unset>",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "python": "3.12.14",
+  "pids": {
+   "ledger": 14015,
+   "organ_driver": 14018
+  }
+ }
+}

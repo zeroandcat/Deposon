@@ -1,0 +1,122 @@
+{
+ "probe": "habsota_train_long",
+ "prereg": "PR_MGD6",
+ "ts_start": "2026-12-14 12:18:12",
+ "verdict": "TRAIN-LONG-DONE",
+ "numeric_domain": {
+  "form": "C3",
+  "detail": "fp32 params raw AdamW（九度采认·本窗值面授权行使）"
+ },
+ "run_id": "RUN-HABLONG-20261214",
+ "config": {
+  "run_id": "RUN-HABLONG-20261214",
+  "dtype": "fp32",
+  "scaler": "none",
+  "optimizer": "AdamW",
+  "numeric_domain": "C3",
+  "steps": 6000,
+  "peak_lr": 2e-05,
+  "warmup_steps": 150,
+  "lr_floor_ratio": 0.1,
+  "maxlen": 64,
+  "ckpt_every": 1000,
+  "ckpt_keep": 2,
+  "ckpt_keep_rule": "PR_MGD6 §五 判定式 free>=40GiB->2 | 20-40GiB->1 | <20GiB abort; gate 11:37 free=68511674368B -> 2",
+  "disk_gate_bytes": 27262965760,
+  "es4": {
+   "nonfinite": true,
+   "grad_consec_limit": 5,
+   "seg_wall_s": 900,
+   "total_wall_s": 2700
+  },
+  "carrier": "long_task",
+  "prereg": "PR_MGD6",
+  "evidence_boundary": "6000 steps x 3 SEALED texts x maxlen 64: validates stability/convergence/mechanics only; no generalization/benchmark/SOTA claims (kimi call2 risk1 adopted)"
+ },
+ "load_s": 3.56,
+ "base_keys_count": 311,
+ "steps_done": 6000,
+ "applied_chain_true": 6000,
+ "applied_chain_false": 0,
+ "gnc_skip_steps": [],
+ "loss": {
+  "first": 8.408946990966797,
+  "last": 9.139322401097161e-07,
+  "min": 9.11283109417127e-07,
+  "max": 8.408946990966797,
+  "tail50_mean": 9.146739660081948e-07
+ },
+ "ckpt_records": [
+  {
+   "tag": "ckpt_step_1000",
+   "step": 1000,
+   "terminal": false,
+   "sha256_16": "139417e89d25fe89",
+   "size_B": 7153009023,
+   "free_B_before": 68509106176,
+   "ts": "2026-12-14 11:43:58"
+  },
+  {
+   "tag": "ckpt_step_2000",
+   "step": 2000,
+   "terminal": false,
+   "sha256_16": "8ce47e601a8bbc8d",
+   "size_B": 7153009023,
+   "free_B_before": 61353648128,
+   "ts": "2026-12-14 11:49:15"
+  },
+  {
+   "tag": "ckpt_step_3000",
+   "step": 3000,
+   "terminal": false,
+   "sha256_16": "dce3a2c6010ffb6e",
+   "size_B": 7153009023,
+   "free_B_before": 54198116352,
+   "ts": "2026-12-14 11:55:16"
+  },
+  {
+   "tag": "ckpt_step_4000",
+   "step": 4000,
+   "terminal": false,
+   "sha256_16": "21a95cf2adfe1807",
+   "size_B": 7153009023,
+   "free_B_before": 54195666944,
+   "ts": "2026-12-14 12:02:11"
+  },
+  {
+   "tag": "ckpt_step_5000",
+   "step": 5000,
+   "terminal": false,
+   "sha256_16": "b7352c9d8d232783",
+   "size_B": 7153009023,
+   "free_B_before": 54193278976,
+   "ts": "2026-12-14 12:09:46"
+  },
+  {
+   "tag": "ckpt_step_6000",
+   "step": 6000,
+   "terminal": false,
+   "sha256_16": "8a243ac330f9ad8e",
+   "size_B": 7153009023,
+   "free_B_before": 54190772224,
+   "ts": "2026-12-14 12:18:11"
+  }
+ ],
+ "es4": {
+  "armed": true,
+  "triggered": null
+ },
+ "telemetry_after": {
+  "observation_log_len": 6000,
+  "logical_time": 6000
+ },
+ "tape_verify": {
+  "ok": true,
+  "records": 6000,
+  "tip": "765d66a8bfd47d94bbee0a90300ba4188be221ccc61625b98d28cc89820a84aa",
+  "replayed_state_hash": "3d98b748130c6526d04830225305ca0bb440fcbf3740d6a837bc3fd492001c07"
+ },
+ "wall_s": 2448.83,
+ "ts_end": "2026-12-14 12:20:15",
+ "evidence_boundary": "6000 steps x 3 SEALED texts x maxlen 64: validates stability/convergence/mechanics only; no generalization/benchmark/SOTA claims (kimi call2 risk1 adopted)"
+}

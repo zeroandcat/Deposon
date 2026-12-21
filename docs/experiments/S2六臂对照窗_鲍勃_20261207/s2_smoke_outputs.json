@@ -1,0 +1,614 @@
+{
+ "schema": "s2_sixarm_readings_v1",
+ "seat": "鲍勃-实验分析师",
+ "window": "S-2 六臂对照执行窗",
+ "date": "2026-12-07",
+ "ts0": "2026-12-07 02:25:00",
+ "pr_ref": "experiments/S2六臂对照窗_鲍勃_20261207/预注册_PR_S2_鲍勃_六臂对照_20261207_正式.md（双审一致定谳·kimi Q1–Q8 全同意可定谳＋机械腿同向）",
+ "pins": {
+  "N": 30,
+  "model": "kimi-k3.1-pro",
+  "temperature": 0,
+  "max_tokens": 512,
+  "K": 2,
+  "W6": [
+   "sum",
+   "total",
+   "each",
+   "per",
+   "left",
+   "times"
+  ],
+  "seed_shuffle": 20261204,
+  "seed_stat": 20261205,
+  "gsm8k_parquet_sha16": "ee7b8da9e381df27",
+  "budget_per_arm_per_q_calls": 2,
+  "window_call_cap": 100
+ },
+ "gateway_ledger": [
+  {
+   "qid": 905,
+   "call_idx": 1,
+   "attempts": [
+    {
+     "i": 1,
+     "ok": true,
+     "latency_s": 3.4,
+     "finish": "stop",
+     "usage": {
+      "prompt_tokens": 154,
+      "completion_tokens": 115,
+      "total_tokens": 269
+     }
+    }
+   ],
+   "ok": true,
+   "content": "- Harold sleeps 10 hours.\n- He works 10 − 2 = 8 hours.\n- He walks his dog for 1 hour.\n\nTotal time used: 10 + 8 + 1 = 19 hours.\n\nFree time: 24 − 19 = 5 hours.\n\nAnswer: 5",
+   "reasoning_len": 98
+  },
+  {
+   "qid": 905,
+   "call_idx": 2,
+   "attempts": [
+    {
+     "i": 1,
+     "ok": true,
+     "latency_s": 3.77,
+     "finish": "stop",
+     "usage": {
+      "prompt_tokens": 167,
+      "completion_tokens": 139,
+      "total_tokens": 306
+     }
+    }
+   ],
+   "ok": true,
+   "content": "Harold works \\(10 - 2 = 8\\) hours per day.\n\nHis sleep, work, and dog-walking total:\n\\[\n10 + 8 + 1 = 19 \\text{ hours}\n\\]\n\nHis free time is:\n\\[\n24 - 19 = 5 \\text{ hours}\n\\]\n\nAnswer: 5",
+   "reasoning_len": 222
+  },
+  {
+   "qid": 1318,
+   "call_idx": 1,
+   "attempts": [
+    {
+     "i": 1,
+     "ok": true,
+     "latency_s": 5.42,
+     "finish": "stop",
+     "usage": {
+      "prompt_tokens": 154,
+      "completion_tokens": 101,
+      "total_tokens": 255
+     }
+    }
+   ],
+   "ok": true,
+   "content": "1. Henry and his 3 friends make **4 people**.\n2. There are \\(7 \\times 8 = 56\\) slices.\n3. Each person gets \\(56 \\div 4 = 14\\) slices.\n\nAnswer: 14",
+   "reasoning_len": 102
+  },
+  {
+   "qid": 1318,
+   "call_idx": 2,
+   "attempts": [
+    {
+     "i": 1,
+     "ok": true,
+     "latency_s": 4.46,
+     "finish": "stop",
+     "usage": {
+      "prompt_tokens": 167,
+      "completion_tokens": 138,
+      "total_tokens": 305
+     }
+    }
+   ],
+   "ok": true,
+   "content": "There are 4 people: Henry plus 3 friends.\n\nEach person gets \\(7 \\div 4 = 1.75\\) pizzas. Since each pizza has 8 slices:\n\n\\[\n1.75 \\times 8 = 14\n\\]\n\nAnswer: 14",
+   "reasoning_len": 239
+  }
+ ],
+ "pool": {
+  "905": [
+   {
+    "id": "cand1",
+    "text": "- Harold sleeps 10 hours.\n- He works 10 − 2 = 8 hours.\n- He walks his dog for 1 hour.\n\nTotal time used: 10 + 8 + 1 = 19 hours.\n\nFree time: 24 − 19 = 5 hours.\n\nAnswer: 5",
+    "answer_raw": "5",
+    "finish": "stop"
+   },
+   {
+    "id": "cand2",
+    "text": "Harold works \\(10 - 2 = 8\\) hours per day.\n\nHis sleep, work, and dog-walking total:\n\\[\n10 + 8 + 1 = 19 \\text{ hours}\n\\]\n\nHis free time is:\n\\[\n24 - 19 = 5 \\text{ hours}\n\\]\n\nAnswer: 5",
+    "answer_raw": "5",
+    "finish": "stop"
+   }
+  ],
+  "1318": [
+   {
+    "id": "cand1",
+    "text": "1. Henry and his 3 friends make **4 people**.\n2. There are \\(7 \\times 8 = 56\\) slices.\n3. Each person gets \\(56 \\div 4 = 14\\) slices.\n\nAnswer: 14",
+    "answer_raw": "14",
+    "finish": "stop"
+   },
+   {
+    "id": "cand2",
+    "text": "There are 4 people: Henry plus 3 friends.\n\nEach person gets \\(7 \\div 4 = 1.75\\) pizzas. Since each pizza has 8 slices:\n\n\\[\n1.75 \\times 8 = 14\n\\]\n\nAnswer: 14",
+    "answer_raw": "14",
+    "finish": "stop"
+   }
+  ]
+ },
+ "smoke": {
+  "records": {
+   "PLAIN": [
+    {
+     "qid": 905,
+     "picked": "cand1",
+     "answer_raw": "5",
+     "correct": true,
+     "miss": false,
+     "wall_s": 0.0,
+     "face": {}
+    },
+    {
+     "qid": 1318,
+     "picked": "cand1",
+     "answer_raw": "14",
+     "correct": true,
+     "miss": false,
+     "wall_s": 0.0,
+     "face": {}
+    }
+   ],
+   "KW6": [
+    {
+     "qid": 905,
+     "picked": "cand2",
+     "answer_raw": "5",
+     "correct": true,
+     "miss": false,
+     "wall_s": 0.00036,
+     "face": {
+      "w6_hits_c1": 1,
+      "w6_hits_c2": 2,
+      "tie": false
+     }
+    },
+    {
+     "qid": 1318,
+     "picked": "cand2",
+     "answer_raw": "14",
+     "correct": true,
+     "miss": false,
+     "wall_s": 9e-05,
+     "face": {
+      "w6_hits_c1": 2,
+      "w6_hits_c2": 3,
+      "tie": false
+     }
+    }
+   ],
+   "PRUNE": [
+    {
+     "qid": 905,
+     "picked": "cand2",
+     "answer_raw": "5",
+     "correct": true,
+     "miss": false,
+     "wall_s": 0.0001,
+     "face": {
+      "score_c1": 0.04,
+      "score_c2": 0.52,
+      "fact_rate_c1": 0.0,
+      "fact_rate_c2": 0.6667,
+      "facts_c1": 1,
+      "facts_c2": 3,
+      "verified_c1": 0,
+      "verified_c2": 2,
+      "score_pruned": 1
+     }
+    },
+    {
+     "qid": 1318,
+     "picked": "cand1",
+     "answer_raw": "14",
+     "correct": true,
+     "miss": false,
+     "wall_s": 4e-05,
+     "face": {
+      "score_c1": 0.6,
+      "score_c2": 0.6,
+      "fact_rate_c1": 1.0,
+      "fact_rate_c2": 1.0,
+      "facts_c1": 0,
+      "facts_c2": 0,
+      "verified_c1": 0,
+      "verified_c2": 0,
+      "score_pruned": 1
+     }
+    }
+   ],
+   "AUDIT": [
+    {
+     "qid": 905,
+     "picked": "cand2",
+     "answer_raw": "5",
+     "correct": true,
+     "miss": false,
+     "wall_s": 0.0789,
+     "face": {
+      "read_back": [
+       {
+        "key": "q905.cand2",
+        "len": 181
+       }
+      ],
+      "phantom_rows": 0,
+      "integrity_written": 2,
+      "integrity_readback_n": 1,
+      "audit_wall_s": 0.0005,
+      "audit_verdict": "SELF-CONSISTENT",
+      "write_order": [
+       "cand1",
+       "cand2"
+      ]
+     }
+    },
+    {
+     "qid": 1318,
+     "picked": "cand2",
+     "answer_raw": "14",
+     "correct": true,
+     "miss": false,
+     "wall_s": 0.0767,
+     "face": {
+      "read_back": [
+       {
+        "key": "q1318.cand2",
+        "len": 156
+       }
+      ],
+      "phantom_rows": 0,
+      "integrity_written": 2,
+      "integrity_readback_n": 1,
+      "audit_wall_s": 0.0005,
+      "audit_verdict": "SELF-CONSISTENT",
+      "write_order": [
+       "cand1",
+       "cand2"
+      ]
+     }
+    }
+   ],
+   "SHORT": [
+    {
+     "qid": 905,
+     "picked": "cand1",
+     "answer_raw": "5",
+     "correct": true,
+     "miss": false,
+     "wall_s": 0.00012,
+     "face": {
+      "built_facts": 4,
+      "verified_edges": 2,
+      "failed_edges": 2,
+      "expandable_ratio": 0.5,
+      "shortcut_adoption": true,
+      "rollback": false,
+      "wall_s": 0.00012,
+      "supported": {
+       "cand1": true,
+       "cand2": true
+      }
+     }
+    },
+    {
+     "qid": 1318,
+     "picked": "cand1",
+     "answer_raw": "14",
+     "correct": true,
+     "miss": false,
+     "wall_s": 7e-05,
+     "face": {
+      "built_facts": 0,
+      "verified_edges": 0,
+      "failed_edges": 0,
+      "expandable_ratio": null,
+      "shortcut_adoption": false,
+      "rollback": true,
+      "wall_s": 7e-05,
+      "supported": {
+       "cand1": false,
+       "cand2": false
+      }
+     }
+    }
+   ],
+   "AUSHORT": [
+    {
+     "qid": 905,
+     "picked": "cand2",
+     "answer_raw": "5",
+     "correct": true,
+     "miss": false,
+     "wall_s": 0.0773,
+     "face": {
+      "built_facts": 3,
+      "verified_edges": 2,
+      "failed_edges": 1,
+      "expandable_ratio": 0.6667,
+      "shortcut_adoption": true,
+      "rollback": false,
+      "wall_s": 7e-05,
+      "supported": {
+       "cand2": true
+      },
+      "layer_faces": [
+       {
+        "read_back": [
+         {
+          "key": "q905.cand2",
+          "len": 181
+         }
+        ],
+        "phantom_rows": 0,
+        "integrity_written": 2,
+        "integrity_readback_n": 1,
+        "audit_wall_s": 0.0006,
+        "audit_verdict": "SELF-CONSISTENT",
+        "write_order": [
+         "cand1",
+         "cand2"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "qid": 1318,
+     "picked": "cand2",
+     "answer_raw": "14",
+     "correct": true,
+     "miss": false,
+     "wall_s": 0.0785,
+     "face": {
+      "built_facts": 0,
+      "verified_edges": 0,
+      "failed_edges": 0,
+      "expandable_ratio": null,
+      "shortcut_adoption": false,
+      "rollback": true,
+      "wall_s": 5e-05,
+      "supported": {
+       "cand2": false
+      },
+      "layer_faces": [
+       {
+        "read_back": [
+         {
+          "key": "q1318.cand2",
+          "len": 156
+         }
+        ],
+        "phantom_rows": 0,
+        "integrity_written": 2,
+        "integrity_readback_n": 1,
+        "audit_wall_s": 0.0005,
+        "audit_verdict": "SELF-CONSISTENT",
+        "write_order": [
+         "cand1",
+         "cand2"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "ts": "2026-12-07 02:25:18"
+ },
+ "arms_records": {},
+ "audit_faces": [
+  {
+   "qid": 905,
+   "arm": "AUDIT",
+   "read_back": [
+    {
+     "key": "q905.cand2",
+     "len": 181
+    }
+   ],
+   "phantom_rows": 0,
+   "integrity_written": 2,
+   "integrity_readback_n": 1,
+   "audit_wall_s": 0.0005,
+   "audit_verdict": "SELF-CONSISTENT",
+   "write_order": [
+    "cand1",
+    "cand2"
+   ]
+  },
+  {
+   "qid": 905,
+   "arm": "AUDIT",
+   "read_back": [
+    {
+     "key": "q905.cand2",
+     "len": 181
+    }
+   ],
+   "phantom_rows": 0,
+   "integrity_written": 2,
+   "integrity_readback_n": 1,
+   "audit_wall_s": 0.0006,
+   "audit_verdict": "SELF-CONSISTENT",
+   "write_order": [
+    "cand1",
+    "cand2"
+   ]
+  },
+  {
+   "qid": 1318,
+   "arm": "AUDIT",
+   "read_back": [
+    {
+     "key": "q1318.cand2",
+     "len": 156
+    }
+   ],
+   "phantom_rows": 0,
+   "integrity_written": 2,
+   "integrity_readback_n": 1,
+   "audit_wall_s": 0.0005,
+   "audit_verdict": "SELF-CONSISTENT",
+   "write_order": [
+    "cand1",
+    "cand2"
+   ]
+  },
+  {
+   "qid": 1318,
+   "arm": "AUDIT",
+   "read_back": [
+    {
+     "key": "q1318.cand2",
+     "len": 156
+    }
+   ],
+   "phantom_rows": 0,
+   "integrity_written": 2,
+   "integrity_readback_n": 1,
+   "audit_wall_s": 0.0005,
+   "audit_verdict": "SELF-CONSISTENT",
+   "write_order": [
+    "cand1",
+    "cand2"
+   ]
+  }
+ ],
+ "shortcut_faces": {},
+ "stats": {},
+ "mech_notes": [],
+ "ts1": null,
+ "questions": [
+  {
+   "qid": 905,
+   "gold_norm": "5"
+  },
+  {
+   "qid": 1318,
+   "gold_norm": "14"
+  },
+  {
+   "qid": 260,
+   "gold_norm": "11"
+  },
+  {
+   "qid": 1007,
+   "gold_norm": "34"
+  },
+  {
+   "qid": 263,
+   "gold_norm": "8"
+  },
+  {
+   "qid": 791,
+   "gold_norm": "100"
+  },
+  {
+   "qid": 307,
+   "gold_norm": "16"
+  },
+  {
+   "qid": 874,
+   "gold_norm": "132"
+  },
+  {
+   "qid": 1154,
+   "gold_norm": "30"
+  },
+  {
+   "qid": 1209,
+   "gold_norm": "29"
+  },
+  {
+   "qid": 500,
+   "gold_norm": "16"
+  },
+  {
+   "qid": 1062,
+   "gold_norm": "482"
+  },
+  {
+   "qid": 95,
+   "gold_norm": "40"
+  },
+  {
+   "qid": 1060,
+   "gold_norm": "31"
+  },
+  {
+   "qid": 357,
+   "gold_norm": "2"
+  },
+  {
+   "qid": 1234,
+   "gold_norm": "12"
+  },
+  {
+   "qid": 1219,
+   "gold_norm": "100"
+  },
+  {
+   "qid": 208,
+   "gold_norm": "76"
+  },
+  {
+   "qid": 1133,
+   "gold_norm": "50"
+  },
+  {
+   "qid": 76,
+   "gold_norm": "5"
+  },
+  {
+   "qid": 187,
+   "gold_norm": "106"
+  },
+  {
+   "qid": 1289,
+   "gold_norm": "101"
+  },
+  {
+   "qid": 787,
+   "gold_norm": "25"
+  },
+  {
+   "qid": 574,
+   "gold_norm": "37"
+  },
+  {
+   "qid": 691,
+   "gold_norm": "25"
+  },
+  {
+   "qid": 337,
+   "gold_norm": "1"
+  },
+  {
+   "qid": 265,
+   "gold_norm": "9500"
+  },
+  {
+   "qid": 897,
+   "gold_norm": "1"
+  },
+  {
+   "qid": 464,
+   "gold_norm": "6"
+  },
+  {
+   "qid": 1248,
+   "gold_norm": "750"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+[LMEM-INIT] R31 契约模板形: k_len=16 v_len=24 domain=8192 pairs=6 batch=4 λ=0.25 seed=20261113（修正点1实装·评估接口同形）
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 6335.18it/s]
+[4B-BIND] LoRA r16 x 238 件·ckpt_500 step=500（W-3 best 起点）·基座全冻结
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<00:49,  7.96it/s]Loading weights:  12%|█▏        | 47/398 [00:00<00:01, 243.84it/s]Loading weights:  19%|█▊        | 74/398 [00:00<00:01, 186.66it/s]Loading weights:  25%|██▍       | 99/398 [00:00<00:01, 202.14it/s]Loading weights:  31%|███       | 123/398 [00:00<00:01, 213.57it/s]Loading weights:  37%|███▋      | 146/398 [00:00<00:01, 175.77it/s]Loading weights:  42%|████▏     | 169/398 [00:00<00:01, 188.87it/s]Loading weights:  48%|████▊     | 191/398 [00:01<00:01, 196.48it/s]Loading weights:  53%|█████▎    | 212/398 [00:01<00:00, 200.00it/s]Loading weights:  60%|██████    | 240/398 [00:01<00:00, 222.47it/s]Loading weights:  66%|██████▋   | 264/398 [00:01<00:00, 214.46it/s]Loading weights:  73%|███████▎  | 289/398 [00:01<00:00, 182.39it/s]Loading weights:  78%|███████▊  | 311/398 [00:01<00:00, 188.99it/s]Loading weights:  86%|████████▋ | 344/398 [00:01<00:00, 181.36it/s]Loading weights:  91%|█████████▏| 364/398 [00:01<00:00, 182.49it/s]Loading weights:  97%|█████████▋| 388/398 [00:02<00:00, 194.19it/s]Loading weights: 100%|██████████| 398/398 [00:02<00:00, 189.51it/s]
+[R32-FAMPLAN] 冻结: ratio=2:1 p_ret=0.3333 episodes=1000×4 计数={'WR': 2693, 'RET': 1307} d_ladder=[0, 4, 16, 64] lost_episodes=1989
+[BIND-4B] warm-start: lora=238 ckpt_step=500（W-3 best·PR_4B 起点）
+[R32-CONFIG] 修正点1/2/5 沿＋修正点3 实装（族混·冻结计划驱动·MIX_WR_RET=2:1·起点乙）·λ=0.25 沿（修正点4 不上·候 PI 预注册）·[R33] backend=v3 signal=resubmit horizon=12
+[T0-4B] charge 面挂起: 4B-LORA-CHARGE-FACE-SUSPENDED viol=0（LoRA 架构差异如实录）
+[SHRINK-DEPLOY-0] drift=0 flips=0 viol=0 alpha_min=1000000000.000000
+[GATE-0-4B] BAcc=0.7015 KL=0.24568 ED_tern=0.0 L0cos=1.0（4B S0 自锚＝本行实测·早停线/门电池对锚此值）
+/root/miniconda3/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+DEEPEN-R1-START 0->1000 (smoke-steps=20)
+[R33-SMOKE] 止步 step=20
+DEEPEN-R33-SMOKE-DONE {"steps": 20, "rows": 20, "rng": {"rng_mem": "6863fa49b476", "rng_ret": "06a991c76a11", "py_global": "29bb9907f707", "torch_cpu": "ea49eabc13ed", "torch_cuda": "82e9e4b71ed5"}}

@@ -1,0 +1,31 @@
+/bin/bash: line 1: 6196946bff63b9f2: command not found
+/bin/bash: line 1: 4cf08e90c5d16961: command not found
+=== T0 v4(deployed )↔v4.3() 字节级对表 diff ===
+diff -u pull_m2_fuse_breaker_deployed.sh /home/z/my-project/handover/爱丽丝_guard_v4.3_20261202/fuse_breaker_v43.sh
+diff rc=1 (0=同 1=有差异)
+--- diff 行数统计:
+601 t0_v4_to_v43.diff
+--- 参数值对表（v4 vs v4.3）:
+[F4_N]
+  v4  :   v4.3: F4_N="${FUSE_F4_N:-10}"        # 候校准（v3 IDLE_N=10 承袭）
+[F5_N]
+  v4  :   v4.3: F5_N="${FUSE_F5_N:-5}"         # 候校准（kimi 时延核算位·设计值）
+[F6_N]
+  v4  :   v4.3: F6_N="${FUSE_F6_N:-15}"        # 在册直证 15min 窗
+[F7_N]
+  v4  :   v4.3: F7_N="${FUSE_F7_N:-30}"        # PI 15:47 C3=a 维持 30min 红线（0 改·机侧 T0–T5 实测后可回校径留）
+[F7_EXTRA_N]
+  v4  :   v4.3: F7_EXTRA_N="${FUSE_F7_EXTRA_N:-10}"          # F7 关机位加确认窗（PI 15:47 C1 兑付·定值 10 承 §五设计默认·候机侧 T0 校准）
+[SHUT_FRESH_S]
+  v4  :   v4.3: SHUT_FRESH_S="${FUSE_SHUT_FRESH_S:-900}"     # F5 SHUT 行新鲜窗（kimi finding#2·候校准）
+[GMISS_STABLE_N]
+  v4  :   v4.3: GMISS_STABLE_N="${FUSE_GMISS_STABLE_N:-3}"   # 缺失判空载稳定一致门槛（kimi finding#3·候校准）
+[UNK_N]
+  v4  :   v4.3: UNK_N="${FUSE_UNK_N:-10}"                    # 遥测未知 streak 报警阈（kimi finding#3·候校准）
+[INTV]
+  v4  : INTV=60; STALL_S=900; GAGE_S=180; IDLE_N=10; IDLE5_N=5; IDLE6_N=15; STALLP_N=10
+  v4.3: [SEQ_MAX]
+  v4  :   v4.3: SEQ_MAX="${FUSE_SEQ_MAX:-2}"                 # 动作全序列有界 ≤2 遍（kimi finding#6）
+[VERIFY_N]
+  v4  :   v4.3: VERIFY_N="${FUSE_VERIFY_N:-3}"               # 动作后存活自证复核轮数
+[修正] 头行指纹被反引号吞——正确值：v4 deployed=6196946bff63b9f2（pull_m2_fuse_breaker_deployed.sh 本地复算同值）/ v4.3=4cf08e90c5d16961。diff 本体 601 行有效。

@@ -1,0 +1,42 @@
+--- [建部署目录(新立0触)] rc=0
+total 16
+drwxr-xr-x  2 root root     6 Dec  3 01:06 .
+drwxr-xr-x 58 root root 12288 Dec  3 01:06 ..
+SFTP PUT ×2 rc=0
+--- [上传指纹核] rc=0
+4cf08e90c5d1696148cebf466051b9f2b634c058076661511e2ec6af358e4fbd  /root/autodl-tmp/runs/guard_v43/fuse_breaker_v43.sh
+7758d205e8dc65911b39811bd79d3b2869b0282ee6d28d793ba0c69cccec4d5b  /root/autodl-tmp/runs/guard_v43/selftest_v43.sh
+--- [T1 SELFTEST 全矩阵] rc=0
+[PASS] r4_f4: 旗面自清（毕后 0 SELFTEST_* 残留）
+  [PASS] r5_f5: F5=1
+  [PASS] r5_f5: LEVEL2＋SIM
+  [PASS] r6_f6: F6=1
+  [PASS] r6_f6: 无 F5（无 GSHUT 面）
+  [PASS] r6_f6: LEVEL2＋SIM
+  [PASS] r7_f2p: F2P=1（STALLP 预置 8→9 ≥阈值 9）
+  [PASS] r7_f2p: LEVEL2＋SIM
+  [PASS] r8_nodev: nodev 分支 gpu_state=miss_nodev
+  [PASS] r8_nodev: gpu_idle=1（nodev→缺失空载·稳定门槛 1）
+  [PASS] r8_nodev: LEVEL2＋SIM（v4.1 nodev 路径触发面承袭）
+  [PASS] r9_empty: LEVEL2 四径全 0（0 误关机 0 误报）
+  [PASS] r9_empty: 无 LEVEL2 旗
+  [PASS] r9b_empty_gage: LEVEL1＋LEVEL2 全 0（GAGE 注入姿势·机侧真值交互覆盖面）
+  [PASS] r9b_empty_gage: 全轮 0 旗
+  [PASS] r10_f7: F7=1 触发
+  [PASS] r10_f7: ARMED-IDLE-NOCHAIN 挂旗行
+  [PASS] r10_f7: a 面恒伴随（无 SIM 关机动作行·b 面 0 注入不启用）
+  [PASS] r10_f7: 旗行 a 面注记（log 行 b面=alarm·a 面恒伴随实证）
+  [PASS] r10_f7: SEENCHAIN=0（盲区征型实证）
+  [PASS] r10b_f7_shutdown: F7=1
+  [PASS] r10b_f7_shutdown: SIM 关机动作行（action=F7-ARMED-IDLE·模拟面）
+  [PASS] r10b_f7_shutdown: b 面显式启用注记（log 行 b面=shutdown·C1 裁毕语）
+  [PASS] r10b_f7_shutdown: 双动作序列同轮俱在（a 旗行＋b SIM 行·C1=b+a 落装）
+  [PASS] r10b_f7_shutdown: V2 旗触发模拟面（V2 SHUTDOWN-REQUEST-SIM log 注记·C2=b 落装）
+  [PASS] r10c_f7_extra: a 面旗行在位（轮1 F7_N 判红线挂旗·恒伴随）
+  [PASS] r10c_f7_extra: SIM 行恰 1（稳定确认窗 2 轮内 0 提前＝F7_EXTRA_N=2 生效）
+  [PASS] r10c_f7_extra: 双动作序 a→b（旗行先于 SIM 行）
+  [PASS] r11_preflight: preflight 败 exit 10（契约面）
+=== SUMMARY rounds=15 pass=44 fail=0（0 预填声明：本表＝案头干跑实算·机侧待测面另窗）===
+--- [summary终态] rc=0
+---
+机1-41995 T1 done 01:07:08

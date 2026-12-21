@@ -1,0 +1,23 @@
+=== validator 候选 v0.1（bc1a9f3247537a78·0 改）对三臂拉回读数包实测 ===
+start: 2026-12-03 01:07:22 +0800
+Traceback (most recent call last):
+  File "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/h1gpu/r4pkg/aux/criteria_v3_reading_validator.py", line 208, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/h1gpu/r4pkg/aux/criteria_v3_reading_validator.py", line 196, in main
+    json.dump(rep, open(a.json_out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+  File "/home/z/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/z/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/z/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type Fraction is not JSON serializable
+validator exit code: 1
+end: 2026-12-03 01:07:22 +0800

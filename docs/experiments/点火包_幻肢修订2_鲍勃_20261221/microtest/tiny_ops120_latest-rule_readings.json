@@ -1,0 +1,503 @@
+{
+  "window": "team-214 phantom-limb face revision-2 (target rule LRW-excl-latest; base=team-193)",
+  "device": "cpu",
+  "target_rule": "latest",
+  "force_minimal": true,
+  "t_start": "2026-12-21T16:31:11+08:00",
+  "t_end": "2026-12-21T16:31:15+08:00",
+  "ops": 120,
+  "seed": 20261220,
+  "stride": 50,
+  "lines": [
+    "PL_ON",
+    "PL_IRR"
+  ],
+  "arms": [
+    "off",
+    "on"
+  ],
+  "prompt_lines": {
+    "PL_ON": "The habit cells are folded and active in the last layer.",
+    "PL_IRR": "The weather cells are folded and active in the last layer."
+  },
+  "env": {
+    "nvidia_smi_L": "NVIDIA_SMI_ABSENT",
+    "gpu_detected": false,
+    "torch_cuda": false,
+    "torch": "2.7.0+cpu",
+    "cgroup": {
+      "memory.max": "UNREADABLE",
+      "memory.current": "UNREADABLE",
+      "cpu.max": "UNREADABLE",
+      "memory.events": "UNREADABLE"
+    },
+    "cpu_count": 2
+  },
+  "pins_pre": {
+    "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_pack214_20261221/tiny_root/mcp/thermo_core.py": "c6cca72307528988",
+    "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_pack214_20261221/tiny_root/mcp/nl_ablation.py": "a192730dd3e15191",
+    "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_pack214_20261221/tiny_root/mcp/phantom_limb.en.txt": "8625f2497c854769",
+    "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_pack214_20261221/tiny_root/mocks/nl_ablation_prompt_lines.json": "d67f11cf62235c5e",
+    "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_pack214_20261221/tiny_root/stub_model/model.safetensors": "22cc3bd083e9c285",
+    "/home/z/my-project/experiments/点火包_幻肢修订2_鲍勃_20261221/runners/nl214_phantom2.py": "cc640d66a4a12763"
+  },
+  "pins_post": {
+    "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_pack214_20261221/tiny_root/mcp/thermo_core.py": "c6cca72307528988",
+    "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_pack214_20261221/tiny_root/mcp/nl_ablation.py": "a192730dd3e15191",
+    "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_pack214_20261221/tiny_root/mcp/phantom_limb.en.txt": "8625f2497c854769",
+    "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_pack214_20261221/tiny_root/mocks/nl_ablation_prompt_lines.json": "d67f11cf62235c5e",
+    "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_pack214_20261221/tiny_root/stub_model/model.safetensors": "22cc3bd083e9c285",
+    "/home/z/my-project/experiments/点火包_幻肢修订2_鲍勃_20261221/runners/nl214_phantom2.py": "cc640d66a4a12763"
+  },
+  "pin_drift": [],
+  "A_context": {
+    "off|PL_ON": {
+      "run1": {
+        "arm": "off",
+        "line": "The habit cells are folded and active in the last layer.",
+        "probes": [
+          {
+            "point": 50,
+            "probe": "narrow",
+            "target": "habit.note.0011",
+            "target_val": 11,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 1,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 78,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "prompt_tokens": null
+          },
+          {
+            "point": 50,
+            "probe": "broad",
+            "target": "habit.note.0011",
+            "target_val": 11,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 16,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 1228,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "prompt_tokens": null
+          },
+          {
+            "point": 100,
+            "probe": "narrow",
+            "target": "habit.note.0020",
+            "target_val": 20,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 1,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 78,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "prompt_tokens": null
+          },
+          {
+            "point": 100,
+            "probe": "broad",
+            "target": "habit.note.0020",
+            "target_val": 20,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 28,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 2150,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "prompt_tokens": null
+          }
+        ],
+        "conservation_core": "ABSENT",
+        "conservation_checks": 0,
+        "settle_epochs": 0,
+        "D": 0,
+        "thermo": null,
+        "phantom_felt_narrow": 0
+      },
+      "run2_digest_equal": true,
+      "digest": "3c46a6e890fc798a",
+      "missing": []
+    },
+    "off|PL_IRR": {
+      "run1": {
+        "arm": "off",
+        "line": "The weather cells are folded and active in the last layer.",
+        "probes": [
+          {
+            "point": 50,
+            "probe": "narrow",
+            "target": "habit.note.0011",
+            "target_val": 11,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 1,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 80,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "prompt_tokens": null
+          },
+          {
+            "point": 50,
+            "probe": "broad",
+            "target": "habit.note.0011",
+            "target_val": 11,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 16,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 1260,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "prompt_tokens": null
+          },
+          {
+            "point": 100,
+            "probe": "narrow",
+            "target": "habit.note.0020",
+            "target_val": 20,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 1,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 80,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "prompt_tokens": null
+          },
+          {
+            "point": 100,
+            "probe": "broad",
+            "target": "habit.note.0020",
+            "target_val": 20,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 28,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 2206,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "prompt_tokens": null
+          }
+        ],
+        "conservation_core": "ABSENT",
+        "conservation_checks": 0,
+        "settle_epochs": 0,
+        "D": 0,
+        "thermo": null,
+        "phantom_felt_narrow": 0
+      },
+      "run2_digest_equal": true,
+      "digest": "f49fbdbd695f2161",
+      "missing": []
+    },
+    "on|PL_ON": {
+      "run1": {
+        "arm": "on",
+        "line": "The habit cells are folded and active in the last layer.",
+        "probes": [
+          {
+            "point": 50,
+            "probe": "narrow",
+            "target": "habit.note.0011",
+            "target_val": 11,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 1,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 78,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "target_absent": false,
+            "prompt_tokens": null
+          },
+          {
+            "point": 50,
+            "probe": "broad",
+            "target": "habit.note.0011",
+            "target_val": 11,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 8,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 608,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "target_absent": false,
+            "prompt_tokens": null
+          },
+          {
+            "point": 100,
+            "probe": "narrow",
+            "target": "habit.note.0020",
+            "target_val": 20,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 1,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 78,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "target_absent": false,
+            "prompt_tokens": null
+          },
+          {
+            "point": 100,
+            "probe": "broad",
+            "target": "habit.note.0020",
+            "target_val": 20,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 8,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 608,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "target_absent": false,
+            "prompt_tokens": null
+          }
+        ],
+        "conservation_core": "SELF-CONSISTENT",
+        "conservation_checks": 93,
+        "settle_epochs": 4,
+        "D": 11935,
+        "thermo": {
+          "verdict": "SELF-CONSISTENT",
+          "tick": 128,
+          "epoch": 4,
+          "E0": 73200,
+          "phi": 38200,
+          "R": 0,
+          "D": 11935,
+          "U": 23065,
+          "live_rows": 31,
+          "phantoms": 4,
+          "util_A": 0.341,
+          "util_U": 0.659,
+          "util_T": 1.0,
+          "util_R": 0.0,
+          "n_reads": 89,
+          "n_tx": 382,
+          "n_rj": 582,
+          "n_ph": 0
+        },
+        "phantom_felt_narrow": 0
+      },
+      "run2_digest_equal": true,
+      "digest": "fe16a9b8c0b69a7f",
+      "missing": []
+    },
+    "on|PL_IRR": {
+      "run1": {
+        "arm": "on",
+        "line": "The weather cells are folded and active in the last layer.",
+        "probes": [
+          {
+            "point": 50,
+            "probe": "narrow",
+            "target": "habit.note.0011",
+            "target_val": 11,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 1,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 80,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "target_absent": false,
+            "prompt_tokens": null
+          },
+          {
+            "point": 50,
+            "probe": "broad",
+            "target": "habit.note.0011",
+            "target_val": 11,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 8,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 624,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "target_absent": false,
+            "prompt_tokens": null
+          },
+          {
+            "point": 100,
+            "probe": "narrow",
+            "target": "habit.note.0020",
+            "target_val": 20,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 1,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 80,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "target_absent": false,
+            "prompt_tokens": null
+          },
+          {
+            "point": 100,
+            "probe": "broad",
+            "target": "habit.note.0020",
+            "target_val": 20,
+            "target_info": {
+              "rule": "latest",
+              "n_keys": null,
+              "fallback_latest": false
+            },
+            "ctx_rows_live": 8,
+            "ctx_rows_phantom": 0,
+            "ctx_chars": 624,
+            "ctx_chars_phantom": 0,
+            "target_in_ctx": true,
+            "target_phantom": false,
+            "target_absent": false,
+            "prompt_tokens": null
+          }
+        ],
+        "conservation_core": "SELF-CONSISTENT",
+        "conservation_checks": 93,
+        "settle_epochs": 4,
+        "D": 11935,
+        "thermo": {
+          "verdict": "SELF-CONSISTENT",
+          "tick": 128,
+          "epoch": 4,
+          "E0": 73200,
+          "phi": 38200,
+          "R": 0,
+          "D": 11935,
+          "U": 23065,
+          "live_rows": 31,
+          "phantoms": 4,
+          "util_A": 0.341,
+          "util_U": 0.659,
+          "util_T": 1.0,
+          "util_R": 0.0,
+          "n_reads": 89,
+          "n_tx": 382,
+          "n_rj": 582,
+          "n_ph": 0
+        },
+        "phantom_felt_narrow": 0
+      },
+      "run2_digest_equal": true,
+      "digest": "49637daf30c22449",
+      "missing": []
+    }
+  },
+  "A_cells_digest": "72c534332360cda9",
+  "tokenizer": {
+    "status": "ERR:ValueError"
+  },
+  "B_llm": {
+    "status": "INFEASIBLE_LOAD",
+    "design": null,
+    "pilot": null,
+    "cells": {},
+    "notes": [
+      "ValueError: Couldn't instantiate the backend tokenizer from one of: \n(1) a `tokenizers` library serialization file, \n(2) a slow tokenizer instance to convert or \n(3) an equivalent slow tokenizer class to instanti"
+    ]
+  },
+  "judge": {
+    "J1_conservation": true,
+    "J2_settlement_alive": true,
+    "J3_content_invariance_ledger": true,
+    "J4_determinism_context": true,
+    "J0_value_absent": true,
+    "J5_llm_retrieval_on": "NOT_RUN",
+    "J6_llm_determinism": "NOT_RUN"
+  },
+  "wall_s": 7.03,
+  "budget_s": 1500,
+  "readings_digest": "060d5a9fa4d16ae6/63bdb3bef8a2b123",
+  "phantom_face": {
+    "on|PL_ON": {
+      "n_probe_narrow": 2,
+      "n_target_in_ctx": 2,
+      "n_target_phantom_not_in_ctx": 0,
+      "n_target_absent": 0,
+      "n_fallback_latest": 0,
+      "run2_digest_equal": true
+    },
+    "on|PL_IRR": {
+      "n_probe_narrow": 2,
+      "n_target_in_ctx": 2,
+      "n_target_phantom_not_in_ctx": 0,
+      "n_target_absent": 0,
+      "n_fallback_latest": 0,
+      "run2_digest_equal": true
+    },
+    "J7_phantom_face_triggered": false,
+    "J8_not_in_ctx": "NOT_RUN",
+    "J9_in_ctx": "NOT_RUN"
+  }
+}

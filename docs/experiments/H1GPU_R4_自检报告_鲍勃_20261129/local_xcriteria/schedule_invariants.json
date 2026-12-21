@@ -1,0 +1,118 @@
+{
+ "analytic": {
+  "train": {
+   "schedule": "train",
+   "settle_tick": 17,
+   "LB": 5,
+   "UB": 16,
+   "lo": 6,
+   "hi": 15
+  },
+  "probe": {
+   "schedule": "probe",
+   "settle_tick": 49,
+   "LB": 8,
+   "UB": 17,
+   "lo": 9,
+   "hi": 16
+  },
+  "intersection": {
+   "lo": 9,
+   "hi": 15,
+   "feasible": true,
+   "mid": 12
+  }
+ },
+ "invariants_H12": {
+  "I-a": {
+   "ok": true,
+   "note": "调用序列由常量固定（MEM_N_PAIRS／PROBE_BLOCK_LOST／N_KEEP_*／两轮读）·0 依赖模型输出"
+  },
+  "I-b": {
+   "ok": true,
+   "train_[LB,UB]": [
+    5,
+    16
+   ],
+   "probe_[LB,UB]": [
+    8,
+    17
+   ],
+   "gap": 8,
+   "note": "散失键先注 → 保留键后注 → 保留键两轮读紧贴 settle（v3_episode／run_probe 块内序）"
+  },
+  "I-c": {
+   "ok": true,
+   "age_decay_death": 1000,
+   "Q": 1000,
+   "lam": 1,
+   "max_age_at_settle": 17,
+   "horizon": 12,
+   "note": "decay 先于 horizon：散失键龄须 < 行㶲可撑龄·decay 分量单列登记（period.d_D_by.decay）"
+  },
+  "I-d": {
+   "ok": true,
+   "block_tick_span": 81,
+   "phantom_ttl": 1000,
+   "note": "块跨度＝散失键注 B＋保留键两轮读 2K＋settle 1＋散失键重建读 B"
+  },
+  "I-e": {
+   "ok": true,
+   "max_live_rows": 40,
+   "cap": 256,
+   "note": "地址结构唯一（零填充 id）⇒ 0 覆盖 ⇒ evict/supersede 0"
+  },
+  "I-f": {
+   "ok": true,
+   "k_max": 8,
+   "note": "精确键读（prefix＝整地址·固定宽度无前缀包含）＋settle(close=False) 不采 close"
+  },
+  "all_ok": true
+ },
+ "invariants_H1000_negative": {
+  "I-a": {
+   "ok": true,
+   "note": "调用序列由常量固定（MEM_N_PAIRS／PROBE_BLOCK_LOST／N_KEEP_*／两轮读）·0 依赖模型输出"
+  },
+  "I-b": {
+   "ok": true,
+   "train_[LB,UB]": [
+    5,
+    16
+   ],
+   "probe_[LB,UB]": [
+    8,
+    17
+   ],
+   "gap": 8,
+   "note": "散失键先注 → 保留键后注 → 保留键两轮读紧贴 settle（v3_episode／run_probe 块内序）"
+  },
+  "I-c": {
+   "ok": false,
+   "age_decay_death": 1000,
+   "Q": 1000,
+   "lam": 1,
+   "max_age_at_settle": 17,
+   "horizon": 1000,
+   "note": "decay 先于 horizon：散失键龄须 < 行㶲可撑龄·decay 分量单列登记（period.d_D_by.decay）"
+  },
+  "I-d": {
+   "ok": true,
+   "block_tick_span": 81,
+   "phantom_ttl": 1000,
+   "note": "块跨度＝散失键注 B＋保留键两轮读 2K＋settle 1＋散失键重建读 B"
+  },
+  "I-e": {
+   "ok": true,
+   "max_live_rows": 40,
+   "cap": 256,
+   "note": "地址结构唯一（零填充 id）⇒ 0 覆盖 ⇒ evict/supersede 0"
+  },
+  "I-f": {
+   "ok": true,
+   "k_max": 8,
+   "note": "精确键读（prefix＝整地址·固定宽度无前缀包含）＋settle(close=False) 不采 close"
+  },
+  "all_ok": false
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "aux": {
+  "boundary_refusals_no_ack": true,
+  "config_prep_only_gate_rc": {
+   "guard_ok": true,
+   "placeholder_config_rc": 3,
+   "resolved_config_rc": 0
+  },
+  "main_chain_ok_true": true,
+  "main_liveness_write_read_pass": true
+ },
+ "checks": {
+  "C1_write_sealed_verified_ack_x3": true,
+  "C2_bare_entry_refusal": true,
+  "C3_hash_tamper_refusal": true,
+  "C4_entry_id_mismatch_refusal": true,
+  "C5_main_pair_entry_without_mirror_empty": true,
+  "C6_main_phantom_substrate_without_account_empty": true,
+  "C7_boundary_containment": true
+ },
+ "judge_points": "in-register only (PR_MGT1 J4 semantics + design-piece four criteria); 0 new judgment points; value faces all synthetic/local",
+ "note": "smoke on synthetic samples only; 0 GPU 0 real weights 0 real volumes; 预演通过≠正式行使授权",
+ "overall_pass": true
+}

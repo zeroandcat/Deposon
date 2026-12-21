@@ -1,0 +1,57 @@
+{
+ "schema": "rrc1_j_compare_v1",
+ "prereg": "PR_RC1_20261129_1357_正式",
+ "j1": {
+  "digests": [
+   "7c074aebae6bded5",
+   "7c074aebae6bded5",
+   "7c074aebae6bded5"
+  ],
+  "pairwise_equal": {
+   "run1==run2": true,
+   "run1==run3": true,
+   "run2==run3": true
+  },
+  "anchor_match_each": {
+   "run1": true,
+   "run2": true,
+   "run3": true
+  },
+  "exit_codes": [
+   0,
+   0,
+   0
+  ],
+  "verdict_raw": "J1-ALL-MATCH"
+ },
+ "j2": {
+  "fields_compared": [
+   "cfg",
+   "overrides",
+   "settle_period",
+   "metrics",
+   "probe_phantom_hits",
+   "probe_real_hits",
+   "live_read_hits",
+   "digest"
+  ],
+  "refs": [
+   "pi_run1",
+   "pi_run2",
+   "pii_procA",
+   "pii_procB"
+  ],
+  "pairs_total": 96,
+  "pairs_equal": 96,
+  "mismatches": {},
+  "verdict_raw": "J2-ALL-MATCH"
+ },
+ "j3": {
+  "execution_time": "2026-11-29T13:59:46+08:00",
+  "h1_cpu_window_ref": "2026-11-28 19:03(+08:00)（夜窗·管道#8 回执毕时点·代表位）",
+  "h1_gpu_window_ref": "2026-11-29 01:35(+08:00)（01:3x·管道#10 读数时戳·代表位）",
+  "delta_vs_cpu_window_h": 18.95,
+  "delta_vs_gpu_window_h": 12.41,
+  "note": "非布尔判点·信息位：本案执行窗与 H1 两窗均隔窗（CPU 窗隔≈18.9h·GPU 窗隔≈12.4h）——隔窗 fresh-run 样本落位"
+ }
+}

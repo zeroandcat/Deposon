@@ -1,0 +1,26 @@
+{
+  "prereg": "PR_FA1_20261204_075X_正式",
+  "prereg_draft前身_sha16": "bf40963b2c0bc65a",
+  "skeleton_sha16": "ff54cd808c66c2e7",
+  "runtime": "fa_run_20261204.py",
+  "runtime_sha16_local": "afc2c2292c99c5ae",
+  "pins": {
+    "D1_baseline_v3": "Qwen3-0.6B local weights (机1 /root/autodl-tmp/models/Qwen3-0.6B, config sha256 660db3b73d788119...) + condensate-field harness verbatim hook (机面 mcp_server.py 8674018b0c9951af..., CONDENSATE_LEDGER isolated) + greedy bf16 cuda:0 + torch 2.7.0+cu128 / transformers 5.24.1",
+    "D2_question_set": "GSM8K test 500 (seed 20261204 shuffle, paired by qid; source fallback chain recorded in ledger)",
+    "D3_token_budget": "16 model calls x <=64 new tokens per question per arm (greedy), forward probes booked separately",
+    "D4_seeds": "global=20261204, stats/bootstrap=20261205",
+    "D5_equiv_delta_A": 0.10,
+    "D6_noninferior_delta_B": 0.10,
+    "D7_earlystop_thresholds": {"depth<4": 0.90, "4<=depth<8": 0.85, "depth>=8": 0.80},
+    "D8_L1_normalization": "NFKC-free skeleton rule: whitespace collapse + strip + lowercase (0 extension); L2 verifier = canonical arithmetic-factset equality, calls booked; unreachable -> L1-only with deviation registration (0 silent downgrade)",
+    "D9_hardware": "机1 RTX 4090 24GB, driver 580.76.05, CUDA 13.0, single process sequential arms",
+    "D10_speedup_caliber": "median per-question wall (primary), P95 co-reported, bootstrap B=2000 seed=20261205"
+  },
+  "judgment": "三出口判定权 PI · runtime outputs mechanical stats only (0 self-verdict)",
+  "fail_loud": "PR §九: nonzero exit / budget overrun / incomplete data -> stop, no interpretive continue; execution-level failure count 1/3 inherited (C6③)",
+  "chain_end": "sleep60 -> sync -> shutdown attempt (primary) + guard v4.3R armed F7=shutdown (secondary)",
+  "readings_stay_on_machine": "/root/autodl-tmp/runs/fa1_20261204/out/",
+  "window": "PI 2026-12-04 07:28:24 有卡声明 + 主控 v275 FA窗条件清空队列释放 + PI 23:24:53 C6①a②",
+  "executed_by": "鲍勃-实验分析师",
+  "window_open": "2026-12-04 07:5x Asia/Shanghai"
+}

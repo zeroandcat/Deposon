@@ -1,0 +1,21 @@
+PRE-PINS {"A_sweep1_ledger": "d8040c125f31f78e", "A_sweep1_ledger_alt": "d8040c125f31f78e", "A_dep_irreversible_executor": "d2189f2c4f1e585e", "A_dep_thermo_core": "f47d4ab7700c4533", "B_PR_CZC1": "f86fa30cfcc0781b", "B_PR_CZC2": "d9ba138dbe7dcd18", "C_v3_config": "028cef7e14b0e9f6"}
+PRE A_sweep1_ledger                d8040c125f31f78e expect=d8040c125f31f78e MATCH
+PRE A_sweep1_ledger_alt            d8040c125f31f78e expect=d8040c125f31f78e MATCH
+PRE A_dep_irreversible_executor    d2189f2c4f1e585e expect=d2189f2c4f1e585e MATCH
+PRE A_dep_thermo_core              f47d4ab7700c4533 expect=f47d4ab7700c4533 MATCH
+PRE B_PR_CZC1                      f86fa30cfcc0781b expect=f86fa30cfcc0781b MATCH
+PRE B_PR_CZC2                      d9ba138dbe7dcd18 expect=d9ba138dbe7dcd18 MATCH
+PRE C_v3_config                    028cef7e14b0e9f6 expect=028cef7e14b0e9f6 MATCH
+CODE keep_n=27 assign_keys=['digest', 'live_read_hits', 'metrics', 'probe_phantom_hits', 'probe_real_hits', 'r_share', 'settle_period', 'wall_s']
+CODE JK_keys=['J1', 'J2', 'J3', 'J4', 'K1', 'K2', 'K3', 'K4']
+CODE c_key_n=32
+DIFF {"keep_code_minus_draft": [], "keep_draft_minus_code": [], "assign_keys_minus_draft_A2": ["metrics"], "draft_A2_minus_assign_or_consts": [], "jk_code_minus_draft": [], "jk_draft_minus_code": [], "c_code_minus_draft": ["._meta", ".boundary_volume", ".main_trial_volume", ".e1_audit", ".rerun", "rerun.j4_boundary_three_refusals", "rerun.j3_b7_main_clean"], "draft_C_minus_code": []}
+ABSENT_in_code []
+POST-PINS {"A_sweep1_ledger": "d8040c125f31f78e", "A_sweep1_ledger_alt": "d8040c125f31f78e", "A_dep_irreversible_executor": "d2189f2c4f1e585e", "A_dep_thermo_core": "f47d4ab7700c4533", "B_PR_CZC1": "f86fa30cfcc0781b", "B_PR_CZC2": "d9ba138dbe7dcd18", "C_v3_config": "028cef7e14b0e9f6"}
+POST A_sweep1_ledger                d8040c125f31f78e CONSERVED_MATCH
+POST A_sweep1_ledger_alt            d8040c125f31f78e CONSERVED_MATCH
+POST A_dep_irreversible_executor    d2189f2c4f1e585e CONSERVED_MATCH
+POST A_dep_thermo_core              f47d4ab7700c4533 CONSERVED_MATCH
+POST B_PR_CZC1                      f86fa30cfcc0781b CONSERVED_MATCH
+POST B_PR_CZC2                      d9ba138dbe7dcd18 CONSERVED_MATCH
+POST C_v3_config                    028cef7e14b0e9f6 CONSERVED_MATCH

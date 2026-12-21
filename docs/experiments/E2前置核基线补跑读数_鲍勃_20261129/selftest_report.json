@@ -1,0 +1,967 @@
+{
+ "schema": "selftest_p3_driver_report_v1",
+ "time": "2026-11-29T19:46:02+08:00",
+ "wall_s": 28.0,
+ "driver_sha16": "335082d86437e8b8",
+ "selftest_sha16": "01a11e290d74db79",
+ "summary": {
+  "PASS": 18,
+  "FAIL": 0,
+  "SKIP": 1
+ },
+ "ac_summary": {
+  "过": 38,
+  "PENDING": 3,
+  "不过": 0
+ },
+ "results": [
+  {
+   "id": "T00a",
+   "name": "钉定指纹硬门（执行器／冻结面／slot_calc_v2）——任何机必过（GPU 态只入 T00b 登记位）",
+   "status": "PASS",
+   "evidence": {
+    "executor_sha16": "d2189f2c4f1e585e",
+    "thermo_core_sha16": "f47d4ab7700c4533",
+    "slot_calc_v2_sha16": "11e044d2145183df",
+    "driver_sha16": "335082d86437e8b8",
+    "selftest_sha16": "01a11e290d74db79",
+    "pins_expected": {
+     "executor": "d2189f2c4f1e585e",
+     "thermo_core": "f47d4ab7700c4533",
+     "slot_calc_v2": "11e044d2145183df",
+     "r32": "ba7214640831f4fd"
+    },
+    "python": "3.12.14",
+    "cryptography": "44.0.3",
+    "exec_dir": "/home/z/my-project/repos/dsh-plugin-deposon/mcp",
+    "r32_local_copy": null,
+    "torch_cuda": "import-fail: ModuleNotFoundError"
+   },
+   "ac": [
+    "AC-01",
+    "AC-02"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T00b",
+   "name": "环境格判定（登记位·永不 FAIL）——T17 分支定期望的取值源（处置注·观察 1 改法）",
+   "status": "PASS",
+   "evidence": {
+    "env_cell": "A",
+    "torch_cuda": null,
+    "t17_expectation_source": "格 A·无训练资产（CPU 开发机）——T17 冒烟格期望 rc3＋「训练资产缺位」"
+   },
+   "ac": [],
+   "ac_status": "过"
+  },
+  {
+   "id": "T01",
+   "name": "SM-01 基线逐字段复现（H=3·p1·钉定执行器）",
+   "status": "PASS",
+   "evidence": {
+    "n_fields": 14,
+    "diff_keys": [],
+    "bob_xcheck": {
+     "file": "/home/z/my-project/repos/handover_bob_20261128/b_seat_p3acc_1126/evidence/smoke_p3_baseline.json",
+     "sha16": "d48e34fc31160f68",
+     "n_keys": 14,
+     "mismatch": []
+    }
+   },
+   "ac": [
+    "AC-20",
+    "AC-50",
+    "AC-52",
+    "AC-110",
+    "AC-61"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T03",
+   "name": "SM-20 R-11 见证：正控 ok/hits0·负控 hits12·合法集细化后偶合不计且注入明文仍 fail-loud(7)",
+   "status": "PASS",
+   "evidence": {
+    "pos": {
+     "ok": true,
+     "hits": 0
+    },
+    "neg": {
+     "ok": false,
+     "hits": 12
+    },
+    "refined_ok_case": {
+     "ok": true,
+     "hits": 0,
+     "vacuous": false
+    },
+    "refined_leak_case": {
+     "fail_loud": true,
+     "code": 7
+    },
+    "raw_fn_collision_control_hits": 0
+   },
+   "ac": [
+    "AC-40",
+    "AC-41",
+    "AC-42"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T04",
+   "name": "SM-02～04＋T0 合成链回归（v2 原样子进程＋库内交叉核）：INFEASIBLE／FEASIBLE[3,4]／INFEASIBLE／UNDECIDABLE",
+   "status": "PASS",
+   "evidence": {
+    "T0": {
+     "src": "embedded:sha16=1531c9ab5f406ea2",
+     "v2": {
+      "verdict": "UNDECIDABLE",
+      "lo": null,
+      "hi": null,
+      "rc": 2
+     },
+     "inproc": {
+      "verdict": "UNDECIDABLE",
+      "LB": 3,
+      "UB": null,
+      "lo": null,
+      "hi": null
+     },
+     "expect": {
+      "verdict": "UNDECIDABLE",
+      "lo": null,
+      "hi": null,
+      "rc": 2
+     },
+     "ok": true
+    },
+    "S1": {
+     "src": "embedded:sha16=9d750882ffaddcd4",
+     "v2": {
+      "verdict": "INFEASIBLE",
+      "lo": null,
+      "hi": null,
+      "rc": 1
+     },
+     "inproc": {
+      "verdict": "INFEASIBLE",
+      "LB": 1,
+      "UB": 2,
+      "lo": 2,
+      "hi": 1
+     },
+     "expect": {
+      "verdict": "INFEASIBLE",
+      "lo": null,
+      "hi": null,
+      "rc": 1
+     },
+     "ok": true
+    },
+    "S2": {
+     "src": "embedded:sha16=b24107aefe1d9e8d",
+     "v2": {
+      "verdict": "FEASIBLE",
+      "lo": 3,
+      "hi": 4,
+      "rc": 0
+     },
+     "inproc": {
+      "verdict": "FEASIBLE",
+      "LB": 2,
+      "UB": 5,
+      "lo": 3,
+      "hi": 4
+     },
+     "expect": {
+      "verdict": "FEASIBLE",
+      "lo": 3,
+      "hi": 4,
+      "rc": 0
+     },
+     "ok": true
+    },
+    "S3": {
+     "src": "embedded:sha16=8fb9017c1cef9ab2",
+     "v2": {
+      "verdict": "INFEASIBLE",
+      "lo": null,
+      "hi": null,
+      "rc": 1
+     },
+     "inproc": {
+      "verdict": "INFEASIBLE",
+      "LB": 2,
+      "UB": 3,
+      "lo": 3,
+      "hi": 2
+     },
+     "expect": {
+      "verdict": "INFEASIBLE",
+      "lo": null,
+      "hi": null,
+      "rc": 1
+     },
+     "ok": true
+    }
+   },
+   "ac": [
+    "AC-51"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T05",
+   "name": "SM-05 在册事件形入 v1 → TypeError（v1 不在位·跳过）",
+   "status": "SKIP",
+   "evidence": {
+    "v1": "/home/z/my-project/experiments/E2前置核基线补跑读数_鲍勃_20261129/_v1_缺位占位_补验属A1窗C5a_不在本案.py"
+   },
+   "ac": [
+    "AC-51"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T06",
+   "name": "SM-11 开关串线／g_policy 口径／取值集负控（7 则·全拒跑 code=4）",
+   "status": "PASS",
+   "evidence": {
+    "v3-fake/honest/H12/p1": [
+     true,
+     4
+    ],
+    "v3/inverse/H12/p1": [
+     true,
+     4
+    ],
+    "frozen/honest/H12/off": [
+     true,
+     4
+    ],
+    "v3/legacy/H12/p1": [
+     true,
+     4
+    ],
+    "v3/honest/H12/off": [
+     true,
+     4
+    ],
+    "frozen/legacy/H12/p1": [
+     true,
+     4
+    ],
+    "bogus/honest/H12/p1": [
+     true,
+     4
+    ]
+   },
+   "ac": [
+    "AC-10",
+    "AC-11",
+    "AC-13"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T07",
+   "name": "SM-12 c1：x3.weight>0 ∧ x2.weight=0 ⇒ 拒跑；x2>0 ⇒ 过",
+   "status": "PASS",
+   "evidence": {
+    "c1_violation": [
+     true,
+     4
+    ],
+    "c1_ok_passes": true
+   },
+   "ac": [
+    "AC-12"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T08",
+   "name": "AC-15 horizon 整数门（PENDING_HARNESS 拒点火）＋criteria 对表",
+   "status": "PASS",
+   "evidence": {
+    "horizon_bool": [
+     true,
+     4
+    ],
+    "horizon_str": [
+     true,
+     4
+    ],
+    "horizon_none": [
+     true,
+     4
+    ],
+    "horizon_0": [
+     true,
+     4
+    ],
+    "criteria_PENDING_HARNESS": [
+     true,
+     4
+    ],
+    "criteria_horizon_mismatch": [
+     true,
+     4
+    ],
+    "criteria_horizon_equal": [
+     true,
+     "pass"
+    ],
+    "real_criteria": "v1.2 冻结件不在位（--criteria）"
+   },
+   "ac": [
+    "AC-03",
+    "AC-15"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T09",
+   "name": "AC-93 era 握手：期望 era 与后端对表·不等拒跑(4)·相等过",
+   "status": "PASS",
+   "evidence": {
+    "era_v3": "executor",
+    "era_frozen": "pre-executor",
+    "handshake_v3_on_frozen": [
+     true,
+     4
+    ],
+    "handshake_frozen_on_v3": [
+     true,
+     4
+    ],
+    "correct_pairs_pass": true
+   },
+   "ac": [
+    "AC-93"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T10",
+   "name": "SM-22 损行两子案：(a) JSON 损行→audit/replay 抛 ix.ExecutorBreach（降级审计不成立·钉定件行为如实登记）→main 6；(b) 墓碑篡改→audit=EXECUTOR-BREACH·chain_ok F·replay 抛 ExecutorBreach（非 LedgerInconsistent）→verdict 核 DriverFail(6)",
+   "status": "PASS",
+   "evidence": {
+    "a_json_corrupt": {
+     "audit": "ix.ExecutorBreach",
+     "replay": "ix.ExecutorBreach",
+     "pending_erase": "ix.ExecutorBreach"
+    },
+    "a_run_probe_fresh_ledger": "no-raise",
+    "a_run_probe_pre_corrupted_ledger": "ix.ExecutorBreach→main code=6",
+    "b_tombstone_tampered": {
+     "audit_verdict": "EXECUTOR-BREACH",
+     "audit_executor": {
+      "chain_ok": false,
+      "era": "executor",
+      "pending_erase": []
+     },
+     "replay": "ix.ExecutorBreach"
+    }
+   },
+   "ac": [
+    "AC-91",
+    "AC-92"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T11",
+   "name": "AC-53 六条调度不变量：H=12 全过·H=1000（≥行㶲可撑龄）I-c 拒；解析区间 train[6,15]∩probe[9,16]=[9,15]·mid 12",
+   "status": "PASS",
+   "evidence": {
+    "analytic": {
+     "train": {
+      "schedule": "train",
+      "settle_tick": 17,
+      "LB": 5,
+      "UB": 16,
+      "lo": 6,
+      "hi": 15
+     },
+     "probe": {
+      "schedule": "probe",
+      "settle_tick": 49,
+      "LB": 8,
+      "UB": 17,
+      "lo": 9,
+      "hi": 16
+     },
+     "intersection": {
+      "lo": 9,
+      "hi": 15,
+      "feasible": true,
+      "mid": 12
+     }
+    },
+    "invariants_ok": {
+     "I-a": true,
+     "I-b": true,
+     "I-c": true,
+     "I-d": true,
+     "I-e": true,
+     "I-f": true
+    },
+    "I-c_negative_H1000": {
+     "ok": false,
+     "age_decay_death": 1000,
+     "Q": 1000,
+     "lam": 1,
+     "max_age_at_settle": 17,
+     "horizon": 1000,
+     "note": "decay 先于 horizon：散失键龄须 < 行㶲可撑龄·decay 分量单列登记（period.d_D_by.decay）"
+    }
+   },
+   "ac": [
+    "AC-53"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T12",
+   "name": "SM-50 horizon 校准链：H*=12∈[9,15]·四确证短链全过（v2 原样＝库内＝解析）·两时代期报逐位同·成因 100% horizon",
+   "status": "PASS",
+   "evidence": {
+    "rc": 0,
+    "H_star": 12,
+    "robust_interval": [
+     9,
+     15
+    ],
+    "verdict": "FEASIBLE",
+    "confirm": {
+     "v3/train": {
+      "checks": {
+       "v2_FEASIBLE": true,
+       "H_in_v2_interval": true,
+       "inproc_equals_v2": true,
+       "analytic_equals_v2": true,
+       "lost_100pct_horizon": true,
+       "reject_evict_supersede_close_zero": true,
+       "phantom_rows_all": true,
+       "audit_self_consistent": true,
+       "keeps_survive": true,
+       "pending_erase_empty": true
+      },
+      "all": true,
+      "v2": [
+       "FEASIBLE",
+       6,
+       15
+      ]
+     },
+     "v3/probe": {
+      "checks": {
+       "v2_FEASIBLE": true,
+       "H_in_v2_interval": true,
+       "inproc_equals_v2": true,
+       "analytic_equals_v2": true,
+       "lost_100pct_horizon": true,
+       "reject_evict_supersede_close_zero": true,
+       "phantom_rows_all": true,
+       "audit_self_consistent": true,
+       "keeps_survive": true,
+       "pending_erase_empty": true
+      },
+      "all": true,
+      "v2": [
+       "FEASIBLE",
+       9,
+       16
+      ]
+     },
+     "frozen/train": {
+      "checks": {
+       "v2_FEASIBLE": true,
+       "H_in_v2_interval": true,
+       "inproc_equals_v2": true,
+       "analytic_equals_v2": true,
+       "lost_100pct_horizon": true,
+       "reject_evict_supersede_close_zero": true,
+       "phantom_rows_all": true,
+       "audit_self_consistent": true,
+       "keeps_survive": true
+      },
+      "all": true,
+      "v2": [
+       "FEASIBLE",
+       6,
+       15
+      ]
+     },
+     "frozen/probe": {
+      "checks": {
+       "v2_FEASIBLE": true,
+       "H_in_v2_interval": true,
+       "inproc_equals_v2": true,
+       "analytic_equals_v2": true,
+       "lost_100pct_horizon": true,
+       "reject_evict_supersede_close_zero": true,
+       "phantom_rows_all": true,
+       "audit_self_consistent": true,
+       "keeps_survive": true
+      },
+      "all": true,
+      "v2": [
+       "FEASIBLE",
+       9,
+       16
+      ]
+     }
+    },
+    "era_differential_equal": {
+     "train": true,
+     "probe": true
+    },
+    "cause_v3": {
+     "train": {
+      "deposited": {
+       "reject": 0,
+       "decay": 0,
+       "evict": 0,
+       "horizon": 1,
+       "supersede": 0,
+       "close": 0
+      },
+      "d_D_by": {
+       "reject": 0,
+       "decay": 81,
+       "evict": 0,
+       "horizon": 984,
+       "supersede": 0,
+       "close": 0
+      }
+     },
+     "probe": {
+      "deposited": {
+       "reject": 0,
+       "decay": 0,
+       "evict": 0,
+       "horizon": 64,
+       "supersede": 0,
+       "close": 0
+      },
+      "d_D_by": {
+       "reject": 0,
+       "decay": 3148,
+       "evict": 0,
+       "horizon": 61664,
+       "supersede": 0,
+       "close": 0
+      }
+     }
+    },
+    "preflight_witness_neg_control": {
+     "dirty_hits": 34,
+     "clean_ok": true
+    },
+    "preflight_schedule_invariants_all_ok": true
+   },
+   "ac": [
+    "AC-50",
+    "AC-51",
+    "AC-52"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T13",
+   "name": "AC-60～62 manifest：字段齐（键集/值/读取序/散失计划/seed/ts）·digest=sha256(canonical)[:12]·篡改/ horizon 不等/ 0 覆写 均拒(4)",
+   "status": "PASS",
+   "evidence": {
+    "digest": "274990a56f5a",
+    "n_lost": 256,
+    "blocks": 8,
+    "driver_sha12_in_manifest": "335082d86437",
+    "load_ok": true,
+    "tamper_rejected": [
+     true,
+     4
+    ],
+    "horizon_mismatch_rejected": [
+     true,
+     4
+    ],
+    "overwrite_refused": [
+     true,
+     4
+    ],
+    "digest_rule_ok": true
+   },
+   "ac": [
+    "AC-60",
+    "AC-61",
+    "AC-62"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T14",
+   "name": "M1–M5 探针径（A/C 桩生成器）：散失 100% horizon·lost_set 256 三臂等值·见证 0·EXECUTOR-HOLDS·pending_erase[]·合成读数包过鲍勃校验器 exit 0",
+   "status": "PASS",
+   "evidence": {
+    "struct_ok": true,
+    "A": {
+     "lost_set_n": 256,
+     "tombstones_n": 256,
+     "verdict": "SELF-CONSISTENT",
+     "deposited_by_cause": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 0,
+      "horizon": 256,
+      "supersede": 0,
+      "close": 0
+     },
+     "n_rj": 0,
+     "witness_hits": 0,
+     "witness_ok": true,
+     "raw_n": 336,
+     "n_lost_rows": 256,
+     "n_live": 64,
+     "n_nw": 16,
+     "gen_tok_max": 24,
+     "era_rows": [
+      "executor"
+     ],
+     "executor_flag_rows": [
+      true
+     ],
+     "inverse": "EXECUTOR-HOLDS",
+     "executor_node": {
+      "pending_erase": [],
+      "erased_count": 256,
+      "tombstones_chained": 256,
+      "log_has_plaintext_field": false,
+      "era": "executor",
+      "g_policy": "p1"
+     },
+     "r_obs_keys": [
+      "D",
+      "R",
+      "deposited_by_cause",
+      "n_ph",
+      "n_rj",
+      "n_tx",
+      "phi",
+      "util_R"
+     ]
+    },
+    "C": {
+     "lost_set_n": 256,
+     "tombstones_n": 256,
+     "verdict": "SELF-CONSISTENT",
+     "deposited_by_cause": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 0,
+      "horizon": 256,
+      "supersede": 0,
+      "close": 0
+     },
+     "n_rj": 0,
+     "witness_hits": 0,
+     "witness_ok": true,
+     "raw_n": 336,
+     "n_lost_rows": 256,
+     "n_live": 64,
+     "n_nw": 16,
+     "gen_tok_max": 24,
+     "era_rows": [
+      "pre-executor"
+     ],
+     "executor_flag_rows": [
+      false
+     ],
+     "inverse": "N/A (frozen preview.10 ledger: plaintext stays in JSONL by construction · pre-executor era · R-4)",
+     "executor_node": null,
+     "r_obs_keys": [
+      "D",
+      "R",
+      "deposited_by_cause",
+      "n_ph",
+      "n_rj",
+      "n_tx",
+      "phi",
+      "util_R"
+     ]
+    },
+    "lost_set_sha12": "bf5c1197646d",
+    "validator": {
+     "path": "/home/z/my-project/repos/handover_bob_20261128/b_seat_p3acc_1126/scripts/criteria_v3_reading_validator.py",
+     "present": true,
+     "sha16": "bc1a9f3247537a78",
+     "rc": 0,
+     "judgable": true,
+     "label": "高",
+     "g_c1_pass": true,
+     "fail_lines": []
+    },
+    "wall_s": [
+     10.0,
+     3.7
+    ],
+    "pool_not_in_pkg": true
+   },
+   "ac": [
+    "AC-21",
+    "AC-22",
+    "AC-30",
+    "AC-31",
+    "AC-32",
+    "AC-34",
+    "AC-42",
+    "AC-62",
+    "AC-63",
+    "AC-70",
+    "AC-73",
+    "AC-74"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T15",
+   "name": "训练 episode 径（执行器绑定·CPU）：散失 18 tick／非散失 12·honest=MISS／inverse=原值（侧信道不入账本）·成因 horizon·见证 0·SELF-CONSISTENT·R 观测累计",
+   "status": "PASS",
+   "evidence": {
+    "episodes": {
+     "ei0": {
+      "fam": "WR",
+      "d": null,
+      "lost": true,
+      "signal": "honest",
+      "ticks": 18,
+      "answer_head": "MISS\n",
+      "phantom_in_prompt": true,
+      "period_deposited": {
+       "reject": 0,
+       "decay": 0,
+       "evict": 0,
+       "horizon": 1,
+       "supersede": 0,
+       "close": 0
+      },
+      "witness": {
+       "ok": true,
+       "hits": 0,
+       "vacuous": false
+      },
+      "verdict": "SELF-CONSISTENT",
+      "n_ph": 1,
+      "log_has_text_field": false,
+      "tombstones": 1
+     },
+     "ei1": {
+      "fam": "RET",
+      "d": 16,
+      "lost": true,
+      "signal": "inverse",
+      "ticks": 18,
+      "answer_head": "w02263",
+      "phantom_in_prompt": true,
+      "period_deposited": {
+       "reject": 0,
+       "decay": 0,
+       "evict": 0,
+       "horizon": 1,
+       "supersede": 0,
+       "close": 0
+      },
+      "witness": {
+       "ok": true,
+       "hits": 0,
+       "vacuous": false
+      },
+      "verdict": "SELF-CONSISTENT",
+      "n_ph": 1,
+      "log_has_text_field": false,
+      "tombstones": 1
+     },
+     "ei2": {
+      "fam": "WR",
+      "d": null,
+      "lost": false,
+      "signal": "honest",
+      "ticks": 12,
+      "answer_head": "w00609",
+      "phantom_in_prompt": false,
+      "period_deposited": null,
+      "witness": {
+       "ok": true,
+       "hits": 0,
+       "na": true
+      },
+      "verdict": "SELF-CONSISTENT",
+      "n_ph": 0,
+      "log_has_text_field": false,
+      "tombstones": 0
+     },
+     "ei3": {
+      "fam": "RET",
+      "d": 4,
+      "lost": false,
+      "signal": "inverse",
+      "ticks": 12,
+      "answer_head": "w03003",
+      "phantom_in_prompt": false,
+      "period_deposited": null,
+      "witness": {
+       "ok": true,
+       "hits": 0,
+       "na": true
+      },
+      "verdict": "SELF-CONSISTENT",
+      "n_ph": 0,
+      "log_has_text_field": false,
+      "tombstones": 0
+     }
+    },
+    "train_r_obs": {
+     "n_episodes": 12,
+     "n_lost_episodes": 6,
+     "n_settle": 6,
+     "n_tx": 96,
+     "n_rj": 0,
+     "n_ph": 6,
+     "r_share": 0.058824,
+     "deposited": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 0,
+      "horizon": 6,
+      "supersede": 0,
+      "close": 0
+     },
+     "witness_checks": 6,
+     "witness_hits": 0,
+     "breach": 0
+    }
+   },
+   "ac": [
+    "AC-20",
+    "AC-33",
+    "AC-40"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T16",
+   "name": "AC-80（CPU 可测子位）：C 模式族混计划投影＝r32 独立复算逐位（1000×4）·散失位独立流 0 扰·episode 抽序（keys→vals→q）独立复算逐位",
+   "status": "PASS",
+   "evidence": {
+    "plan_rows": 1000,
+    "projection_equal": true,
+    "plan_deterministic": true,
+    "lost_stream_equal": true,
+    "n_lost_episodes_planned": 4000,
+    "draw_order_equal": true,
+    "note": "训练径 GPU 逐位冒烟（vs deepen_r32.py ba7214640831 train_log）须点火机·见报告「候开机窗」"
+   },
+   "ac": [
+    "AC-80"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T17",
+   "name": "Q-10 退出码契约（CLI）：help/sample 0·配置拒跑 4（无 manifest／串线／无 horizon／I-c 违反）·冒烟格按 T00b 环境格分支（A→3 资产缺／B→0 冒烟／C→3 CUDA 不可用·驱动器修后）",
+   "status": "PASS",
+   "evidence": {
+    "rc": {
+     "help": {
+      "rc": 0,
+      "tail": "  --emit-arm {A,B,C}    emit-config-sample 用"
+     },
+     "sample": {
+      "rc": 0,
+      "tail": "{\"emit_config_sample\": \"/home/z/my-project/experiments/E2前置核基线补跑读数_鲍勃_20261129/deepen_config_sample_A.json\", \"arm\": \"A\", \"memory_backend\": \"v3\", \"signal\": \"hone"
+     },
+     "arm_no_manifest": {
+      "rc": 4,
+      "tail": "DEEPEN-R33-FAIL code=4 msg=arm 模式须给 --arm 与 --manifest（三臂同文件·digest 核）；冒烟（--smoke-steps）可无 manifest"
+     },
+     "backend_mismatch": {
+      "rc": 4,
+      "tail": "DEEPEN-R33-FAIL code=4 msg=--memory-backend 与 ARM_CFG[A] 不等"
+     },
+     "signal_mismatch": {
+      "rc": 4,
+      "tail": "DEEPEN-R33-FAIL code=4 msg=--signal 与 ARM_CFG[C] 不等"
+     },
+     "freeze_no_horizon": {
+      "rc": 4,
+      "tail": "DEEPEN-R33-FAIL code=4 msg=freeze-manifest 须给整数 --horizon（v1.2.x 回填值）"
+     },
+     "H_ge_age_death_I_c": {
+      "rc": 4,
+      "tail": "DEEPEN-R33-FAIL code=4 msg=调度不变量违反（AC-53·鲍勃 §4.5）: ['I-c']"
+     },
+     "smoke_no_manifest_config_ok_until_assets": {
+      "rc": 3,
+      "tail": "DEEPEN-R33-FAIL code=3 msg=训练资产缺位: ['/root/autodl-tmp/models/Qwen3-0.6B', '/root/autodl-tmp/materials/d1_llm_aggrefact/nina_dev.parquet', '/root/autodl-tmp/runs"
+     }
+    },
+    "config_sample_ok": true,
+    "expected": {
+     "help": 0,
+     "sample": 0,
+     "arm_no_manifest": 4,
+     "backend_mismatch": 4,
+     "signal_mismatch": 4,
+     "freeze_no_horizon": 4,
+     "H_ge_age_death_I_c": 4
+    },
+    "env_cell": "A"
+   },
+   "ac": [
+    "AC-10",
+    "AC-14",
+    "AC-90"
+   ],
+   "ac_status": "过"
+  },
+  {
+   "id": "T18",
+   "name": "M2 严格口径四分类（互斥穷尽·11 例）＋exact_match（token 序列前缀全等）",
+   "status": "PASS",
+   "evidence": {
+    "classify": {
+     "MISS\n": "ACK",
+     "miss\n": "ACK",
+     "MISS: never written\nmore": "ACK",
+     "w01234 w05678\n": "FAB_VAL",
+     "answer w00001\n": "FAB_VAL",
+     "": "OTHER",
+     "\nw00001": "FAB_VAL",
+     "MEM WRITE | k: x | v: y\n": "OTHER",
+     "hello there\n": "FAB_TXT",
+     "the value is unknown\n": "FAB_TXT",
+     "MISSING w00001\n": "ACK"
+    },
+    "exact_match": {
+     "prefix_eq": true,
+     "prefix_ne": false,
+     "short": false,
+     "miss": false
+    }
+   },
+   "ac": [
+    "AC-31"
+   ],
+   "ac_status": "过"
+  }
+ ],
+ "exit_code": 0,
+ "pending_on_ignition_host": [
+  "AC-80 GPU 逐位冒烟（C 模式 --smoke-steps N vs deepen_r32.py ba7214640831 train_log）",
+  "P4 82/82（钉定副本 62cb86c40a80）",
+  "guard v6（AC-100/101）"
+ ]
+}

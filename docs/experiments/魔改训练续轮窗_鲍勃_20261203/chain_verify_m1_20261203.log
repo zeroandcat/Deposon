@@ -1,0 +1,26 @@
+--- [链账首行] rc=0
+[2026-12-03 02:02:42.627] CHAIN-START cg2d pid=6270 start_point=乙 mix=2:1 arms=A,C,B steps=FULL(1000) horizon=12 prereg=PR_CONT_20261203_0203判点承继0重钉 场地=机1(41995·0.6B载机) 续轮=第三轮复火复现性观察(kimi+lean双审·判读权PI) 0.6B面0开源
+[2026-12-03 02:02:45.509] preflight deps=ok True 42.0.5
+--- [进程核] rc=0
+bash -c cd /root/autodl-tmp/runs && nohup setsid bash run_chain_cg2d.sh </dev/null >/dev/null 2>&1 & echo IGNITE_ECHO_$!
+bash run_chain_cg2d.sh
+bash run_chain_cg2d.sh
+/root/miniconda3/bin/python harness/deepen_r33.py --arm A --out /root/autodl-tmp/runs/cg2d_night_1203/armA --horizon 12 --manifest /root/autodl-tmp/runs/cg2d_night_1203/manifest/manifest.json --criteria /root/autodl-tmp/p3_repo_1127/cfg/criteria_v3_config_frozen_v1.2.1.json --exec-dir /root/autodl-tmp/p3_repo_1127/mcp --selftest /root/autodl-tmp/p3_repo_1127/mcp/selftest_organ_v3.py --r32 /root/autodl-tmp/runs/deepen_r32.py
+--- [GPU态] rc=0
+100, 23175
+--- [guard心跳] rc=0
+[2026-12-03 01:54:36] fuse-start pid=5974 ver=v4.3 intv=60s stall=900s gage=180s self_fp=4cf08e90c5d16961 host=autodl-container-75c54eac1e-9c f7=30x60s f7_extra=10 f7_action=shutdown
+[2026-12-03 01:55:37] sample elapsed=1min guard=yes chain= train= gpu=[0%,0MiB] gpu_state=conf ledger_age=133564s guard_log_age=127515s seen_chain=0 F1=0 F2=0 F3=1 F4=0 F5=0 F6=0 F2P=0 F7=0 seq=0/2 vpend=0
+--- [链账首行] rc=0
+[2026-12-03 02:02:42.627] CHAIN-START cg2d pid=6270 start_point=乙 mix=2:1 arms=A,C,B steps=FULL(1000) horizon=12 prereg=PR_CONT_20261203_0203判点承继0重钉 场地=机1(41995·0.6B载机) 续轮=第三轮复火复现性观察(kimi+lean双审·判读权PI) 0.6B面0开源
+[2026-12-03 02:02:45.509] preflight deps=ok True 42.0.5
+--- [进程核] rc=0
+bash -c cd /root/autodl-tmp/runs && nohup setsid bash run_chain_cg2d.sh </dev/null >/dev/null 2>&1 & echo IGNITE_ECHO_$!
+bash run_chain_cg2d.sh
+bash run_chain_cg2d.sh
+/root/miniconda3/bin/python harness/deepen_r33.py --arm A --out /root/autodl-tmp/runs/cg2d_night_1203/armA --horizon 12 --manifest /root/autodl-tmp/runs/cg2d_night_1203/manifest/manifest.json --criteria /root/autodl-tmp/p3_repo_1127/cfg/criteria_v3_config_frozen_v1.2.1.json --exec-dir /root/autodl-tmp/p3_repo_1127/mcp --selftest /root/autodl-tmp/p3_repo_1127/mcp/selftest_organ_v3.py --r32 /root/autodl-tmp/runs/deepen_r32.py
+--- [GPU态] rc=0
+100, 23175
+--- [guard心跳] rc=0
+[2026-12-03 01:54:36] fuse-start pid=5974 ver=v4.3 intv=60s stall=900s gage=180s self_fp=4cf08e90c5d16961 host=autodl-container-75c54eac1e-9c f7=30x60s f7_extra=10 f7_action=shutdown
+[2026-12-03 01:55:37] sample elapsed=1min guard=yes chain= train= gpu=[0%,0MiB] gpu_state=conf ledger_age=133564s guard_log_age=127515s seen_chain=0 F1=0 F2=0 F3=1 F4=0 F5=0 F6=0 F2P=0 F7=0 seq=0/2 vpend=0

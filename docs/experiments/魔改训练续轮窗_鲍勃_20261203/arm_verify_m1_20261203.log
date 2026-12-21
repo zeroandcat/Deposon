@@ -1,0 +1,8 @@
+--- [进程核] rc=0
+root       5973  0.0  0.0   4364  1796 ?        S    01:54   0:00 bash -c cd /root/autodl-tmp/runs/guard_v43 && FUSE_ARMED_IDLE_ACTION=shutdown nohup setsid bash fuse_breaker_v43.sh </dev/null >/dev/null 2>&1 & echo LAUNCH_ECHO_$!
+root       5974  0.0  0.0   4628  3260 ?        Ss   01:54   0:00 bash fuse_breaker_v43.sh
+--- [新log核(fuse-start+心跳)] rc=0
+-rw-r--r-- 1 root root 328 Dec  3 01:54 /root/autodl-tmp/runs/fuse/fuse_breaker.log
+[2026-12-03 01:54:36] fuse-start pid=5974 ver=v4.3 intv=60s stall=900s gage=180s self_fp=4cf08e90c5d16961 host=autodl-container-75c54eac1e-9c f7=30x60s f7_extra=10 f7_action=shutdown
+[2026-12-03 01:54:36] preflight tools=ok self_fp=4cf08e90c5d16961 df_avail=46G（信息行·0 判据扩·盘满写日志失败边界如实注）
+[2026-12-03 01:54:36] fuse-start pid=5974 ver=v4.3 intv=60s stall=900s gage=180s self_fp=4cf08e90c5d16961 host=autodl-container-75c54eac1e-9c f7=30x60s f7_extra=10 f7_action=shutdown

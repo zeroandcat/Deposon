@@ -1,0 +1,151 @@
+{
+ "schema": "h1cpu_r2_probe_v1",
+ "mode": "pii",
+ "prereg": "PR_R2_20261128_1858",
+ "env": {
+  "python": "3.12.14",
+  "implementation": "CPython",
+  "machine": "x86_64",
+  "cpu_count": 2,
+  "pid": 67459,
+  "argv": [
+   "pii",
+   "/home/z/my-project/experiments/RGC1_成格度探针读数_鲍勃_20261130/rgc1_proc2.json"
+  ]
+ },
+ "pins": {
+  "irreversible_executor.py": "d2189f2c4f1e",
+  "thermo_core.py": "f47d4ab7700c"
+ },
+ "pins_expect": true,
+ "baseline_cfg": {
+  "Q": 1000,
+  "c_A": 10,
+  "c_P": 50,
+  "c_T": 100,
+  "cap": 256,
+  "g_policy": "p1",
+  "horizon": 12,
+  "k_max": 8,
+  "lam": 1,
+  "phantom_k": 3,
+  "phantom_ttl": 1000
+ },
+ "expect_digest": "7c074aebae6bded5",
+ "p_ii_proc": {
+  "digest": "7c074aebae6bded5",
+  "historical_anchor_match": true
+ },
+ "reading": {
+  "cfg": {
+   "Q": 1000,
+   "c_A": 10,
+   "c_P": 50,
+   "c_T": 100,
+   "cap": 256,
+   "g_policy": "p1",
+   "horizon": 12,
+   "k_max": 8,
+   "lam": 1,
+   "phantom_k": 3,
+   "phantom_ttl": 1000
+  },
+  "overrides": {},
+  "settle_period": {
+   "period": {
+    "epoch": 1,
+    "tick": 284,
+    "close": false,
+    "d_phi": 0,
+    "d_R": 0,
+    "d_D": 241275,
+    "d_D_by": {
+     "reject": 0,
+     "decay": 35712,
+     "evict": 0,
+     "horizon": 205563,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 0,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "materialized": 738
+   },
+   "D_by": {
+    "reject": 10,
+    "decay": 35712,
+    "evict": 16000,
+    "horizon": 205563,
+    "supersede": 0,
+    "close": 0
+   },
+   "deposited_by_cause": {
+    "reject": 0,
+    "decay": 0,
+    "evict": 16,
+    "horizon": 241,
+    "supersede": 0,
+    "close": 0
+   },
+   "n_tx": 15,
+   "n_rj": 1,
+   "n_ph": 0
+  },
+  "metrics": {
+   "tick": 540,
+   "epoch": 1,
+   "verdict": "SELF-CONSISTENT",
+   "E0_rows": 272000,
+   "E0_q": 14300,
+   "E0": 286300,
+   "phi": 1500,
+   "R": 12800,
+   "D": 257285,
+   "U": 14715,
+   "util_A": 0.9459007352941177,
+   "util_U": 0.054099264705882354,
+   "util_T": 0.1048951048951049,
+   "util_R": 0.8951048951048951,
+   "selectivity": 0.9988922789902248,
+   "phantom_pain": 0.0011077210097751521,
+   "D_by": {
+    "reject": 10,
+    "decay": 35712,
+    "evict": 16000,
+    "horizon": 205563,
+    "supersede": 0,
+    "close": 0
+   },
+   "deposited_by_cause": {
+    "reject": 0,
+    "decay": 0,
+    "evict": 16,
+    "horizon": 241,
+    "supersede": 0,
+    "close": 0
+   },
+   "n_reads": 267,
+   "n_tx": 15,
+   "n_rj": 1,
+   "n_ph": 256,
+   "n_corrupt": 0,
+   "live_rows": 15,
+   "cap": 256,
+   "phantoms": 257,
+   "phantoms_felt": 257,
+   "r_share": 0.9411764705882353
+  },
+  "probe_phantom_hits": 256,
+  "probe_real_hits": 0,
+  "live_read_hits": 15,
+  "digest": "7c074aebae6bded5",
+  "wall_s": 9.39
+ },
+ "verdict_raw": "PII-PROC-7c074aebae6bded5"
+}

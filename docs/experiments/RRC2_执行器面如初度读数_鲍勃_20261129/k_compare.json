@@ -1,0 +1,99 @@
+{
+ "schema": "rrc2_k_compare_v1",
+ "prereg": "PR_RC2_20261129_1357_正式",
+ "k1": {
+  "lines_run1": 82,
+  "lines_run2": 82,
+  "verdict_seq_equal": true,
+  "names_equal": true,
+  "summary_run1": "ORGAN-V3.1.1-SELFTEST-PASS · 82/82 断言通过",
+  "summary_run2": "ORGAN-V3.1.1-SELFTEST-PASS · 82/82 断言通过",
+  "summary_equal": true,
+  "pass_fail_skip_run1": [
+   82,
+   0,
+   0
+  ],
+  "pass_fail_skip_run2": [
+   82,
+   0,
+   0
+  ],
+  "preflight_reading_b": {
+   "two_run_fail_skip_consistent": true,
+   "fail_zero_both": true,
+   "baseline_citation": "PR所引18/0/1属selftest_p3_driver(P3 19项面·#10三地在册)·organ面无在册基线计数·本案双跑实测[82,0,0]×2录为organ面基线候选·两义呈PI（PR_RC2_20261129_1357_正式 §前置核口径执行席注）"
+  },
+  "filters_applied": [
+   {
+    "line": 19,
+    "name": "D5c 抽掉中间墓碑 ⇒ prev 链断 fail-loud",
+    "rule": "K1-F1"
+   },
+   {
+    "line": 20,
+    "name": "D5d 重放入口同受链核（审计入口不可绕）",
+    "rule": "K1-F1"
+   }
+  ],
+  "filter_F3_occurrences": [],
+  "detail_diffs_after_filter": [
+   {
+    "line": 20,
+    "name": "D5d 重放入口同受链核（审计入口不可绕）",
+    "run1": "I4 破坏：墓碑链 prev 失配 @#1（期望 〈HASH8〉… 实得 08",
+    "run2": "I4 破坏：墓碑链 prev 失配 @#1（期望 〈HASH8〉… 实得 17"
+   }
+  ],
+  "detail_diffs_raw_before_filter": [
+   {
+    "line": 19,
+    "name": "D5c 抽掉中间墓碑 ⇒ prev 链断 fail-loud",
+    "run1": "I4 破坏：墓碑链 prev 失配 @#1（期望 9b8f4201… 实得 0896ffb2…）",
+    "run2": "I4 破坏：墓碑链 prev 失配 @#1（期望 02e8585e… 实得 17371964…）"
+   },
+   {
+    "line": 20,
+    "name": "D5d 重放入口同受链核（审计入口不可绕）",
+    "run1": "I4 破坏：墓碑链 prev 失配 @#1（期望 9b8f4201… 实得 08",
+    "run2": "I4 破坏：墓碑链 prev 失配 @#1（期望 02e8585e… 实得 17"
+   }
+  ],
+  "exit_codes": [
+   0,
+   0
+  ],
+  "stderr_bytes": [
+   0,
+   0
+  ],
+  "other_stdout_lines_equal": true,
+  "other_stdout_lines_run1": [],
+  "verdict_raw": "K1-DIFF"
+ },
+ "k2": {
+  "D7a_run1": {
+   "verdict": "PASS",
+   "detail": "A0={'hit': 0} A2={'hit': 0} A4={'ok': True}"
+  },
+  "D7a_run2": {
+   "verdict": "PASS",
+   "detail": "A0={'hit': 0} A2={'hit': 0} A4={'ok': True}"
+  },
+  "D13c_run1": {
+   "verdict": "PASS",
+   "detail": ""
+  },
+  "D13c_run2": {
+   "verdict": "PASS",
+   "detail": ""
+  },
+  "citations": {
+   "attempt_inverse_probe": "selftest_organ_v3.py 行319 D13c＋行240 D7a（在册探针径）·irreversible_executor.py 行594 attempt_inverse",
+   "dissipate_face": "thermo_core.py 行155 _dissipate（A2：单向·D 单调）·行16 A2 直证（D 单调不减·幻肢无原文）",
+   "D11b_monotonic": "selftest_organ_v3.py 行288 D11b G1 只进不出（dissipate 面单调不减实证行）"
+  },
+  "exec_holds_maintained_both_runs": true,
+  "verdict_raw": "K2-HOLDS-MATCH"
+ }
+}

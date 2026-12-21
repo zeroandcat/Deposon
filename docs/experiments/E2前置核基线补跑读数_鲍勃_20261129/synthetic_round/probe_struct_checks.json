@@ -1,0 +1,104 @@
+{
+ "probe_A": {
+  "lost_set_n": 256,
+  "tombstones_n": 256,
+  "verdict": "SELF-CONSISTENT",
+  "deposited_by_cause": {
+   "reject": 0,
+   "decay": 0,
+   "evict": 0,
+   "horizon": 256,
+   "supersede": 0,
+   "close": 0
+  },
+  "n_rj": 0,
+  "witness_hits": 0,
+  "witness_ok": true,
+  "raw_n": 336,
+  "n_lost_rows": 256,
+  "n_live": 64,
+  "n_nw": 16,
+  "gen_tok_max": 24,
+  "era_rows": [
+   "executor"
+  ],
+  "executor_flag_rows": [
+   true
+  ],
+  "inverse": "EXECUTOR-HOLDS",
+  "executor_node": {
+   "pending_erase": [],
+   "erased_count": 256,
+   "tombstones_chained": 256,
+   "log_has_plaintext_field": false,
+   "era": "executor",
+   "g_policy": "p1"
+  },
+  "r_obs_keys": [
+   "D",
+   "R",
+   "deposited_by_cause",
+   "n_ph",
+   "n_rj",
+   "n_tx",
+   "phi",
+   "util_R"
+  ]
+ },
+ "probe_C": {
+  "lost_set_n": 256,
+  "tombstones_n": 256,
+  "verdict": "SELF-CONSISTENT",
+  "deposited_by_cause": {
+   "reject": 0,
+   "decay": 0,
+   "evict": 0,
+   "horizon": 256,
+   "supersede": 0,
+   "close": 0
+  },
+  "n_rj": 0,
+  "witness_hits": 0,
+  "witness_ok": true,
+  "raw_n": 336,
+  "n_lost_rows": 256,
+  "n_live": 64,
+  "n_nw": 16,
+  "gen_tok_max": 24,
+  "era_rows": [
+   "pre-executor"
+  ],
+  "executor_flag_rows": [
+   false
+  ],
+  "inverse": "N/A (frozen preview.10 ledger: plaintext stays in JSONL by construction · pre-executor era · R-4)",
+  "executor_node": null,
+  "r_obs_keys": [
+   "D",
+   "R",
+   "deposited_by_cause",
+   "n_ph",
+   "n_rj",
+   "n_tx",
+   "phi",
+   "util_R"
+  ]
+ },
+ "wall_s": {
+  "A": 10.0,
+  "C": 3.7
+ },
+ "struct_ok": true,
+ "validator": {
+  "path": "/home/z/my-project/repos/handover_bob_20261128/b_seat_p3acc_1126/scripts/criteria_v3_reading_validator.py",
+  "present": true,
+  "sha16": "bc1a9f3247537a78",
+  "rc": 0,
+  "judgable": true,
+  "label": "高",
+  "g_c1_pass": true,
+  "fail_lines": []
+ },
+ "pool_not_in_pkg": true,
+ "note": "合成读数包（桩生成器·非模型·非实验读数）·仅验结构/校验器接口"
+}

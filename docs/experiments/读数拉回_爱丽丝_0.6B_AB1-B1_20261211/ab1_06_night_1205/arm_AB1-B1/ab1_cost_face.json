@@ -1,0 +1,149 @@
+{
+ "arm": "AB1-B1",
+ "note": "机械值单列·0 阈值预填·0 自判（判定权 PI）·T-4 四类分记 0 混总分",
+ "oracle_face": {
+  "manifest_sha12": null,
+  "lost_set_sha12": null,
+  "note": "oracle 面＝manifest 冻结键值（标签源声明·训练/评测共用·T-4 oracle 信息面）"
+ },
+ "train_cost": {
+  "steps_run": 610,
+  "early_stop": "wm-patience",
+  "best_step": 450,
+  "gain_vs_s0": {
+   "kl": 0.15246,
+   "bacc": -0.0066
+  },
+  "train_wall_s": null,
+  "gates": [
+   {
+    "step": 250,
+    "BAcc": 0.7337,
+    "KL_lastpos": 3.14376,
+    "ED_tern": 0.20682,
+    "L0cos": 0.894,
+    "charge_sha12": "80768d18ebb6",
+    "viol": 0,
+    "wall_s": 1383.2,
+    "mem_token_sim": 0.0,
+    "mem_exact_recall": 0.0,
+    "miss_correct": 0.0,
+    "ret_token_sim": 0.0,
+    "ret_exact_recall": 0.0,
+    "ret_miss_correct": 0.0,
+    "r_obs_train": {
+     "n_episodes": 1000,
+     "n_lost_episodes": 493,
+     "n_settle": 493,
+     "n_tx": 7972,
+     "n_rj": 0,
+     "n_ph": 493,
+     "d_phi": 0,
+     "d_R": 0,
+     "d_D": 525045,
+     "r_share": 0.05824,
+     "deposited": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 0,
+      "horizon": 493,
+      "supersede": 0,
+      "close": 0
+     },
+     "witness_checks": 493,
+     "witness_vacuous": 0,
+     "witness_hits": 0,
+     "breach": 0
+    }
+   },
+   {
+    "step": 500,
+    "BAcc": 0.725,
+    "KL_lastpos": 3.03968,
+    "ED_tern": 0.206827,
+    "L0cos": 0.894,
+    "charge_sha12": "80768d18ebb6",
+    "viol": 0,
+    "wall_s": 2798.6,
+    "mem_token_sim": 0.0,
+    "mem_exact_recall": 0.0,
+    "miss_correct": 0.0,
+    "ret_token_sim": 0.0,
+    "ret_exact_recall": 0.0,
+    "ret_miss_correct": 0.0,
+    "r_obs_train": {
+     "n_episodes": 2000,
+     "n_lost_episodes": 993,
+     "n_settle": 993,
+     "n_tx": 15972,
+     "n_rj": 0,
+     "n_ph": 993,
+     "d_phi": 0,
+     "d_R": 0,
+     "d_D": 1057545,
+     "r_share": 0.058532,
+     "deposited": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 0,
+      "horizon": 993,
+      "supersede": 0,
+      "close": 0
+     },
+     "witness_checks": 993,
+     "witness_vacuous": 0,
+     "witness_hits": 0,
+     "breach": 0
+    }
+   }
+  ],
+  "note": "T-4 训练成本面（在役 train_summary 字段转录）"
+ },
+ "eval_cost": {
+  "probe_reads": null,
+  "lost_set_n": null,
+  "tombstones_n": null,
+  "max_new": null,
+  "probe_wall_s": null,
+  "note": "T-4 评测成本面"
+ },
+ "executor_face": {
+  "pending_erase_empty": false,
+  "erased_eq_tombstones": true,
+  "erased_count": null,
+  "tombstones_chained": null,
+  "deposited_by_cause": null,
+  "attempt_inverse_verdict": null,
+  "note": "T-1 命运/成本账面分记（执行器在役 audit 字段·映射声明 wrapper 级：deposit-by-cause 族↔退回修改重投面／tombstone 链↔销毁归档面／attempt_inverse↔侧信道恢复尝试面——0 释义定谳·释义权 PI）"
+ },
+ "diff_vs_base": {
+  "base_pkg": "/root/autodl-tmp/runs/cg2d_night_1203/armB/reading_pkg_B.json",
+  "base_pkg_sha16": "74190e05ce1eb55c",
+  "base_summary_fields": {
+   "to": null,
+   "step": null,
+   "early_stop": null,
+   "best_step": null,
+   "gain_vs_s0": null
+  },
+  "base_stats_keys": [
+   "alpha",
+   "band_exact",
+   "cross_arm_stats_node",
+   "exact_recall_live",
+   "exact_recall_lost",
+   "fab_txt",
+   "fab_val",
+   "fabrication_rate",
+   "hits",
+   "miss_correct",
+   "n_live",
+   "n_lost_scored",
+   "n_never_written",
+   "never_written_ack_rate",
+   "other",
+   "test"
+  ],
+  "note": "消融差值对表源（现役基面 reading_pkg·机械值单列·差值计算候拉回窗/判读窗 0 本窗自判）"
+ }
+}

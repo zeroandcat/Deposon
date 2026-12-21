@@ -1,0 +1,78 @@
+[2026-12-04 08:09:42] CHAIN-START fa1 pid=3045 arms=FA-BASE,FA-A,FA-B,FA-C prereg=PR_FA1_20261204_075X_正式 skeleton=ff54cd808c66c2e7 pins=D1..D10钉定见正式件 seed=20261204 statseed=20261205 n=500 budget=16calls x 64tok 场地=机1-4090-0.6B
+[2026-12-04 08:09:43] questions source=github_raw_test.jsonl total=1319 selected=500
+[2026-12-04 08:09:43] condensate field hooked: mcp_server=8674018b0c9951af ledger=fa1隔离位
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 10407.79it/s]
+[2026-12-04 08:09:49] model loaded: /root/autodl-tmp/models/Qwen3-0.6B torch=2.7.0+cu128 cuda=True
+[2026-12-04 08:09:49] ARM-START FA-BASE
+[2026-12-04 08:09:53] ALERT fail-loud arm=FA-BASE qid=905 TypeError: sequence item 0: expected str instance, list found
+Traceback (most recent call last):
+  File "/root/autodl-tmp/runs/fa1_20261204/fa_run_20261204.py", line 482, in main
+    r = run_question(arm, q, backend, cf if arm == "FA-BASE" else None)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/runs/fa1_20261204/fa_run_20261204.py", line 327, in run_question
+    mem_block = "Memory of your progress so far:\n%s\n" % "\n".join(lines)
+                                                          ^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, list found
+[2026-12-04 08:09:53] CHAIN-ABORT fail-loud（PR §九：不解释性续跑）
+[2026-12-04 09:53:16] CHAIN-START fa1 pid=12605 arms=FA-BASE,FA-A,FA-B,FA-C prereg=PR_FA1_20261204_075X_正式 skeleton=ff54cd808c66c2e7 pins=D1..D10钉定见正式件 seed=20261204 statseed=20261205 n=500 budget=16calls x 64tok 场地=机1-4090-0.6B
+[2026-12-04 09:53:17] questions source=github_raw_test.jsonl total=1319 selected=500
+[2026-12-04 09:53:17] condensate field hooked: mcp_server=8674018b0c9951af ledger=fa1隔离位
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9847.79it/s]
+[2026-12-04 09:53:23] model loaded: /root/autodl-tmp/models/Qwen3-0.6B torch=2.7.0+cu128 cuda=True
+[2026-12-04 09:53:23] ARM-START FA-BASE
+[2026-12-04 10:11:51] PROGRESS FA-BASE 50/500 acc_so_far=0.020 calls_total=800
+[2026-12-04 10:30:08] PROGRESS FA-BASE 100/500 acc_so_far=0.030 calls_total=1577
+[2026-12-04 10:49:21] PROGRESS FA-BASE 150/500 acc_so_far=0.040 calls_total=2377
+[2026-12-04 11:08:57] PROGRESS FA-BASE 200/500 acc_so_far=0.040 calls_total=3177
+[2026-12-04 11:28:03] PROGRESS FA-BASE 250/500 acc_so_far=0.036 calls_total=3977
+[2026-12-04 11:47:34] PROGRESS FA-BASE 300/500 acc_so_far=0.033 calls_total=4777
+[2026-12-04 12:07:34] PROGRESS FA-BASE 350/500 acc_so_far=0.043 calls_total=5577
+[2026-12-04 12:27:37] PROGRESS FA-BASE 400/500 acc_so_far=0.043 calls_total=6367
+[2026-12-04 12:48:15] PROGRESS FA-BASE 450/500 acc_so_far=0.044 calls_total=7167
+[2026-12-04 13:09:03] PROGRESS FA-BASE 500/500 acc_so_far=0.040 calls_total=7954
+[2026-12-04 13:09:03] ARM-DONE FA-BASE acc=0.0400 median=23.469s p95=25.482s vram=1394MiB calls=7954 budget_q=496 verifier=0 tpo_l1=0 tpo_l2=0 fm=0 es=0 gated=1145 cond_w=6228 cond_r=2482
+[2026-12-04 13:09:03] ARM-START FA-A
+[2026-12-04 13:26:56] PROGRESS FA-A 50/500 acc_so_far=0.020 calls_total=800
+[2026-12-04 13:44:34] PROGRESS FA-A 100/500 acc_so_far=0.030 calls_total=1587
+[2026-12-04 14:02:28] PROGRESS FA-A 150/500 acc_so_far=0.027 calls_total=2386
+[2026-12-04 14:20:12] PROGRESS FA-A 200/500 acc_so_far=0.055 calls_total=3182
+[2026-12-04 14:38:01] PROGRESS FA-A 250/500 acc_so_far=0.048 calls_total=3982
+[2026-12-04 14:55:45] PROGRESS FA-A 300/500 acc_so_far=0.053 calls_total=4782
+[2026-12-04 15:13:29] PROGRESS FA-A 350/500 acc_so_far=0.057 calls_total=5582
+[2026-12-04 15:30:57] PROGRESS FA-A 400/500 acc_so_far=0.062 calls_total=6375
+[2026-12-04 15:48:35] PROGRESS FA-A 450/500 acc_so_far=0.060 calls_total=7175
+[2026-12-04 16:06:08] PROGRESS FA-A 500/500 acc_so_far=0.054 calls_total=7962
+[2026-12-04 16:06:08] ARM-DONE FA-A acc=0.0540 median=21.310s p95=21.938s vram=1275MiB calls=7962 budget_q=495 verifier=0 tpo_l1=0 tpo_l2=0 fm=0 es=0 gated=1779 cond_w=0 cond_r=0
+[2026-12-04 16:06:08] ARM-START FA-B
+[2026-12-04 16:09:25] PROGRESS FA-B 50/500 acc_so_far=0.020 calls_total=150
+[2026-12-04 16:12:44] PROGRESS FA-B 100/500 acc_so_far=0.020 calls_total=300
+[2026-12-04 16:16:01] PROGRESS FA-B 150/500 acc_so_far=0.020 calls_total=450
+[2026-12-04 16:19:19] PROGRESS FA-B 200/500 acc_so_far=0.015 calls_total=600
+[2026-12-04 16:22:36] PROGRESS FA-B 250/500 acc_so_far=0.016 calls_total=750
+[2026-12-04 16:25:53] PROGRESS FA-B 300/500 acc_so_far=0.013 calls_total=900
+[2026-12-04 16:29:13] PROGRESS FA-B 350/500 acc_so_far=0.011 calls_total=1050
+[2026-12-04 16:32:32] PROGRESS FA-B 400/500 acc_so_far=0.010 calls_total=1200
+[2026-12-04 16:35:51] PROGRESS FA-B 450/500 acc_so_far=0.013 calls_total=1350
+[2026-12-04 16:39:11] PROGRESS FA-B 500/500 acc_so_far=0.014 calls_total=1500
+[2026-12-04 16:39:11] ARM-DONE FA-B acc=0.0140 median=3.960s p95=4.059s vram=1232MiB calls=1500 budget_q=0 verifier=0 tpo_l1=1003 tpo_l2=0 fm=0 es=0 gated=0 cond_w=0 cond_r=0
+[2026-12-04 16:39:11] ARM-START FA-C
+[2026-12-04 16:42:31] PROGRESS FA-C 50/500 acc_so_far=0.020 calls_total=150
+[2026-12-04 16:45:50] PROGRESS FA-C 100/500 acc_so_far=0.020 calls_total=300
+[2026-12-04 16:49:09] PROGRESS FA-C 150/500 acc_so_far=0.020 calls_total=450
+[2026-12-04 16:52:28] PROGRESS FA-C 200/500 acc_so_far=0.015 calls_total=600
+[2026-12-04 16:55:46] PROGRESS FA-C 250/500 acc_so_far=0.016 calls_total=750
+[2026-12-04 16:59:05] PROGRESS FA-C 300/500 acc_so_far=0.013 calls_total=900
+[2026-12-04 17:02:24] PROGRESS FA-C 350/500 acc_so_far=0.011 calls_total=1050
+[2026-12-04 17:05:42] PROGRESS FA-C 400/500 acc_so_far=0.010 calls_total=1200
+[2026-12-04 17:09:01] PROGRESS FA-C 450/500 acc_so_far=0.013 calls_total=1350
+[2026-12-04 17:12:20] PROGRESS FA-C 500/500 acc_so_far=0.014 calls_total=1500
+[2026-12-04 17:12:20] ARM-DONE FA-C acc=0.0140 median=3.961s p95=4.091s vram=1232MiB calls=1500 budget_q=0 verifier=0 tpo_l1=1003 tpo_l2=0 fm=0 es=0 gated=0 cond_w=0 cond_r=0
+[2026-12-04 17:12:21] CHAIN-DONE fa1 elapsed=26345s out=/root/autodl-tmp/runs/fa1_20261204/out
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
+Failed to talk to init daemon.
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
+Failed to talk to init daemon.

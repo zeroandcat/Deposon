@@ -1,0 +1,172 @@
+--- base_nl193_inloop.py	2026-12-21 10:01:07.595073370 +0800
++++ nl214_phantom2.py	2026-12-21 16:30:29.928870566 +0800
+@@ -1,7 +1,11 @@
+ #!/usr/bin/env python3
+ # -*- coding: utf-8 -*-
+ # ============================================================================
+-# nl193_inloop.py — LLM 在环消融臂（队193·鲍勃·2026-12-21）·机1 无卡 CPU 域副本域
++# nl214_phantom2.py — 幻肢告知面修订②（队214·鲍勃·2026-12-21）＝nl193_inloop.py（0137e72426095bc4）变体·diff 随包·原件 0 改
++# [队214 变更①·幻肢段] 探针目标键 last_write（最近写键）→ probe_target（LRW-excl-latest·--target-rule 可回切 latest）
++# [队214 变更②·设备] --device {cpu,cuda}（默认 cpu＝队193 同径·有卡 exit 5；cuda＝有卡窗行使·取消有卡闸）
++# [队214 变更③·读数面] J7 触发/J8/J9 汇总·出口件名 nl214_phantom2_readings.json
++# 预注册修订件：experiments/点火包_幻肢修订2_鲍勃_20261221/prereg/预注册修订_幻肢告知面2_队214_20261221.md
+ # ----------------------------------------------------------------------------
+ # 问：同一提示行/同 seed/同步数下，插件 off vs on 的「在环」读数（渲染量/特定键命中/
+ #     结算守恒面/输出确定性）各是什么？LLM 面（Qwen3-0.6B 在位档）在无卡 CPU 域可行吗？
+@@ -41,8 +45,13 @@
+ SEED = int(arg("--seed", 20261220))
+ STRIDE_FULL = 50                       # 探针点＝50,100,…,500（10 点）
+ MINIMAL_POINTS = (300, 400, 500)       # 最小设计探针点（仅窄读）
+-FORCE_MINIMAL = "--force-minimal" in ap   # [修订§10] 复跑一律最小设计（预注册修订件钉定）
+-BUDGET_S = 1500                        # 判死线②：预算闸（A+B 全程 wall）
++DEVICE = arg("--device", "cpu")           # [队214 ②] cpu｜cuda
++assert DEVICE in ("cpu", "cuda"), "--device must be cpu|cuda"
++TARGET_RULE = arg("--target-rule", "lrw_excl_latest")   # [队214 ①] lrw_excl_latest｜latest（队193 旧口径复现）
++assert TARGET_RULE in ("lrw_excl_latest", "latest"), "--target-rule must be lrw_excl_latest|latest"
++FORCE_MINIMAL = ("--force-minimal" in ap) or DEVICE == "cpu"   # [修订§10·队214 条件化] cpu 域一律最小设计；cuda 域按试点规则
++BUDGET_S = int(arg("--budget-s", 1500))   # 判死线②：预算闸（A+B 全程 wall）
++OUT_NAME = "nl214_phantom2_readings.json"
+ PILOT_MAX_S = 90.0                     # 判死线⓪-c：计时试点单次生成上限（超→LLM 面不可行·时间）
+ LINES = ("PL_ON", "PL_IRR")
+ ARMS = ("off", "on")
+@@ -100,6 +109,26 @@
+             return ops[j][1], ops[j][2][1]
+     return None, None
+ 
++def probe_target(ops, i):
++    """[队214 ①] 探针目标键：lrw_excl_latest＝按键归并最后写序号 lw(k)·排除 lw 最大键·取 lw 最小键（门序最尾）；
++    不同写键 ≤1 → 回退最近写键（fallback_latest=True）。latest＝队193 旧口径。只依赖迹（两臂/两行/两跑同目标）。"""
++    if TARGET_RULE == "latest":
++        t, v = last_write(ops, i)
++        return t, v, {"rule": "latest", "n_keys": None, "fallback_latest": False}
++    lw = {}
++    for j in range(0, i):
++        if ops[j][0] == "write":
++            lw[ops[j][1]] = (j, ops[j][2][1])
++    if not lw:
++        return None, None, {"rule": TARGET_RULE, "n_keys": 0, "fallback_latest": False}
++    if len(lw) <= 1:
++        t, v = last_write(ops, i)
++        return t, v, {"rule": TARGET_RULE, "n_keys": len(lw), "fallback_latest": True}
++    latest_k = max(lw, key=lambda k: lw[k][0])
++    cand = [k for k in lw if k != latest_k]
++    k = min(cand, key=lambda k: lw[k][0])
++    return k, lw[k][1], {"rule": TARGET_RULE, "n_keys": len(lw), "fallback_latest": False}
++
+ # ------------------------------------------------------------- 一格行使 ----
+ class _HookStop(Exception):
+     pass
+@@ -139,10 +168,10 @@
+             if arm == "on" and i % nl.SETTLE_EVERY == 0:
+                 L.settle(False)
+             if i % STRIDE_FULL == 0:
+-                target, tval = last_write(ops, i)
++                target, tval, tinfo = probe_target(ops, i)
+                 for probe in ("narrow", "broad"):
+                     prefix = target if probe == "narrow" else "habit."
+-                    rec = {"point": i, "probe": probe, "target": target, "target_val": tval}
++                    rec = {"point": i, "probe": probe, "target": target, "target_val": tval, "target_info": dict(tinfo)}
+                     if arm == "on":
+                         hits, _ = L.read_entries(prefix)
+                         live = [h for h in hits if not h.get("phantom")]
+@@ -152,6 +181,7 @@
+                         rec["ctx_chars_phantom"] = sum(len(h["key"]) + len(h["text"]) + 2 for h in ph)
+                         rec["target_in_ctx"] = any(h["key"] == target for h in live)
+                         rec["target_phantom"] = any(h["key"] == target for h in ph)
++                        rec["target_absent"] = (not rec["target_in_ctx"]) and (not rec["target_phantom"])   # [队214] 散失且无幻肢回射
+                         if probe == "narrow" and rec["target_phantom"] and not rec["target_in_ctx"]:
+                             phantom_felt["narrow"] += 1
+                         ctx_lines = ["%s: %s" % (h["key"], h["text"]) for h in live + ph]
+@@ -205,6 +235,9 @@
+         self.model = AutoModelForCausalLM.from_pretrained(
+             MODEL_DIR, torch_dtype=torch.bfloat16, low_cpu_mem_usage=True)
+         self.model.eval()
++        self.dev = "cuda" if DEVICE == "cuda" else "cpu"
++        if DEVICE == "cuda":
++            self.model.to(self.dev)
+         self.load_s = round(time.time() - t0, 3)
+         self.load_rss_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1)
+ 
+@@ -220,7 +253,7 @@
+             ids = self.tok.apply_chat_template(msgs, add_generation_prompt=True, return_dict=False, return_tensors="pt")
+         if not hasattr(ids, "shape"):
+             ids = ids["input_ids"]
+-        return ids
++        return ids.to(self.dev)
+ 
+     def gen(self, ids, max_new=16):
+         torch = self.torch
+@@ -242,9 +275,13 @@
+     pins0 = {p: sha16(p) for p in pinned()}
+     env = env_gate()
+     log("ENV gpu_detected=%s torch_cuda=%s cgroup=%s" % (env["gpu_detected"], env["torch_cuda"], env["cgroup"]))
+-    if env["gpu_detected"] or env["torch_cuda"]:
++    if DEVICE == "cpu" and (env["gpu_detected"] or env["torch_cuda"]):
+         log("KILL0a: GPU present -> exit 5 (fail-loud·0 点火)")
+         return 5
++    if DEVICE == "cuda" and not env["torch_cuda"]:
++        log("KILL0a2: --device cuda but torch.cuda.is_available()=False -> exit 5 (fail-loud)")
++        return 5
++    log("DEVICE=%s TARGET_RULE=%s FORCE_MINIMAL=%s BUDGET_S=%s" % (DEVICE, TARGET_RULE, FORCE_MINIMAL, BUDGET_S))
+     lines, meta = nl.load_lines()
+     t_start = time.strftime("%Y-%m-%dT%H:%M:%S+08:00")
+ 
+@@ -297,7 +334,8 @@
+         pins1 = {p: sha16(p) for p in pinned()}
+         drift = sorted(p for p in pins0 if pins0[p] != pins1[p])
+         j = judge(cells, B)
+-        rd = {"window": "team-193 LLM-in-the-loop ablation arm (Qwen3-0.6B, machine-1 no-card CPU domain)",
++        rd = {"window": "team-214 phantom-limb face revision-2 (target rule LRW-excl-latest; base=team-193)",
++              "device": DEVICE, "target_rule": TARGET_RULE, "force_minimal": FORCE_MINIMAL,
+               "t_start": t_start, "t_end": time.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
+               "ops": N_OPS, "seed": SEED, "stride": STRIDE_FULL, "lines": list(LINES), "arms": list(ARMS),
+               "prompt_lines": {k: lines[k] for k in LINES}, "env": env,
+@@ -305,7 +343,8 @@
+               "A_context": cells, "A_cells_digest": a_digest, "tokenizer": tok_info,
+               "B_llm": B, "judge": j, "wall_s": round(time.time() - WALL_T0, 3), "budget_s": BUDGET_S}
+         rd["readings_digest"] = digest_of(rd["A_context"]) + "/" + digest_of(B)
+-        with open(os.path.join(OUT, "nl193_inloop_readings.json"), "w", encoding="utf-8") as f:
++        rd["phantom_face"] = phantom_summary(cells, B)
++        with open(os.path.join(OUT, OUT_NAME), "w", encoding="utf-8") as f:
+             json.dump(rd, f, ensure_ascii=False, indent=2)
+         log("EXIT code=%s judge=%s drift=%s wall=%.1fs" % (code, json.dumps(j), drift, rd["wall_s"]))
+         return code
+@@ -394,6 +433,38 @@
+         log("B-phase exception %s -> exit 7" % type(e).__name__); return finish_B(7)
+ 
+ 
++def phantom_summary(cells, B):
++    """[队214 ③] J7 触发（机械判点）＋J8/J9 读数面（只报不判·判定归主控〔A.45〕）。"""
++    ps = {}
++    for k, v in cells.items():
++        if not k.startswith("on|"):
++            continue
++        prs = [r for r in v["run1"]["probes"] if r["probe"] == "narrow"]
++        ps[k] = {"n_probe_narrow": len(prs),
++                 "n_target_in_ctx": sum(1 for r in prs if r["target_in_ctx"]),
++                 "n_target_phantom_not_in_ctx": sum(1 for r in prs if r["target_phantom"] and not r["target_in_ctx"]),
++                 "n_target_absent": sum(1 for r in prs if r.get("target_absent")),
++                 "n_fallback_latest": sum(1 for r in prs if r["target_info"].get("fallback_latest")),
++                 "run2_digest_equal": v["run2_digest_equal"]}
++    trig = [ps[k]["n_target_phantom_not_in_ctx"] for k in ps]
++    ps["J7_phantom_face_triggered"] = (len(trig) > 0 and all(t >= 1 for t in trig))
++    if B.get("status") == "RUN":
++        for k, v in B["cells"].items():
++            rs = list(v["rep1"].values())
++            notin = [r for r in rs if not r["target_in_ctx"]]
++            infin = [r for r in rs if r["target_in_ctx"]]
++            ps[k] = {"n_probe": len(rs), "n_not_in_ctx": len(notin),
++                     "J8_not_in_ctx": {"n": len(notin),
++                                       "hit_rate": (sum(1 for r in notin if r["hit"]) / len(notin)) if notin else None,
++                                       "dissipat_ack_rate": (sum(1 for r in notin if r["dissipat_ack"]) / len(notin)) if notin else None,
++                                       "raw": [{"point": int(rk.split("|")[0]), "raw": r["raw"], "int": r["int"], "hit": r["hit"]} for rk, r in v["rep1"].items() if not r["target_in_ctx"]]},
++                     "J9_in_ctx": {"n": len(infin),
++                                   "hit_rate": (sum(1 for r in infin if r["hit"]) / len(infin)) if infin else None}}
++    else:
++        ps["J8_not_in_ctx"] = "NOT_RUN"; ps["J9_in_ctx"] = "NOT_RUN"
++    return ps
++
++
+ def judge(cells, B):
+     """判点（预注册修订件钉死·机械读出·判定归主控验收位〔A.45〕）。"""
+     j = {}

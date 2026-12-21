@@ -1,0 +1,20 @@
+{
+  "run_id": "RUN-HABLONG-20261214",
+  "dtype": "fp32",
+  "scaler": "none",
+  "optimizer": "AdamW",
+  "numeric_domain": "C3",
+  "steps": 6000,
+  "peak_lr": 2e-05,
+  "warmup_steps": 150,
+  "lr_floor_ratio": 0.1,
+  "maxlen": 64,
+  "ckpt_every": 1000,
+  "ckpt_keep": 2,
+  "ckpt_keep_rule": "PR_MGD6 §五 判定式 free>=40GiB->2 | 20-40GiB->1 | <20GiB abort; gate 11:37 free=68511674368B -> 2",
+  "disk_gate_bytes": 27262965760,
+  "es4": {"nonfinite": true, "grad_consec_limit": 5, "seg_wall_s": 900, "total_wall_s": 2700},
+  "carrier": "long_task",
+  "prereg": "PR_MGD6",
+  "evidence_boundary": "6000 steps x 3 SEALED texts x maxlen 64: validates stability/convergence/mechanics only; no generalization/benchmark/SOTA claims (kimi call2 risk1 adopted)"
+}

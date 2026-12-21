@@ -1,0 +1,45 @@
+机2（17068·容器 autodl-container-2f0849b6ea-fec0bf12）实测留痕
+——机窗读数拉回窗·鲍勃-实验分析师·2026-11-30 10:03–10:05（机侧 0 删 0 动只读·全部命令面＝date/hostname/df/ls/find/sha256sum/ps/cat·0 写 0 删 0 安装 0 GPU 类触碰）
+——凝子面口径：凝子续行窗＝未执行态（释义核前置阀 FAIL→0 点火·04:34 报候·Q1–Q4 候 PI 亲裁行）→「届时留机读数」＝凝子窗自写留痕件逐件如实列；本窗逐件核验如下
+——凭据＝群史 PI 2026-11-30 00:05:56 帧真源·env 注入即用即弃（0 落盘 0 复述 0 回显·本件 0 凭据值）
+
+【实① 连通与现态核（10:03:43 机侧时钟）】
+命令面：date "+%F %T %z"; hostname; df -h / /root/autodl-tmp; ls -la /tmp/shutdown_record.log; cat /tmp/shutdown_record.log; ls -lat /root/autodl-tmp/ | head -25; find /root/autodl-tmp -maxdepth 1 -newermt "2026-11-30 04:32" -printf "%TY-%Tm-%Td %TH:%TM %p\n"; ls -lat /root/autodl-tmp/runs/ | head -15
+输出原样：
+2026-11-30 10:03:43 +0800
+autodl-container-2f0849b6ea-fec0bf12
+---
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          30G   20G   11G  66% /
+/dev/md0        125G   67G   59G  53% /root/autodl-tmp
+---
+-rw-r--r-- 1 root root 235 Nov 30 04:31 /tmp/shutdown_record.log
+---SHUTDOWN-RECORD---
+2026-11-30 04:31:51
+ISSUER=BOB_SEAT WINDOW=NINGZI_TRUE_DOUBLE_BINDING_TRAIN BRANCH=SHIYIHE_FAIL_LOUD VERDICT=0_IGNITION_REPORT_TO_PI ACTION=ANTI_IDLE_SHUTDOWN REASON=E2_DOUBLE_INSURANCE_ORDER+PI_0229_IDLE_QUERY+A1_SAME_NIGHT_PRECEDENT
+---
+（/root/autodl-tmp/ top 层最新＝.autodl 10:03〔平台〕·runs 11-29 18:34·其余目录 mtime ≤ 11-30 03:23）
+---NEWER-THAN-0432---
+2026-11-30 10:03 /root/autodl-tmp/.autodl
+---RUNS-TOP---
+（runs/ top 最新＝c1kl 11-29 18:34／windowA 11-29 18:34·w1 11-29 01:35·p3_chain2_1127 11-27 23:25·p3_night_1127 11-27 03:27…无 04:32 后新条目）
+〔判读面如实录·0 判读〕凝子续行窗产出＝0（find -newermt 2026-11-30 04:32 命中仅平台 .autodl 一项＝今日开机平台产物）——与「凝子窗 0 点火」在册态互证·0 新读数 0 新训练痕迹·runs/ 总量面 0 变化征（top 层 mtime 全部早于 04:32·精确字节级总量本窗未重测〔前值 59,673,640,308B＝爱丽丝序1 终值·凝子回执 §二 04:30 实测同值〕·如实注）。
+
+【实② 凝子面唯一留痕件拉回（10:04）】
+命令面：SFTP get /tmp/shutdown_record.log → 本地 m2_凝子面核验/shutdown_record.log
+GET OK remote=235 local=235
+机侧 sha256：de875d05cd17479e61c734b4248ead5966ae72103acfe3f45b513ea7c3702f55
+本地 sha256：de875d05cd17479e61c734b4248ead5966ae72103acfe3f45b513ea7c3702f55（逐位一致）
+件内容原样（235B）：
+2026-11-30 04:31:51
+ISSUER=BOB_SEAT WINDOW=NINGZI_TRUE_DOUBLE_BINDING_TRAIN BRANCH=SHIYIHE_FAIL_LOUD VERDICT=0_IGNITION_REPORT_TO_PI ACTION=ANTI_IDLE_SHUTDOWN REASON=E2_DOUBLE_INSURANCE_ORDER+PI_0229_IDLE_QUERY+A1_SAME_NIGHT_PRECEDENT
+〔对表〕与 凝子两态真双绑训练窗回执（`4a3f2a2e03245066`）§三留痕语义逐位合（ISSUER/WINDOW/BRANCH/VERDICT/ACTION/REASON 六字段全同）。
+
+【实③ 凝子窗无其他留痕核（10:05）】
+命令面：ps aux | grep -E "deepen|guard|run_chain|train" | grep -v grep; ls -lat /root/autodl-tmp/ | head -6; sha256sum /root/autodl-tmp/p3_repo_1127/harness/deepen_r33.py
+输出要点：
+- 进程面＝deepen/guard/train 进程 0——凝子窗 0 在航执行件（窗从未点火·与在册态合）
+- /root/autodl-tmp/ top 层无凝子窗新建目录/文件（工作目录未创建＝0 点火实证面之一）
+- p3_repo_1127/harness/deepen_r33.py＝db2b278b15e35dd6792546312d99d547d55cc220b6cc9c0fbdf3eaf69b7134e9（sha16 `db2b278b15e35dd6`）——与凝子回执 §1.2 行4「第三值（G4 升版现值）」同值·在位 0 变化（本窗新测留痕·凝子 Q4 harness 线候 PI 裁·0 擅选）
+
+【窗态】机2＝SSH 可达·df 125G/53%（与爱丽丝序1 终态逐位合）·GPU 类 0 尝试（nvidia-smi/torch.cuda/CUDA 全程未触·PI 09:35:02「已无卡开机」声明采信·卡面 0 探测 0 假定）·窗毕 0 关机（关机权 PI·候一行）。

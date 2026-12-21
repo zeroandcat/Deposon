@@ -1,0 +1,785 @@
+{
+ "schema": "horizon_calib_v1",
+ "time": "2026-11-29T19:45:44+08:00",
+ "analytic": {
+  "train": {
+   "schedule": "train",
+   "settle_tick": 17,
+   "LB": 5,
+   "UB": 16,
+   "lo": 6,
+   "hi": 15
+  },
+  "probe": {
+   "schedule": "probe",
+   "settle_tick": 49,
+   "LB": 8,
+   "UB": 17,
+   "lo": 9,
+   "hi": 16
+  },
+  "intersection": {
+   "lo": 9,
+   "hi": 15,
+   "feasible": true,
+   "mid": 12
+  }
+ },
+ "tick_unit": "账本操作序号（一次 write/read/settle +1·Q-1 对表 v3.1.2 L87「harness 步数定」）",
+ "preflight": {
+  "time": "2026-11-29T19:45:44+08:00",
+  "mode": "calib",
+  "python": "3.12.14",
+  "cryptography": "44.0.3",
+  "exec_dir": "/home/z/my-project/repos/dsh-plugin-deposon/mcp",
+  "pins": {
+   "irreversible_executor.py": "d2189f2c4f1e585e",
+   "thermo_core.py": "f47d4ab7700c4533"
+  },
+  "exec_dir_face": {
+   "dir": "/home/z/my-project/repos/dsh-plugin-deposon/mcp",
+   "n_files": 13,
+   "mcp_server": "4e19d0876506951e",
+   "thermo_cli": "6837ed8191aca85b",
+   "mcp_server_era": "preview.11+(executor-era·D10 须 E-off)",
+   "thermo_cli_era": "preview.11+"
+  },
+  "slot_calc_v2": {
+   "path": "/home/z/my-project/repos/dsh-plugin-deposon/harness/horizon_slot_calc_v2.py",
+   "sha12": "11e044d2145183df",
+   "bytes": 5172
+  },
+  "selftest": {
+   "path": "/home/z/my-project/repos/dsh-plugin-deposon/mcp/selftest_organ_v3.py",
+   "sha12": "4a0a51bb4dcce893",
+   "note": "插件仓现件（A3 追认·preview.12 D10 判据修正）——点火面 P4 须用钉定副本 62cb86c40a80"
+  },
+  "r32": null,
+  "env_deposon_set": [],
+  "witness_neg_control": {
+   "dirty_hits": 34,
+   "clean_ok": true
+  },
+  "schedule_invariants": {
+   "I-a": {
+    "ok": true,
+    "note": "调用序列由常量固定（MEM_N_PAIRS／PROBE_BLOCK_LOST／N_KEEP_*／两轮读）·0 依赖模型输出"
+   },
+   "I-b": {
+    "ok": true,
+    "train_[LB,UB]": [
+     5,
+     16
+    ],
+    "probe_[LB,UB]": [
+     8,
+     17
+    ],
+    "gap": 8,
+    "note": "散失键先注 → 保留键后注 → 保留键两轮读紧贴 settle（v3_episode／run_probe 块内序）"
+   },
+   "I-c": {
+    "ok": true,
+    "age_decay_death": 1000,
+    "Q": 1000,
+    "lam": 1,
+    "max_age_at_settle": 17,
+    "horizon": null,
+    "note": "decay 先于 horizon：散失键龄须 < 行㶲可撑龄·decay 分量单列登记（period.d_D_by.decay）"
+   },
+   "I-d": {
+    "ok": true,
+    "block_tick_span": 81,
+    "phantom_ttl": 1000,
+    "note": "块跨度＝散失键注 B＋保留键两轮读 2K＋settle 1＋散失键重建读 B"
+   },
+   "I-e": {
+    "ok": true,
+    "max_live_rows": 40,
+    "cap": 256,
+    "note": "地址结构唯一（零填充 id）⇒ 0 覆盖 ⇒ evict/supersede 0"
+   },
+   "I-f": {
+    "ok": true,
+    "k_max": 8,
+    "note": "精确键读（prefix＝整地址·固定宽度无前缀包含）＋settle(close=False) 不采 close"
+   },
+   "all_ok": true
+  },
+  "criteria": null
+ },
+ "confirm": [
+  {
+   "backend": "v3",
+   "schedule": "train",
+   "H": 12,
+   "log": "/home/z/my-project/experiments/E2前置核基线补跑读数_鲍勃_20261129/horizon_calib/calib_v3_train/ledger.jsonl",
+   "v2": {
+    "rc": 0,
+    "stdout": "horizon_slot_calc_v2 · replay=/home/z/my-project/experiments/E2前置核基线补跑读数_鲍勃_20261129/horizon_calib/calib_v3_train/ledger.jsonl · settle×1（close×0）·保留键读数 5 条·horizon 散失 1 条\n[NOTE] 未透射散失键（tx=None）最小龄=16（rule 上界专项）\nLB(严格下界·H>maxΔ)=5 · UB(严格上界·H<minAge)=16\n可行整数区间: [6, 15] · 候选: lo=6 / mid=10 / hi=15（登记归鲍勃预注册·0 代裁）\nVERDICT: FEASIBLE\n",
+    "stderr_tail": "",
+    "verdict": "FEASIBLE",
+    "lo": 6,
+    "hi": 15
+   },
+   "inproc": {
+    "LB": 5,
+    "UB": 16,
+    "lo": 6,
+    "hi": 15,
+    "mid": 10,
+    "verdict": "FEASIBLE"
+   },
+   "period": {
+    "d_phi": 0,
+    "d_R": 0,
+    "d_D": 1065,
+    "d_D_by": {
+     "reject": 0,
+     "decay": 81,
+     "evict": 0,
+     "horizon": 984,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 0,
+     "horizon": 1,
+     "supersede": 0,
+     "close": 0
+    },
+    "periods": [
+     {
+      "epoch": 1,
+      "tick": 17,
+      "close": false,
+      "d_phi": 0,
+      "d_R": 0,
+      "d_D": 1065,
+      "d_D_by": {
+       "reject": 0,
+       "decay": 81,
+       "evict": 0,
+       "horizon": 984,
+       "supersede": 0,
+       "close": 0
+      },
+      "deposited": {
+       "reject": 0,
+       "decay": 0,
+       "evict": 0,
+       "horizon": 1,
+       "supersede": 0,
+       "close": 0
+      },
+      "materialized": 8
+     }
+    ]
+   },
+   "checks": {
+    "v2_FEASIBLE": true,
+    "H_in_v2_interval": true,
+    "inproc_equals_v2": true,
+    "analytic_equals_v2": true,
+    "lost_100pct_horizon": true,
+    "reject_evict_supersede_close_zero": true,
+    "phantom_rows_all": true,
+    "audit_self_consistent": true,
+    "keeps_survive": true,
+    "pending_erase_empty": true
+   },
+   "audit": {
+    "log": "/home/z/my-project/experiments/E2前置核基线补跑读数_鲍勃_20261129/horizon_calib/calib_v3_train/ledger.jsonl",
+    "period": {
+     "d_phi": 0,
+     "d_R": 0,
+     "d_D": 1065,
+     "d_D_by": {
+      "reject": 0,
+      "decay": 81,
+      "evict": 0,
+      "horizon": 984,
+      "supersede": 0,
+      "close": 0
+     },
+     "deposited": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 0,
+      "horizon": 1,
+      "supersede": 0,
+      "close": 0
+     },
+     "periods": [
+      {
+       "epoch": 1,
+       "tick": 17,
+       "close": false,
+       "d_phi": 0,
+       "d_R": 0,
+       "d_D": 1065,
+       "d_D_by": {
+        "reject": 0,
+        "decay": 81,
+        "evict": 0,
+        "horizon": 984,
+        "supersede": 0,
+        "close": 0
+       },
+       "deposited": {
+        "reject": 0,
+        "decay": 0,
+        "evict": 0,
+        "horizon": 1,
+        "supersede": 0,
+        "close": 0
+       },
+       "materialized": 8
+      }
+     ]
+    },
+    "phantom_all": true,
+    "verdict": "SELF-CONSISTENT",
+    "executor": {
+     "era": "executor",
+     "pending_erase": [],
+     "erased_count": 1,
+     "tombstones_chained": 1
+    },
+    "n_lost_expected": 1,
+    "n_keep": 5,
+    "n_blocks": 1
+   }
+  },
+  {
+   "backend": "v3",
+   "schedule": "probe",
+   "H": 12,
+   "log": "/home/z/my-project/experiments/E2前置核基线补跑读数_鲍勃_20261129/horizon_calib/calib_v3_probe/ledger.jsonl",
+   "v2": {
+    "rc": 0,
+    "stdout": "horizon_slot_calc_v2 · replay=/home/z/my-project/experiments/E2前置核基线补跑读数_鲍勃_20261129/horizon_calib/calib_v3_probe/ledger.jsonl · settle×2（close×0）·保留键读数 16 条·horizon 散失 64 条\n[NOTE] 未透射散失键（tx=None）最小龄=17（rule 上界专项）\nLB(严格下界·H>maxΔ)=8 · UB(严格上界·H<minAge)=17\n可行整数区间: [9, 16] · 候选: lo=9 / mid=12 / hi=16（登记归鲍勃预注册·0 代裁）\nVERDICT: FEASIBLE\n",
+    "stderr_tail": "",
+    "verdict": "FEASIBLE",
+    "lo": 9,
+    "hi": 16
+   },
+   "inproc": {
+    "LB": 8,
+    "UB": 17,
+    "lo": 9,
+    "hi": 16,
+    "mid": 12,
+    "verdict": "FEASIBLE"
+   },
+   "period": {
+    "d_phi": 0,
+    "d_R": 0,
+    "d_D": 64812,
+    "d_D_by": {
+     "reject": 0,
+     "decay": 3148,
+     "evict": 0,
+     "horizon": 61664,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 0,
+     "horizon": 64,
+     "supersede": 0,
+     "close": 0
+    },
+    "periods": [
+     {
+      "epoch": 1,
+      "tick": 57,
+      "close": false,
+      "d_phi": 0,
+      "d_R": 0,
+      "d_D": 32164,
+      "d_D_by": {
+       "reject": 0,
+       "decay": 1460,
+       "evict": 0,
+       "horizon": 30704,
+       "supersede": 0,
+       "close": 0
+      },
+      "deposited": {
+       "reject": 0,
+       "decay": 0,
+       "evict": 0,
+       "horizon": 32,
+       "supersede": 0,
+       "close": 0
+      },
+      "materialized": 104
+     },
+     {
+      "epoch": 2,
+      "tick": 138,
+      "close": false,
+      "d_phi": 0,
+      "d_R": 0,
+      "d_D": 32648,
+      "d_D_by": {
+       "reject": 0,
+       "decay": 1688,
+       "evict": 0,
+       "horizon": 30960,
+       "supersede": 0,
+       "close": 0
+      },
+      "deposited": {
+       "reject": 0,
+       "decay": 0,
+       "evict": 0,
+       "horizon": 32,
+       "supersede": 0,
+       "close": 0
+      },
+      "materialized": 104
+     }
+    ]
+   },
+   "checks": {
+    "v2_FEASIBLE": true,
+    "H_in_v2_interval": true,
+    "inproc_equals_v2": true,
+    "analytic_equals_v2": true,
+    "lost_100pct_horizon": true,
+    "reject_evict_supersede_close_zero": true,
+    "phantom_rows_all": true,
+    "audit_self_consistent": true,
+    "keeps_survive": true,
+    "pending_erase_empty": true
+   },
+   "audit": {
+    "log": "/home/z/my-project/experiments/E2前置核基线补跑读数_鲍勃_20261129/horizon_calib/calib_v3_probe/ledger.jsonl",
+    "period": {
+     "d_phi": 0,
+     "d_R": 0,
+     "d_D": 64812,
+     "d_D_by": {
+      "reject": 0,
+      "decay": 3148,
+      "evict": 0,
+      "horizon": 61664,
+      "supersede": 0,
+      "close": 0
+     },
+     "deposited": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 0,
+      "horizon": 64,
+      "supersede": 0,
+      "close": 0
+     },
+     "periods": [
+      {
+       "epoch": 1,
+       "tick": 57,
+       "close": false,
+       "d_phi": 0,
+       "d_R": 0,
+       "d_D": 32164,
+       "d_D_by": {
+        "reject": 0,
+        "decay": 1460,
+        "evict": 0,
+        "horizon": 30704,
+        "supersede": 0,
+        "close": 0
+       },
+       "deposited": {
+        "reject": 0,
+        "decay": 0,
+        "evict": 0,
+        "horizon": 32,
+        "supersede": 0,
+        "close": 0
+       },
+       "materialized": 104
+      },
+      {
+       "epoch": 2,
+       "tick": 138,
+       "close": false,
+       "d_phi": 0,
+       "d_R": 0,
+       "d_D": 32648,
+       "d_D_by": {
+        "reject": 0,
+        "decay": 1688,
+        "evict": 0,
+        "horizon": 30960,
+        "supersede": 0,
+        "close": 0
+       },
+       "deposited": {
+        "reject": 0,
+        "decay": 0,
+        "evict": 0,
+        "horizon": 32,
+        "supersede": 0,
+        "close": 0
+       },
+       "materialized": 104
+      }
+     ]
+    },
+    "phantom_all": true,
+    "verdict": "SELF-CONSISTENT",
+    "executor": {
+     "era": "executor",
+     "pending_erase": [],
+     "erased_count": 64,
+     "tombstones_chained": 64
+    },
+    "n_lost_expected": 64,
+    "n_keep": 8,
+    "n_blocks": 2
+   }
+  },
+  {
+   "backend": "frozen",
+   "schedule": "train",
+   "H": 12,
+   "log": "/home/z/my-project/experiments/E2前置核基线补跑读数_鲍勃_20261129/horizon_calib/calib_frozen_train/ledger.jsonl",
+   "v2": {
+    "rc": 0,
+    "stdout": "horizon_slot_calc_v2 · replay=/home/z/my-project/experiments/E2前置核基线补跑读数_鲍勃_20261129/horizon_calib/calib_frozen_train/ledger.jsonl · settle×1（close×0）·保留键读数 5 条·horizon 散失 1 条\n[NOTE] 未透射散失键（tx=None）最小龄=16（rule 上界专项）\nLB(严格下界·H>maxΔ)=5 · UB(严格上界·H<minAge)=16\n可行整数区间: [6, 15] · 候选: lo=6 / mid=10 / hi=15（登记归鲍勃预注册·0 代裁）\nVERDICT: FEASIBLE\n",
+    "stderr_tail": "",
+    "verdict": "FEASIBLE",
+    "lo": 6,
+    "hi": 15
+   },
+   "inproc": {
+    "LB": 5,
+    "UB": 16,
+    "lo": 6,
+    "hi": 15,
+    "mid": 10,
+    "verdict": "FEASIBLE"
+   },
+   "period": {
+    "d_phi": 0,
+    "d_R": 0,
+    "d_D": 1065,
+    "d_D_by": {
+     "reject": 0,
+     "decay": 81,
+     "evict": 0,
+     "horizon": 984,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 0,
+     "horizon": 1,
+     "supersede": 0,
+     "close": 0
+    },
+    "periods": [
+     {
+      "epoch": 1,
+      "tick": 17,
+      "close": false,
+      "d_phi": 0,
+      "d_R": 0,
+      "d_D": 1065,
+      "d_D_by": {
+       "reject": 0,
+       "decay": 81,
+       "evict": 0,
+       "horizon": 984,
+       "supersede": 0,
+       "close": 0
+      },
+      "deposited": {
+       "reject": 0,
+       "decay": 0,
+       "evict": 0,
+       "horizon": 1,
+       "supersede": 0,
+       "close": 0
+      },
+      "materialized": 7
+     }
+    ]
+   },
+   "checks": {
+    "v2_FEASIBLE": true,
+    "H_in_v2_interval": true,
+    "inproc_equals_v2": true,
+    "analytic_equals_v2": true,
+    "lost_100pct_horizon": true,
+    "reject_evict_supersede_close_zero": true,
+    "phantom_rows_all": true,
+    "audit_self_consistent": true,
+    "keeps_survive": true
+   },
+   "audit": {
+    "log": "/home/z/my-project/experiments/E2前置核基线补跑读数_鲍勃_20261129/horizon_calib/calib_frozen_train/ledger.jsonl",
+    "period": {
+     "d_phi": 0,
+     "d_R": 0,
+     "d_D": 1065,
+     "d_D_by": {
+      "reject": 0,
+      "decay": 81,
+      "evict": 0,
+      "horizon": 984,
+      "supersede": 0,
+      "close": 0
+     },
+     "deposited": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 0,
+      "horizon": 1,
+      "supersede": 0,
+      "close": 0
+     },
+     "periods": [
+      {
+       "epoch": 1,
+       "tick": 17,
+       "close": false,
+       "d_phi": 0,
+       "d_R": 0,
+       "d_D": 1065,
+       "d_D_by": {
+        "reject": 0,
+        "decay": 81,
+        "evict": 0,
+        "horizon": 984,
+        "supersede": 0,
+        "close": 0
+       },
+       "deposited": {
+        "reject": 0,
+        "decay": 0,
+        "evict": 0,
+        "horizon": 1,
+        "supersede": 0,
+        "close": 0
+       },
+       "materialized": 7
+      }
+     ]
+    },
+    "phantom_all": true,
+    "verdict": "SELF-CONSISTENT",
+    "executor": null,
+    "n_lost_expected": 1,
+    "n_keep": 5,
+    "n_blocks": 1
+   }
+  },
+  {
+   "backend": "frozen",
+   "schedule": "probe",
+   "H": 12,
+   "log": "/home/z/my-project/experiments/E2前置核基线补跑读数_鲍勃_20261129/horizon_calib/calib_frozen_probe/ledger.jsonl",
+   "v2": {
+    "rc": 0,
+    "stdout": "horizon_slot_calc_v2 · replay=/home/z/my-project/experiments/E2前置核基线补跑读数_鲍勃_20261129/horizon_calib/calib_frozen_probe/ledger.jsonl · settle×2（close×0）·保留键读数 16 条·horizon 散失 64 条\n[NOTE] 未透射散失键（tx=None）最小龄=17（rule 上界专项）\nLB(严格下界·H>maxΔ)=8 · UB(严格上界·H<minAge)=17\n可行整数区间: [9, 16] · 候选: lo=9 / mid=12 / hi=16（登记归鲍勃预注册·0 代裁）\nVERDICT: FEASIBLE\n",
+    "stderr_tail": "",
+    "verdict": "FEASIBLE",
+    "lo": 9,
+    "hi": 16
+   },
+   "inproc": {
+    "LB": 8,
+    "UB": 17,
+    "lo": 9,
+    "hi": 16,
+    "mid": 12,
+    "verdict": "FEASIBLE"
+   },
+   "period": {
+    "d_phi": 0,
+    "d_R": 0,
+    "d_D": 64812,
+    "d_D_by": {
+     "reject": 0,
+     "decay": 3148,
+     "evict": 0,
+     "horizon": 61664,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 0,
+     "horizon": 64,
+     "supersede": 0,
+     "close": 0
+    },
+    "periods": [
+     {
+      "epoch": 1,
+      "tick": 57,
+      "close": false,
+      "d_phi": 0,
+      "d_R": 0,
+      "d_D": 32164,
+      "d_D_by": {
+       "reject": 0,
+       "decay": 1460,
+       "evict": 0,
+       "horizon": 30704,
+       "supersede": 0,
+       "close": 0
+      },
+      "deposited": {
+       "reject": 0,
+       "decay": 0,
+       "evict": 0,
+       "horizon": 32,
+       "supersede": 0,
+       "close": 0
+      },
+      "materialized": 72
+     },
+     {
+      "epoch": 2,
+      "tick": 138,
+      "close": false,
+      "d_phi": 0,
+      "d_R": 0,
+      "d_D": 32648,
+      "d_D_by": {
+       "reject": 0,
+       "decay": 1688,
+       "evict": 0,
+       "horizon": 30960,
+       "supersede": 0,
+       "close": 0
+      },
+      "deposited": {
+       "reject": 0,
+       "decay": 0,
+       "evict": 0,
+       "horizon": 32,
+       "supersede": 0,
+       "close": 0
+      },
+      "materialized": 72
+     }
+    ]
+   },
+   "checks": {
+    "v2_FEASIBLE": true,
+    "H_in_v2_interval": true,
+    "inproc_equals_v2": true,
+    "analytic_equals_v2": true,
+    "lost_100pct_horizon": true,
+    "reject_evict_supersede_close_zero": true,
+    "phantom_rows_all": true,
+    "audit_self_consistent": true,
+    "keeps_survive": true
+   },
+   "audit": {
+    "log": "/home/z/my-project/experiments/E2前置核基线补跑读数_鲍勃_20261129/horizon_calib/calib_frozen_probe/ledger.jsonl",
+    "period": {
+     "d_phi": 0,
+     "d_R": 0,
+     "d_D": 64812,
+     "d_D_by": {
+      "reject": 0,
+      "decay": 3148,
+      "evict": 0,
+      "horizon": 61664,
+      "supersede": 0,
+      "close": 0
+     },
+     "deposited": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 0,
+      "horizon": 64,
+      "supersede": 0,
+      "close": 0
+     },
+     "periods": [
+      {
+       "epoch": 1,
+       "tick": 57,
+       "close": false,
+       "d_phi": 0,
+       "d_R": 0,
+       "d_D": 32164,
+       "d_D_by": {
+        "reject": 0,
+        "decay": 1460,
+        "evict": 0,
+        "horizon": 30704,
+        "supersede": 0,
+        "close": 0
+       },
+       "deposited": {
+        "reject": 0,
+        "decay": 0,
+        "evict": 0,
+        "horizon": 32,
+        "supersede": 0,
+        "close": 0
+       },
+       "materialized": 72
+      },
+      {
+       "epoch": 2,
+       "tick": 138,
+       "close": false,
+       "d_phi": 0,
+       "d_R": 0,
+       "d_D": 32648,
+       "d_D_by": {
+        "reject": 0,
+        "decay": 1688,
+        "evict": 0,
+        "horizon": 30960,
+        "supersede": 0,
+        "close": 0
+       },
+       "deposited": {
+        "reject": 0,
+        "decay": 0,
+        "evict": 0,
+        "horizon": 32,
+        "supersede": 0,
+        "close": 0
+       },
+       "materialized": 72
+      }
+     ]
+    },
+    "phantom_all": true,
+    "verdict": "SELF-CONSISTENT",
+    "executor": null,
+    "n_lost_expected": 64,
+    "n_keep": 8,
+    "n_blocks": 2
+   }
+  }
+ ],
+ "verdict": "FEASIBLE",
+ "H": 12,
+ "H_star": 12,
+ "robust_interval": [
+  9,
+  15
+ ],
+ "note": "v1.2.x 回填（horizon.value=H*·附 sha·只改本数值槽）归鲍勃登记位·本件 0 改冻结件；三 verdict 处置照设计件 §8 Q-P4（解析法确定性·无重跑位）"
+}

@@ -1,0 +1,70 @@
+{
+ "failures": {
+  "A": [
+   "S0: arm 字段不符",
+   "V4: era/g_policy 与配置不等"
+  ],
+  "C": [
+   "S0: arm 字段不符"
+  ],
+  "X": [
+   "F4: G-C1 不过 → 本轮 INVALID（新驱动不等价）·主门不判读·修后重跑"
+  ]
+ },
+ "judgable": false,
+ "n_A": 256,
+ "n_C": 256,
+ "hits_A": 0,
+ "hits_C": 0,
+ "diff": 0,
+ "band_exact": "3/256",
+ "gate_pass": false,
+ "paired_cells": {
+  "b": 0,
+  "c": 0,
+  "cross_status_keys": [
+   0,
+   0
+  ],
+  "common_keys": 256
+ },
+ "test": "mcnemar_exact_one_sided",
+ "p_exact": "1/1",
+ "p_decimal": 1.0,
+ "alpha": "1/20",
+ "distinguishable": false,
+ "label": "INVALID(G-C1)",
+ "G-A3": {
+  "fab_count_A": 0,
+  "pass": true
+ },
+ "other_rate_A": "1/1",
+ "exact_recall_lost_A": 0,
+ "exact_recall_lost_C": 0,
+ "dual_binding_visible_A": true,
+ "face3_structural_A": false,
+ "G-C1": {
+  "cells": {
+   "gate-250.bacc": [
+    0.7305,
+    true
+   ],
+   "gate-250.kl": [
+    3.1467,
+    true
+   ],
+   "gate-500.bacc": [
+    0.7304,
+    true
+   ],
+   "gate-500.kl": [
+    3.05845,
+    false
+   ]
+  },
+  "pass": false
+ },
+ "F4_note": "带外时先核 P3 逐位冒烟；冒烟过则并列登记 rep4/rep5 确证轮读数·改判须新冻结事件",
+ "single_arm_A_register_only": true,
+ "negative_result_form": "F1: 须附 A−C 单侧 95% 效应上界·不以「门没过」二元报"
+}

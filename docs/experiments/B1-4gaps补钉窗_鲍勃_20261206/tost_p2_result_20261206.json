@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "script": "tost_p2_compute_20261206.py",
+    "date": "2026-12-06",
+    "seat": "鲍勃-实验分析师",
+    "authorizing_frame": "PI 2026-12-06 11:11 帧二.B3-7「排程」·B1-4 gaps 补钉窗（Gap 5a 实测位实算补钉）",
+    "readings_fingerprint_check": {
+      "FA-BASE": {
+        "在册": "01ac1b82aa4c5a5c",
+        "本轮实算": "01ac1b82aa4c5a5c",
+        "match": true
+      },
+      "FA-A": {
+        "在册": "51cd8b7c577e60ae",
+        "本轮实算": "51cd8b7c577e60ae",
+        "match": true
+      },
+      "FA-B": {
+        "在册": "c43c6be2295208e3",
+        "本轮实算": "c43c6be2295208e3",
+        "match": true
+      }
+    },
+    "readings_touched": false,
+    "determinism": "解析计算·0 重采样·0 种子依赖·0 预填"
+  },
+  "pairing": {
+    "n": 500,
+    "pair_key": "qid",
+    "qid_set_identical": true
+  },
+  "P2_TOST": {
+    "delta_A_在册": 0.1,
+    "alpha_one_sided": 0.05,
+    "equivalent_CI": "90%（CI = 100 − 2α·D5 在册语）",
+    "dbar": 0.014,
+    "s_d": 0.25678,
+    "se": 0.01148354,
+    "df": 499,
+    "t_lower": 9.92725,
+    "t_upper": -7.488978,
+    "p_lower_H0_d_le_neg_delta": 1.28639e-21,
+    "p_upper_H0_d_ge_pos_delta": 1.586476e-13,
+    "p_TOST_max": 1.586476e-13,
+    "ci90_param_t": [
+      -0.004924,
+      0.032924
+    ],
+    "ci90_boot_在册": [
+      -0.008,
+      0.036
+    ],
+    "ci_note": "参数 t 口径与在册 boot CI90 并呈·两口径差如实注（bootstrap B=2000 seed 20261205 系在册口径·参数 t 系本钉定细则解析径·两者互为稳健性复核位）",
+    "literature_anchor": "Schuirmann, D.J. (1987). J Pharmacokinetics and Biopharmaceutics, 15, 657-680（本轮 web 实证引用格式逐字命中）",
+    "mechanical_position_vs_alpha005": "equivalent_CI_mechanical_pass",
+    "out_note": "出口语义沿负边界1：未过只能写「未检出差异」不等于等效；判定权 PI·本件只产机械值"
+  },
+  "P1_noninferiority_attachment": {
+    "delta_B_在册": 0.1,
+    "dbar": -0.026,
+    "s_d": 0.213108,
+    "t_noninf": 7.764578,
+    "p_one_sided_H0_d_le_neg_deltaB": 2.340661e-14,
+    "role": "附件量化位·非出口判据（P1 支柱②出口按呈单钉定值表 Gap2 层级·点估计机械位为主判）"
+  },
+  "cross_check": {
+    "acc_diff_A_minus_base_在册": 0.014,
+    "acc_diff_recomputed": 0.014,
+    "match": true,
+    "scope_note": "McNemar 精确检验只用不一致对（b_ok_a_bad=13/a_ok_b_bad=20 在册·修正版统计件字段位）·TOST 用全 500 题配对差·两检验子集口径分立如实注（呈单 Gap5 细则位）"
+  }
+}

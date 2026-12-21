@@ -1,0 +1,42 @@
+# validator_stdout_06b_1213.log — 0.6B 跨臂直跑两径实录（原生径 fail-loud＋续行径产出·鲍勃·2026-12-13）
+## seg_native (CLI --A --C --json-out·rc=1)
+
+Traceback (most recent call last):
+  File "/home/z/my-project/repos/handover_bob_20261128/b_seat_p3acc_1126/scripts/criteria_v3_reading_validator.py", line 208, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/z/my-project/repos/handover_bob_20261128/b_seat_p3acc_1126/scripts/criteria_v3_reading_validator.py", line 196, in main
+    json.dump(rep, open(a.json_out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+  File "/home/z/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/z/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/z/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type Fraction is not JSON serializable
+
+## seg_cont (importlib judge() 直调·Fraction→"n/d" 序列化·rc=1)
+criteria_v3_reading_validator · 校验不过·不判读
+  FAIL[A] S0: arm 字段不符
+  FAIL[A] V4: era/g_policy 与配置不等
+  FAIL[C] S0: arm 字段不符
+  FAIL[X] F4: G-C1 不过 → 本轮 INVALID（新驱动不等价）·主门不判读·修后重跑
+  hits_A = 0
+  hits_C = 0
+  diff = 0
+  gate_pass = false
+  paired_cells = {"b": 0, "c": 0, "cross_status_keys": [0, 0], "common_keys": 256}
+  p_exact = "1/1"
+  distinguishable = false
+  label = "INVALID(G-C1)"
+  G-A3 = {"fab_count_A": 0, "pass": true}
+  G-C1 = {"cells": {"gate-250.bacc": [0.7305, true], "gate-250.kl": [3.1467, true], "gate-500.bacc": [0.7304, true], "gate-500.kl": [3.05845, false]}, "pass": false}
+  dual_binding_visible_A = true
+  face3_structural_A = false
+  F4_note = "带外时先核 P3 逐位冒烟；冒烟过则并列登记 rep4/rep5 确证轮读数·改判须新冻结事件"
