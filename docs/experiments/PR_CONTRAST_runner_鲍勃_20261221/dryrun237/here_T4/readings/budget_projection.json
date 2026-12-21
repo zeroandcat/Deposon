@@ -1,0 +1,48 @@
+{
+ "schema": "budget_projection v1（队237·规划面知情件·非判据）",
+ "run_id": "2026-12-21T20:14:07-42961",
+ "dryrun": true,
+ "hard_deadline_epoch": 1797856147.5397391,
+ "hard_deadline_src": "干跑 profile hard_deadline_s",
+ "wall_cap_s": 900,
+ "open_window_cap_s": 7200,
+ "state_order": [
+  "base",
+  "A0",
+  "cell_off",
+  "cell_on",
+  "sham",
+  "B_M",
+  "B_C",
+  "B_T",
+  "B_ALL"
+ ],
+ "state_times_s": {
+  "base": 0.9
+ },
+ "extrapolation": {
+  "estimate_kind": "rolling_mean_extrapolation（已读态均值×9·滚动更新·非仅首态）",
+  "bound_type": "lower_bound_read_time_only（仅首态 base＝最短态时成立·读数耗时下界·训练面/初始化另计）",
+  "per_state_mean_s": 0.9,
+  "n_states_total": 9,
+  "n_states_done": 1,
+  "extrapolated_total_read_s": 8.5,
+  "extrapolated_remaining_s": 7.5,
+  "elapsed_s": 10.0,
+  "projected_end_past_wall_cap": false,
+  "note": "线性外推＝已读态均值×9 态·除仅首态外不构成上界或下界·不得作为点火、中止、重试、判死或结果有效性依据〔队237 c 改形·kimi Q4〕·训练面耗时另计（队233 真卡下界见 K1 §一）",
+  "hard_deadline_ts": "2026-12-21T20:29:07",
+  "remain_at_projection_s": 890,
+  "projected_end_past_hard_deadline": false
+ },
+ "overrun": {
+  "hard_deadline": false,
+  "wall_cap": false
+ },
+ "mid_run_stop": false,
+ "mid_run_budget_stop": false,
+ "authoritative_for_admission": false,
+ "authoritative_for_stop": false,
+ "authoritative_for_statistics": false,
+ "ts": "2026-12-21T20:14:17"
+}

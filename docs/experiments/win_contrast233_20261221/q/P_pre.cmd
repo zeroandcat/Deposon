@@ -1,0 +1,3 @@
+put
+/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_contrast233_20261221/up/预注册_PR_CONTRAST_ARM_定稿_队236_20261221.md
+/root/autodl-tmp/work_cell181/prereg/预注册_PR_CONTRAST_ARM_定稿_队236_20261221.md

@@ -1,0 +1,74 @@
+runner237_sha16=8d5c562aeabc4ef4 base236_sha16=bb0b5d8e7bbaab62 python=Python 3.12.14
+dryrun_prereg_sha16=98d4bbfed8841440 mtime=2026-12-21 19:58:56.801443663 +0800
+unit_pure rc=0 UNIT_PURE236 PASS pass=20/20
+T1_full_chain rc=0 RUN_DONE {"B_ALL": "分离（存活）", "B_M": "分离（存活）", "B_C": "分离（存活）", "B_T": "未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）"}｜干跑档·冒烟登记态·非读数·0 作判死读数引用
+T2_budget_overrun_no_stop rc=0 RUN_DONE {"B_ALL": "分离（存活）", "B_M": "分离（存活）", "B_C": "分离（存活）", "B_T": "未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）"}｜干跑档·冒烟登记态·非读数·0 作判死读数引用
+T3_bad_pin_fail_loud rc=1 [fail-loud] 预注册件指纹漂移
+T4 sig=TERM rc=143 states_at_signal=1 exit={"event": "exit", "run_id": "2026-12-21T20:00:51-41905", "ts": "2026-12-21T20:01:02", "status": "aborted", "reason": "\u4fe1\u53f7 15\uff08SIGINT/SIGTERM\u00b7\u5e2d\u4fa7\u6216\u5916\u90e8\u4e2d\u6b6
+T5 sig=INT rc=130 states_at_signal=1 exit={"event": "exit", "run_id": "2026-12-21T20:01:07-42042", "ts": "2026-12-21T20:01:17", "status": "aborted", "reason": "\u4fe1\u53f7 2\uff08SIGINT/SIGTERM\u00b7\u5e2d\u4fa7\u6216\u5916\u90e8\u4e2d\u6b62
+T6_tau_file_read rc=0 RUN_DONE {"B_ALL": "分离（存活）", "B_M": "分离（存活）", "B_C": "分离（存活）", "B_T": "未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）"}｜干跑档·冒烟登记态·非读数·0 作判死读数引用
+T7_tau_file_bad_sha rc=1 [fail-loud] R12：τ 来源件指纹不合（期望 0000000000000000·实得 de638b4f09875b87·/home/z/my-project/experiments/PR_CELL正式环读数_鲍勃_20261220_r2/readings/numerics_tau.json）
+T8_pin_drift rc=1 [fail-loud] ①钉定面指纹守恒核 t1 漂移
+T9_exit_file_guard_rerun_T1dir rc=1 [fail-loud] 出口件 0 覆盖守卫：HERE 已有在档出口件 ['run_summary.json', 'readings_D.csv', 'readings_H.csv', 'nl_readings.json', 'numerics_tau.json', 'determinism_check.json', 'pin_conser
+T10_rerun_after_signal_no_auth_D2_guard rc=1 [fail-loud] D2 守卫：上次运行未完成/非零退出（台账末态=aborted）·须主控编排或预注册修订后以 PRCONTRAST_RESTART_AUTH='<理由>' 显式授权重跑
+T11_interrupt_main_abort rc=130 
+T12_g0_placeholder_to_undecided rc=0 RUN_DONE {"B_ALL": "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4', 'I-2@T=0.7']·必要臂不判·R1 甲）", "B_M": "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4']·必要臂不判·R1 甲）", "B_C": "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4']·必要臂不判·R1 甲）", "B_T": "未决（G0 含占位候 τ 位 ['I-1', 'I-2@T=0.7']·必要臂不判·R1 甲）"}｜干跑档·冒烟登记态·非读数·0 作判死读数引用
+post T1 nec={'B_ALL': '分离（存活）', 'B_M': '分离（存活）', 'B_C': '分离（存活）', 'B_T': '未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）'} death_trigger=False
+   G0 verdicts={'I-1': '不可判（I-1 地板／天花板·CELL 两端逐位全同·R2 地板守卫', 'I-3': '可观测／支持（四条件全达）', 'I-4': '未获支持', 'I-2@T=0.3': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=0.7': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=1': '全零（配对差全零·地板·单列·R5 甲）'}
+   projection: times={'base': 1.0, 'A0': 4.1, 'cell_off': 0.9, 'cell_on': 1.0, 'sham': 0.9, 'B_M': 0.9, 'B_C': 1.0, 'B_T': 0.9, 'B_ALL': 4.2} overrun={'hard_deadline': False, 'wall_cap': False} mid_run_stop=False extrap={'extrapolated_total_read_s': 15.0, 'extrapolated_remaining_s': 0.0, 'projected_end_past_wall_cap': False, 'projected_end_past_hard_deadline': False}
+   states: n=9 manifest_ok=9/9 B_T_nll_none=True
+   T1 states_manifest key=True | s1=True | seed=True | A_equiv(B_ALL,I-1)=True
+post T2 nec={'B_ALL': '分离（存活）', 'B_M': '分离（存活）', 'B_C': '分离（存活）', 'B_T': '未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）'} death_trigger=False
+   G0 verdicts={'I-1': '不可判（I-1 地板／天花板·CELL 两端逐位全同·R2 地板守卫', 'I-3': '可观测／支持（四条件全达）', 'I-4': '未获支持', 'I-2@T=0.3': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=0.7': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=1': '全零（配对差全零·地板·单列·R5 甲）'}
+   projection: times={'base': 0.9, 'A0': 0.9, 'cell_off': 4.1, 'cell_on': 0.9, 'sham': 0.9, 'B_M': 1.0, 'B_C': 1.0, 'B_T': 0.9, 'B_ALL': 0.9} overrun={'hard_deadline': True, 'wall_cap': True} mid_run_stop=False extrap={'extrapolated_total_read_s': 11.5, 'extrapolated_remaining_s': 0.0, 'projected_end_past_wall_cap': True, 'projected_end_past_hard_deadline': True}
+   states: n=9 manifest_ok=9/9 B_T_nll_none=True
+post T12 nec={'B_ALL': "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4', 'I-2@T=0.7']·必要臂不判·R1 甲", 'B_M': "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4']·必要臂不判·R1 甲）", 'B_C': "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4']·必要臂不判·R1 甲）", 'B_T': "未决（G0 含占位候 τ 位 ['I-1', 'I-2@T=0.7']·必要臂不判·R1 甲）"} death_trigger=False
+   G0 verdicts={'I-1': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-3': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-4': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-2@T=0.3': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-2@T=0.7': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-2@T=1': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）'}
+   projection: times={'base': 0.9, 'A0': 4.1, 'cell_off': 1.0, 'cell_on': 1.0, 'sham': 0.9, 'B_M': 1.0, 'B_C': 1.0, 'B_T': 1.0, 'B_ALL': 4.2} overrun={'hard_deadline': False, 'wall_cap': False} mid_run_stop=False extrap={'extrapolated_total_read_s': 15.0, 'extrapolated_remaining_s': 0.0, 'projected_end_past_wall_cap': False, 'projected_end_past_hard_deadline': False}
+   states: n=9 manifest_ok=9/9 B_T_nll_none=True
+post T6 nec={'B_ALL': '分离（存活）', 'B_M': '分离（存活）', 'B_C': '分离（存活）', 'B_T': '未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）'} death_trigger=False
+   G0 verdicts={'I-1': '不可判（I-1 地板／天花板·CELL 两端逐位全同·R2 地板守卫', 'I-3': '可观测／支持（四条件全达）', 'I-4': '未获支持', 'I-2@T=0.3': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=0.7': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=1': '全零（配对差全零·地板·单列·R5 甲）'}
+   projection: times={'base': 2.3, 'A0': 0.9, 'cell_off': 1.0, 'cell_on': 0.9, 'sham': 0.9, 'B_M': 1.0, 'B_C': 0.9, 'B_T': 4.0, 'B_ALL': 1.0} overrun={'hard_deadline': False, 'wall_cap': False} mid_run_stop=False extrap={'extrapolated_total_read_s': 13.0, 'extrapolated_remaining_s': 0.0, 'projected_end_past_wall_cap': False, 'projected_end_past_hard_deadline': False}
+   states: n=9 manifest_ok=9/9 B_T_nll_none=True
+post: DONE flags T1=yes T2=yes T4=no T5=no T6=yes T12=yes
+df_after=overlay          30G   28G  211M 100% /
+post T1 nec={'B_ALL': '分离（存活）', 'B_M': '分离（存活）', 'B_C': '分离（存活）', 'B_T': '未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）'} death_trigger=False
+   G0 verdicts={'I-1': '不可判（I-1 地板／天花板·CELL 两端逐位全同·R2 地板守卫', 'I-3': '可观测／支持（四条件全达）', 'I-4': '未获支持', 'I-2@T=0.3': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=0.7': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=1': '全零（配对差全零·地板·单列·R5 甲）'}
+   projection: times={'base': 1.0, 'A0': 4.1, 'cell_off': 0.9, 'cell_on': 1.0, 'sham': 0.9, 'B_M': 0.9, 'B_C': 1.0, 'B_T': 0.9, 'B_ALL': 4.2} overrun={'hard_deadline': False, 'wall_cap': False} mid_run_stop=False extrap={'extrapolated_total_read_s': 15.0, 'extrapolated_remaining_s': 0.0, 'projected_end_past_wall_cap': False, 'projected_end_past_hard_deadline': False}
+   states: n=9 manifest_ok=9/9 B_T_nll_none=True
+   T1 states_manifest key=True | s1=True | seed=True | A_equiv(B_ALL,I-1)=True
+post T2 nec={'B_ALL': '分离（存活）', 'B_M': '分离（存活）', 'B_C': '分离（存活）', 'B_T': '未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）'} death_trigger=False
+   G0 verdicts={'I-1': '不可判（I-1 地板／天花板·CELL 两端逐位全同·R2 地板守卫', 'I-3': '可观测／支持（四条件全达）', 'I-4': '未获支持', 'I-2@T=0.3': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=0.7': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=1': '全零（配对差全零·地板·单列·R5 甲）'}
+   projection: times={'base': 0.9, 'A0': 0.9, 'cell_off': 4.1, 'cell_on': 0.9, 'sham': 0.9, 'B_M': 1.0, 'B_C': 1.0, 'B_T': 0.9, 'B_ALL': 0.9} overrun={'hard_deadline': True, 'wall_cap': True} mid_run_stop=False extrap={'extrapolated_total_read_s': 11.5, 'extrapolated_remaining_s': 0.0, 'projected_end_past_wall_cap': True, 'projected_end_past_hard_deadline': True}
+   states: n=9 manifest_ok=9/9 B_T_nll_none=True
+post T12 nec={'B_ALL': "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4', 'I-2@T=0.7']·必要臂不判·R1 甲", 'B_M': "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4']·必要臂不判·R1 甲）", 'B_C': "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4']·必要臂不判·R1 甲）", 'B_T': "未决（G0 含占位候 τ 位 ['I-1', 'I-2@T=0.7']·必要臂不判·R1 甲）"} death_trigger=False
+   G0 verdicts={'I-1': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-3': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-4': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-2@T=0.3': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-2@T=0.7': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-2@T=1': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）'}
+   projection: times={'base': 0.9, 'A0': 4.1, 'cell_off': 1.0, 'cell_on': 1.0, 'sham': 0.9, 'B_M': 1.0, 'B_C': 1.0, 'B_T': 1.0, 'B_ALL': 4.2} overrun={'hard_deadline': False, 'wall_cap': False} mid_run_stop=False extrap={'extrapolated_total_read_s': 15.0, 'extrapolated_remaining_s': 0.0, 'projected_end_past_wall_cap': False, 'projected_end_past_hard_deadline': False}
+   states: n=9 manifest_ok=9/9 B_T_nll_none=True
+post T6 nec={'B_ALL': '分离（存活）', 'B_M': '分离（存活）', 'B_C': '分离（存活）', 'B_T': '未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）'} death_trigger=False
+   G0 verdicts={'I-1': '不可判（I-1 地板／天花板·CELL 两端逐位全同·R2 地板守卫', 'I-3': '可观测／支持（四条件全达）', 'I-4': '未获支持', 'I-2@T=0.3': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=0.7': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=1': '全零（配对差全零·地板·单列·R5 甲）'}
+   projection: times={'base': 2.3, 'A0': 0.9, 'cell_off': 1.0, 'cell_on': 0.9, 'sham': 0.9, 'B_M': 1.0, 'B_C': 0.9, 'B_T': 4.0, 'B_ALL': 1.0} overrun={'hard_deadline': False, 'wall_cap': False} mid_run_stop=False extrap={'extrapolated_total_read_s': 13.0, 'extrapolated_remaining_s': 0.0, 'projected_end_past_wall_cap': False, 'projected_end_past_hard_deadline': False}
+   states: n=9 manifest_ok=9/9 B_T_nll_none=True
+post T4 exit_event={'event': 'exit', 'status': 'aborted', 'reason': '信号 15（SIGINT/SIGTERM·席侧或外部中止·逐态已读件在档＝中断保险·队237 b）', 'exit_reason': 'signal:15'} | budget_log status=aborted reason=信号 15（SIGINT/SIGTERM·席侧或外部中止·逐 states_on_disk=['state_base.json'] | pin_t1=True conserved=True | states=1 manifest_ok=1 DONE=False
+post T5 exit_event={'event': 'exit', 'status': 'aborted', 'reason': '信号 2（SIGINT/SIGTERM·席侧或外部中止·逐态已读件在档＝中断保险·队237 b）', 'exit_reason': 'signal:2'} | budget_log status=aborted reason=信号 2（SIGINT/SIGTERM·席侧或外部中止·逐态 states_on_disk=['state_base.json'] | pin_t1=True conserved=True | states=1 manifest_ok=1 DONE=False
+post T1 nec={'B_ALL': '分离（存活）', 'B_M': '分离（存活）', 'B_C': '分离（存活）', 'B_T': '未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）'} death_trigger=False
+   G0 verdicts={'I-1': '不可判（I-1 地板／天花板·CELL 两端逐位全同·R2 地板守卫', 'I-3': '可观测／支持（四条件全达）', 'I-4': '未获支持', 'I-2@T=0.3': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=0.7': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=1': '全零（配对差全零·地板·单列·R5 甲）'}
+   projection: times={'base': 1.0, 'A0': 4.1, 'cell_off': 0.9, 'cell_on': 1.0, 'sham': 0.9, 'B_M': 0.9, 'B_C': 1.0, 'B_T': 0.9, 'B_ALL': 4.2} overrun={'hard_deadline': False, 'wall_cap': False} mid_run_stop=False extrap={'extrapolated_total_read_s': 15.0, 'extrapolated_remaining_s': 0.0, 'projected_end_past_wall_cap': False, 'projected_end_past_hard_deadline': False}
+   states: n=9 manifest_ok=9/9 B_T_nll_none=True
+   T1 states_manifest key=True | s1=True | seed=True | A_equiv(B_ALL,I-1)=True
+post T2 nec={'B_ALL': '分离（存活）', 'B_M': '分离（存活）', 'B_C': '分离（存活）', 'B_T': '未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）'} death_trigger=False
+   G0 verdicts={'I-1': '不可判（I-1 地板／天花板·CELL 两端逐位全同·R2 地板守卫', 'I-3': '可观测／支持（四条件全达）', 'I-4': '未获支持', 'I-2@T=0.3': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=0.7': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=1': '全零（配对差全零·地板·单列·R5 甲）'}
+   projection: times={'base': 0.9, 'A0': 0.9, 'cell_off': 4.1, 'cell_on': 0.9, 'sham': 0.9, 'B_M': 1.0, 'B_C': 1.0, 'B_T': 0.9, 'B_ALL': 0.9} overrun={'hard_deadline': True, 'wall_cap': True} mid_run_stop=False extrap={'extrapolated_total_read_s': 11.5, 'extrapolated_remaining_s': 0.0, 'projected_end_past_wall_cap': True, 'projected_end_past_hard_deadline': True}
+   states: n=9 manifest_ok=9/9 B_T_nll_none=True
+post T12 nec={'B_ALL': "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4', 'I-2@T=0.7']·必要臂不判·R1 甲", 'B_M': "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4']·必要臂不判·R1 甲）", 'B_C': "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4']·必要臂不判·R1 甲）", 'B_T': "未决（G0 含占位候 τ 位 ['I-1', 'I-2@T=0.7']·必要臂不判·R1 甲）"} death_trigger=False
+   G0 verdicts={'I-1': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-3': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-4': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-2@T=0.3': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-2@T=0.7': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-2@T=1': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）'}
+   projection: times={'base': 0.9, 'A0': 4.1, 'cell_off': 1.0, 'cell_on': 1.0, 'sham': 0.9, 'B_M': 1.0, 'B_C': 1.0, 'B_T': 1.0, 'B_ALL': 4.2} overrun={'hard_deadline': False, 'wall_cap': False} mid_run_stop=False extrap={'extrapolated_total_read_s': 15.0, 'extrapolated_remaining_s': 0.0, 'projected_end_past_wall_cap': False, 'projected_end_past_hard_deadline': False}
+   states: n=9 manifest_ok=9/9 B_T_nll_none=True
+post T6 nec={'B_ALL': '分离（存活）', 'B_M': '分离（存活）', 'B_C': '分离（存活）', 'B_T': '未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）'} death_trigger=False
+   G0 verdicts={'I-1': '不可判（I-1 地板／天花板·CELL 两端逐位全同·R2 地板守卫', 'I-3': '可观测／支持（四条件全达）', 'I-4': '未获支持', 'I-2@T=0.3': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=0.7': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=1': '全零（配对差全零·地板·单列·R5 甲）'}
+   projection: times={'base': 2.3, 'A0': 0.9, 'cell_off': 1.0, 'cell_on': 0.9, 'sham': 0.9, 'B_M': 1.0, 'B_C': 0.9, 'B_T': 4.0, 'B_ALL': 1.0} overrun={'hard_deadline': False, 'wall_cap': False} mid_run_stop=False extrap={'extrapolated_total_read_s': 13.0, 'extrapolated_remaining_s': 0.0, 'projected_end_past_wall_cap': False, 'projected_end_past_hard_deadline': False}
+   states: n=9 manifest_ok=9/9 B_T_nll_none=True
+post T4 exit_event={'event': 'exit', 'status': 'aborted', 'reason': '信号 15（SIGINT/SIGTERM·席侧或外部中止·逐态已读件在档＝中断保险·队237 b）', 'exit_reason': 'signal:15'} | budget_log status=aborted reason=信号 15（SIGINT/SIGTERM·席侧或外部中止·逐 states_on_disk=['state_base.json'] | pin_t1=True conserved=True | states=1 manifest_ok=1 DONE=False
+post T5 exit_event={'event': 'exit', 'status': 'aborted', 'reason': '信号 2（SIGINT/SIGTERM·席侧或外部中止·逐态已读件在档＝中断保险·队237 b）', 'exit_reason': 'signal:2'} | budget_log status=aborted reason=信号 2（SIGINT/SIGTERM·席侧或外部中止·逐态 states_on_disk=['state_base.json'] | pin_t1=True conserved=True | states=1 manifest_ok=1 DONE=False
+T2 run_log 规划面越界行=[' [规划面] 已越开机窗硬帽@seed（0 止损·点火后跑完该项为止·队237 c 改形）', ' [规划面] 已越 wall_cap=1s@seed（0 止损·点火后跑完该项为止·队237 c 改形）'] | 中止行（硬帽到/wall>）=[]
+   T6 pin t0 has tau_src_file=True conserved=True

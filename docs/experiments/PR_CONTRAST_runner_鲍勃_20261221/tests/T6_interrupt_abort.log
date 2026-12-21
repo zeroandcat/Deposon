@@ -1,0 +1,66 @@
+[2026-12-21T16:53:26] 预算闸自检 HARD_DEADLINE=1797844106.8254297 src=干跑 profile hard_deadline_s remain=900s wall_cap=900s disk_b=552585｜干跑档·冒烟登记态·非读数
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/25 [00:00<?, ?it/s]Loading weights: 100%|██████████| 25/25 [00:00<00:00, 24334.56it/s]
+[2026-12-21T16:53:35] det_mode strict
+[2026-12-21T16:53:35] train_len 23
+[2026-12-21T16:53:35] seed done {"seed": 20261219, "A0_Wtop_sha16": "dc43b114f82e39eb", "A1_Wtop_sha16": "08f60ae076fc1d9e", "A1_loss_end": 5.790376663208008, "A0_loss_end": 5.7900309562683105, "sec": 0.0}
+[2026-12-21T16:53:35] seed done {"seed": 20262228, "A0_Wtop_sha16": "dc43b114f82e39eb", "A1_Wtop_sha16": "08f60ae076fc1d9e", "A1_loss_end": 5.790376663208008, "A0_loss_end": 5.7900309562683105, "sec": 0.0}
+[2026-12-21T16:53:36] state done base
+[2026-12-21T16:53:36] state done A0
+[2026-12-21T16:53:37] state done cell_off
+[2026-12-21T16:53:38] state done cell_on
+[2026-12-21T16:53:38] state done sham
+[2026-12-21T16:53:39] state done B_M
+[2026-12-21T16:53:40] state done B_C
+[2026-12-21T16:53:41] DRY-TEST interrupt_main 注入
+Traceback (most recent call last):
+  File "/home/z/my-project/experiments/PR_CONTRAST_runner_鲍勃_20261221/run_pr_contrast208.py", line 447, in <module>
+    read_state("B_T", A0_rows, ctx_fn=None); read_state("B_ALL", A0_rows, ctx_fn=ctx_B_ALL)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/experiments/PR_CONTRAST_runner_鲍勃_20261221/run_pr_contrast208.py", line 432, in read_state
+    for T in TEMPS: R[name]["samp"][T][i] = generate(ids, T, N_SAMP, seed=20261221 + i)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/my-project/experiments/PR_CONTRAST_runner_鲍勃_20261221/run_pr_contrast208.py", line 412, in generate
+    o = model.generate(input_ids=t, max_new_tokens=MAX_NEW, do_sample=temperature is not None, temperature=temperature if temperature is not None else 1.0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3038, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3267, in _sample
+    outputs = model_forward(**model_inputs, return_dict=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 484, in forward
+    logits = self.lm_head(hidden_states)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.venv/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 125, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+[2026-12-21T16:53:41] pin t1 守恒核 conserved=True base_drift_identical=True reason=atexit:aborted

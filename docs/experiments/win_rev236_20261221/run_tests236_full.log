@@ -1,0 +1,25 @@
+runner236_sha16=bb0b5d8e7bbaab62 base208_sha16=1db530c02a165689
+dryrun_prereg_sha16=ab6d6a0c8742fad1 mtime=2026-12-21 18:33:49.149898802 +0800
+unit_pure rc=0 UNIT_PURE236 PASS pass=20/20
+T1_full_chain rc=0 RUN_DONE {"B_ALL": "分离（存活）", "B_M": "分离（存活）", "B_C": "分离（存活）", "B_T": "未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）"}｜干跑档·冒烟登记态·非读数·0 作判死读数引用
+T2_tau_test_value rc=0 RUN_DONE {"B_ALL": "分离（存活）", "B_M": "分离（存活）", "B_C": "分离（存活）", "B_T": "未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）"}｜干跑档·冒烟登记态·非读数·0 作判死读数引用
+T3_bad_pin_fail_loud rc=1 [fail-loud] 预注册件指纹漂移
+T4_exit_file_guard_rerun_T1dir rc=1 [fail-loud] 出口件 0 覆盖守卫：HERE 已有在档出口件 ['run_summary.json', 'readings_D.csv', 'readings_H.csv', 'nl_readings.json', 'numerics_tau.json', 'determinism_check.json', 'pin_conser
+T5_pin_drift rc=1 [fail-loud] ①钉定面指纹守恒核 t1 漂移
+T6_interrupt_abort rc=1 
+T6b_rerun_no_auth_D2_guard rc=1 [fail-loud] D2 守卫：上次运行未完成/非零退出（台账末态=aborted）·须主控编排或预注册修订后以 PRCONTRAST_RESTART_AUTH='<理由>' 显式授权重跑
+T7_g0_placeholder_to_undecided rc=0 RUN_DONE {"B_ALL": "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4', 'I-2@T=0.7']·必要臂不判·R1 甲）", "B_M": "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4']·必要臂不判·R1 甲）", "B_C": "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4']·必要臂不判·R1 甲）", "B_T": "未决（G0 含占位候 τ 位 ['I-1', 'I-2@T=0.7']·必要臂不判·R1 甲）"}｜干跑档·冒烟登记态·非读数·0 作判死读数引用
+T8_tau_file_read rc=0 RUN_DONE {"B_ALL": "分离（存活）", "B_M": "分离（存活）", "B_C": "分离（存活）", "B_T": "未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）"}｜干跑档·冒烟登记态·非读数·0 作判死读数引用
+T9_tau_file_bad_sha rc=1 [fail-loud] R12：τ 来源件指纹不合（期望 0000000000000000·实得 de638b4f09875b87·/home/z/my-project/experiments/PR_CELL正式环读数_鲍勃_20261220_r2/readings/numerics_tau.json）
+post T1 nec={'B_ALL': '分离（存活）', 'B_M': '分离（存活）', 'B_C': '分离（存活）', 'B_T': '未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）'} death_trigger=False tau_num=None tau_src=未在档 passed=['I-3'] held=[] holm=未施加（条文 §5.1–5.3 未列 Holm·
+   G0 verdicts={'I-1': '不可判（I-1 地板／天花板·CELL 两端逐位全同·R2 地板守卫', 'I-3': '可观测／支持（四条件全达）', 'I-4': '未获支持', 'I-2@T=0.3': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=0.7': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=1': '全零（配对差全零·地板·单列·R5 甲）'}
+   faceA.B_ALL.I-1 A_equiv=True | g0_on_vs_sham keys=6 | s1=True | seed=True
+post T7 nec={'B_ALL': "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4', 'I-2@T=0.7']·必要臂不判·R1 甲", 'B_M': "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4']·必要臂不判·R1 甲）", 'B_C': "未决（G0 含占位候 τ 位 ['I-1', 'I-3', 'I-4']·必要臂不判·R1 甲）", 'B_T': "未决（G0 含占位候 τ 位 ['I-1', 'I-2@T=0.7']·必要臂不判·R1 甲）"} death_trigger=False tau_num=None tau_src=未在档 passed=[] held=['I-1', 'I-3', 'I-4', 'I-2@T=0.7'] holm=未施加（条文 §5.1–5.3 未列 Holm·
+   G0 verdicts={'I-1': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-3': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-4': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-2@T=0.3': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-2@T=0.7': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）', 'I-2@T=1': '占位候 τ（干跑测试注入·验证必要臂出口＝未决·非判死触发候选）'}
+   faceA.B_ALL.I-1 A_equiv=True | g0_on_vs_sham keys=6 | s1=True | seed=True
+post T8 nec={'B_ALL': '分离（存活）', 'B_M': '分离（存活）', 'B_C': '分离（存活）', 'B_T': '未决（通过 G0 的核心指标为空＝CELL 侧全部缺位·面 B 不判·修订件 §5.1）'} death_trigger=False tau_num=3.290763910243307e-05 tau_src=numerics_tau.json（sha16 de638b4f09875b87·tau.tau_num） passed=['I-3'] held=[] holm=未施加（条文 §5.1–5.3 未列 Holm·
+   G0 verdicts={'I-1': '不可判（I-1 地板／天花板·CELL 两端逐位全同·R2 地板守卫', 'I-3': '可观测／支持（四条件全达）', 'I-4': '未获支持', 'I-2@T=0.3': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=0.7': '全零（配对差全零·地板·单列·R5 甲）', 'I-2@T=1': '全零（配对差全零·地板·单列·R5 甲）'}
+   faceA.B_ALL.I-1 A_equiv=True | g0_on_vs_sham keys=6 | s1=True | seed=True
+   T1 retrieval_detail={'hits': ['train:0', 'dev:2'], 'scores': [5.675279275359494, 4.076565170394556], 'chunk_tokens': [13, 6], 'zero_hit': False} n_zero_hit=0 n_trunc={'base': 0, 'A0': 0, 'cell_off': 0, 'cell_on': 0, 'sham': 0, 'B_ALL': 0, 'B_M': 0, 'B_C': 0, 'B_T': 0}
+   T8 pin t0 keys=['base_runner_181', 'cell_alpha.py', 'contrast_store.json', 'data_split.json', 'dryrun_prereg', 'es_cell.py', 'model.safetensors', 'nl_probes.json', 'prereg_md', 'prompt_lines.json', 'runner', 'tau_src_file'] conserved=True
+post: T1 DONE=yes T5 DONE=no T6 DONE=no T7 DONE=yes T8 DONE=yes T9 DONE=no

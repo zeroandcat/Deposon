@@ -1,0 +1,108 @@
+{
+ "schema": "v2-append-only(承181 F3)",
+ "attempts": [
+  {
+   "attempt_no": 1,
+   "run_id": "2026-12-21T16:52:06-34255",
+   "t0": {
+    "runner": "1db530c02a165689eadd25f5e6fc1a5be70a49fc9ae5a535c476be754042ca8c",
+    "base_runner_181": "9ce184aac272c0d8337eb52e3837daf27887bcd77aa6e4af6f8a94b31610e128",
+    "prereg_md": "5434859c161d98ac68497ed712ce38655862c3a327b9da1dde64ea80184d31d9",
+    "cell_alpha.py": "a567c77d8eea50ece6f2bbd076ecd140a515ac9df8efed7272e09dd888f6e1c9",
+    "es_cell.py": "82f4fa78ea567fea9081f6cddf3ccd7b379e999c716f6c05b7553802bba6b170",
+    "model.safetensors": "52aaa00875a129d8d65a1450cf75160a57c76e459217a0d06ec189879025f19c",
+    "data_split.json": "dde1a8bf28a949cc0d09319c36a3675de208990e37c7566cc48d2dd2b38a2517",
+    "nl_probes.json": "57dcbbae9c5889fb6076fee047dc0f8e744b8685739a854db7b166d3ed1d3b9f",
+    "prompt_lines.json": "d67f11cf62235c5eb776362a5605dbb61ae8a3d95481fdb9cf0daf4fe71fabd3",
+    "contrast_store.json": "323ffd46e778ebc2cff8ffcb917fc5a7eacf499ea78392bdffa9daab37f74e67",
+    "dryrun_prereg": "cd1b075dd0ea580fa9bba2e247eb51027d139fa02a75c8204f65e35b70ae68fc"
+   },
+   "t0_ts": "2026-12-21T16:52:06",
+   "value_check": {
+    "arms": [
+     "B_ALL",
+     "B_T",
+     "B_M",
+     "B_C"
+    ],
+    "n_arms": 4,
+    "comparators": [
+     "base",
+     "A0",
+     "cell_off",
+     "cell_on",
+     "sham"
+    ],
+    "seeds": [
+     20261219,
+     20262228
+    ],
+    "S": 3,
+    "lr": 1e-05,
+    "temps": [
+     0.3,
+     1.0
+    ],
+    "top_p": 0.95,
+    "n_samp": 3,
+    "top_k": 2,
+    "chunk_tok": 16,
+    "bm25": [
+     1.5,
+     0.75
+    ],
+    "max_new_tokens": 4,
+    "equiv_rate": 0.05,
+    "equiv_nat": 0.01,
+    "d_min": 0.8,
+    "alpha": 0.05,
+    "tau_num": null,
+    "tau_num_src": "未在档",
+    "store_texts_sha16": "739b8ab57e9ad025",
+    "train_text_sha256": "7271c655c41d1a275abc9414c75db6eb82692773b782c4b0214669b43283075b",
+    "optimizer_state_rule": "A2 切换（UNFOLD）时优化器状态保留＝是（SGD momentum=0·无动量状态·延展子臂自 S=30 续燃同优化器）",
+    "n_probes": 6,
+    "n_pairs_I1": 2,
+    "criterion_source": "修订件 §3.2／§五（预注册_PR_CONTRAST_ARM_草稿_20261220.md·5434859c161d98ac）",
+    "outputs": [
+     "run_summary.json",
+     "readings_D.csv",
+     "readings_H.csv",
+     "nl_readings.json",
+     "numerics_tau.json",
+     "determinism_check.json",
+     "pin_conservation_log.json",
+     "budget_log.json",
+     "data_split.json",
+     "run_log.txt",
+     "stats.json",
+     "a55/c164_latest_pt.pt",
+     "a55/c164_best_effect_pt.pt",
+     "watchdog_verify_record.json",
+     "contrast_readings.json",
+     "contrast_store_sha.txt",
+     "contrast_stats.json"
+    ]
+   },
+   "restart_auth": null,
+   "dryrun": true,
+   "t1": {
+    "runner": "1db530c02a165689eadd25f5e6fc1a5be70a49fc9ae5a535c476be754042ca8c",
+    "base_runner_181": "9ce184aac272c0d8337eb52e3837daf27887bcd77aa6e4af6f8a94b31610e128",
+    "prereg_md": "5434859c161d98ac68497ed712ce38655862c3a327b9da1dde64ea80184d31d9",
+    "cell_alpha.py": "a567c77d8eea50ece6f2bbd076ecd140a515ac9df8efed7272e09dd888f6e1c9",
+    "es_cell.py": "82f4fa78ea567fea9081f6cddf3ccd7b379e999c716f6c05b7553802bba6b170",
+    "model.safetensors": "52aaa00875a129d8d65a1450cf75160a57c76e459217a0d06ec189879025f19c",
+    "data_split.json": "dde1a8bf28a949cc0d09319c36a3675de208990e37c7566cc48d2dd2b38a2517",
+    "nl_probes.json": "57dcbbae9c5889fb6076fee047dc0f8e744b8685739a854db7b166d3ed1d3b9f",
+    "prompt_lines.json": "d67f11cf62235c5eb776362a5605dbb61ae8a3d95481fdb9cf0daf4fe71fabd3",
+    "contrast_store.json": "323ffd46e778ebc2cff8ffcb917fc5a7eacf499ea78392bdffa9daab37f74e67",
+    "dryrun_prereg": "cd1b075dd0ea580fa9bba2e247eb51027d139fa02a75c8204f65e35b70ae68fc"
+   },
+   "t1_ts": "2026-12-21T16:52:24",
+   "conserved": true,
+   "base_drift_identical": true,
+   "t1_reason": "normal_end"
+  }
+ ]
+}

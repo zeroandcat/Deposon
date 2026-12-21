@@ -1,0 +1,11 @@
+runner_sha16=1db530c02a165689
+dryrun_prereg_sha16=cd1b075dd0ea580f mtime=2026-12-21 16:47:04.177310004 +0800
+T1_full_chain rc=0 RUN_DONE
+T2_tau_test_value rc=0 RUN_DONE
+T3_bad_pin_fail_loud rc=1 [fail-loud] 预注册件指纹漂移
+T4_exit_file_guard_rerun_T1dir rc=1 [fail-loud] 出口件 0 覆盖守卫：HERE 已有在档出口件 ['run_summary.json', 'readings_D.csv', 'readings_H.csv', 'nl_readings.json', 'numerics_tau.json', 'determinism_check.json', 'pin_conser
+T5_pin_drift rc=1 [fail-loud] ①钉定面指纹守恒核 t1 漂移
+T6_interrupt_abort rc=1 
+T6b_rerun_no_auth_D2_guard rc=1 [fail-loud] D2 守卫：上次运行未完成/非零退出（台账末态=aborted）·须主控编排或预注册修订后以 PRCONTRAST_RESTART_AUTH='<理由>' 显式授权重跑
+post: T1 DONE=yes T5 DONE=no T6 DONE=no
+{"event": "blocked", "ts": "2026-12-21T16:53:47", "runner_sha16": "1db530c02a165689eadd25f5e6fc1a5be70a49fc9ae5a535c476be754042ca8c", "dryrun": true}

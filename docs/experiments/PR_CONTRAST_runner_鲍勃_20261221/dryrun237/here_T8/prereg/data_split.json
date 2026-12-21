@@ -1,0 +1,45 @@
+{
+ "train_text": [
+  "The habit cell folds when pressure is low and unfolds when pressure rises.",
+  "Deposon canon: scattering T plus R plus A equals one."
+ ],
+ "train_text_sha256": "7271c655c41d1a275abc9414c75db6eb82692773b782c4b0214669b43283075b",
+ "train_text_sha_rule": "sha256 of '\\n'.join(train_text) utf-8",
+ "source": "冒烟档 prereg PR_CELL_1_prereg_m152.json data.train_text（782b156a9e18446a）",
+ "split": {
+  "train": "train_text 2 句（沿冒烟档同集·单批拼接·seq_trunc 64）",
+  "dev": {
+   "eval_set_x8_idx": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "texts": [
+    "The cell folds under low pressure.",
+    "Rivers deposit sediment into the riverbed.",
+    "Habit runs deeper than memory.",
+    "The carrier binds four rows into one bundle.",
+    "Pressure drives the fold and unfold switch.",
+    "A withered cell wakes when demand returns."
+   ],
+   "rule": "D/H/JS 测量域＝dev[0]（冒烟锚 eval0）＋dev 全 6 句（H 激活频率分母）"
+  },
+  "final_test": {
+   "eval_set_x8_idx": [
+    6,
+    7
+   ],
+   "texts": [
+    "The ledger records every member contribution.",
+    "Scattering splits into task repair and abstraction."
+   ],
+   "rule": "仅用于终态 held-out CE/NLL 登记读数·判据定稿（预注册件）后读取"
+  }
+ },
+ "optimizer_state_rule": "A2 切换（UNFOLD）时优化器状态保留＝是（SGD momentum=0·无动量状态·延展子臂自 S=30 续燃同优化器）",
+ "seq_trunc": 64
+}
+# dryrun-drift-test

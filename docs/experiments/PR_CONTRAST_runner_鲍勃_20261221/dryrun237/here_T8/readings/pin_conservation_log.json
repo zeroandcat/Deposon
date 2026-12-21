@@ -1,0 +1,114 @@
+{
+ "schema": "v2-append-only(承181 F3)",
+ "attempts": [
+  {
+   "attempt_no": 1,
+   "run_id": "2026-12-21T20:15:12-43209",
+   "t0": {
+    "runner": "f775ef05d5ae2d521666e4adc80e160b12d5c4ffe08dccfa3a32813ce3ee94a6",
+    "base_runner_181": "9ce184aac272c0d8337eb52e3837daf27887bcd77aa6e4af6f8a94b31610e128",
+    "prereg_md": "ef1fff149024c9590dab94d05eef6bc3c4a054b38e44f1c6231de2d82d4a0474",
+    "cell_alpha.py": "a567c77d8eea50ece6f2bbd076ecd140a515ac9df8efed7272e09dd888f6e1c9",
+    "es_cell.py": "82f4fa78ea567fea9081f6cddf3ccd7b379e999c716f6c05b7553802bba6b170",
+    "model.safetensors": "52aaa00875a129d8d65a1450cf75160a57c76e459217a0d06ec189879025f19c",
+    "data_split.json": "dde1a8bf28a949cc0d09319c36a3675de208990e37c7566cc48d2dd2b38a2517",
+    "nl_probes.json": "57dcbbae9c5889fb6076fee047dc0f8e744b8685739a854db7b166d3ed1d3b9f",
+    "prompt_lines.json": "d67f11cf62235c5eb776362a5605dbb61ae8a3d95481fdb9cf0daf4fe71fabd3",
+    "contrast_store.json": "d2b55305c1fb90dd38c83e83f75ccc1c5cdc6614694df1c3b693e872ef4a10ca",
+    "dryrun_prereg": "98d4bbfed8841440f4de3baeee474b28af84c82116714f13642f71c3f2308b5c"
+   },
+   "t0_ts": "2026-12-21T20:15:12",
+   "value_check": {
+    "arms": [
+     "B_ALL",
+     "B_T",
+     "B_M",
+     "B_C"
+    ],
+    "n_arms": 4,
+    "comparators": [
+     "base",
+     "A0",
+     "cell_off",
+     "cell_on",
+     "sham"
+    ],
+    "seeds": [
+     20261219,
+     20262228
+    ],
+    "S": 3,
+    "lr": 1e-05,
+    "temps": [
+     0.3,
+     0.7,
+     1.0
+    ],
+    "top_p": 0.95,
+    "n_samp": 3,
+    "top_k": 2,
+    "chunk_tok": 16,
+    "bm25": [
+     1.5,
+     0.75
+    ],
+    "max_new_tokens": 4,
+    "equiv_rate": 0.05,
+    "equiv_nat": 0.01,
+    "d_min": 0.8,
+    "alpha": 0.05,
+    "tau_num": null,
+    "tau_num_src": "未在档",
+    "tau_applies_to": [],
+    "i1_extractor": "label_v1＝贪心输出→首个句末标点（.!?。！？）或换行前首句→去全部空白→casefold（队236 R2 甲·可复算·版本登记）",
+    "i2_main_temp": "I-2@T=0.7",
+    "holm": "未施加（条文 §5.1–5.3 未列 Holm·逐指标 α=0.05·队236 R14/S3 如实注·如需施加＝预注册修订位）",
+    "arms_note": "条文 §四③ 臂数 5＝4 对照臂（B_ALL/B_T/B_M/B_C）＋对照基线端 A0 态·comparators 另列（S10 形式差如实注）",
+    "store_texts_sha16": "739b8ab57e9ad025",
+    "train_text_sha256": "7271c655c41d1a275abc9414c75db6eb82692773b782c4b0214669b43283075b",
+    "optimizer_state_rule": "A2 切换（UNFOLD）时优化器状态保留＝是（SGD momentum=0·无动量状态·延展子臂自 S=30 续燃同优化器）",
+    "n_probes": 6,
+    "n_pairs_I1": 2,
+    "criterion_source": "修订件 §3.2／§五（预注册_PR_CONTRAST_ARM_定稿_队236_20261221.md·ef1fff149024c959）",
+    "outputs": [
+     "run_summary.json",
+     "readings_D.csv",
+     "readings_H.csv",
+     "nl_readings.json",
+     "numerics_tau.json",
+     "determinism_check.json",
+     "pin_conservation_log.json",
+     "budget_log.json",
+     "data_split.json",
+     "run_log.txt",
+     "stats.json",
+     "a55/c164_latest_pt.pt",
+     "a55/c164_best_effect_pt.pt",
+     "watchdog_verify_record.json",
+     "contrast_readings.json",
+     "contrast_store_sha.txt",
+     "contrast_stats.json"
+    ]
+   },
+   "restart_auth": null,
+   "dryrun": true,
+   "t1": {
+    "runner": "f775ef05d5ae2d521666e4adc80e160b12d5c4ffe08dccfa3a32813ce3ee94a6",
+    "base_runner_181": "9ce184aac272c0d8337eb52e3837daf27887bcd77aa6e4af6f8a94b31610e128",
+    "prereg_md": "ef1fff149024c9590dab94d05eef6bc3c4a054b38e44f1c6231de2d82d4a0474",
+    "cell_alpha.py": "a567c77d8eea50ece6f2bbd076ecd140a515ac9df8efed7272e09dd888f6e1c9",
+    "es_cell.py": "82f4fa78ea567fea9081f6cddf3ccd7b379e999c716f6c05b7553802bba6b170",
+    "model.safetensors": "52aaa00875a129d8d65a1450cf75160a57c76e459217a0d06ec189879025f19c",
+    "data_split.json": "ae939a37cbf0839f5ac6211c0921dbc4c0644d2926615dd157bb7a339f09c021",
+    "nl_probes.json": "57dcbbae9c5889fb6076fee047dc0f8e744b8685739a854db7b166d3ed1d3b9f",
+    "prompt_lines.json": "d67f11cf62235c5eb776362a5605dbb61ae8a3d95481fdb9cf0daf4fe71fabd3",
+    "contrast_store.json": "d2b55305c1fb90dd38c83e83f75ccc1c5cdc6614694df1c3b693e872ef4a10ca",
+    "dryrun_prereg": "98d4bbfed8841440f4de3baeee474b28af84c82116714f13642f71c3f2308b5c"
+   },
+   "t1_ts": "2026-12-21T20:15:35",
+   "conserved": false,
+   "base_drift_identical": true,
+   "t1_reason": "normal_end"
+  }
+ ]
+}

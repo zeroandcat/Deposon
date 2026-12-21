@@ -1,0 +1,21 @@
+PASS R5 se=0∧mean≠0→退化·0 入合取
+PASS R5 se=0∧mean=0→全零·0 入合取
+PASS R1 a∧b 不达∧τ 缺位→未获支持（非占位）
+PASS R1 a∧b 达∧c 不可判（D 量纲）→占位候 τ
+PASS R1 τ 在档四条件全达→可观测
+PASS R4 方向不达→未获支持（方向≠「不相等」）
+PASS R4 乙 非 D 量纲→c 不适用·0 占位·可观测
+PASS R4 I-4 方向另钉＝绝对偏离
+PASS R6 90% CI 在界内→无显著分离
+PASS R6 95% CI 整体在界外→有分离
+PASS R6 90% CI 跨界∧95% CI 跨界→未决（两 CI 并登）
+PASS R10 A-等价触发（率类·|mean|<界∧CI 上界<5%）
+PASS R10 A-等价不触发（率类 CI 上界≥5%）
+PASS R10 A-等价不触发（非率类 |mean|≥界）
+PASS R2 label_v1 首句·去空白·casefold
+PASS R11 BM25 含 idf·罕见词得分＞常见词
+PASS R11 零命例＝全 0 分
+PASS R11 超长例→自头部截断·trunc=True·长度=cap-TRUNC
+PASS R11 常规例→trunc=False
+PASS R14 S8 build_ctx 截断位＝实际截断口径
+UNIT_PURE236 PASS pass=20/20

@@ -1,0 +1,23 @@
+PUT R02b_guard sha16=1d35f08b9410c554 rc=0
+1d35f08b9410c554
+DATE2 2026-12-21 18:52:39
+DATE 2026-12-21 18:52:39
+PRE_LEGS
+ENSURE: guard 挂载成功（proc=yes log_age=2s）
+ENSURE: monitor 旧 log 归档（start 双发检测防拦）
+ENSURE: monitor 挂载成功（proc=yes log_age=2s）
+ENSURE: watchdog 旧 log 归档（start 双发检测防拦）
+ENSURE: watchdog 挂载成功（proc=yes log_age=2s）
+ENSURE: idlegate 旧 log 归档（start 双发检测防拦）
+ENSURE: idlegate 挂载成功（proc=yes log_age=2s）
+ENSURE: ensure-summary guard=armed monitor=armed watchdog=armed idlegate=armed fail_n=0 ts=2026-12-21 18:52:47（boot→ensure→gate→点火 checklist 第二位·v2 四层）
+ENSURE_RC=0
+POST_LEGS
+  2876 Mon Dec 21 18:52:39 2026 bash /root/autodl-tmp/runs/fuse_breaker_v44.sh
+  2917 Mon Dec 21 18:52:41 2026 bash /root/autodl-tmp/runs/local_monitor_v1.sh
+  2952 Mon Dec 21 18:52:43 2026 bash /root/autodl-tmp/runs/watchdog2_v1.sh
+  2989 Mon Dec 21 18:52:45 2026 bash /root/autodl-tmp/runs/gpu_idle_gate_v1.sh
+GPU_IDLE_GATE_ARMED.flag
+[2026-12-21 18:52:45] gate-start pid=2989 ver=v1 self_fp=f24d1d6cb055bf4a intv=60s idle_n=10 util_max=0 mem_min=500MiB grace=900s pe_pattern=[run_pr_contrast236] action=shutdown armed=yes host=autodl-container-2f0849b6ea
+1 MiB, 0 %
+

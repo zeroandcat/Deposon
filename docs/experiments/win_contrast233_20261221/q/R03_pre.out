@@ -1,0 +1,29 @@
+PUT R03_pre sha16=09fb46a30bbd0acf rc=0
+09fb46a30bbd0acf
+2026-12-21 18:53:12
+bb0b5d8e7bbaab62  /root/autodl-tmp/contrast233_20261221/run_pr_contrast236.py
+37ae8c750e5cc69f  /root/autodl-tmp/contrast233_20261221/profile233.json
+ef1fff149024c959  /root/autodl-tmp/work_cell181/prereg/预注册_PR_CONTRAST_ARM_定稿_队236_20261221.md
+total 4
+drwxr-xr-x  2 root root    6 Dec 21 18:53 .
+drwxr-xr-x 31 root root 4096 Dec 21 18:53 ..
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/sparse.py", line 190, in forward
+    return F.embedding(
+           ^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/functional.py", line 2551, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Expected tensor for argument #1 'indices' to have one of the following scalar types: Long, Int; but got torch.cuda.FloatTensor instead (while checking arguments for embedding)
+PREFLIGHT_RC=0
+1 MiB, 40 %
+oom_kill 0
+
+[stderr]sha256sum: /root/autodl-tmp/contrast233_20261221/base/run_pr_cell181.py: No such file or directory
+/root/autodl-tmp/contrast233_20261221/cmd/R03_pre.sh: line 6: python3: command not found
+cat: /root/autodl-tmp/work_contrast198/watchdog_verify.json: No such file or directory
+
