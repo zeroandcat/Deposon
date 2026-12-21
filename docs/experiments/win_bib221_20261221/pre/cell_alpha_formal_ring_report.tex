@@ -1,0 +1,363 @@
+% cell_alpha_formal_ring_report_20261220/main.tex
+% Independent manuscript. Structure, narrative, argument chain and figure/table design are new.
+% Internal reference manuscripts (rev series) were read as background only; no passage is carried over.
+% Every reading below is quoted from the registered readings files named in Appendix B; none is re-measured here.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdftitle={Candidate Cell Carriers on a 0.6B Language Model: A Pre-Registered Formal-Ring Test},pdfauthor={Qihao Yuan}]{hyperref}
+\newcommand{\taunum}{\tau_{\mathrm{num}}}
+\newcommand{\dnll}{\Delta\mathrm{NLL}}
+\newcommand{\js}{\mathrm{JS}}
+\setlength{\emergencystretch}{3em}
+
+\title{\bfseries Candidate Cell Carriers on a 0.6B Language Model:\\[2pt]
+A Pre-Registered Formal-Ring Test of Non-Additivity, Division of Labour\\and Natural-Language Footprints}
+\author{Qihao Yuan}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report a pre-registered test of a candidate structural modification (working name \texttt{habit-cell-deposon}, structure CELL-$\alpha$, candidate state) that side-mounts bundle-level carriers onto the last-layer projection matrix of a Qwen3-0.6B model while leaving every backbone weight key untouched. The design was pinned before the run: 20 probe vectors per arm measured on one trained state, a float64 non-additivity statistic $D$, an additive twin, a sham mount of equal parameter and buffer count, a restricted permutation null, a synthetic positive control, and a natural-language usage family with an equivalence bound. The two pre-registered criteria for a mechanism are not supported: non-additivity gives $d=1.78$, $p=0.092$, a 95\% paired interval that contains zero, and a mean reading about $2.2\times10^{4}$ times below the numerical noise floor; division of labour gives two permutation $p$-values (0.4955 and 1.0) that survive Holm correction. What the run does register is narrower: the mount leaves the backbone file and key set intact; the mounted model's logit distribution exceeds the 95\% quantile of its sham-paired null distribution in 20 of 20 probe repetitions, by about $1.2\times10^{-4}$ in mean $\js$; and on 50 natural-language probes from a single trained state, switching the mount on raises teacher-forced $\dnll$ by $+1.050$ nat (95\% CI $[0.927, 1.173]$) and changes 49 of 50 greedy outputs, so the pre-registered ``no behavioural footprint'' claim is not established. No task-performance claim is made; none was measured. We report the run history, the four deviations from the pre-registration, the noise-floor stratification, and the second-round rule that decides whether the non-additivity form is dead or merely undecided.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+\paragraph{Question.} Can a small structural mount, inserted into the trunk of a pretrained language model and organised as a handful of bundles, produce behaviour that is more than the sum of its parts --- and can that claim be made to fail honestly? This paper answers with one run and lets the pre-registered criteria speak: the mechanism criteria are not supported, while the mount leaves an observable footprint on the output distribution.
+
+\paragraph{What is tested.} The object is a \emph{candidate} structure, CELL-$\alpha$ (working name \texttt{habit-cell-deposon}). It adds bundle-level carrier buffers, modulates a few last-layer weight rows through them, and keeps the backbone key set intact (Fig.~\ref{fig:arch}). Two properties were pre-registered as the test of a mechanism: \emph{non-additivity} (the joint perturbation response differs from the sum of single-member responses) and \emph{division of labour} (the bundles activate unevenly and the unevenness is destroyed by restrictedly permuting the bindings).
+
+\paragraph{Positioning.} The motivation is a hypothesis about identity in reasoning systems, which we state at the level of evidence it has. Adjusting inference-time sampling temperature and attaching an external store of state act on the \emph{expression} side of a system: they change how often a state is shown, not what the system is. Editing the structure acts on the \emph{existence} side: it changes what the system is made of. The stronger claim --- that a durable carrier of a system's habits needs both a single-node binding state and a field-level binding state at once (the \emph{true double binding}) --- has no proof on record and is treated here only as a pre-registered hypothesis. What structural editing buys first is not the carrier but the \emph{testability}: without a structure-editing surface, the necessity claim cannot be falsified at all. This paper is that test surface at its smallest scale; it does not measure identity.
+
+\paragraph{What this paper contributes.}
+\begin{enumerate}
+\item A pre-registered design with fixed $n$ and no interim looks, a float64-recomputed non-additivity statistic, three noise floors kept apart (numerical $\taunum$, a statistical null, a practical threshold), an equal-capacity sham mount, an additive twin, a restricted permutation null ($R=1999$) and a synthetic positive control with a pinned detection gate.
+\item A run history reported in full, including four disclosed deviations from the pre-registration and two earlier attempts that did not complete.
+\item The readings as returned: two mechanism criteria not supported, with their four-number and interval reporting; an observability reading with its magnitude and sample; and a natural-language footprint with its direction, interval and single-trained-state sample.
+\item A statement of what would make the form dead rather than undecided, and of everything that was not measured.
+\end{enumerate}
+
+\section{Inherited design, stated as construction}
+\label{sec:canon}
+
+Nothing in this section is an experimental result. It records the inherited design that CELL-$\alpha$ plugs into, with definitions carried unchanged; Section~\ref{sec:results} is kept strictly apart.
+
+\paragraph{Scattering law.} At every node of a reasoning path the incident cognitive energy is split into a transmitted, a reflected and a dissipated share, with $|t|^2+|r|^2+|a|^2=1$; the dissipated share is irreversible. ``Cognitive energy'' and ``scattering'' are constructive-mapping words: the system is built to obey the bookkeeping law, and what is verified is the obedience, not a physical quantity.
+
+\paragraph{Conservation ledger.} The law is booked in an append-only ledger whose dissipated account never decreases. Abolishing a structure releases its bundles; it does not erase the ledger.
+
+\paragraph{Habit layer.} Durable habits are deposited through channels; a \emph{cell} is an organisation form of a channel bundle, not a new layer.
+
+\paragraph{Executor requirement.} Irreversibility must be guaranteed by an executor, not by convention; a system without an executor is not a complete deposon.
+
+\paragraph{Ablation canon.} A designed form whose switching produces no observable change is not established (the \textsc{cell-null} line below is this canon in operational form).
+
+\paragraph{Dual-aspect organs.} Inherited organ definitions are not rewritten by the cell; the cell is a candidate bundle-level intermediate form between them.
+
+These constructions motivate the mounts and the control arms. They are not tested by this run except through the pre-registered criteria of Section~\ref{sec:design}.
+
+\section{The candidate structure}
+\label{sec:structure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/arch_compare_base_vs_cell_alpha_en_paper7in.pdf}
+\caption{%
+Base architecture (Qwen3-0.6B) versus the CELL-a / MVP-V1 trunk-level modification (working name \texttt{habit-cell-deposon}, candidate state).
+\textbf{Panel A}: the public Qwen3-0.6B decoder as released (28 layers, hidden size 1{,}024, GQA with 16 query / 8 KV heads, SwiGLU MLP of width 3{,}072, vocabulary 151{,}936; 311 state-dict keys, each weight node carried one-to-one; no structure-edit site).
+\textbf{Panel B}: CELL-a keeps the backbone key-for-key untouched (kill line \textsc{basedrift}: base-file sha256 identical before and after exercise; kill line \textsc{keymix}: added keys restricted to the cell-membrane whitelist; MVP-V1 run: 5 buffers added, 0 removed, 0 new parameters) and side-mounts four parts:
+(i) the \emph{cell nucleus}, a bundle-level carrier set mounted through \texttt{register\_buffer};
+(ii) the \emph{cell membrane}, the bundle-boundary key whitelist;
+(iii) the \emph{cell cytoplasm}, the bundle member rows bound many-to-one to one carrier (C1 = r0..r3, C2 = r4..r7 of the last-layer \texttt{mlp.down\_proj.weight}; k = 2 bundles, rank 1), modulated in the forward pass as $W_{\mathrm{eff}}[i] = s_i \cdot c_k$;
+(iv) the \emph{pressure governor} $p_t = \alpha\,|\mathrm{loss}_t - \mathrm{loss}_{t-1}| + \beta\,\mathrm{KL}(p^{\mathrm{logit}}_t \,\|\, p^{\mathrm{logit}}_{\mathrm{base}})$, computed from internal state only (external labels trigger the \textsc{cell-abort} kill line), which drives the wither/flourish state machine (\textsc{folded} $\leftrightarrow$ \textsc{unfolded}, at most one switch per hysteresis window, \textsc{cell-osc}), together with an append-only credit ledger (per-node contribution rows plus off-ledger interaction rows, coupled to the conservation ledger).
+Blue parts mark inherited Deposon canon that is carried over without rewriting any definition: the habit layer (channels / deposition; cells are a channel-bundle organisation form, no new layer), the append-only conservation ledger (cell abolition = bundle release, not ledger erasure), the scattering law $T + R + A = 1$ observed read-only in the settlement lane, the dual-aspect organs and the true double binding (definitions untouched; the cell is a bundle-level intermediate condensed-phase candidate), the C-14 ablation canon (giving the \textsc{cell-null} kill line: a form whose switch produces no observable change is not established), and the inherited numeric regime.
+The dashed blue frame is the external harness plug-in line (active face; outside the backbone and identical in A and B).
+Lanes show the forward / settlement / backward data flow. Bottom strip: pre-registered criteria J-CELL-1..3 and kill lines ES-CELL, with the MVP-V1 minimal slice PR-CELL-1 (Qwen3-0.6B $\times$ 3 steps, four cells G1--G4, pinned before the run).
+The bottom strip describes the smoke-scale minimal slice; the formal ring reported in this paper uses the criteria of Section~\ref{sec:design}, not those of the strip. The MVP-V1 buffer count in the caption text (5) is the smoke-run count; the formal ring added 9 buffers, 0 removed, 0 new parameters (Appendix B). This figure asserts no new structure and loads no readings.}
+\label{fig:arch}
+\end{figure}
+
+\paragraph{Mount site and modulation.} Let $W\in\mathbb{R}^{1024\times3072}$ be the last layer's \texttt{down\_proj} weight (layer index 27 of a 28-layer decoder). The modification chooses $k=2$ bundles of four rows each, $C_1=\{r_0,\dots,r_3\}$ and $C_2=\{r_4,\dots,r_7\}$, adds one carrier buffer $c_k$ per bundle and one step buffer $s_i$ per member row, and replaces the member rows in the forward pass by
+\begin{equation}
+W_{\mathrm{eff}}[i] = s_i \cdot c_k, \qquad i \in C_k .
+\label{eq:mod}
+\end{equation}
+Everything is buffers-only: no backbone weight key is added, removed or written. A pressure signal computed from the internal state drives a two-state (folded/unfolded) machine with at most one switch per hysteresis window; when unfolded, the member rows are restored. The structure is in \emph{candidate} state: its final form is not settled, and the figure's description is the design as pinned.
+
+\paragraph{Relation to adapters.} The mount differs from adapter modules~\cite{houlsby2019} in what is edited: it does not insert a parallel trainable sub-network, it re-parameterises existing weight rows through shared bundle carriers, so that a bundle acts as one unit on its members. The sham mount below has the same number of buffers and the same budget without the bundle binding.
+
+\section{Pre-registered design}
+\label{sec:design}
+
+\subsection{Base model, training, and what the 20 repetitions are}
+\label{sec:design-seeds}
+
+The base model is the public Qwen3-0.6B release (file sha256 pinned; 311 state-dict keys)~\cite{qwen3}. Before the formal run, the tokenizer files present on the machine were compared with the official release: seven of seven files matched in size and sha256, the vocabulary (151{,}643 entries in both the tokenizer file and the vocabulary file) and merge table (151{,}387) matched entry for entry with zero mismatches, the 26 added special tokens matched as a set, and eleven fixed probe sentences (179 tokens) produced identical identifier sequences through two independent tokenisation paths with zero mismatches. We therefore report ``official tokenizer present, hash-identical, no drift on the fixed probe set''; the behavioural check is not exhaustive.
+
+Each arm trains for $S=30$ steps (an extension sub-arm for $S=100$) with SGD at learning rate $10^{-5}$ on one fixed text batch, in float32 with TF32 disabled and deterministic algorithms on. The training path consumes no random numbers: carrier initialisation is the member-row mean, step buffers start at one, the data order is fixed, there is no dropout and the optimizer has no momentum. The seed index therefore does not produce independent training runs; it only selects the probe vector $u(\text{seed}+7)$ used in the measurement. \emph{The $n=20$ of every arm is 20 probe vectors measured on one and the same trained state}, and the paired standard deviation reflects probe variance only, not training variance~\cite{bouthillier2021,madaan2024}. We write ``20 probe repetitions'' throughout and never ``20 seeds trained''.
+
+\subsection{The statistic $D$ and the noise floor $\taunum$}
+\label{sec:design-D}
+
+With $u$ a unit probe vector, $\varepsilon=0.01$, and $W$ the mount-site weight in its current (possibly modulated) form, let $y(u)$ be the logits obtained by rebuilding the whole forward pass from the saved $s_i$, $c_k$ and $W_{\mathrm{eff}}$ in float64 (not by accumulating the last step). With $y_{\mathrm{base}}$ the logits of the unmodified state and $\js$ the Jensen--Shannon divergence,
+\begin{equation}
+D \;=\; \js\big(y_{\text{joint}} \,\|\, y_{\mathrm{base}}\big) \;-\; \sum_{i=1}^{8} \js\big(y_{\text{single},i} \,\|\, y_{\mathrm{base}}\big),
+\label{eq:D}
+\end{equation}
+where the joint state perturbs all eight member rows at once by $\varepsilon\,u$ and the single states perturb one member at a time. $D\ne0$ is the non-additivity reading. Because float32 has one unit in the last place near $1.0$ of $1.19\times10^{-7}$, readings at the $10^{-8}$ scale are below float32 resolution; hence the float64 recomputation and the numerical floor
+\[
+\taunum \;=\; \max\big(|D_{\mathrm{twin}}| \text{ of the additive twin in float64},\ |\Delta D| \text{ of a same-configuration repeat}\big) = 3.29\times10^{-5},
+\]
+measured on the run (Section~\ref{sec:results-self}) as the maximum of a small point set, not a 95\% quantile. Three floors are kept apart throughout: $\taunum$ (numerical), the permutation/sham null distribution (statistical), and a practical-effect threshold (not set by this run).
+
+\subsection{Arms}
+\label{sec:design-arms}
+
+\begin{table}[t]
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{1.6cm}p{9.0cm}p{4.6cm}}
+\toprule
+Arm & Content & Role \\
+\midrule
+A0 & fresh model, no cell, member rows gradient-masked & baseline end of the control system \\
+A1 & folded mount ($k=2$, buffers-only training) & the modification under test \\
+A2 & A1 after training, then unfolded and re-measured & ablation of the structural carrier \\
+A3 & restricted permutation of bindings ($R=1999$; preserves bundle count, size, norms, activation rate, steps, optimizer state) & mechanism null \\
+A4 & pseudo-bundle mount & sensitivity-direction control \\
+A5 & empty carrier, not connected to the forward pass & constructive zero; implementation self-check only \\
+A6 & same configuration run twice at the same point & run-to-run determinism; not counted in $n$ \\
+A7 & additive twin: same weights, shapes, norms and data, additive by construction, same read-out code, independent float64 implementation & numerical and algebraic null model \\
+A8 & sham mount: generic trainable buffers, equal parameter count, buffer count and compute, same budget & equal-capacity control \\
+A9 & synthetic interaction injected into the output of the eight rows only in the joint state, $\Delta y=\kappa\,g(u)\,\bar y$ with $g(u)=\sum_{i<j}u_i^2u_j^2$, $\kappa^\ast=0.1$ & positive control for the statistic \\
+NL-A & 50 natural-language probes (English and Chinese, 25 each, five subgroups) forwarded in four states: base, sham, cell-on, cell-off & usage footprint \\
+NL-B & cell-on state under prompt-line on / length- and token-matched irrelevant prompt / shuffled prompt / off & rules out ``extra context'' \\
+NL-C & per-bundle ablation, binding swap, clamp-rescue on the cell-on state & causal specificity, registration only \\
+\bottomrule
+\end{tabular}}
+\caption{Thirteen arms. $g(u)$ vanishes whenever only one member is perturbed, so the injected term appears only under joint perturbation; the pinned gate is $D_{A9}(\kappa^\ast)\ge 10\,\taunum$ together with $|D_{A9}(\kappa=0)|\le\taunum$.}
+\label{tab:arms}
+\end{table}
+
+\subsection{Criteria, fixed before the run}
+\label{sec:design-criteria}
+
+\begin{itemize}
+\item \textbf{J1$'$ (non-additivity, primary).} Let $\Delta D$ be the paired difference of $D$ between the true-bundle mount (A1) and the sham mount (A8) over the 20 probes. The criterion is \emph{supported} only if all four hold:
+  (a) $d=\overline{\Delta D}/\mathrm{sd}(\Delta D)\ge0.8$;
+  (b) two-sided paired $t$-test $p<0.05$;
+  (c) the lower end of the 95\% paired interval of the mean difference exceeds $\taunum$;
+  (d) the direction is true $>$ pseudo and true $>$ sham.
+  Otherwise it is \emph{not supported}. A non-paired two-sample test is registered as sensitivity only.
+\item \textbf{J3$'$ (division of labour).} Supported only if the restricted permutation $p$ for the paired $D$ difference and the permutation $p$ for the drop of the bundle-activation entropy $H$ both fall below the Holm-adjusted level, and no gate collapse or single-bundle-always-on is present. $H$ is the natural-log entropy of the two-bundle activation rate.
+\item \textbf{CELL-NULL.} The bound count and the mean logit $\js$ of the mounted model are compared with the 95\% quantile of the A8-paired null distribution.
+\item \textbf{NL-A.} ``No behavioural footprint at this scale'' is written only if the equivalence test passes: $|\overline{\dnll}|<0.01$ nat \emph{and} the 95\% upper bound of the greedy output change rate $<5\%$, with the base and cell-off outputs identical. Otherwise the paired interval, the change rate and subgroup means are registered and no attribution is made.
+\item \textbf{Multiplicity.} The Holm family contains exactly the two J3$'$ permutation $p$-values ($m=2$, family level 0.05). CELL-NULL (a quantile-exceedance count) and NL-A (an interval criterion) have no single $p$-value and are \emph{not} in the family; no claim of a family-wide correction is made for them.
+\item \textbf{Multi-round rule.} At most two rounds. Round one is $S=30$. If J1$'$ is not supported here and also not in the $S=100$ extension, a second round is organised separately and its design is not pre-written here. The non-additivity \emph{form} is dead if, after round two, J1$'$ is still not supported and the upper end of the 95\% interval of $d$ is below 0.5; if that upper end is at least 0.5 the status is ``underpowered, undecided'', and ``excluded'' may not be written. A failed A9 detection triggers the validity kill line for the statistic.
+\end{itemize}
+
+\subsection{Provenance of the pre-registration}
+\label{sec:design-prereg}
+
+The pre-registration (181 lines) was frozen before any formal-ring reading existed; its sha256 prefix \texttt{a22dd1fedb521630} is written in the run summary, and the runner refuses to start unless the pre-registration name and that fingerprint are supplied and match the copy on the machine. Nine pinned files (runner, modification module, cell module, base weights, smoke data, data split, probe set, prompt lines, pre-registration) were hashed before and after the run and were identical. Four budget and exit kill lines were set: 90 minutes wall, a hard cap of two hours from container start, 2 GB of disk, and a checklist of thirteen exit items (fourteen files); any miss stops the run without an interpretive continuation.
+
+\section{Results}
+\label{sec:results}
+
+All readings in this section are quoted from the registered readings files (Appendix B). The run was attempt~1 of its configuration: 0 re-runs, 0 code changes, 508.7~s of wall time on one RTX~4090. Two earlier attempts on the same design did not reach the registered exit and are not used: one stopped before the exit-file checklist and left a partial readings set (kept as a process record), and one stopped at the pre-ignition time-cap check with no readings.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_ablation_D_arms_formal_ring.pdf}
+\caption{Non-additivity readings $D$ of all ablation arms, formal ring. (a) The five $n=20$ arms (dots = per-probe values, diamonds = mean $\pm$ 95\% CI) and the A5/A6/A7/A9 point estimates (stars; point estimates, not $n=20$; no CI). Shaded: the measured $\taunum$ band $\pm3.29\times10^{-5}$ (maximum of the A6/A7 point set, not a 95\% quantile), the float32 ulp band at 1.0, the seed-0 permutation null 95\% interval ($R=1999$), and the A9 gate $10\,\taunum$. The A4 pseudo-bundle readings are negative and about $10^{-6}$; the A1, A8 and $S=100$ readings lie within the grey ulp band; the additive-twin $|D|$ and the A9 positive control sit above the band. (b) Registered $D(\kappa)$ ladder of the A9 injected arm; the detection gate is passed at $\kappa^\ast=0.1$ and the additive arm is not detected. The horizontal axis of (a) is symlog with a linear threshold of $10^{-8}$; values are clipped at zero on the linear part. Readings are shown as registered.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Implementation self-checks and the numerical floor}
+\label{sec:results-self}
+
+These readings are self-checks of the implementation. None is evidence for a mechanism.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{2.6cm}p{4.6cm}p{2.3cm}p{5.4cm}}
+\toprule
+Check & Reading & Source file & What it shows \\
+\midrule
+Backbone conservation & base file and key set identical before/after; 9 buffers added, all within the whitelist; base drift = identical & conservation log, run summary & the mount did not write backbone keys \\
+A5 empty carrier & logits bit-identical, $R=0$ & numerics file & a constructive zero; not independent evidence \\
+A6 same-point repeat & two runs: $D=3.953\times10^{-8}$ both; $|\Delta D|=0$; weight-top and logits digests equal & numerics file & run-to-run determinism at the same configuration \\
+A7 additive twin & $|D|=3.2908\times10^{-5}$ (torch float64) and $3.2908\times10^{-5}$ (numpy float64) & numerics file & sets $\taunum=3.29\times10^{-5}$ \\
+A9 positive control & $D_{\mathrm{inj}}=3.978\times10^{-4}\ge10\,\taunum=3.29\times10^{-4}$; $D_{\mathrm{add}}=3.95\times10^{-8}\le\taunum$ & numerics file & detection gate passed; ladder $5.5\times10^{-8}$, $2.3\times10^{-7}$, $5.5\times10^{-6}$, $4.0\times10^{-4}$ at $\kappa=10^{-4}\dots10^{-1}$ \\
+float64 rebuild & max $|\Delta|=9.77\times10^{-15}$ against the float32 logits & run summary & the rebuild is faithful to the saved state \\
+\bottomrule
+\end{tabular}}
+\caption{Self-check readings. A6's reduction-order perturbation was not applied (deviation 3, Section~\ref{sec:deviations}), so the determinism statement is limited to ``same configuration, two runs, bit-identical''. A9's detection power holds for the synthetic interaction term only and is not extrapolated to real effects.}
+\label{tab:self}
+\end{table}
+
+\subsection{J1$'$: non-additivity is not supported}
+\label{sec:results-j1}
+
+\begin{table}[t]
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3.4cm}cccccc}
+\toprule
+Reading & mean $\Delta D$ & sd & $d$ & paired $p$ (two-sided) & 95\% CI & 90\% CI \\
+\midrule
+A1 $-$ A8, $S=30$, $n=20$ & $1.508\times10^{-9}$ & $3.796\times10^{-9}$ & 1.78 & 0.092 & $[-2.68\times10^{-10},\,3.28\times10^{-9}]$ & $[4.04\times10^{-11},\,2.98\times10^{-9}]$ \\
+A1 $-$ A8, $S=100$, $n=20$ & $4.216\times10^{-9}$ & $1.078\times10^{-8}$ & 1.75 & 0.096 & $[-8.30\times10^{-10},\,9.26\times10^{-9}]$ & $[4.72\times10^{-11},\,8.39\times10^{-9}]$ \\
+\midrule
+\multicolumn{7}{l}{Raw means of $D$: A1 $-1.636\times10^{-9}$; A8 sham $-3.144\times10^{-9}$; A4 pseudo-bundle $-2.083\times10^{-6}$ \quad $\taunum=3.29\times10^{-5}$} \\
+\bottomrule
+\end{tabular}}
+\caption{Primary criterion J1$'$: paired difference between true-bundle and sham mounts over 20 probe repetitions on one trained state. Condition (a) $d\ge0.8$: met (1.78). Condition (b) $p<0.05$: not met. Condition (c) lower 95\% bound $>\taunum$: not met (the interval contains zero and lies four orders of magnitude below $\taunum$). Condition (d) direction true $>$ pseudo and true $>$ sham: met. Verdict: \textbf{not supported}.}
+\label{tab:j1}
+\end{table}
+
+The reading is unambiguous in its own terms. The paired effect size is 1.78, but the paired $p$-value is 0.092, the 95\% interval of the difference contains zero, and the mean difference ($1.5\times10^{-9}$) is about $2.2\times10^{4}$ times below the numerical noise floor $\taunum$. Only two of the four pre-registered conditions are met, so J1$'$ is \textbf{not supported} (Table~\ref{tab:j1}, Fig.~\ref{fig:ablation}). The $S=100$ extension sub-arm reads the same way ($d=1.75$, $p=0.096$, interval containing zero). Under the multi-round rule this is round one: the form is \emph{undecided}, not dead, and not excluded.
+
+\subsection{J3$'$: division of labour is not supported}
+\label{sec:results-j3}
+
+The bundle-activation entropy of the true binding is $H=0.5623$ (natural-log units; 0.811~bit) with per-bundle activation rates $0.75$ and $0.25$, identical across the 20 probes; the mean entropy under restricted permutation is 0.675. The permutation $p$-value for the paired $D$ difference (median aggregation) is 0.4955 and for the entropy drop 1.0; with max aggregation 0.982 and 1.0. After Holm step-down correction ($m=2$, adjusted levels 0.025 and 0.05) neither is rejected. No gate collapse (zero active bundles) and no single-bundle-always-on case occurred. J3$'$ is therefore \textbf{not supported}. We add the reading the registration insists on: the true-binding entropy is \emph{lower} than the permutation mean, which by itself would go the way the hypothesis wants, but the permutation null places that difference well inside what random re-bindings produce, so it cannot be used as support.
+
+\subsection{CELL-NULL: an observability reading with its magnitude}
+\label{sec:results-null}
+
+The mean logit $\js$ of the mounted model against the base is 0.02193; the 95\% quantile of the sham-paired null distribution is 0.02181; the registered bound-count difference is 8. The mounted model's $\js$ exceeds the quantile in 20 of 20 probe repetitions, and the mean excess is about $1.2\times10^{-4}$. The reading is: after the mount is switched on, the logit distribution departs from the sham-paired null by a small, registered margin. It is an observability reading; it is not a mechanism result.
+
+\subsection{Natural-language usage: a footprint, registered}
+\label{sec:results-nl}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_nl_usage_formal_ring.pdf}
+\caption{Natural-language usage readings on 50 probes from a single trained state. (a) Per-probe $\dnll=\mathrm{NLL}(\text{mounted})-\mathrm{NLL}(\text{unmounted})$, teacher-forced, for cell-on versus cell-off and sham-on versus cell-off; diamonds = mean $\pm$ 95\% CI. The grey band is the pre-registered equivalence bound $\pm0.01$ nat. Base and cell-off NLL are bit-identical on all 50 probes. (b) Subgroup and language stratification (five probes per cell). (c) NL-B prompt-line controls. (d) NL-C interventions relative to cell-on. (e) Greedy output change rates with Clopper--Pearson 95\% intervals computed for this figure (not registered by the runner)~\cite{clopper1934}. Panels (c) and (d) are point registrations without interval estimates in the registered statistics; no inference is drawn from them.}
+\label{fig:nl}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3.9cm}p{5.4cm}p{3.9cm}p{2.2cm}}
+\toprule
+Quantity & Reading & Interval & Sample \\
+\midrule
+$\dnll$, cell-on $-$ cell-off & $+1.050$ nat (median 1.078; max $|\dnll|$ 2.083) & 95\% CI $[0.927,\,1.173]$; 90\% CI $[0.947,\,1.153]$ & 50 probes, one trained state \\
+$\dnll$, sham-on $-$ cell-off & $+1.056$ nat & 95\% CI $[0.932,\,1.180]$ & 50 probes, one trained state \\
+Greedy output change, on vs off & 0.98 (49/50) & 95\% upper bound 0.987 & 50 probes \\
+Greedy output change, sham vs off & 0.86 (43/50) & --- & 50 probes \\
+Greedy output change, off vs base & 0.00 (0/50) & --- & 50 probes \\
+Equivalence test (TOST, bound 0.01 nat, 5\% rate) & not passed & --- & --- \\
+\midrule
+Subgroup mean $\dnll$ & cell-pos 1.024; cell-neg 1.252; paraphrase 1.108; cross-domain 0.907; held-out 0.959 & --- & 10 probes each \\
+Language mean $\dnll$ & English 0.943; Chinese 1.157 & --- & 25 probes each \\
+\bottomrule
+\end{tabular}}
+\caption{NL-A readings. Every number is a registered reading; the sham-on interval is a recomputation from the per-probe file. The direction is an \emph{increase} in NLL when the mount is on.}
+\label{tab:nl}
+\end{table}
+
+On the 50 natural-language probes (Table~\ref{tab:nl}, Fig.~\ref{fig:nl}), switching the cell on, relative to off, raises teacher-forced $\dnll$ by a mean of $+1.050$ nat with 95\% CI $[0.927, 1.173]$; 49 of 50 greedy outputs change. The pre-registered equivalence claim (``no footprint at this scale'') is \textbf{not} established: the bound of 0.01 nat is far outside the interval and the change-rate upper bound is 0.987, not below 0.05. A non-significant $p$ would in any case not have licensed ``no footprint''; only the equivalence test can, and it did not~\cite{lakens2017}. The sham mount produces a change of the same kind ($+1.056$ nat; 43 of 50 greedy outputs changed), and base versus cell-off produces none (bit-identical NLL on 50 of 50 probes; 0 of 50 greedy outputs changed). NL-B (cell-on minus cell-off under the same prompt condition: $+0.520$ nat with the prompt line on, $+0.336$ with an irrelevant prompt, $+0.480$ with a shuffled prompt) and NL-C (per-bundle ablation, binding swap and clamp-rescue) are registered point readings without interval estimates in the registered statistics; we report them and draw no inference. \textbf{Attribution is not established:} a difference between on and off shows that the mounted model behaves differently; that the bundle binding, rather than the added capacity, produced the difference would require separation from the sham mount, localisation by the NL-C interventions and an ablate-and-restore check, none of which this run supplies. The sample is one trained state and 50 probes; it is not $n=20$.
+
+\subsection{A ledger-face registration on a separate probe}
+\label{sec:results-qmc2}
+
+A separate ledger-consistency probe was run on the CPU on the executor's settlement sweep, at two horizons not previously registered, $h=18$ and $h=36$. Both points returned the self-consistent verdict; all 256 lost keys were reflected as phantom hits and 0 as real hits, with 0 corrupt rows. The reflected share $r$ was $256/272=16/17=0.9411764705882353$ at both horizons, the live-row count 15, and the dissipated account $D$ rose linearly from 257{,}375 to 257{,}645, an increase of 270 per 18 horizon steps made of $+4{,}608$ from decay and $-4{,}338$ from horizon expiry. These are single runs at each horizon, with no same-point repeat and no confidence-type field: the readings are a registration, not a measurement of determinism, and no conclusion beyond ``two new points registered'' is drawn. The gate on the reflected share and on the $R$-utilisation did not trigger at either point ($|\Delta r|=|\Delta\mathrm{util}_R|=0<3/256$). Metrics outside the gate moved with the horizon: between $h=18$ and $h=36$ the phantom-pain share rose from 0.001457 to 0.002503, selectivity fell from 0.998543 to 0.997497, the utilisation of the $A$ account rose from 0.946232 to 0.947224, and the read count rose from 273 to 291 (all quoted from the readings file); across the seven registered horizons these quantities drift in the same directions (phantom-pain share $0.000583\to0.003200$, selectivity $0.999417\to0.996800$, $A$-utilisation $0.945404\to0.947886$; ranges quoted from the acceptance record of the first test, not re-derived here). ``No separation'' therefore holds for the gated quantities only, and the linearity of $D$ is a linearity of a composite (decay and horizon terms cancelling).
+
+\subsection{Deviations from the pre-registration}
+\label{sec:deviations}
+
+\begin{enumerate}
+\item The library version on the machine (\texttt{transformers} 5.24.1) differs from the pinned requirement (5.26.0); it was not upgraded, and the version is recorded in the run summary.
+\item The per-seed summary lines of the run log were readable while the run was in progress; the per-seed readings files themselves were not read before completion. The isolation of the summary lines was not implemented.
+\item The A6 reduction-order and thread-count perturbation was not implemented; the two A6 runs differ in nothing, so the determinism reading is ``same configuration, bit-identical'' and says nothing about perturbation robustness.
+\item The CUDA execution path had not been exercised before this run (the logic had been dry-run on a tiny CPU model only); the first CUDA run showed no anomaly.
+\item One precision boundary is recorded as part of the design as run: in the float64 rebuild, the final normalisation layer is computed internally in float32 and cast back, so that one stage is float32 and the rest float64; the read-out was not changed, to keep comparability.
+\end{enumerate}
+
+\clearpage
+\section{What the run does and does not show}
+\label{sec:discussion}
+
+The two-arm falsification line that motivates the structure has a necessary arm (a control system with inference-time temperature adjustment and an external state store) and a sufficient arm (ablate the structure and watch the identity metrics). This run is a minimal-scale version of neither complete: it compares the structure against an equal-capacity sham, and it unloads the structure (A2) without measuring identity metrics. What it establishes is the status of the mechanism claims at this scale. Non-additivity and division of labour are not supported, and the non-additivity reading sits four orders of magnitude below the numerical noise floor that the design itself measures. The positive control shows the statistic can detect an injected interaction of size $4\times10^{-4}$; it cannot show that the statistic would detect a real effect of a different shape.
+
+What is observable is small and specific: the logit distribution of the mounted model departs from its sham-paired null by about $1.2\times10^{-4}$ in mean $\js$, and the natural-language output distribution changes, in the direction of higher NLL, on every probe but one. The sham mount changes natural-language outputs too. We therefore do not write that the cell structure produces the behaviour difference, nor that it is harmless, nor that it is harmful in a task sense; no task performance was measured.
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{enumerate}
+\item \textbf{Primary criteria not supported, below the noise floor.} J1$'$ and J3$'$ are not supported; the mean J1$'$ difference is about $2.2\times10^{4}$ times below $\taunum$.
+\item \textbf{Probe repetition, not training repetition.} All $n=20$ intervals reflect probe variance on one trained state. A claim about robustness across training seeds is not licensed.
+\item \textbf{Single trained state on the natural-language face.} The usage readings are 50 probes on one state. The same probe set on a second trained state was not run.
+\item \textbf{No task-performance reading.} No benchmark, accuracy or quality measurement exists for any arm; nothing here addresses whether the mount helps or hurts on a task.
+\item \textbf{Scale and duration.} One 0.6B model, 30 (or 100) steps, one fixed batch, one mount site, two bundles of four rows, one learning rate.
+\item \textbf{Attribution not established.} The on/off difference is registered; its cause is not. The sham mount behaves similarly on the natural-language face.
+\item \textbf{The numerical floor is a point-set maximum.} $\taunum$ is the maximum of a small set of twin and repeat readings, not a 95\% quantile.
+\item \textbf{One round of two.} The non-additivity form is undecided, pending a second round whose design is not written here.
+\item \textbf{Tokenizer check non-exhaustive.} Hash identity is exact; the behavioural probe covers eleven sentences and does not cover chat-template rendering differences of the major library version.
+\end{enumerate}
+
+\paragraph{Not measured, itemised.} \emph{Not measured at all:} task accuracy on any benchmark; quality or fluency judgments of the changed outputs; long-horizon behaviour of the fold/unfold machine under real workloads; training with randomised data order or initialisation; any model other than Qwen3-0.6B; any mount site other than the last layer's \texttt{down\_proj}; bundle counts other than two; rank other than one; read-out under reduction-order perturbation; a practical-effect threshold $\delta_{\mathrm{practical}}$; the second-round criteria; any identity metric (behavioural tendency stability, ledger--behaviour coupling, self-report consistency); the executor-level falsification condition of the underlying theory. \emph{Measured only as a point registration without interval:} NL-B and NL-C effects; the A5, A6, A7 and A9 readings; the ledger-face horizons $h=18$ and $h=36$.
+
+\section{Data and code availability}
+\label{sec:data}
+
+The release of the modification module, the runner, the pre-registration, the per-probe readings, the statistics files and the environment record is planned but not yet done; this paper therefore gives no repository address, identifier, version number or licence. On release, what will be public is: the modification and cell modules (the structural change, so that a user with the public base model can reproduce the mount), the pre-registration file, all registered readings and statistics files named in Appendix~B, and the run-environment record (library versions, GPU model, driver). What will not be public: full training checkpoints. The only training artefacts held are two small cell-buffer files of about 51~KB each (the latest and the lowest-final-test-cross-entropy states), which are not model weights and are not a release of weights; the base weights are those of the public Qwen3-0.6B release. Until the release, the materials are available from the author on request.
+
+\section{Use of AI}
+\label{sec:ai}
+
+AI systems contributed to this work in the following roles, and authorship and responsibility stay with the author. \emph{Writing:} an AI writing agent drafted the manuscript under the author's direction; the author adopted, edited and takes responsibility for the text. \emph{Architecture and experiments:} AI agents drafted the design memo, the pre-registration, the runner and the modification module, executed the run and the readings pull-back, computed the statistics and drew the figures; all numerical readings are machine-computed from the registered files and were cross-checked by recomputation. \emph{Review:} a commercial language model (Moonshot AI Kimi, K3.1-Pro; DeepSeek for part of the question generation) served as an external adversarial reviewer that raised design objections (absorbed ones are listed in the pre-registration) and generated challenge questions on the readings, which were then checked mechanically. No model output was accepted as a reading. \emph{Coding assistants:} general-purpose coding assistants were used for harness and validation scripts. The source dialogue with an AI system that underlies the inherited design is not part of this paper's evidence.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A candidate structural mount on a 0.6B model was put to a pre-registered test. Its two mechanism criteria are not supported, at a reading four orders of magnitude below the numerical noise floor the design measures for itself. The mount leaves the backbone intact, departs observably from its own null by a small margin, and changes the natural-language output distribution in the direction of higher NLL. The honest status of the form is undecided after round one of two, with the second-round rule fixed in advance.
+
+\begin{thebibliography}{9}
+\sloppy
+\bibitem{qwen3} Qwen Team. Qwen3 technical report. \emph{arXiv:2505.09388}, 2025. Bibliographic record verified.
+\bibitem{houlsby2019} N.~Houlsby, A.~Giurgiu, S.~Jastrzebski, B.~Morrone, Q.~de~Laroussilhe, A.~Gesmundo, M.~Attariyan, S.~Gelly. Parameter-efficient transfer learning for NLP. \emph{Proceedings of the 36th International Conference on Machine Learning}, PMLR 97, 2019. Verified.
+\bibitem{bouthillier2021} X.~Bouthillier et al. Accounting for variance in machine learning benchmarks. \emph{Proceedings of Machine Learning and Systems (MLSys)}, 2021. Verified.
+\bibitem{madaan2024} A.~Madaan et al. Quantifying variance in evaluation benchmarks. \emph{arXiv:2406.10229}, 2024. Identifier as cited in the methodological check recorded in the pre-registration; not re-verified for this manuscript.
+\bibitem{holm1979} S.~Holm. A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics} 6(2), 65--70, 1979. Verified.
+\bibitem{lakens2017} D.~Lakens. Equivalence tests: a practical primer for $t$ tests, correlations, and meta-analyses. \emph{Social Psychological and Personality Science} 8(4), 355--362, 2017. Verified.
+\bibitem{clopper1934} C.~J.~Clopper and E.~S.~Pearson. The use of confidence or fiducial limits illustrated in the case of the binomial. \emph{Biometrika} 26(4), 404--413, 1934. Verified.
+\bibitem{pytorch} PyTorch documentation, ``Reproducibility'' (notes on randomness; the deterministic-algorithms switch and the cuBLAS workspace configuration variable). pytorch.org. Determinism settings follow the documented procedure.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\sloppy
+\section{Architecture facts and the mount in numbers}
+\label{app:arch}
+
+Base model (from the public configuration file, whose pinned copy has sha256 prefix \texttt{660db3b73d788119}): 28 pre-norm decoder layers; hidden size 1{,}024; 16 query and 8 key/value heads, head dimension 128; SwiGLU MLP of intermediate width 3{,}072; RMSNorm; vocabulary size 151{,}936 (embedding rows; the tokenizer carries 151{,}669 entries); 311 state-dict keys. Mount: layer index 27, \texttt{down\_proj} weight of shape $[1024,3072]$; bundles $C_1=\{r_0,\dots,r_3\}$, $C_2=\{r_4,\dots,r_7\}$; $k=2$, rank 1; pulse $\gamma=3.0$; thresholds $\mu+3\sigma$ and $\mu+0.5\sigma$; hysteresis window $T=2$; SGD, learning rate $10^{-5}$; probe $\varepsilon=0.01$; permutation $R=1999$; probes 50; buffers added in the formal ring: 9 (five carriers and four steps), 0 removed, 0 new parameters. The 28-layer count, the mount-site shape and the buffer count are quoted from the run record; the head counts and vocabulary size are quoted from the figure's base-facts line, which was taken from the public configuration file and not re-derived here.
+
+\section{Registered artefacts}
+\label{app:artefacts}
+
+Readings domain (one directory, 29 files, manifest verified): run summary (pre-registration fingerprint \texttt{a22dd1fedb521630}; versions torch 2.7.0+cu128, CUDA 12.8, driver 580.76.05, \texttt{transformers} 5.24.1, numpy 2.2.6, scipy 1.14.1, Python 3.12.3; RTX 4090); \texttt{readings\_D.csv} (101 lines); \texttt{readings\_H.csv}; \texttt{nl\_readings.json} (1{,}121 lines); \texttt{nl\_greedy\_outputs.json}; \texttt{numerics\_tau.json}; \texttt{determinism\_check.json}; \texttt{pin\_conservation\_log.json}; \texttt{budget\_log.json}; \texttt{data\_split.json} (training text sha256 \texttt{7271c655c41d1a27\ldots}); \texttt{per\_seed.json}; \texttt{perm\_dist\_seed0.json}; \texttt{stats.json} (151 lines; paired tests, intervals, equivalence registration, permutation $p$, Holm); the pre-registration file and the probe files; two cell-buffer files. Figures~\ref{fig:ablation} and~\ref{fig:nl} were rendered from the script that reads these files through a sha256 gate at its entry; Fig.~\ref{fig:arch} was rendered from the architecture-figure script. Ledger-face readings: first-registration digest, six-face metrics, naming and time-axis record, conservation log, formal readings and run log (six files).
+
+\section{Tokenizer integrity record}
+\label{app:tok}
+
+Seven files compared with the official release lists, all identical in size and sha256: \texttt{config.json}, \texttt{generation\_config.json}, \texttt{tokenizer.json}, \texttt{tokenizer\_config.json}, \texttt{vocab.json}, \texttt{merges.txt}, \texttt{model.safetensors}. Vocabulary entries 151{,}643 in both files with zero entry mismatches over identifiers 0--151{,}642; merge entries 151{,}387 in both with zero mismatches; 26 added special tokens (identifiers 151{,}643--151{,}668), identical sets in the two configuration files; eleven fixed probe sentences (English, Chinese terminology, digit mixing, code, whitespace boundaries, emoji, multi-byte boundaries, chat special tokens, fill-in-the-middle), 179 tokens, zero mismatches between the library path and the tokenizer's identifier path, zero round-trip mismatches. Library versions on the machine: \texttt{transformers} 5.24.1, \texttt{tokenizers} 0.23.3. A second machine's tokenizer set was checked in the same form with the same result.
+
+\end{document}
