@@ -1,0 +1,16 @@
+team-235 carrier dry-check (FAKE values only; output = line counts / booleans / lengths)
+2026-12-21 21:56:38 CST
+--- [A] new carrier cred235.sh with fake env ---
+rc=0 lines=2
+line1_is_username_fixed=True
+line2_prefix_password=True password_nonempty=True password_len=24
+--- [B] new carrier cred235.sh with EMPTY env (fail-loud path) ---
+rc=3 stdout_lines=0 stderr_lines=1 stderr_is_fail_loud_msg=1
+--- [C] OLD carrier form (team-216 gitcred216.sh, on-disk copy) with fake env -> reproduction of the defect ---
+rc=0 lines=2
+line2_prefix_password=True password_nonempty=False
+--- [D] OLD carrier form as quoted by controller (printf "%s\n" "username=alice-agent\npassword=\n" "$D216_PAT") with fake env ---
+rc=0 lines=2
+line1_literal_username_password_empty=False
+note=token arg ignored (no --- [E] path-B form check (http.extraHeader via -c would place token in argv) : NOT exercised; env-config form GIT_CONFIG_* is argv-free but not needed ---
+decision=path A (git credential helper) - protocol-correct, single env name shared by loader and helper, empty-env fail-loud, 0 argv exposure

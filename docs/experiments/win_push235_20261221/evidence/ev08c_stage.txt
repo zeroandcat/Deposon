@@ -1,0 +1,89 @@
+nested tgz deep scan (stream only): entries=12 cred_matches=0 ipv4_matches=0
+--- git add (docs/handover + 8 experiment domains) ---
+staged_after_plain_add=933
+ignored-but-in-batch (need add -f, C.6/C.9 队174/222 lesson):
+47
+     12 log
+     35 log"
+--- add -f the 47 ignored .log mirrors ---
+staged=980 (disk batch = 980)
+remaining ignored in batch=0 untracked_in_batch=0
+--- staged status letters ---
+    978 A
+      2 M
+M files:
+M	docs/handover/主控_候条件积压清单_20261208.md
+M	docs/handover/爱丽丝_队216_npm_publish复入_20261221.md
+--- staged-tree credential-form scan (counts only) ---
+fatal: unable to resolve revision: --cached
+pattern[npm_[A-Za-z0-9]{20,}] files=0
+fatal: unable to resolve revision: --cached
+pattern[ghp_[A-Za-z0-9]{36}] files=0
+fatal: unable to resolve revision: --cached
+pattern[github_pat_[A-Za-z0-9_]{60,}] files=0
+fatal: unable to resolve revision: --cached
+pattern[sk-[A-Za-z0-9]{20,}] files=0
+fatal: unable to resolve revision: --cached
+pattern[xox[bp]-] files=0
+fatal: unable to resolve revision: --cached
+pattern[sshpass] files=0
+--- frame-store 0 in repo ---
+帧存-named tracked files=1 (expect 1 = 0008 legacy position (e) reading B)
+frame-store-named in staged batch=0
+--- credential-path scripts 0 staged ---
+m233.py staged=0
+kimi_call237.py staged=0
+cred232.py staged=0
+[correction] previous staged-tree scan block: 'git grep --cached' placed after pattern -> 'unable to resolve revision' fatal (0 files counted = NOT a result). Re-run with correct option order:
+pattern[npm_[A-Za-z0-9]{20,}] files=0 rc=0
+pattern[ghp_[A-Za-z0-9]{36}] files=0 rc=0
+pattern[github_pat_[A-Za-z0-9_]{60,}] files=0 rc=0
+pattern[sk-[A-Za-z0-9]{20,}] files=0 rc=0
+pattern[xox[bp]-] files=1 rc=0
+pattern[sshpass] files=20 rc=0
+pattern[[Pp]assword *[:=] *["'][^"' <$]{4,}] files=0 rc=0
+sanity: same grep form finds a known word in staged set: files=3 (expect >0)
+--- triage of staged-tree hits (file names + match LENGTHS only; 0 content) ---
+[xox] file(s):
+  docs/handover/回执_主控_队141验收_20261219.md
+  xox match lengths: 1×len5 
+  note: 5 = bare 'xoxb-'/'xoxp-' pattern literal (scan-script/audit wording), >5 = token-like
+[sshpass] files (by directory):
+      1 docs/handover/回执_主控_v3机面行使窗验收_20261212.md
+      1 docs/handover/回执_主控_主题蜕孳PR草稿窗验收_20261212.md
+      1 docs/handover/回执_主控_启蒙主题调研窗验收_20261215.md
+      1 docs/handover/回执_主控_新机报信腿挂装窗验收_20261212.md
+      1 docs/handover/回执_主控_机1guard三层重挂窗2验收_20261213.md
+      1 docs/handover/回执_主控_机1guard三层重挂窗验收_20261212.md
+      1 docs/handover/回执_主控_机2报信腿随挂窗验收_20261214.md
+      1 docs/handover/回执_主控_监控事件端到端联调窗验收_20261214.md
+      1 docs/handover/回执_主控_队193验收_20261221.md
+      1 docs/handover/回执_主控_队217验收_20261221.md
+      1 docs/handover/回执_查理_先锋PR草稿窗_20261213.md
+      1 docs/handover/回执_查理_追忆PR草稿窗_20261213.md
+      1 docs/handover/回执_爱丽丝_0.6B链毕B9核窗B12读数拉回_20261211.md
+      1 docs/handover/回执_鲍勃_主题再树映射窗_20261211.md
+      1 docs/handover/回执_鲍勃_先锋主题映射窗_20261213.md
+      1 docs/handover/回执_鲍勃_追忆主题映射窗_20261213.md
+      1 docs/handover/爱丽丝_双机紧急关机_20261202.md
+      1 docs/handover/爱丽丝_新机双机核验回执_20261207.md
+      1 docs/handover/爱丽丝_机1机2预魔改预置_20261219.md
+      1 docs/handover/鲍勃_本体魔改结构性核验_20261216.md
+  sshpass followed by -p with a quoted literal (sshpass -p '<lit>') count: 0
+  sshpass -e (env) form count: 0
+  sshpass -f file form count: 0
+  sshpass with SSHPASS env assignment literal (SSHPASS=...) count: 0
+  sshpass -p <unquoted-literal> count: 0
+  sshpass -p $VAR (env/variable) count: 0
+--- scan restricted to the STAGED BATCH file list (980 files) ---
+pattern[npm_[A-Za-z0-9]{20,}] files=0
+pattern[ghp_[A-Za-z0-9]{36}] files=0
+pattern[github_pat_[A-Za-z0-9_]{60,}] files=0
+pattern[sk-[A-Za-z0-9]{20,}] files=0
+pattern[xox[bp]-] files=0
+pattern[sshpass] files=0
+pattern[[Pp]assword *[:=] *["'][^"' <$]{4,}] files=0
+pattern[Bearer [A-Za-z0-9._-]{20,}] files=0
+ipv4 non-local in staged batch: files=1
+ipv4 files list (names) + classes:
+      2 docs/experiments/win_contrast233_20261221/q/R01a.out zero-form/version-like no

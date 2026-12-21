@@ -1,0 +1,15 @@
+2026-12-21 22:10:42 CST
+dsh kimi probe #1 (single attempt) via local dsh headless + global patch-layer teamorouter provider (apiKeyEnv) + frame L13/L14 -> env only
+L13/L14 url_hits=1 key_hits=1 url_len=29 key_len=57
+config_baseURL_present=True config_baseURL_len=29 frame_url_agrees_with_config=True
+[seat self-error] attempt #1 above: the dsh headless run was killed by the seat's tool timeout at 120 s (subprocess timeout was 240 s; 0 output captured) -> inconclusive, NOT an HTTP result. Re-run detached (nohup) so the tool timeout cannot kill it = attempt #2; call accounting: <=2 total (within <=3); recorded honestly.
+2026-12-21 22:13:06 CST
+dsh kimi probe #2 (detached; attempt #1 inconclusive/killed)
+L13/L14 url_hits=1 key_hits=1 url_len=29 key_len=57
+config_baseURL_present=True config_baseURL_len=29 frame_url_agrees_with_config=True
+dsh rc=TIMEOUT wall=240.1s stdout_bytes=263 stderr_bytes=0
+key_value_in_output: False
+http/status codes seen: []
+short text fields (masked): []
+rc=0
+2026-12-21 22:17:06 CST
