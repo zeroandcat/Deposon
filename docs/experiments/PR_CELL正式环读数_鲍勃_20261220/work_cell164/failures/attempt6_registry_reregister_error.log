@@ -1,0 +1,22 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 79/311 [00:00<00:00, 508.41it/s]Loading weights:  42%|████▏     | 130/311 [00:00<00:00, 495.89it/s]Loading weights:  58%|█████▊    | 180/311 [00:00<00:00, 479.34it/s]Loading weights:  73%|███████▎  | 228/311 [00:00<00:00, 477.38it/s]Loading weights:  89%|████████▊ | 276/311 [00:00<00:00, 472.10it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 465.18it/s]
+[2026-12-20T11:55:40] det_mode strict
+[2026-12-20T11:55:40] cache dev done recon_max_abs=9.770e-15
+[2026-12-20T11:55:40] train_len 28
+[2026-12-20T11:55:41] train A0 20261219 25 loss=6.637125
+[2026-12-20T11:55:43] train A1 20261219 25 loss=7.199060
+[2026-12-20T11:55:44] train A8 20261219 25 loss=6.586095
+Traceback (most recent call last):
+  File "/root/autodl-tmp/work_cell164/run_pr_cell164.py", line 282, in <module>
+    _, st1x, l1x, _ = train_arm("A1", seed, S_EXT); D_true_x = D_model(st1x[0], st1x[1], a1, u)[0]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/work_cell164/run_pr_cell164.py", line 223, in train_arm
+    h.register_cell(cids[0], 0, 3); h.register_cell(cids[1], 4, 7); h.fold(); params = h.trainable()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/work_cell152/run_mvp152.py", line 209, in register_cell
+    self.registry.append(f"C{cid}", "FOLDED", members, cname,
+  File "/root/autodl-tmp/work_cell150/prestrc150/cell_alpha.py", line 43, in append
+    _fail("cell_id %s already registered (append-only·0 覆盖)" % cell_id)
+  File "/root/autodl-tmp/work_cell150/prestrc150/cell_alpha.py", line 16, in _fail
+    raise RuntimeError("CELL-ALPHA-FAIL-LOUD: " + msg)
+RuntimeError: CELL-ALPHA-FAIL-LOUD: cell_id C1 already registered (append-only·0 覆盖)

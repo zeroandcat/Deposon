@@ -1,0 +1,343 @@
+{
+ "schema": "qmc2_formal_run_v1",
+ "exit_unique": "FIRST_REG_OK",
+ "pass": 1,
+ "pre_pins": {
+  "tag": "pre",
+  "ts": "2026-12-20T05:26:13+0800",
+  "pins": {
+   "sweep1_ledger.py": {
+    "sha16": "d8040c125f31f78e",
+    "lines": 234
+   },
+   "irreversible_executor.py": {
+    "sha16": "d2189f2c4f1e585e",
+    "lines": 644
+   },
+   "thermo_core.py": {
+    "sha16": "f47d4ab7700c4533",
+    "lines": 543
+   },
+   "sweep1_readings.json": {
+    "sha16": "c50d2b8e86adeaba",
+    "lines": 5445
+   }
+  }
+ },
+ "run_log": [
+  {
+   "point": 18,
+   "digest": "a07c0d55005f8bdb",
+   "wall_s": 22.39,
+   "r_share": 0.9411764705882353,
+   "n_ph": 256,
+   "ts": "2026-12-20T05:26:36+0800"
+  },
+  {
+   "point": 36,
+   "digest": "f98f0e77253401cf",
+   "wall_s": 23.18,
+   "r_share": 0.9411764705882353,
+   "n_ph": 256,
+   "ts": "2026-12-20T05:26:59+0800"
+  }
+ ],
+ "post_pins": {
+  "tag": "post",
+  "ts": "2026-12-20T05:26:59+0800",
+  "pins": {
+   "sweep1_ledger.py": {
+    "sha16": "d8040c125f31f78e",
+    "lines": 234
+   },
+   "irreversible_executor.py": {
+    "sha16": "d2189f2c4f1e585e",
+    "lines": 644
+   },
+   "thermo_core.py": {
+    "sha16": "f47d4ab7700c4533",
+    "lines": 543
+   },
+   "sweep1_readings.json": {
+    "sha16": "c50d2b8e86adeaba",
+    "lines": 5445
+   }
+  }
+ },
+ "pin_conserved": true,
+ "budget_s": 600,
+ "wall_total_s": 45.76,
+ "k1": {
+  "schema": "qmc2_k1_first_reg_v1",
+  "point_family": [
+   18,
+   36
+  ],
+  "mode": "first_registration_pure_new_points",
+  "in_archive_points": [
+   3,
+   6,
+   12,
+   24,
+   48
+  ],
+  "readings": {
+   "18": {
+    "digest": "a07c0d55005f8bdb",
+    "cfg": {
+     "Q": 1000,
+     "c_A": 10,
+     "c_P": 50,
+     "c_T": 100,
+     "cap": 256,
+     "g_policy": "p1",
+     "horizon": 18,
+     "k_max": 8,
+     "lam": 1,
+     "phantom_k": 3,
+     "phantom_ttl": 1000
+    },
+    "overrides": {
+     "horizon": 18
+    },
+    "settle_period": {
+     "period": {
+      "epoch": 1,
+      "tick": 290,
+      "close": false,
+      "d_phi": 0,
+      "d_R": 0,
+      "d_D": 241365,
+      "d_D_by": {
+       "reject": 0,
+       "decay": 37248,
+       "evict": 0,
+       "horizon": 204117,
+       "supersede": 0,
+       "close": 0
+      },
+      "deposited": {
+       "reject": 0,
+       "decay": 0,
+       "evict": 0,
+       "horizon": 241,
+       "supersede": 0,
+       "close": 0
+      },
+      "materialized": 738
+     },
+     "D_by": {
+      "reject": 10,
+      "decay": 37248,
+      "evict": 16000,
+      "horizon": 204117,
+      "supersede": 0,
+      "close": 0
+     },
+     "deposited_by_cause": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 16,
+      "horizon": 241,
+      "supersede": 0,
+      "close": 0
+     },
+     "n_tx": 15,
+     "n_rj": 1,
+     "n_ph": 0
+    },
+    "probe_phantom_hits": 256,
+    "probe_real_hits": 0,
+    "live_read_hits": 15
+   },
+   "36": {
+    "digest": "f98f0e77253401cf",
+    "cfg": {
+     "Q": 1000,
+     "c_A": 10,
+     "c_P": 50,
+     "c_T": 100,
+     "cap": 256,
+     "g_policy": "p1",
+     "horizon": 36,
+     "k_max": 8,
+     "lam": 1,
+     "phantom_k": 3,
+     "phantom_ttl": 1000
+    },
+    "overrides": {
+     "horizon": 36
+    },
+    "settle_period": {
+     "period": {
+      "epoch": 1,
+      "tick": 308,
+      "close": false,
+      "d_phi": 0,
+      "d_R": 0,
+      "d_D": 241635,
+      "d_D_by": {
+       "reject": 0,
+       "decay": 41856,
+       "evict": 0,
+       "horizon": 199779,
+       "supersede": 0,
+       "close": 0
+      },
+      "deposited": {
+       "reject": 0,
+       "decay": 0,
+       "evict": 0,
+       "horizon": 241,
+       "supersede": 0,
+       "close": 0
+      },
+      "materialized": 738
+     },
+     "D_by": {
+      "reject": 10,
+      "decay": 41856,
+      "evict": 16000,
+      "horizon": 199779,
+      "supersede": 0,
+      "close": 0
+     },
+     "deposited_by_cause": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 16,
+      "horizon": 241,
+      "supersede": 0,
+      "close": 0
+     },
+     "n_tx": 15,
+     "n_rj": 1,
+     "n_ph": 0
+    },
+    "probe_phantom_hits": 256,
+    "probe_real_hits": 0,
+    "live_read_hits": 15
+   }
+  }
+ },
+ "k2": {
+  "schema": "qmc2_k2_metrics_v1",
+  "readings": {
+   "18": {
+    "metrics": {
+     "tick": 546,
+     "epoch": 1,
+     "verdict": "SELF-CONSISTENT",
+     "E0_rows": 272000,
+     "E0_q": 14300,
+     "E0": 286300,
+     "phi": 1500,
+     "R": 12800,
+     "D": 257375,
+     "U": 14625,
+     "util_A": 0.9462316176470589,
+     "util_U": 0.05376838235294118,
+     "util_T": 0.1048951048951049,
+     "util_R": 0.8951048951048951,
+     "selectivity": 0.9985429820301117,
+     "phantom_pain": 0.0014570179698882952,
+     "D_by": {
+      "reject": 10,
+      "decay": 37248,
+      "evict": 16000,
+      "horizon": 204117,
+      "supersede": 0,
+      "close": 0
+     },
+     "deposited_by_cause": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 16,
+      "horizon": 241,
+      "supersede": 0,
+      "close": 0
+     },
+     "n_reads": 273,
+     "n_tx": 15,
+     "n_rj": 1,
+     "n_ph": 256,
+     "n_corrupt": 0,
+     "live_rows": 15,
+     "cap": 256,
+     "phantoms": 257,
+     "phantoms_felt": 257,
+     "r_share": 0.9411764705882353
+    }
+   },
+   "36": {
+    "metrics": {
+     "tick": 564,
+     "epoch": 1,
+     "verdict": "SELF-CONSISTENT",
+     "E0_rows": 272000,
+     "E0_q": 14300,
+     "E0": 286300,
+     "phi": 1500,
+     "R": 12800,
+     "D": 257645,
+     "U": 14355,
+     "util_A": 0.9472242647058824,
+     "util_U": 0.052775735294117644,
+     "util_T": 0.1048951048951049,
+     "util_R": 0.8951048951048951,
+     "selectivity": 0.9974965553377709,
+     "phantom_pain": 0.002503444662229036,
+     "D_by": {
+      "reject": 10,
+      "decay": 41856,
+      "evict": 16000,
+      "horizon": 199779,
+      "supersede": 0,
+      "close": 0
+     },
+     "deposited_by_cause": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 16,
+      "horizon": 241,
+      "supersede": 0,
+      "close": 0
+     },
+     "n_reads": 291,
+     "n_tx": 15,
+     "n_rj": 1,
+     "n_ph": 256,
+     "n_corrupt": 0,
+     "live_rows": 15,
+     "cap": 256,
+     "phantoms": 257,
+     "phantoms_felt": 257,
+     "r_share": 0.9411764705882353
+    }
+   }
+  },
+  "mono_metrics_ref": [
+   "r_share",
+   "util_R",
+   "util_T",
+   "selectivity",
+   "n_ph",
+   "D",
+   "util_A"
+  ]
+ },
+ "k3": {
+  "schema": "qmc2_k3_naming_timeline_v1",
+  "naming_candidate": "启蒙·命题句五维对位（候选态·0 钉定 0 释义·PI 一行可改）",
+  "paired_with": "PR_QMC1 J-3「启蒙面」",
+  "cross_chain_axis": {
+   "run_window": "2026-12-20",
+   "old_group_window": "2026-11-27",
+   "delta_days": 23
+  },
+  "seat": "爱丽丝-算法架构师（执行实体 6af675ea2ac8b49dca4b0351·任务书席名标鲍勃＝错置承录）",
+  "window": "队160 第 201 例 task_id 6b26ce3d4655114cd66b58bb"
+ },
+ "venue_note": "本地工作区 CPU·0 GPU·0 网络（kimi 供裁 API 呼除外·非机面）·0 凭据·tempfile 即用即弃·sys.modules 预注入径（import 面 0 触主控私区）·sweep1_ledger PINS sha12 核面承录位随 K1 两读呈报",
+ "ts": "2026-12-20T05:26:59+0800"
+}

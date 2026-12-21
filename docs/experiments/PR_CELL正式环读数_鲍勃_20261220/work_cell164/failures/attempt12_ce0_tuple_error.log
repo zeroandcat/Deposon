@@ -1,0 +1,30 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 87/311 [00:00<00:00, 684.06it/s]Loading weights:  50%|█████     | 156/311 [00:00<00:00, 630.92it/s]Loading weights:  70%|███████   | 219/311 [00:00<00:00, 460.39it/s]Loading weights:  86%|████████▋ | 269/311 [00:00<00:00, 464.86it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 485.52it/s]
+[2026-12-20T12:07:35] det_mode strict
+[2026-12-20T12:07:36] cache dev done recon_max_abs=9.770e-15
+[2026-12-20T12:07:36] train_len 28
+[2026-12-20T12:07:37] train A0 20261219 25 loss=6.637125
+[2026-12-20T12:07:38] train A1 20261219 25 loss=7.199060
+[2026-12-20T12:07:40] train A8 20261219 25 loss=6.586095
+[2026-12-20T12:07:50] train A1 20261219 25 loss=7.199060
+[2026-12-20T12:07:51] train A1 20261219 50 loss=7.193495
+[2026-12-20T12:07:53] train A1 20261219 75 loss=7.188006
+[2026-12-20T12:07:54] train A1 20261219 100 loss=7.182598
+[2026-12-20T12:07:55] train A8 20261219 25 loss=6.586095
+[2026-12-20T12:07:56] train A8 20261219 50 loss=6.585028
+[2026-12-20T12:07:57] train A8 20261219 75 loss=6.583969
+[2026-12-20T12:07:58] train A8 20261219 100 loss=6.582921
+Traceback (most recent call last):
+  File "/root/autodl-tmp/work_cell164/run_pr_cell164.py", line 320, in <module>
+    per_seed.append(rec); log("seed done", json.dumps(rec, default=float))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+ValueError: only one element tensors can be converted to Python scalars

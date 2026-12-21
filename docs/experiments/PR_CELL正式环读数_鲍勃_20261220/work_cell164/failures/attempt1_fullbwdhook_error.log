@@ -1,0 +1,18 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 71/311 [00:00<00:00, 513.98it/s]Loading weights:  40%|███▉      | 123/311 [00:00<00:00, 499.19it/s]Loading weights:  56%|█████▌    | 174/311 [00:00<00:00, 503.34it/s]Loading weights:  72%|███████▏  | 225/311 [00:00<00:00, 485.92it/s]Loading weights:  88%|████████▊ | 274/311 [00:00<00:00, 382.40it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 419.59it/s]
+[2026-12-20T11:50:46] det_mode strict
+[2026-12-20T11:50:47] cache dev done recon_max_abs=9.770e-15
+[2026-12-20T11:50:47] train_len 28
+Traceback (most recent call last):
+  File "/root/autodl-tmp/work_cell164/run_pr_cell164.py", line 249, in <module>
+    h0, _, l0, _ = train_arm("A0", seed, S); h0.restore_pristine_rows()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/work_cell164/run_pr_cell164.py", line 216, in train_arm
+    fresh_state(); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+    ^^^^^^^^^^^^^
+  File "/root/autodl-tmp/work_cell164/run_pr_cell164.py", line 211, in fresh_state
+    LIN._forward_hooks.clear(); LIN._backward_hooks.clear(); LIN._forward_pre_hooks.clear(); LIN._full_backward_hooks.clear()
+                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1940, in __getattr__
+    raise AttributeError(
+AttributeError: 'Linear' object has no attribute '_full_backward_hooks'. Did you mean: '_get_backward_hooks'?

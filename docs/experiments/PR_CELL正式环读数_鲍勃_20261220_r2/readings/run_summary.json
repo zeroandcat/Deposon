@@ -1,0 +1,89 @@
+{
+ "prereg_sha16": "a22dd1fedb521630",
+ "prereg_name": "鲍勃_PR_CELL正式环预注册_修订版v2_定稿候选_20261220.md",
+ "versions": {
+  "torch": "2.7.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 90701,
+  "transformers": "5.24.1",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "driver": "580.76.05",
+  "scipy": "1.14.1",
+  "numpy": "2.2.6",
+  "python": "3.12.3",
+  "dryrun": false,
+  "dryrun_tag": "",
+  "hard_deadline_src": "容器 PID1 启动＋2.0h（自动推导·原版 0＝不设即 D7 成因）",
+  "restart_auth": null,
+  "attempt_no": 1,
+  "cublas_ws": ":4096:8",
+  "tf32_matmul_cudnn": [
+   false,
+   false
+  ],
+  "det_mode": "strict"
+ },
+ "seeds": [
+  20261219,
+  20262228,
+  20263237,
+  20264246,
+  20265255,
+  20266264,
+  20267273,
+  20268282,
+  20269291,
+  20270300,
+  20271309,
+  20272318,
+  20273327,
+  20274336,
+  20275345,
+  20276354,
+  20277363,
+  20278372,
+  20279381,
+  20280390
+ ],
+ "S": 30,
+ "S_EXT": 100,
+ "lr": 1e-05,
+ "eps": 0.01,
+ "R": 1999,
+ "optimizer_state_rule": "A2 切换（UNFOLD）时优化器状态保留＝是（SGD momentum=0·无动量状态·延展子臂自 S=30 续燃同优化器）",
+ "dtype": {
+  "train": "float32（tf32 关）",
+  "measure_D": "float64 整段重算（M1）",
+  "smoke_measure_dtype_prerun_check": "float32 logits·matmul tf32 False/cudnn tf32 True"
+ },
+ "recon_err_max_abs": 9.769962616701378e-15,
+ "keymix": {
+  "added_buffers": [
+   "habit_cell_carrier_1",
+   "habit_cell_carrier_2",
+   "habit_cell_carrier_3",
+   "habit_cell_carrier_6",
+   "habit_cell_carrier_7",
+   "habit_cell_step_1",
+   "habit_cell_step_2",
+   "habit_cell_step_6",
+   "habit_cell_step_7"
+  ],
+  "within_whitelist": true
+ },
+ "base_drift_identical": true,
+ "a55": {
+  "latest": "a55/c164_latest_pt.pt（S=30 末位 seed）",
+  "best": "a55/c164_best_effect_pt.pt（规则＝A1 各 seed final-test CE 最低者·seed=20261219）"
+ },
+ "seed_semantics": "[队181 F13·D10 甲读·主控采] 训练路径 0 随机数消费→n=%d＝同一训练态下 %d 个探针向量 uvec(seed+7) 的重复测量·配对 sd 仅反映探针方差（不含训练方差）·判据 0 改",
+ "a9_design": {
+  "kappa_star": 0.1,
+  "gate_mult": 10.0,
+  "g_u": 56.93049779599665,
+  "rule": "A9_detected ⇔ D_A9(κ*) ≥ gate_mult·τ_num 且 |D_A9(κ=0)| ≤ τ_num（修订版 v2 §2.3 A9·跑前钉死·0 临场改）"
+ },
+ "wall_s": 508.7,
+ "disk_b": 505328,
+ "ts_end": "2026-12-20T17:44:07"
+}

@@ -1,0 +1,16 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 54/311 [00:00<00:00, 533.27it/s]Loading weights:  35%|███▍      | 108/311 [00:00<00:00, 499.47it/s]Loading weights:  51%|█████     | 159/311 [00:00<00:00, 490.66it/s]Loading weights:  67%|██████▋   | 209/311 [00:00<00:00, 375.39it/s]Loading weights:  82%|████████▏ | 254/311 [00:00<00:00, 392.88it/s]Loading weights:  96%|█████████▌| 298/311 [00:00<00:00, 405.42it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 436.32it/s]
+[2026-12-20T12:06:00] det_mode strict
+[2026-12-20T12:06:01] cache dev done recon_max_abs=9.770e-15
+[2026-12-20T12:06:01] train_len 28
+[2026-12-20T12:06:02] train A0 20261219 25 loss=6.637125
+[2026-12-20T12:06:03] train A1 20261219 25 loss=7.199060
+[2026-12-20T12:06:05] train A8 20261219 25 loss=6.586095
+Traceback (most recent call last):
+  File "/root/autodl-tmp/work_cell164/run_pr_cell164.py", line 309, in <module>
+    Dp = D_batch(st1[0], st1[1], assigns, u); Hp = H_batch(st1[0], st1[1], assigns, DEV)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/work_cell164/run_pr_cell164.py", line 198, in H_batch
+    th = A.median(dim=1, keepdim=True).values
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: median CUDA with indices output does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True)'. You can turn off determinism just for this operation, or you can use the 'warn_only=True' option, if that's acceptable for your application. You can also file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation.

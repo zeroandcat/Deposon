@@ -1,0 +1,12 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 76/311 [00:00<00:00, 755.11it/s]Loading weights:  49%|████▉     | 152/311 [00:00<00:00, 504.64it/s]Loading weights:  67%|██████▋   | 208/311 [00:00<00:00, 394.48it/s]Loading weights:  83%|████████▎ | 257/311 [00:00<00:00, 420.61it/s]Loading weights:  97%|█████████▋| 303/311 [00:00<00:00, 421.89it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 452.08it/s]
+[2026-12-20T11:54:37] det_mode strict
+[2026-12-20T11:54:38] cache dev done recon_max_abs=9.770e-15
+[2026-12-20T11:54:38] train_len 28
+[2026-12-20T11:54:39] train A0 20261219 25 loss=6.637125
+[2026-12-20T11:54:41] train A1 20261219 25 loss=7.199060
+Traceback (most recent call last):
+  File "/root/autodl-tmp/work_cell164/run_pr_cell164.py", line 263, in <module>
+    rj = float(js64(dist(logits_last((Wbase_top + delta)[None], c0)[0]), d_base))
+                                      ~~~~~~~~~~^~~~~~~
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!

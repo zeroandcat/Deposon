@@ -1,0 +1,14 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 87/311 [00:00<00:00, 761.25it/s]Loading weights:  53%|█████▎    | 164/311 [00:00<00:00, 653.15it/s]Loading weights:  74%|███████▍  | 230/311 [00:00<00:00, 483.99it/s]Loading weights:  91%|█████████ | 282/311 [00:00<00:00, 392.43it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 488.92it/s]
+[2026-12-20T11:51:17] det_mode strict
+[2026-12-20T11:51:18] cache dev done recon_max_abs=9.770e-15
+[2026-12-20T11:51:18] train_len 28
+[2026-12-20T11:51:19] train A0 20261219 25 loss=6.637125
+Traceback (most recent call last):
+  File "/root/autodl-tmp/work_cell164/run_pr_cell164.py", line 250, in <module>
+    ce0 = [ce_top(Wbase_top, kk) for kk in ("dev0", "dev6", "dev7")]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/work_cell164/run_pr_cell164.py", line 188, in ce_top
+    c = CACHE[ckey]; h = c["hpre"] + torch.cat([Wtop @ c["x"], c["y"][:, 8:]], dim=1)
+                                                ~~~~~^~~~~~~~
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (8x3072 and 7x3072)

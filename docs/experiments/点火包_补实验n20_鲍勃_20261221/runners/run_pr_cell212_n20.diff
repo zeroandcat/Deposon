@@ -1,0 +1,127 @@
+--- handover/pr_cell181_runner_20261220/run_pr_cell181.py	2026-12-20 17:04:11.472474342 +0800
++++ "experiments/\347\202\271\347\201\253\345\214\205_\350\241\245\345\256\236\351\252\214n20_\351\262\215\345\213\203_20261221/runners/run_pr_cell212_n20.py"	2026-12-21 10:40:31.522956368 +0800
+@@ -1,5 +1,6 @@
+ # -*- coding: utf-8 -*-
+-"""run_pr_cell181.py — 队181 PR-CELL runner 独立副本·A9 阳性对照重设计版（鲍勃-实验分析师·第 225 例）
++"""run_pr_cell212_n20.py — 队212 PR-CELL「n=20 扩充」变体（鲍勃-实验分析师·第 272 例）
++  [队212] 底本＝handover/pr_cell181_runner_20261220/run_pr_cell181.py（9ce184aac272c0d8·原件 0 改）·变更仅 5 处＝①HERE 输出根目录另立 fire212_20261221（A.55 四路径随 HERE·机1 m152 小 pt 0 触）②A5-A9 段后新增逐 seed 块→numerics_tau_per_seed.json ③NL 段后新增逐 seed 块（nll 面→greedy 面）→nl_readings_per_seed.json＋nl_greedy_outputs_per_seed.json ④EXIT_FILES 增 3 项 ⑤统计段后回填 NL nll 面逐 seed 汇总（复用 paired）。seed0 原块/训练/读数/统计代码 0 变·判死线所在不变。预注册修订件＝prereg/预注册修订_n20扩充_队212_20261221.md（env 钉定）。
+ 底本＝队175 修复副本 run_pr_cell175.py（e07c686fc86b53d9·在档 0 触）·本件＝独立副本·队181 改动逐处标 [队181 F#]·判死线四项与判据原文 0 改。
+   F11 A9 阳性对照重设计（建议单 O1）＝合成交互项注入对：联合态在挂载位输出端加 Δy=κ·g(u)·ȳ（g(u)=Σ_{i<j}u_i²u_j²·单成员态恒 0）·κ=0 可加臂须不检出／κ*=10ε 注入臂须检出·
+       读出与 D_model 同径（fp64 重建→norm→lm_head→JS·base 参照·joint−Σ8 单成员）＋numpy fp64 独立实现互核·检出门跑前钉死·未检出→fail-loud 受阻存档出口（预注册 §四.3/§四.4）
+@@ -36,7 +37,7 @@
+ 
+ T_START = time.time()
+ _HARD_RAW = os.environ.get("HARD_DEADLINE", "0")   # epoch·预算闸硬帽（机面开机窗）·解析见 [队175 F6]
+-HERE = "/root/autodl-tmp/work_cell181"   # [队181 F14] 全新空目录（队175 修复版要求：目录内已有出口件即拒绝启动·过程登记态读数 work_cell164 0 触）
++HERE = "/root/autodl-tmp/fire212_20261221"   # [队212] 输出根目录另立（队181 F14 空目录形制沿·work_cell181 0 触）（队175 修复版要求：目录内已有出口件即拒绝启动·过程登记态读数 work_cell164 0 触）
+ PREREG_DIR = os.path.join(HERE, "prereg")
+ OUT = os.path.join(HERE, "readings")
+ A55 = os.path.join(HERE, "a55")
+@@ -124,7 +125,8 @@
+ RUN_ID = "%s-%d" % (now(), os.getpid())
+ with open(LEDGER, "a", encoding="utf-8") as _f: _f.write(json.dumps({"event": "start", "run_id": RUN_ID, "ts": now(), "runner_sha16": sha_file(os.path.abspath(__file__)), "part2": PART2, "restart_auth": RESTART_AUTH or None, "dryrun": DRY, "profile": os.path.basename(_PROFILE_PATH) or None}) + "\n")
+ EXIT_FILES = ["run_summary.json", "readings_D.csv", "readings_H.csv", "nl_readings.json", "numerics_tau.json", "determinism_check.json", "pin_conservation_log.json",
+-              "budget_log.json", "data_split.json", "run_log.txt", "stats.json", "a55/c164_latest_pt.pt", "a55/c164_best_effect_pt.pt", "watchdog_verify_record.json"]
++              "budget_log.json", "data_split.json", "run_log.txt", "stats.json", "a55/c164_latest_pt.pt", "a55/c164_best_effect_pt.pt", "watchdog_verify_record.json",
++              "numerics_tau_per_seed.json", "nl_readings_per_seed.json", "nl_greedy_outputs_per_seed.json"]   # [队212] 逐 seed 出口件 3 项
+ def _exit_path(f): return os.path.join(HERE, f) if f.startswith("a55/") else os.path.join(OUT, f)
+ _pre = [f for f in EXIT_FILES if os.path.exists(_exit_path(f))]
+ if _pre and not PART2: fail("出口件 0 覆盖守卫：OUT 已有在档出口件 %s·读数 0 改→换新 HERE（干跑＝新目录）" % _pre)
+@@ -549,6 +551,42 @@
+ dump({"A6": A6, "det_mode": det_mode}, "determinism_check.json")
+ log("A5-A9 done", json.dumps(TAU))
+ 
++# ---------- [队212 Q1] A5/A6/A7/A9 逐 seed 扩充（n=20·预注册修订件 §二.4 先钉）----------
++# seed0 原块（numerics_tau.json·判死线所在）0 变；本块＝登记面：A6 每 seed 两次同配置重训·A7/A9 取主环在册态（S=30）·uvec(seed)
++_ps_t0 = time.time(); tau_ps = []
++for _seed in SEEDS:
++    budget_check("A5A9_ps")
++    fresh_state(); _h5 = m152.FoldedHolder(model, PCTX, None, {}); _h5.pristine_backup_rows(); _h5.register_cell(3, None, None, empty=True)
++    _la = model(input_ids=_ids5).logits.detach().clone()
++    _b3 = model.get_buffer("habit_cell_carrier_3")
++    _b3.copy_(torch.randn(_b3.shape, generator=torch.Generator(device="cpu").manual_seed(_seed)).to(dev)); _lb = model(input_ids=_ids5).logits.detach().clone()
++    _a5_ident = bool(torch.equal(_la, _lb))
++    _rep = []
++    for _tag in ("rep1", "rep2"):
++        budget_check("A6_ps"); _h6, _st6, _, _ = train_arm("A1", _seed, S)
++        _lg6 = ce_top(Wtop_of(_st6[0], _st6[1], assign_default()), "dev0")[1]
++        _rep.append({"tag": _tag, "D": D_model(_st6[0], _st6[1], assign_default(), uvec(_seed))[0],
++                     "Wtop_sha16": hashlib.sha256(Wtop_of(_st6[0], _st6[1], assign_default()).cpu().numpy().tobytes()).hexdigest()[:16],
++                     "logits_sha16": hashlib.sha256(_lg6.cpu().numpy().tobytes()).hexdigest()[:16]})
++    _st = states["A1"][_seed]; _u = uvec(_seed)
++    _Dt = D_linear(_st[0], _st[1], a1, _u, x_ref)[0]
++    _Wt = Wtop_of(_st[0], _st[1], a1).cpu().numpy(); _un = _u.numpy()
++    _o0 = sm(_Wt @ x); _D7np = jsn(sm(_Wt * (1 + EPS * _un)[:, None] @ x), _o0) - sum(jsn(sm(_Wt * (1 + EPS * np.eye(8)[i] * _un[i])[:, None] @ x), _o0) for i in range(8))
++    _d9a, _, _ = D_a9(_st[0], _st[1], a1, _u, 0.0); _d9i, _, _m9 = D_a9(_st[0], _st[1], a1, _u, A9_KAPPA)
++    _add = abs(_rep[0]["D"] - _rep[1]["D"]); _tau = max(abs(_Dt), abs(float(_D7np)), _add)
++    tau_ps.append({"seed": _seed, "A5_logits_bitwise_identical": _a5_ident, "A5_R": 0.0 if _a5_ident else None,
++                   "A6_abs_delta_D": _add, "A6_Wtop_digest_equal": _rep[0]["Wtop_sha16"] == _rep[1]["Wtop_sha16"], "A6_rep_D": [_rep[0]["D"], _rep[1]["D"]],
++                   "A7_D_twin_torch_fp64": _Dt, "A7_D_twin_numpy_fp64": float(_D7np), "A7_rel_diff": abs(_Dt - float(_D7np)) / max(abs(_Dt), 1e-300),
++                   "A9_D_add_k0": _d9a, "A9_D_int_kstar": _d9i, "A9_g_u": _m9["g_u"], "tau_num_seed": _tau,
++                   "A9_int_detected": bool(_d9i >= A9_GATE * _tau), "A9_additive_not_detected": bool(abs(_d9a) <= _tau * (1 + 1e-9))})
++    log("A5A9 seed done", _seed, json.dumps(tau_ps[-1], default=float))
++dump({"design": "[队212 Q1] A5/A6/A7/A9 逐 seed（n=%d）·A6 每 seed 两次同配置重训·A7/A9 取主环在册态·uvec(seed)·seed0 原块见 numerics_tau.json（判死线所在·0 变）" % len(tau_ps),
++      "n": len(tau_ps), "gate_rule": TAU["A9_gate"]["rule"], "gate_mult": A9_GATE, "kappa_star": A9_KAPPA,
++      "A5_ident_all": all(r["A5_logits_bitwise_identical"] for r in tau_ps), "A9_int_detected_seeds": int(sum(r["A9_int_detected"] for r in tau_ps)),
++      "A9_additive_not_detected_seeds": int(sum(r["A9_additive_not_detected"] for r in tau_ps)), "per_seed": tau_ps,
++      "note": "登记面·定谳归主控验收位〔A.45〕·训练路径 0 消费随机数→逐 seed 变异仅来自探针向量 u（seed_semantics 原注沿）"}, "numerics_tau_per_seed.json")
++log("A5-A9 per-seed done", "n=%d wall=%.0fs" % (len(tau_ps), time.time() - _ps_t0))
++
+ # ---------- NL-A/B/C ----------
+ budget_check("NL")
+ for i, p in enumerate(probes): cache_seq("nl%02d" % i, p["text"])
+@@ -593,6 +631,40 @@
+ NLr["greedy_change_rate"] = chg; NLr["greedy_outputs_sha16"] = {k: hashlib.sha256("\n".join(v).encode()).hexdigest()[:16] for k, v in gen.items()}
+ dump(NLr, "nl_readings.json"); log("NL done", chg)
+ 
++# ---------- [队212 Q2] NL 族逐 seed 扩充（n=20·预注册修订件 §二.5 先钉）＝nll 面→greedy 面 ----------
++_nl_t0 = time.time(); nl_ps = {"design": "[队212 Q2] NL 族逐 seed（n=%d）·每 seed 以其 A1 态为 cell_on／A8 态为 sham·50 探针同集·seed0 原块见 nl_readings.json（0 变）" % len(SEEDS),
++                              "probes_N": N_PROBES, "nll_face": [], "greedy_face": [], "greedy_done_seeds": 0}
++for _seed in SEEDS:
++    budget_check("NL_ps_nll")
++    _st = states["A1"][_seed]; _st8 = states["A8"][_seed]; _Won = Wtop_of(_st[0], _st[1], a1); _Wsh = Wtop_of(_st8[0], _st8[1], assign_default("6", "7"))
++    _rows = []
++    for i, p in enumerate(probes):
++        k = "nl%02d" % i; e = {"id": p["id"], "lang": p["lang"], "group": p["group"]}
++        for st, W in (("base", W_off), ("cell_off", W_off), ("cell_on", _Won), ("sham", _Wsh)): e["nll_" + st] = nll_top(W, k)
++        e["dnll_on_off"] = e["nll_cell_on"] - e["nll_cell_off"]; e["dnll_sham_off"] = e["nll_sham"] - e["nll_cell_off"]
++        e["js_on_last"] = float(js64(dist(logits_last(_Won[None], CACHE[k])[0]), dist(logits_last(W_off[None], CACHE[k])[0])))
++        for cond in ("PL_ON", "PL_IRR", "PL_SHUF"): e["nll_on_" + cond] = nll_top(_Won, "%s_%s" % (k, cond)); e["nll_off_" + cond] = nll_top(W_off, "%s_%s" % (k, cond))
++        _Wa1 = _Won.clone(); _Wa1[0:4] = 0; _Wa2 = _Won.clone(); _Wa2[4:8] = 0
++        e["nll_ablate1"] = nll_top(_Wa1, k); e["nll_ablate2"] = nll_top(_Wa2, k)
++        e["nll_swap"] = nll_top(torch.cat([_Won[4:8], _Won[0:4]]), k)
++        e["nll_clamp"] = nll_top(torch.cat([_st[1]["1"][None].expand(4, -1), _st[1]["2"][None].expand(4, -1)]), k)
++        _rows.append(e)
++    nl_ps["nll_face"].append({"seed": _seed, "probes": _rows})   # 汇总字段＝统计段后回填（paired() 定义于统计段·NL 段之后·本地微核 10:39 检出）
++    dump(nl_ps, "nl_readings_per_seed.json"); log("NL nll-face seed done", _seed)
++_gen_ps = {}
++for _seed in SEEDS:
++    budget_check("NL_ps_greedy")
++    fresh_state(); _g = {"base": greedy()}
++    _st = states["A1"][_seed]; _h = mount("A1", _st, (1, 2)); _g["cell_on"] = greedy(); _h.unfold(); _g["cell_off"] = greedy()
++    mount("A8", states["A8"][_seed], (6, 7)); _g["sham"] = greedy()
++    _c = {kk: sum(a_ != b_ for a_, b_ in zip(_g[x_], _g[y_])) / float(N_PROBES) for kk, x_, y_ in (("on_vs_off", "cell_on", "cell_off"), ("sham_vs_off", "sham", "cell_off"), ("off_vs_base", "cell_off", "base"))}
++    nl_ps["greedy_face"].append({"seed": _seed, "greedy_change_rate": _c, "greedy_outputs_sha16": {kk: hashlib.sha256("\n".join(v_).encode()).hexdigest()[:16] for kk, v_ in _g.items()}})
++    nl_ps["greedy_done_seeds"] = len(nl_ps["greedy_face"]); _gen_ps[str(_seed)] = _g
++    dump(nl_ps, "nl_readings_per_seed.json")
++    with open(os.path.join(OUT, "nl_greedy_outputs_per_seed.json"), "w", encoding="utf-8") as f: json.dump(_gen_ps, f, ensure_ascii=False, indent=1)
++    log("NL greedy-face seed done", _seed, json.dumps(_c))
++log("NL per-seed done", "nll=%d greedy=%d wall=%.0fs" % (len(nl_ps["nll_face"]), nl_ps["greedy_done_seeds"], time.time() - _nl_t0))
++
+ # ---------- 统计（登记·定谳归主控） ----------
+ try:
+     from scipy import stats as sps; HAS = True
+@@ -665,6 +737,13 @@
+                                       "A9_detected": TAU["A9_detected"], "NL_A": "TOST 等价成立（须 base≡cell-off 核达）" if (NLA["tost_equiv_dnll"] and NLA["change_lt_5pct"] and NLA["base_eq_celloff_outputs"]) else "登记 ΔNLL CI/改变率/子组"}}
+ dump(stats, "stats.json")
+ 
++# [队212 Q2] nll 面逐 seed 汇总回填＝复用统计段 paired()（与 NL-A 同式·0 另写公式）
++for _r in nl_ps["nll_face"]:
++    _dn = np.array([e["dnll_on_off"] for e in _r["probes"]]); _pd = paired(_dn.tolist())
++    _r.update({"mean_dnll": _pd["mean"], "sd_dnll": _pd["sd"], "median_dnll": float(np.median(_dn)), "max_abs_dnll": float(np.abs(_dn).max()), "ci90_dnll": _pd["ci90"], "ci95_dnll": _pd["ci95"],
++               "mean_dnll_sham": float(np.mean([e["dnll_sham_off"] for e in _r["probes"]])), "mean_js_on_last": float(np.mean([e["js_on_last"] for e in _r["probes"]]))})
++dump(nl_ps, "nl_readings_per_seed.json"); log("NL nll-face summary filled", "n=%d" % len(nl_ps["nll_face"]))
++
+ # ---------- A.55 / t1 守恒核 / 版本 / 预算 ----------
+ os.makedirs(A55, exist_ok=True)
+ best = min(per_seed, key=lambda r: r["A1_ce"][2])

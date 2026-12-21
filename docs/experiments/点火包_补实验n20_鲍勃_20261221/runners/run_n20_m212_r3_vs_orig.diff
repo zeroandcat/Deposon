@@ -1,0 +1,12 @@
+2c2
+< # run_n20_m212.sh — 队212 补实验 n=20 扩充·机1(:41995) 有卡启动脚本（供队211）·鲍勃-实验分析师·2026-12-21
+---
+> # run_n20_m212_r3.sh — 队224 r3（原件 run_n20_m212.sh 0 改·diff 随包）·队212 补实验 n=20 扩充·机1(:41995) 有卡启动脚本（供队211）·鲍勃-实验分析师·2026-12-21
+10a11,13
+> # [r3·队224 最小修订②] 余量算式 -c 缺 import time（原书缺陷②·14:23 首启 NameError 0 点火）→补 import time·其余 0 改
+> # [r2·队224 最小修订] 前移 source env 至任何 python 调用之前（原件 python3 在 source 前调用→exit 127·队218/队224 定位）·其余 0 改
+> . /root/autodl-tmp/premod172/env_premod172.sh
+18c21
+< REMAIN=$(python3 -c "print(int($PID1_EP+7200-time.time()))")
+---
+> REMAIN=$(python3 -c "import time; print(int($PID1_EP+7200-time.time()))")

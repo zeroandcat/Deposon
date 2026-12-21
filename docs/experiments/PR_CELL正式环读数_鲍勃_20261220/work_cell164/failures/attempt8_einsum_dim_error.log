@@ -1,0 +1,19 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 55/311 [00:00<00:00, 549.87it/s]Loading weights:  35%|███▌      | 110/311 [00:00<00:00, 520.94it/s]Loading weights:  52%|█████▏    | 163/311 [00:00<00:00, 509.44it/s]Loading weights:  69%|██████▉   | 215/311 [00:00<00:00, 391.88it/s]Loading weights:  83%|████████▎ | 258/311 [00:00<00:00, 402.01it/s]Loading weights:  97%|█████████▋| 301/311 [00:00<00:00, 405.07it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 441.92it/s]
+[2026-12-20T12:01:08] det_mode strict
+[2026-12-20T12:01:08] cache dev done recon_max_abs=9.770e-15
+[2026-12-20T12:01:08] train_len 28
+[2026-12-20T12:01:10] train A0 20261219 25 loss=6.637125
+[2026-12-20T12:01:11] train A1 20261219 25 loss=7.199060
+[2026-12-20T12:01:12] train A8 20261219 25 loss=6.586095
+Traceback (most recent call last):
+  File "/root/autodl-tmp/work_cell164/run_pr_cell164.py", line 301, in <module>
+    Dp = D_batch(st1[0], st1[1], assigns, u); Hp = H_batch(st1[0], st1[1], assigns, DEV)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/work_cell164/run_pr_cell164.py", line 174, in D_batch
+    yt = torch.einsum("rbij,tj->rbi", Ws, c["x"][-1]).reshape(Rn * 10, 1024)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/functional.py", line 422, in einsum
+    return _VF.einsum(equation, operands)  # type: ignore[attr-defined]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: einsum(): the number of subscripts in the equation (2) does not match the number of dimensions (1) for operand 1 and no ellipsis was given

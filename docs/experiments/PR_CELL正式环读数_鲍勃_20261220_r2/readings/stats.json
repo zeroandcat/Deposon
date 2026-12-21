@@ -1,0 +1,152 @@
+{
+ "J1_prime": {
+  "mean": 1.50797490840613e-09,
+  "sd": 3.7955451123747265e-09,
+  "d_paired": 1.7767853121105106,
+  "p_two_sided": 0.091618155143883,
+  "ci95": [
+   -2.6839488440191604e-10,
+   3.284344701214176e-09
+  ],
+  "ci90": [
+   4.044313892142725e-11,
+   2.9755066778908324e-09
+  ],
+  "n": 20,
+  "tau_num": 3.290763910243307e-05,
+  "ci95_lower_gt_tau": false,
+  "dir_true_gt_sham": true,
+  "dir_true_gt_pseudo": true,
+  "raw_means": {
+   "D_true": -1.6357425327159027e-09,
+   "D_sham": -3.143717441122033e-09,
+   "D_pseudo": -2.0825591312889664e-06
+  },
+  "scipy": true,
+  "S100": {
+   "mean": 4.216477573118042e-09,
+   "sd": 1.0783141002384252e-08,
+   "d_paired": 1.7487169048444402,
+   "p_two_sided": 0.09647834998175078,
+   "ci95": [
+    -8.301877624550108e-10,
+    9.263142908691093e-09
+   ],
+   "ci90": [
+    4.7220845213899506e-11,
+    8.385734301022183e-09
+   ]
+  },
+  "nonpaired_sens": "双样本敏感性登记略（配对为主判）",
+  "four_conditions_met": false
+ },
+ "J3_prime": {
+  "p_perm_D_median": 0.49549999999999994,
+  "p_perm_H_median": 1.0,
+  "p_perm_D_max": 0.982,
+  "p_perm_H_max": 1.0,
+  "H_true_mean": 0.5623351446188083,
+  "H_perm_mean": 0.6748559243498418,
+  "collapse_check": {
+   "H_true_zero_seeds": 0,
+   "single_bundle_always_on_seeds": 0,
+   "note": "逐束激活率见 readings_H.csv·塌缩/单束常开须排除后方可作机制证据"
+  }
+ },
+ "CELL_NULL": {
+  "bound_delta": 8,
+  "logit_js_true_mean": 0.021930261287311504,
+  "null_sham_q95": 0.02180855660833854,
+  "null_A5_R": 0.0,
+  "null_A5_note": "[队181 F13·O3] A5＝构造性零对照（空 carrier 不连前向→logits 逐位同→R≡0）·臂定位＝实现自检·不计入证据强度·CELL-NULL 零分布以 A8 配对为主",
+  "js_exceeds_q95_seeds": 20,
+  "mean_obs_gt_q95": true
+ },
+ "NL_A": {
+  "mean_dnll": 1.0500575765736893,
+  "median_dnll": 1.0783231030432923,
+  "max_abs_dnll": 2.0827727359588017,
+  "ci90_dnll": [
+   0.9471831284222936,
+   1.152932024725085
+  ],
+  "ci95_dnll": [
+   0.926748499319435,
+   1.1733666538279435
+  ],
+  "equiv_bound_nat": 0.01,
+  "tost_equiv_dnll": false,
+  "change_rate_on_vs_off": 0.98,
+  "change_rate_ci95_upper": 0.9871955432988223,
+  "change_lt_5pct": false,
+  "base_eq_celloff_outputs": true,
+  "subgroup_mean_dnll": {
+   "cell_pos": 1.0236959940143864,
+   "cell_neg": 1.2523965671800596,
+   "para": 1.10800350047638,
+   "cross": 0.906814641265848,
+   "heldout": 0.9593771799317713
+  },
+  "lang_mean_dnll": {
+   "en": 0.9428914139414033,
+   "zh": 1.157223739205975
+  },
+  "NLB_mean_dnll_on_minus_off": {
+   "PL_ON": 0.5204754935508346,
+   "PL_IRR": 0.3357205094431736,
+   "PL_SHUF": 0.480382680463707
+  },
+  "NLC_mean_nll": {
+   "cell_on": 7.736061072885468,
+   "ablate1": 8.017296127720293,
+   "ablate2": 7.742352033205567,
+   "swap": 8.047601763296932,
+   "clamp": 7.7360653779317134
+  },
+  "note": "TOST 等价＝ΔNLL 90% CI 全落 ±0.01 nat 且改变率 95% CI 上界<5%；p>0.05≠无足迹；归因边界见预注册 §2.4"
+ },
+ "holm": {
+  "note": "[队181 F12·O2] Holm 机械实现·族成员＝J3′ 两置换 p（p_perm_D／p_perm_H·m=2）＝登记面；预注册 §四.2 文字「Holm·m=3」之族内 CELL-NULL／NL-A 在原件无单一 p 值定义→不入族·本件 0 偷换判据·族定义归修订版 v2 定稿（R11）；定谳＝主控验收位〔A.45〕",
+  "family_alpha": 0.05,
+  "median": {
+   "m": 2,
+   "p": [
+    0.49549999999999994,
+    1.0
+   ],
+   "alpha_adj": [
+    0.025,
+    0.05
+   ],
+   "reject": [
+    false,
+    false
+   ]
+  },
+  "max": {
+   "m": 2,
+   "p": [
+    0.982,
+    1.0
+   ],
+   "alpha_adj": [
+    0.025,
+    0.05
+   ],
+   "reject": [
+    false,
+    false
+   ]
+  }
+ },
+ "readout_for_adjudication": {
+  "J1_S30": "未获支持",
+  "J1_S100_d": 1.7487169048444402,
+  "J1_S100_ci95": [
+   -8.301877624550108e-10,
+   9.263142908691093e-09
+  ],
+  "A9_detected": true,
+  "NL_A": "登记 ΔNLL CI/改变率/子组"
+ }
+}

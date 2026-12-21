@@ -1,0 +1,7 @@
+# requirements_pr_cell181.txt — PR-CELL runner 依赖钉版（队181·鲍勃·承 requirements_pr_cell175.txt 口径·scipy 钉版＝队175 供料注补兑）
+# 口径：「干跑实测」列＝本机 CPU 干跑环境版本；机1 生产环境版本以点火前 pip freeze 登记进 run_summary 为准（机1 transformers/numpy/scipy 确切版本当前材料未确认·队164 run_summary 未产出）
+scipy==1.14.1          # 干跑实测 1.14.1·py3.12/torch2.7 兼容·统计面必需（配对 t/CI/置换 p/Holm〔队181 F12〕·runner 启动即 import 自检·缺位 fail-loud）
+numpy>=1.26,<2.3      # 干跑实测 2.1.3（scipy 1.14.1 上界约束）
+torch==2.7.0          # 机上 torch 2.7（队164 脚本自注）·干跑实测 2.7.0+cpu
+transformers==5.26.0  # 干跑实测 5.26.0；另机在位 5.24.1（机2）／5.26.0（新机）双版〔队172/173〕·机1 点火前 pip freeze 核定后钉死
+# 机面另需：nvidia-smi（driver 登记）·/proc/1/stat 可读（开机窗硬帽自动推导〔§三.1 D7〕）·watchdog_verify.json（§六 挂装核验记录·跑前硬门）·全新空目录 /root/autodl-tmp/work_cell181（含 prereg/ 钉定件）
