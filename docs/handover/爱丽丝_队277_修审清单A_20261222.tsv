@@ -1,0 +1,48 @@
+编号	稿内位置（队274 底本行）	问题	严重度	修订建议	回单锚／证据	来源	判	理由
+A01	摘要 L43	「two permutation p-values (0.4955 and 1.0) that survive Holm correction」＝survive 惯指校正后仍显著，此处 p 值未达显著、语义相反	重大	改「that are not rejected under Holm correction」	ev10_chunk1 item L43｜stats.json holm reject[false,false]	kimi-dsh c1#10	采纳→B E1	语义反向＝读者误读判读结论
+A02	结论前 §5 L372	「output distribution changes, in the direction of higher NLL, on every probe but one」把 +1.050 均值与 49/50 贪心改变率并写＝NLL 逐探针方向断言	重大	改「NLL rises on 48 of the 50 probes (mean +1.050 nat) and 49 of 50 greedy outputs change」	nl_readings.json probes.dnll_on_off>0 计数＝48/50（席侧实算·件 2ca2ee0ecbcee305）	kimi-dsh c3#2＋席侧实算	采纳→B E3	回单提示方向断言风险·实核＝正 48/负 2·原句不成立
+A03	图1 题 L90–92 与 §3 L104／附录A L436	「9 buffers (five carriers and four steps)」vs §3 构造「one carrier per bundle + one step per member row」（k=2→2+8=10）＝结构描述与登记缓冲清单不合	阻断（待核）	执笔/实验席按运行器实锚重述挂载件数（9＝carriers 1,2,3,6,7＋steps 1,2,6,7·前向用 cells 6,7）	run_pr_cell181.py L80–81 WHITELIST·L364–370 ShamHolder 前向·L282 assign_default（runner sha 9ce184aa…）	kimi-dsh c1#4＋席侧源码核	呈主控核位→鲍勃/查理	本窗 0 断言真值·B 标待核 0 虚填
+A04	§3 式(1) L106 与运行器前向形制	式(1) W_eff[i]=s_i·c_k 为替换式；运行器 sham 前向＝基座行＋s·γ·c（加式）·真束前向形制未核	阻断（待核）	核真束 FoldedHolder 前向后择一：改写式(1)或补一句 sham 加式说明	run_pr_cell181.py L368–370（sham）·cell_alpha.py 真束模块未读	席侧源码核	呈主控核位→鲍勃	涉「equal capacity control」可比性表述
+A05	表1 A9 行 L157	ȳ 与 u 未定义＝注入项不可独立重建	重大	补定义：ȳ＝训练未扰动态 8 成员行输出均值·u＝单位探针向量	runner L505/L513	kimi-dsh c1#7	采纳→B E6	定义性补写·0 新读数
+A06	§4.2 L127–131	JS 直接作用于 logits·归一化与对数底未述	重大	补「natural-log units between the softmax distributions」	runner L277–281 dist()/js64()	kimi-dsh c1#19	采纳→B E17	同上
+A07	表1 题 L163	「g(u) vanishes whenever only one member is perturbed」被回单质疑	一般	数学成立（单成员态 u 仅一非零坐标）·加括注澄清	回单判读不成立·采澄清句	kimi-dsh c1#2	采纳（澄清句）→B E16	回单本体不采
+A08	§4.4 多轮规则 L182	「A failed A9 detection triggers the validity kill line」未述口径＝seed-0 门还是逐重复门（R-PS4 4/20）	重大	补「evaluated on the seed-0 gate of the main run; extension registers per-repetition gates without adding a stop line」	L190 延伸两条停止线	kimi-dsh c1#1	采纳→B E15	判死线口径钉明·0 改判读
+A09	§4.4 J3′ L178	H 公式未给	一般	补 H=−Σp_k ln p_k	0.75/0.25→0.5623 复算合（席侧）	kimi-dsh c1#8	采纳→B E7	
+A10	§4.4 J3′ L178	「gate collapse / single-bundle-always-on」无操作定义	一般	补 runner 计数式（H=0 探针数与单束常开探针数均须 0）	stats.json J3_prime.collapse_check	kimi-dsh c1#9	采纳→B E8	
+A11	§4.4 CELL-NULL L179	只述比较未述判读规则；bound-count 未评→整体无判	一般	补「observable 须两者均超分位；一部件不可评即不写判」	预注册 v2 §四.2 CELL-NULL 行	kimi-dsh c1#6	采纳→B E4	
+A12	§4.4 NL-A L180＋表3 L282	「equivalence test」以均值点判·CI 形未述	一般	改「pre-registered equivalence rule」并注 stats 另记 CI 形（90% CI 落 ±0.01）＝两形均不达	stats.json NL_A.tost_equiv_dnll=false·ci90[0.947,1.153]	kimi-dsh c1#5	采纳→B E5	
+A13	表1 NL-B L159	「rules out extra context」＝角色列写成已排除	一般	改「tests the extra context explanation」	—	kimi-dsh c1#11	采纳→B E9	
+A14	§1 L49	「answers with one run」vs §5 两跑	一般	改「one registered run and its pre-registered extension」	—	kimi-dsh c1#12	采纳→B E10	
+A15	图1 题 L91／§4.1 L119／附录A L436	词表 151,936 vs 151,643 vs 151,669 三数未贯通	一般	注 151,643+26=151,669·151,936−151,669=267	算术实核	kimi-dsh c1#13	采纳→B E11a/b	
+A16	图1 题 L97	「T+R+A=1」与 §2 |t|²+|r|²+|a|²=1 记号不接	一般	加「(the shares of Sec.2)」	—	kimi-dsh c1#14	采纳→B E12	
+A17	图1 题 L90/L92	「CELL-a」vs 全稿 CELL-α	一般	题文改 CELL-$\alpha$（图内位图 0 触·投稿前核）	—	kimi-dsh c1#15	采纳→B E13a/b	
+A18	§1 L53	「has no proof on record」＝对文献的全称断言	一般	改「no proof offered or tested here」	—	kimi-dsh c1#16	采纳→B E14	
+A19	作者块 L36	机构/邮箱占位行	一般（投稿前件）	维持·投稿前补（A.57⑤）	—	kimi-dsh c1#17	不动	既定占位纪律
+A20	表1 题 L224	「A9's detection power holds only for…」未锚 seed-0 口径（R-PS4 4/20）	一般	补「at the seed-0 probe vector…not extrapolated to other probe vectors (R-PS4; Limitations 10)」	—	kimi-dsh c2#1＋c3#5	采纳→B E18	
+A21	§5.5 L292	「none of which this run supplies」与同段 NL-C 点读数矛盾	重大	改三分句：NL-C 点登记无区间·sham 同向·未跑带推断的 ablate-and-restore	—	kimi-dsh c2#2	采纳→B E19	
+A22	§5.4 L258	20/20 超分位＝读数不依赖探针向量（§5.6）＝设计重数非独立确认	重大	补一句设计后果声明	L321「on/off logit JS 同值」	kimi-dsh c2#3	采纳→B E20	
+A23	表3 题 L288	「Every number is a registered reading」未豁免 sham 区间（重算）与图e CP 区间（图用）	一般	改「except the sham-on interval…; CP intervals computed for the figure」	—	kimi-dsh c2#4	采纳→B E21	
+A24	§5.6 跨机段 L323	「two per-probe csv files」列 byte-identical 而「per-probe file 18 timing fields」列 differing＝文件名未分	一般（待核）	执笔按队199 对表件列名	A28 跨机复验域 a114273b7924475f	kimi-dsh c2#5	待核→查理	本窗未开读该域
+A25	§5.3 L253	Holm 是否按 median/max 各自成族未述	一般	补「applied separately within each aggregation」	stats.json holm.median/max 各 m=2	kimi-dsh c2#6	采纳→B E22	
+A26	§5.5 L292	「bound far outside the interval」位置读法	一般	改「95% interval lies entirely above the equivalence bound」	—	kimi-dsh c2#7＋队263 c4#3	采纳→B E23	
+A27	§5.6 L325	逐重复地板「larger of the two implementations」漏 repeat |ΔD|	一般	补齐与表4 题一致	表4 题 L317	kimi-dsh c2#8	采纳→B E24	
+A28	表2 注 L241	Raw means 未标 S=30	一般	标「at S=30」	−1.636e-9−(−3.144e-9)=1.508e-9 合	kimi-dsh c2#9	采纳→B E25	
+A29	表3 L279／图3e 题 L266	「95% upper bound 0.987」口径（单/双侧·CP）未述；且 0.9872＝scipy 1.14.1 binomtest exact 输出·与教科书式 CP 上界 0.99949（beta.ppf(0.975;50,1)）不合	一般（待核）	核口径后注「scipy binomtest exact」或改标准式值；两值均≫0.05＝结论 0 变	席侧实算（49/50·双侧 0.9995/单侧 0.9990）	kimi-dsh c2#10＋席侧实算	呈主控核位→鲍勃	B 0 动该数·0 擅改读数
+A30	§5.9 偏离6 L362	A4@S=100 以 S=30 值代入＝事后替代（已披露）	一般	补「not used in any adjudication at S=100」	表2 题 condition (d) 口径	kimi-dsh c3#1	采纳→B E26	
+A31	§6 L370	「registers the reproducibility of the pipeline」过宽	一般	收窄为「byte-identical reproduction…second host」＋非一般保证	Limitations 11	kimi-dsh c3#3	采纳→B E27	
+A32	§5.7/§5.8（L327–351）	两探针节置于主结果＝打断论证链	一般	移 supplement／独立报告	—	kimi-dsh c3#4	不采纳（呈主控知悉）	报告面已带边界句「tests no criterion」·移位归执笔位
+A33	§5.7 L330	「rose linearly」＝两点不支持线性	一般	改「difference of 270…not an established linearity」	270=257,645−257,375 合	kimi-dsh c3#5	采纳→B E28a/b	
+A34	§5.8 L351	「side by side as the trigger's cost」＝因果语	一般	删 cost 关系断言	同段已言因果未立	kimi-dsh c3#6	采纳→B E29	
+A35	§5.5 L294／表4 L312／局限2 L381	「seed-to-seed」与全稿「never seeds trained」体例冲突	一般	三处改「repetition-to-repetition」	—	kimi-dsh c3#7	采纳→B E30a/b	
+A36	局限9 L388	「major library version」＝5.24.1/5.26.0 为 minor 差	一般	改「across library versions」	—	kimi-dsh c3#8	采纳→B E31	
+A37	§5.7/§5.8（L330/L341）	账面耗散账 D 与统计量 D 记号相撞	一般	账面量改 D_led	—	kimi-dsh c3#9	采纳→B E28a–d/c	
+A38	参考文献 L424	Lakens 条回单称「9(4), 2018」	—	不采纳：Lakens 2017 SPPS 8(4) 355–362 正确（队221 文献核验定稿）	队221 核验注	kimi-dsh c3#10	不采纳	回单事实错
+A39	Use of AI L407	回单要求压缩过程叙述	—	不采纳：AI 使用披露为投稿必备·非元对话（A.36）	—	kimi-dsh c3#11	不采纳（呈主控知悉）	
+A40	参考文献 L417–427	「Verified.」与著录核验语印在可见正文＝流程元数据	一般（投稿前必清）	核验语移 % 注释行·正文仅留著录字段	—	kimi-dsh c3#12	采纳→B E2a–g	
+A41	§4.2 L134–136 vs 预注册 §四.1(c)	预注册 τ_num＝A7|D| 与 A6|ΔD| 95% 分位较大者；稿按点集极大报告且未入偏离清单	重大	偏离3 末补一句披露（点集退化·报最大值·0 报分位）	预注册件 a22dd1fedb521630 L120	kimi-dsh c1 NEEDS_EXPERIMENT 派生＋席侧对读	采纳→B E32	透明性·判读 0 变（(c) 仍不达）
+A42	未测清单 L397	「any model other than Qwen3-0.6B」vs §6 (ii) 在册 4B 机械学读数	一般	改「the mount on any model other than」	L374	席侧	采纳→B E33	
+A43	附录C L446	核位(b)：新机 5.26.0 句保留附录不降展望是否成立	—	成立：CPU 文件哈希/分词路径确定性读数·非性能/运行环境断言；加半句限定「no model was run on that machine」	队172 K1 L44–52	kimi-dsh 0 命中＋席侧	采纳→B E34	见 K1 §四(b)
+A44	§5.8「Two comparisons of record」L349	核位(a)：R19 nl210 在环阴性读数（机1 GPU 全设计·J5 未达）未入稿＝选择性呈报风险	重大	处置＝登记一句（0 判读）＋附录B 列件：原文候主控采认	nl193_inloop_readings.json 3a6209390c06571c（on 臂 17/20·18/20 vs off 20/20·靶键均在上下文·phantom 0）	队274 缺口清单 R19＋队219 验收 #3	呈主控核位	B 0 入新读数（执笔位）·拟句见 K1 §四(a)
+A45	§4.4/§8.8/§6 vs PI 19:45:51 帧	核位(c)：新机相关尽作展望＋数据完备前不终稿	—	满足：新机 0 入主体·§6 outlook 段明示 35B 结果不入主体·稿内明书第 2 轮未跑·前缀 16da55c65a2046e7＝修订件现值	修订件实算 16da55c65a2046e7/215	主控钉定项③	满足·留队278 对位行	见 K1 §四(c)
+A46	队263/265 候选稿 42 edits vs 队274 稿	并行候选差异对表	—	39 采纳（38 条逐字＋c4#1 两图题并改）／3 不采纳（c4#8 删 line 精度·c3#9 key name 更准·c4#4 串逗号体例）／c4#3 并入 E23／c3#14 沿 merge265 以底本实测 span 行使	机械对表 edits263_vs_274.json：41 条原文在位未采·1 条转录差	席侧机械核	采纳→B ①段	队274 稿＝队259 稿改 8 处·原 42 条 span 全存
+A47	投稿前	日期行/题名/署名占位	—	维持	—	席侧	不动	

@@ -1,0 +1,88 @@
+{
+ "design": "[队212 Q1] A5/A6/A7/A9 逐 seed（n=3）·A6 每 seed 两次同配置重训·A7/A9 取主环在册态·uvec(seed)·seed0 原块见 numerics_tau.json（判死线所在·0 变）",
+ "n": 3,
+ "gate_rule": "A9_detected ⇔ D_A9(κ*) ≥ gate_mult·τ_num 且 |D_A9(κ=0)| ≤ τ_num（修订版 v2 §2.3 A9·跑前钉死·0 临场改）",
+ "gate_mult": 10.0,
+ "kappa_star": 0.1,
+ "A5_ident_all": true,
+ "A9_int_detected_seeds": 3,
+ "A9_additive_not_detected_seeds": 2,
+ "per_seed": [
+  {
+   "seed": 20261222,
+   "A5_logits_bitwise_identical": true,
+   "A5_R": 0.0,
+   "A6_abs_delta_D": 0.0,
+   "A6_Wtop_digest_equal": true,
+   "A6_rep_D": [
+    -6.147630006829941e-13,
+    -6.147630006829941e-13
+   ],
+   "A7_D_twin_torch_fp64": -1.4222842776328705e-11,
+   "A7_D_twin_numpy_fp64": -1.4222787381016984e-11,
+   "A7_D_twin_ref_longdouble": -1.4222808050434818e-11,
+   "A7_rel_diff": 3.894812914131191e-06,
+   "A7_rel_diff_torch_vs_ref": 2.441563843321276e-06,
+   "A9_D_add_k0": -6.147630006829941e-13,
+   "A9_D_int_kstar": 3.9941448333279216e-07,
+   "A9_g_u": 31.534111593518883,
+   "tau_num_seed": 1.4222842776328705e-11,
+   "A9_int_detected": true,
+   "A9_additive_not_detected": true
+  },
+  {
+   "seed": 20262231,
+   "A5_logits_bitwise_identical": true,
+   "A5_R": 0.0,
+   "A6_abs_delta_D": 0.0,
+   "A6_Wtop_digest_equal": true,
+   "A6_rep_D": [
+    -4.97270119736117e-12,
+    -4.97270119736117e-12
+   ],
+   "A7_D_twin_torch_fp64": 4.151531814035438e-12,
+   "A7_D_twin_numpy_fp64": 4.151497304491243e-12,
+   "A7_D_twin_ref_longdouble": 4.1515249750701695e-12,
+   "A7_rel_diff": 8.31248458170158e-06,
+   "A7_rel_diff_torch_vs_ref": 1.647338100924367e-06,
+   "A9_D_add_k0": -4.97270119736117e-12,
+   "A9_D_int_kstar": 2.0654092589733746e-07,
+   "A9_g_u": 22.63530264161097,
+   "tau_num_seed": 4.151531814035438e-12,
+   "A9_int_detected": true,
+   "A9_additive_not_detected": false
+  },
+  {
+   "seed": 20263240,
+   "A5_logits_bitwise_identical": true,
+   "A5_R": 0.0,
+   "A6_abs_delta_D": 0.0,
+   "A6_Wtop_digest_equal": true,
+   "A6_rep_D": [
+    8.158874121077538e-12,
+    8.158874121077538e-12
+   ],
+   "A7_D_twin_torch_fp64": -2.953804542170842e-11,
+   "A7_D_twin_numpy_fp64": -2.953793423289285e-11,
+   "A7_D_twin_ref_longdouble": -2.953789250377466e-11,
+   "A7_rel_diff": 3.764257722092461e-06,
+   "A7_rel_diff_torch_vs_ref": 5.177008946790533e-06,
+   "A9_D_add_k0": 8.158874121077538e-12,
+   "A9_D_int_kstar": 6.766159465239625e-08,
+   "A9_g_u": 12.574530141671644,
+   "tau_num_seed": 2.953804542170842e-11,
+   "A9_int_detected": true,
+   "A9_additive_not_detected": true
+  }
+ ],
+ "r_ps3_retest": {
+  "rule": "[队258 R-PS3] 修订件 R2-6：torch fp64 vs fp64 参考实现相对差 ≤1e-6＝复测达（登记·0 入判据）",
+  "seed0_block_rel_diff_torch_vs_ref": 2.441563843321276e-06,
+  "per_seed_max_rel_diff_torch_vs_ref": 5.177008946790533e-06,
+  "per_seed_max_rel_diff_torch_vs_numpy": 8.31248458170158e-06,
+  "pass_le_1e-6": false,
+  "pass_conditioned_rev275": true,
+  "rule_rev275": "[队275 G3-修] 量级条件化门（|D_ref|≥1e-8→相对差≤1e-6；否则绝对偏差≤1e-14）·登记·0 入判据·点火门本体＝rps3_precheck_275.py"
+ },
+ "note": "登记面·定谳归主控验收位〔A.45〕·[队258 R2-1] seed＝训练随机源（步缓冲初值噪声）·逐 seed 变异＝训练方差＋数值噪声"
+}

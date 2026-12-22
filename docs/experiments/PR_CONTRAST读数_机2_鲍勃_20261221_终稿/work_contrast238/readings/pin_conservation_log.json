@@ -1,0 +1,132 @@
+{
+ "schema": "v2-append-only(承181 F3)",
+ "attempts": [
+  {
+   "attempt_no": 1,
+   "run_id": "2026-12-21T21:21:16-3652",
+   "t0": {
+    "runner": "f775ef05d5ae2d521666e4adc80e160b12d5c4ffe08dccfa3a32813ce3ee94a6",
+    "base_runner_181": "9ce184aac272c0d8337eb52e3837daf27887bcd77aa6e4af6f8a94b31610e128",
+    "prereg_md": "ef1fff149024c9590dab94d05eef6bc3c4a054b38e44f1c6231de2d82d4a0474",
+    "cell_alpha.py": "a567c77d8eea50ece6f2bbd076ecd140a515ac9df8efed7272e09dd888f6e1c9",
+    "es_cell.py": "82f4fa78ea567fea9081f6cddf3ccd7b379e999c716f6c05b7553802bba6b170",
+    "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "data_split.json": "dde1a8bf28a949cc0d09319c36a3675de208990e37c7566cc48d2dd2b38a2517",
+    "nl_probes.json": "57dcbbae9c5889fb6076fee047dc0f8e744b8685739a854db7b166d3ed1d3b9f",
+    "prompt_lines.json": "d67f11cf62235c5eb776362a5605dbb61ae8a3d95481fdb9cf0daf4fe71fabd3",
+    "contrast_store.json": "88bbbdb81c4c41a5d196eea287e6592d21f74ead123b8af57ef79350e8542229",
+    "tau_src_file": "de638b4f09875b874c23092ff4a4863990004221c1db4545281d50aa7d108d5f"
+   },
+   "t0_ts": "2026-12-21T21:21:19",
+   "value_check": {
+    "arms": [
+     "B_ALL",
+     "B_T",
+     "B_M",
+     "B_C"
+    ],
+    "n_arms": 4,
+    "comparators": [
+     "base",
+     "A0",
+     "cell_off",
+     "cell_on",
+     "sham"
+    ],
+    "seeds": [
+     20261219,
+     20262228,
+     20263237,
+     20264246,
+     20265255,
+     20266264,
+     20267273,
+     20268282,
+     20269291,
+     20270300,
+     20271309,
+     20272318,
+     20273327,
+     20274336,
+     20275345,
+     20276354,
+     20277363,
+     20278372,
+     20279381,
+     20280390
+    ],
+    "S": 30,
+    "lr": 1e-05,
+    "temps": [
+     0.3,
+     0.7,
+     1.0
+    ],
+    "top_p": 0.95,
+    "n_samp": 4,
+    "top_k": 4,
+    "chunk_tok": 128,
+    "bm25": [
+     1.5,
+     0.75
+    ],
+    "max_new_tokens": 32,
+    "equiv_rate": 0.05,
+    "equiv_nat": 0.01,
+    "d_min": 0.8,
+    "alpha": 0.05,
+    "tau_num": 3.290763910243307e-05,
+    "tau_num_src": "numerics_tau.json（sha16 de638b4f09875b87·tau.tau_num）",
+    "tau_applies_to": [],
+    "i1_extractor": "label_v1＝贪心输出→首个句末标点（.!?。！？）或换行前首句→去全部空白→casefold（队236 R2 甲·可复算·版本登记）",
+    "i2_main_temp": "I-2@T=0.7",
+    "holm": "未施加（条文 §5.1–5.3 未列 Holm·逐指标 α=0.05·队236 R14/S3 如实注·如需施加＝预注册修订位）",
+    "arms_note": "条文 §四③ 臂数 5＝4 对照臂（B_ALL/B_T/B_M/B_C）＋对照基线端 A0 态·comparators 另列（S10 形式差如实注）",
+    "store_texts_sha16": "739b8ab57e9ad025",
+    "train_text_sha256": "7271c655c41d1a275abc9414c75db6eb82692773b782c4b0214669b43283075b",
+    "optimizer_state_rule": "A2 切换（UNFOLD）时优化器状态保留＝是（SGD momentum=0·无动量状态·延展子臂自 S=30 续燃同优化器）",
+    "n_probes": 50,
+    "n_pairs_I1": 10,
+    "criterion_source": "修订件 §3.2／§五（预注册_PR_CONTRAST_ARM_定稿_队236_20261221.md·ef1fff149024c959）",
+    "outputs": [
+     "run_summary.json",
+     "readings_D.csv",
+     "readings_H.csv",
+     "nl_readings.json",
+     "numerics_tau.json",
+     "determinism_check.json",
+     "pin_conservation_log.json",
+     "budget_log.json",
+     "data_split.json",
+     "run_log.txt",
+     "stats.json",
+     "a55/c164_latest_pt.pt",
+     "a55/c164_best_effect_pt.pt",
+     "watchdog_verify_record.json",
+     "contrast_readings.json",
+     "contrast_store_sha.txt",
+     "contrast_stats.json"
+    ]
+   },
+   "restart_auth": null,
+   "dryrun": false,
+   "t1": {
+    "runner": "f775ef05d5ae2d521666e4adc80e160b12d5c4ffe08dccfa3a32813ce3ee94a6",
+    "base_runner_181": "9ce184aac272c0d8337eb52e3837daf27887bcd77aa6e4af6f8a94b31610e128",
+    "prereg_md": "ef1fff149024c9590dab94d05eef6bc3c4a054b38e44f1c6231de2d82d4a0474",
+    "cell_alpha.py": "a567c77d8eea50ece6f2bbd076ecd140a515ac9df8efed7272e09dd888f6e1c9",
+    "es_cell.py": "82f4fa78ea567fea9081f6cddf3ccd7b379e999c716f6c05b7553802bba6b170",
+    "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "data_split.json": "dde1a8bf28a949cc0d09319c36a3675de208990e37c7566cc48d2dd2b38a2517",
+    "nl_probes.json": "57dcbbae9c5889fb6076fee047dc0f8e744b8685739a854db7b166d3ed1d3b9f",
+    "prompt_lines.json": "d67f11cf62235c5eb776362a5605dbb61ae8a3d95481fdb9cf0daf4fe71fabd3",
+    "contrast_store.json": "88bbbdb81c4c41a5d196eea287e6592d21f74ead123b8af57ef79350e8542229",
+    "tau_src_file": "de638b4f09875b874c23092ff4a4863990004221c1db4545281d50aa7d108d5f"
+   },
+   "t1_ts": "2026-12-21T23:23:48",
+   "conserved": true,
+   "base_drift_identical": true,
+   "t1_reason": "normal_end"
+  }
+ ]
+}

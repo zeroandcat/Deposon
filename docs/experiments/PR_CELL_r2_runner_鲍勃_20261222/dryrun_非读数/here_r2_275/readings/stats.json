@@ -1,0 +1,256 @@
+{
+ "J1_prime": {
+  "d_eff": -0.4909454430087967,
+  "t_paired": -0.8503424510356467,
+  "mean": -2.538254235637471e-15,
+  "sd": 5.170135035945309e-15,
+  "d_paired": -0.8503424510356467,
+  "p_two_sided": 0.48469604202155814,
+  "ci95": [
+   -1.53815816531117e-14,
+   1.0305073181836758e-14
+  ],
+  "ci90": [
+   -1.1254349449172832e-14,
+   6.17784097789789e-15
+  ],
+  "n": 3,
+  "tau_num": 1.4222842776328705e-11,
+  "ci95_lower_gt_tau": false,
+  "dir_true_gt_sham": false,
+  "dir_true_gt_pseudo": true,
+  "raw_means": {
+   "D_true": -5.850814571940991e-13,
+   "D_sham": -5.825432029584617e-13,
+   "D_pseudo": -2.8770722163496772e-08
+  },
+  "scipy": true,
+  "S100": {
+   "d_eff": -0.5242724268544409,
+   "t_paired": -0.9080664803193295,
+   "mean": -5.9649080635009115e-15,
+   "sd": 1.1377497190324315e-14,
+   "d_paired": -0.9080664803193295,
+   "p_two_sided": 0.4596933148127049,
+   "ci95": [
+    -3.422817789896872e-14,
+    2.2298361771966895e-14
+   ],
+   "ci90": [
+    -2.5145712455095687e-14,
+    1.3215896328093864e-14
+   ],
+   "n": 3,
+   "tau_num": 1.4222842776328705e-11,
+   "ci95_lower_gt_tau": false,
+   "dir_true_gt_sham": false,
+   "dir_true_gt_pseudo": true,
+   "raw_means": {
+    "D_true_S100": -5.82841296823363e-13,
+    "D_sham_S100": -5.768763887598621e-13,
+    "D_pseudo_registered": -2.8770722163496772e-08
+   },
+   "four_conditions_met": false
+  },
+  "nonpaired_sens": "双样本敏感性登记略（配对为主判）",
+  "four_conditions_met": false
+ },
+ "J3_prime": {
+  "p_perm_D_median": 0.65,
+  "p_perm_H_median": 1.0,
+  "p_perm_D_max": 0.7,
+  "p_perm_H_max": 1.0,
+  "H_true_mean": 0.6615632381579821,
+  "H_perm_mean": 0.6881602422859512,
+  "collapse_check": {
+   "H_true_zero_seeds": 0,
+   "single_bundle_always_on_seeds": 0,
+   "note": "逐束激活率见 readings_H.csv·塌缩/单束常开须排除后方可作机制证据"
+  }
+ },
+ "CELL_NULL": {
+  "bound_delta": 8,
+  "logit_js_true_mean": 1.6732569806505316e-06,
+  "null_sham_q95": 1.6907946488900743e-06,
+  "null_A5_R": 0.0,
+  "null_A5_note": "[队181 F13·O3] A5＝构造性零对照（空 carrier 不连前向→logits 逐位同→R≡0）·臂定位＝实现自检·不计入证据强度·CELL-NULL 零分布以 A8 配对为主",
+  "js_exceeds_q95_seeds": 1,
+  "mean_obs_gt_q95": false
+ },
+ "NL_A": {
+  "mean_dnll": NaN,
+  "median_dnll": NaN,
+  "max_abs_dnll": NaN,
+  "ci90_dnll": [
+   NaN,
+   NaN
+  ],
+  "ci95_dnll": [
+   NaN,
+   NaN
+  ],
+  "equiv_bound_nat": 0.01,
+  "tost_equiv_dnll": false,
+  "change_rate_on_vs_off": 0.66,
+  "change_rate_ci95_upper": 0.6730035886002741,
+  "change_lt_5pct": false,
+  "base_eq_celloff_outputs": true,
+  "subgroup_mean_dnll": {
+   "cell_pos": NaN,
+   "cell_neg": NaN,
+   "para": NaN,
+   "cross": NaN,
+   "heldout": NaN
+  },
+  "lang_mean_dnll": {
+   "en": -2.790989206701511e-05,
+   "zh": NaN
+  },
+  "NLB_mean_dnll_on_minus_off": {
+   "PL_ON": -0.0009259627876509846,
+   "PL_IRR": -0.00015845104318799487,
+   "PL_SHUF": -0.0015420767648680034
+  },
+  "NLC_mean_nll": {
+   "cell_on": NaN,
+   "ablate1": NaN,
+   "ablate2": NaN,
+   "swap": NaN,
+   "clamp": NaN
+  },
+  "note": "TOST 等价＝ΔNLL 90% CI 全落 ±0.01 nat 且改变率 95% CI 上界<5%；p>0.05≠无足迹；归因边界见预注册 §2.4"
+ },
+ "holm": {
+  "note": "[队181 F12·O2] Holm 机械实现·族成员＝J3′ 两置换 p（p_perm_D／p_perm_H·m=2）＝登记面；预注册 §四.2 文字「Holm·m=3」之族内 CELL-NULL／NL-A 在原件无单一 p 值定义→不入族·本件 0 偷换判据·族定义归修订版 v2 定稿（R11）；定谳＝主控验收位〔A.45〕",
+  "family_alpha": 0.05,
+  "median": {
+   "m": 2,
+   "p": [
+    0.65,
+    1.0
+   ],
+   "alpha_adj": [
+    0.025,
+    0.05
+   ],
+   "reject": [
+    false,
+    false
+   ]
+  },
+  "max": {
+   "m": 2,
+   "p": [
+    0.7,
+    1.0
+   ],
+   "alpha_adj": [
+    0.025,
+    0.05
+   ],
+   "reject": [
+    false,
+    false
+   ]
+  }
+ },
+ "readout_for_adjudication": {
+  "J1_S30": "未获支持",
+  "J1_S100_d": -0.9080664803193295,
+  "J1_S100_ci95": [
+   -3.422817789896872e-14,
+   2.2298361771966895e-14
+  ],
+  "A9_detected": true,
+  "NL_A": "登记 ΔNLL CI/改变率/子组",
+  "J1_S100": "未获支持",
+  "J_CELL_1_verdict": "underdetermined",
+  "J_CELL_1_max_ci_upper": 0.7720612682770501
+ },
+ "J_CELL_1": {
+  "rule": "J-CELL-1 原文 0 改：第 2 轮仍未获支持且 d 的 95% CI 上界＜0.5 → 判死；CI 上界≥0.5 →「功效不足·未决」。机械口径＝修订件 R2-5：仍未获支持＝S=30 与 S=100 均未获支持（甲读）；上界＝max(两档 d_ci95 上界)（主控定谳）；CI＝非中心 t 反演；近似式仅登记",
+  "d_hat": -0.4909454430087967,
+  "d_ci95": [
+   -1.6606286093525542,
+   0.7720612682770501
+  ],
+  "d_ci95_approx": [
+   -3.1205125346942024,
+   2.138621648676609
+  ],
+  "t": -0.8503424510356467,
+  "n": 3,
+  "S30": {
+   "d_hat": -0.4909454430087967,
+   "t": -0.8503424510356467,
+   "n": 3,
+   "d_ci95": [
+    -1.6606286093525542,
+    0.7720612682770501
+   ],
+   "d_ci95_approx": [
+    -3.1205125346942024,
+    2.138621648676609
+   ],
+   "supported": false,
+   "raw_means": {
+    "true": -5.850814571940991e-13,
+    "sham": -5.825432029584617e-13,
+    "pseudo": -2.8770722163496772e-08
+   }
+  },
+  "S100": {
+   "d_hat": -0.5242724268544409,
+   "t": -0.9080664803193295,
+   "n": 3,
+   "d_ci95": [
+    -1.7034056645773248,
+    0.7521576561461124
+   ],
+   "d_ci95_approx": [
+    -3.1736152408315634,
+    2.1250703871226815
+   ],
+   "supported": false,
+   "raw_means": {
+    "true": -5.82841296823363e-13,
+    "sham": -5.768763887598621e-13,
+    "pseudo": -2.8770722163496772e-08
+   }
+  },
+  "supported_S30": false,
+  "supported_S100": false,
+  "max_ci_upper": 0.7720612682770501,
+  "verdict": "underdetermined",
+  "scipy": "1.14.1",
+  "registration_single_tier_S30": {
+   "max_upper_S30": 0.7720612682770501,
+   "verdict_S30_only": "underdetermined"
+  }
+ },
+ "J1_prime_per_seed_probe": {
+  "d_eff": 0.1432193598649261,
+  "t_paired": 0.24806320791354286,
+  "mean": 1.0468511271257536e-16,
+  "sd": 7.309424704265304e-16,
+  "d_paired": 0.24806320791354286,
+  "p_two_sided": 0.8272305455171918,
+  "ci95": [
+   -1.7110766431714177e-15,
+   1.9204468685965684e-15
+  ],
+  "ci90": [
+   -1.1275775116793089e-15,
+   1.3369477371044596e-15
+  ],
+  "n": 3,
+  "four_conditions_met": false,
+  "raw_means": {
+   "D_true": 8.571366410111247e-13,
+   "D_sham": 8.570319558984121e-13,
+   "D_pseudo": -3.1642401845892906e-08
+  },
+  "note": "[队258 R2-3] 登记面·逐 seed 探针 uvec(seed+7)／A4 Gen(seed+11) 同式读数·0 入判据·两径 verdict 不一致时如实并列 0 择一",
+  "verdict_consistent_with_main": true
+ }
+}

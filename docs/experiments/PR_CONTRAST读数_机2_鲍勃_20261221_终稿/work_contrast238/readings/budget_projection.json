@@ -1,0 +1,56 @@
+{
+ "schema": "budget_projection v1（队237·规划面知情件·非判据）",
+ "run_id": "2026-12-21T21:21:16-3652",
+ "dryrun": false,
+ "hard_deadline_epoch": 1797862976.8545787,
+ "hard_deadline_src": "容器 PID1 启动＋2.0h（自动推导）",
+ "wall_cap_s": 5400,
+ "open_window_cap_s": 7200,
+ "state_order": [
+  "base",
+  "A0",
+  "cell_off",
+  "cell_on",
+  "sham",
+  "B_M",
+  "B_C",
+  "B_T",
+  "B_ALL"
+ ],
+ "state_times_s": {
+  "base": 804.0,
+  "A0": 802.4,
+  "cell_off": 805.2,
+  "cell_on": 801.8,
+  "sham": 805.4,
+  "B_M": 809.9,
+  "B_C": 814.7,
+  "B_T": 807.3,
+  "B_ALL": 805.4
+ },
+ "extrapolation": {
+  "estimate_kind": "rolling_mean_extrapolation（已读态均值×9·滚动更新·非仅首态）",
+  "bound_type": "unbounded_heuristic_estimate（多态均值·非上界亦非下界·kimi Q4）",
+  "per_state_mean_s": 806.2,
+  "n_states_total": 9,
+  "n_states_done": 9,
+  "extrapolated_total_read_s": 7256.0,
+  "extrapolated_remaining_s": 0.0,
+  "elapsed_s": 7354.0,
+  "projected_end_past_wall_cap": true,
+  "note": "线性外推＝已读态均值×9 态·除仅首态外不构成上界或下界·不得作为点火、中止、重试、判死或结果有效性依据〔队237 c 改形·kimi Q4〕·训练面耗时另计（队233 真卡下界见 K1 §一）",
+  "hard_deadline_ts": "2026-12-21T22:22:56",
+  "remain_at_projection_s": -3654,
+  "projected_end_past_hard_deadline": true
+ },
+ "overrun": {
+  "hard_deadline": true,
+  "wall_cap": true
+ },
+ "mid_run_stop": false,
+ "mid_run_budget_stop": false,
+ "authoritative_for_admission": false,
+ "authoritative_for_stop": false,
+ "authoritative_for_statistics": false,
+ "ts": "2026-12-21T23:23:50"
+}

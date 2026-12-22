@@ -1,0 +1,50 @@
+2c2,7
+< """run_pr_cell_r2_258.py — 队258 PR-CELL「A.28 第 2 轮」运行器（鲍勃-实验分析师·第 361 例·纯案头落码）
+---
+> """run_pr_cell_r2_275.py — 队275 PR-CELL「A.28 第 2 轮」运行器·R2-9 余量门口径刷正版（鲍勃-实验分析师·第 392 例·纯案头落码）
+>   [队275 R2-9 修] 底本＝run_pr_cell_r2_258.py（b01c1a48fcb2f41c·原件 0 改）·本件＝独立新件·改动处标 [队275 …]：
+>     ①点火余量门 6,000 s 作废→余量仅记录（run_log/budget_log/run_summary）②唯一余量类硬门＝物理余量＜项估时上限 2,400 s（跑不完）→fail-loud 0 点火
+>     ③点火后开机窗硬帽 HARD_DEADLINE 0 作中断依据（budget_check/看门狗分支移除·PI 1933/1947 帧「点火后跑完为止」）·运行中闸＝wall 90 min＋R2-8＋2 GB（0 改）
+>     ④生产输出根改 /root/autodl-tmp/fire275_r2_20261222（全新空目录）⑤判据源钉修订件 [修正·队275] 后指纹⑥r_ps3_retest 增量级条件化门登记键 [队275 G3-修]。
+>   以下队258 原注承引（0 改）：
+49c54
+< HERE = "/root/autodl-tmp/fire258_r2_20261222"   # [队258 R2-9] 全新空目录（v2 §三.1 在档读数保护·fire212/work_cell 0 触）   # [队212] 输出根目录另立（队181 F14 空目录形制沿·work_cell181 0 触）（队175 修复版要求：目录内已有出口件即拒绝启动·过程登记态读数 work_cell164 0 触）
+---
+> HERE = "/root/autodl-tmp/fire275_r2_20261222"   # [队275 R2-9 修] 全新空目录（fire258_r2_20261222 内队273 复测件原样留档 0 触）   # [队258 R2-9] 全新空目录（v2 §三.1 在档读数保护·fire212/work_cell 0 触）   # [队212] 输出根目录另立（队181 F14 空目录形制沿·work_cell181 0 触）（队175 修复版要求：目录内已有出口件即拒绝启动·过程登记态读数 work_cell164 0 触）
+58,59c63,66
+< PRCELL_PREREG_NAME_PIN = "预注册_PR_CELL_第2轮修订_队255_20261222.md"; PRCELL_PREREG_SHA16_PIN = "d41ddd50df20c812"   # [队258 R2-10] 判据源钉定
+< MIN_REMAIN_S_PROD = 6000   # [队258 R2-9] 点火余量门＝wall 上限 5,400 s＋600 s
+---
+> PRCELL_PREREG_NAME_PIN = "预注册_PR_CELL_第2轮修订_队255_20261222.md"; PRCELL_PREREG_SHA16_PIN = "16da55c65a2046e7"   # [队258 R2-10] 判据源钉定·[队275 R2-9 修] 刷为修订件 [修正·队275] 追加后指纹（修订前 d41ddd50df20c812/183）
+> ITEM_EST_UPPER_S_PROD = 2400   # [队275 R2-9 修] 唯一余量类硬门＝物理余量＜项估时上限 2,400 s（修订件 R2-9 估时区间上限 40 min＝跑不完）→fail-loud 0 点火；原点火余量门 6,000 s 作废（余量仅记录·PI 1933/1947 帧）
+> def _g3c(dt, dr):   # [队275 G3-修] 量级条件化门（登记用·与 rps3_precheck_275.py 同式）
+>     return (abs(dt - dr) <= 1e-6 * abs(dr)) if abs(dr) >= 1e-8 else (abs(dt - dr) <= 1e-14)
+85c92
+< OPEN_WINDOW_CAP_S, MIN_REMAIN_S = 7200, PROFILE.get("min_remain_s", MIN_REMAIN_S_PROD)   # [队258 R2-9] 余量门 6,000 s（干跑 profile 可降）   # [队175 F6·D7] 开机窗硬帽 2.0 h（预注册 §三②）＋跑前余量自检下限 10 min
+---
+> OPEN_WINDOW_CAP_S, ITEM_EST_UPPER_S = 7200, PROFILE.get("item_est_upper_s", ITEM_EST_UPPER_S_PROD)   # [队275 R2-9 修] 跑不完判据阈（干跑 profile 键 item_est_upper_s 可降·旧键 min_remain_s 作废不读）   # [队258 R2-9] 余量门 6,000 s（干跑 profile 可降）   # [队175 F6·D7] 开机窗硬帽 2.0 h（预注册 §三②）＋跑前余量自检下限 10 min
+152c159
+<     if HARD_DEADLINE and time.time() > HARD_DEADLINE: fail("预算闸·机面开机窗硬帽到@%s（受阻存档）" % tag)
+---
+>     # [队275 R2-9 修] 开机窗硬帽运行中分支移除＝点火后跑完为止（PI 1933/1947 帧）·HARD_DEADLINE 仅作点火前跑不完判据与记录基准
+189c196
+< if _remain < MIN_REMAIN_S: fail("预算闸自检：开机窗硬帽余量 %.0f s＜下限 %d s（src=%s）·受阻存档 0 点火" % (_remain, MIN_REMAIN_S, HD_SRC))
+---
+> REMAIN_S_RECORDED = _remain   # [队275 R2-9 修] 余量仅记录（入 run_summary）·跑不完门移至 atexit 登记之后（fail-loud 亦落受阻存档＋台账闭合·队175 原序＝门前失败无存档）
+204a212
+> if _remain < ITEM_EST_UPPER_S: fail("[队275 R2-9 修] 预算闸自检：物理余量 %.0f s＜项估时上限 %d s（src=%s）＝跑不完·受阻存档 0 点火（0 自退自跑半截）" % (_remain, ITEM_EST_UPPER_S, HD_SRC))   # [队275 R2-9 修] 唯一余量类硬门
+208,209c216,217
+<         if (HARD_DEADLINE and time.time() > HARD_DEADLINE) or wall() > WALL_CAP:
+<             ABORT["reason"] = "预算闸 watchdog：%s（受阻存档）" % ("开机窗硬帽 HARD_DEADLINE 到" if HARD_DEADLINE and time.time() > HARD_DEADLINE else "wall>%ss" % WALL_CAP)
+---
+>         if wall() > WALL_CAP:   # [队275 R2-9 修] 仅 wall 上限（开机窗硬帽分支移除·点火后跑完为止）
+>             ABORT["reason"] = "预算闸 watchdog：wall>%ss（受阻存档）" % WALL_CAP
+697c705,706
+<       "r_ps3_retest": {"rule": "[队258 R-PS3] 修订件 R2-6：torch fp64 vs fp64 参考实现相对差 ≤1e-6＝复测达（登记·0 入判据）", "seed0_block_rel_diff_torch_vs_ref": A7["rel_diff_torch_vs_ref"], "per_seed_max_rel_diff_torch_vs_ref": max(r["A7_rel_diff_torch_vs_ref"] for r in tau_ps), "per_seed_max_rel_diff_torch_vs_numpy": max(r["A7_rel_diff"] for r in tau_ps), "pass_le_1e-6": bool(A7["rel_diff_torch_vs_ref"] <= 1e-6 and max(r["A7_rel_diff_torch_vs_ref"] for r in tau_ps) <= 1e-6)},
+---
+>       "r_ps3_retest": {"rule": "[队258 R-PS3] 修订件 R2-6：torch fp64 vs fp64 参考实现相对差 ≤1e-6＝复测达（登记·0 入判据）", "seed0_block_rel_diff_torch_vs_ref": A7["rel_diff_torch_vs_ref"], "per_seed_max_rel_diff_torch_vs_ref": max(r["A7_rel_diff_torch_vs_ref"] for r in tau_ps), "per_seed_max_rel_diff_torch_vs_numpy": max(r["A7_rel_diff"] for r in tau_ps), "pass_le_1e-6": bool(A7["rel_diff_torch_vs_ref"] <= 1e-6 and max(r["A7_rel_diff_torch_vs_ref"] for r in tau_ps) <= 1e-6),
+>                       "pass_conditioned_rev275": bool(_g3c(A7["D_twin_torch_fp64"], A7["D_twin_ref_longdouble"]) and all(_g3c(r["A7_D_twin_torch_fp64"], r["A7_D_twin_ref_longdouble"]) for r in tau_ps)), "rule_rev275": "[队275 G3-修] 量级条件化门（|D_ref|≥1e-8→相对差≤1e-6；否则绝对偏差≤1e-14）·登记·0 入判据·点火门本体＝rps3_precheck_275.py"},
+943c952
+<                       "resource_gate_R2_8": {"memory_limit_b": MEM_LIMIT[0], "limit_src": MEM_LIMIT[2], "peak_b": MEM_PEAK[0], "peak_src": sorted(PEAK_SRC), "ratio_cap": 0.9}, "min_remain_s_gate_R2_9": MIN_REMAIN_S, "wall_cap_s": WALL_CAP, "downgrade_order": DOWNGRADE_ORDER, "downgrade_core": DOWNGRADE_CORE,
+---
+>                       "resource_gate_R2_8": {"memory_limit_b": MEM_LIMIT[0], "limit_src": MEM_LIMIT[2], "peak_b": MEM_PEAK[0], "peak_src": sorted(PEAK_SRC), "ratio_cap": 0.9}, "min_remain_s_gate_R2_9": None, "wall_cap_s": WALL_CAP, "item_est_upper_s_gate_R2_9_rev275": ITEM_EST_UPPER_S, "remain_s_recorded": round(REMAIN_S_RECORDED), "remain_is_record_only": True, "hard_deadline_interrupt_after_ignition": False, "downgrade_order": DOWNGRADE_ORDER, "downgrade_core": DOWNGRADE_CORE,

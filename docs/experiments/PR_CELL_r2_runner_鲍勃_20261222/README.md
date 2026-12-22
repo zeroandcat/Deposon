@@ -21,3 +21,10 @@
 - CPU tiny 干跑 `r_ps3_retest.pass_le_1e-6=false`＝tiny 态 |D|≈1e-11 由 JS 形式的 fp64 绝对噪声底主导（尺度注）·非代码缺陷·真模型量级门须以机面 `rps3_precheck_258.py` 复测定（未机证）。
 - 冒烟锚子进程径（MVP-V1 包布局）CPU 段未冒烟（MVP 底座指纹门＝真模型 `f47f71177f32bcd1`·tiny 不可过）→队256 机面首跑核。
 - `tau_num_fp64`＝读出全链 fp64/longdouble·训练 dtype 仍 fp32（fp64 训练重算未实现）。
+
+## [修正·队275] 2026-12-22 20:2x–20:3x 追加（鲍勃·第 392 例·案头＋CPU 干跑·0 机面）——G3 量级条件化门＋R2-9 余量门口径刷正
+- **判据真源刷新**＝修订件追加 §九–§十一 后指纹 `16da55c65a2046e7`/215（修订前 `d41ddd50df20c812`/183·上文承引值保留为沿革·0 删）。主控验收达前＝候选态。
+- **新件（旧件 0 覆盖·并列）**：`rps3_precheck_275.py`（G3 量级条件化门：|D_ref|≥1e-8→相对差≤1e-6；否则绝对偏差≤1e-14·原门读数 `pass_le_1e-6` 保留为登记键）／`run_pr_cell_r2_275.py`（R2-9：点火余量门 6,000 s 作废→余量仅记录·唯一余量类硬门＝物理余量＜项估时上限 2,400 s＝跑不完→fail-loud 0 点火·点火后开机窗硬帽 0 作中断依据·生产根 `/root/autodl-tmp/fire275_r2_20261222`·判据源钉 `16da55c65a2046e7`·`r_ps3_retest` 增 `pass_conditioned_rev275` 登记键）／`run_pr_cell_r2_275_vs_258.diff`（审计用）。
+- **队276 机面用法（取代上节「用法」第 1–2 步的件名·其余沿）**：① `PRCELL_BASE_DIR=<Qwen3-0.6B 目录> PRCELL_SMOKE_PREREG=<PR_CELL_1_prereg_m152.json> python3 rps3_precheck_275.py` → rc=0 方续（G3）；② 生产径 `python3 run_pr_cell_r2_275.py`（须 `PRCELL_MVP_V1_DIR`·机内先核修订件指纹 `16da55c65a2046e7`＝pin）。余量＝仅记录；物理余量＜2,400 s＝不点火。
+- **CPU 干跑直证（非读数·窗域 win_rev275_20261222/）**：复测 tiny 同一点旧件 rc=2／新件 rc=0；运行器三场景＝余量 5,700 s 新件续跑到 DONE（rc=0）／旧件同场景自退（5,700＜6,000·rc=1）／余量 2,000 s＜2,400 s 新件 fail-loud（rc=1·budget_log aborted 落盘）。
+- 本包 MANIFEST.sha256 随本追加重生成（旧值 `08181e34de219932`/37 行·0 销·K1 承录）。
