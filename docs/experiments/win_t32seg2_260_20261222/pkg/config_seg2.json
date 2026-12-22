@@ -1,0 +1,43 @@
+{
+  "run_id": "RUN-MIGSEG2-20261222",
+  "mode": "PRODUCTION",
+  "prereg": {
+    "name": "预注册_PR_MGD14-continuation-formal-seg2_队260_20261222.md",
+    "sha16": "eeb3e46bf7810792",
+    "path_candidates": ["/root/autodl-tmp/migtest_20261216/seg2/prereg/预注册_PR_MGD14-continuation-formal-seg2_队260_20261222.md"]
+  },
+  "schema": "habsota-tx/1.1",
+  "numeric_domain": {"form": "C3", "dtype": "bfloat16", "scaler": "none", "optimizer": "AdamW"},
+  "paths": {
+    "code": "/root/autodl-tmp/migtest_20261216/code",
+    "sealed": "/root/autodl-tmp/migtest_20261216/sealed",
+    "base": "/root/autodl-tmp/models/Qwen3-4B",
+    "out": "/root/autodl-tmp/migtest_20261216/seg2/out"
+  },
+  "forbidden_out": ["/root/autodl-tmp/migtest_20261216/smoke/out"],
+  "code_expect_sha16": {"habsota_core.py": "560ffd5e06dc10e7", "habit_tx.py": "450a3b620062d0ca"},
+  "start_step": 200,
+  "steps": 200,
+  "peak_lr": 2e-05,
+  "warmup_steps": 5,
+  "lr_floor_ratio": 0.1,
+  "maxlen": 64,
+  "ckpt_every": 100,
+  "ckpt_keep": 2,
+  "ckpt_write": true,
+  "disk_gate_bytes": 21474836480,
+  "es4": {"nonfinite": true, "grad_consec": 5, "seg_wall_s": 300, "total_wall_s": 600, "disk_gate": true},
+  "habit_id": "HAB-migseg2",
+  "param_mode": "subset_proven_form_seg1",
+  "param_subset": {"train_last_n_layers": 2, "train_embeddings": true, "freeze_rest": true, "note": "seg1 proven form verbatim (config_formal1 a57dc5fe15ed03a2); 0 改形"},
+  "resume": {
+    "ckpt_path": "/root/autodl-tmp/migtest_20261216/smoke/out/ckpts/ckpt_step_0200.pt",
+    "expect_bytes": 10408394920,
+    "expect_sha16": null,
+    "expect_step": 200,
+    "expect_run_id": "RUN-MIGFORMAL1-20261216",
+    "expect_carrier_sha": "560ffd5e06dc10e7",
+    "expect_wsum_sha16": "c8ff054b05c8b807"
+  },
+  "evidence_boundary": "PR_MGD14 migration line continuation formal arm segment 2 (resume from seg1 ckpt_step_0200, param_subset proven form): validates continuation mechanics only (ckpt resume path incl. optimizer state, resume fidelity hash check, incremental checkpoint write path, causal tape genesis verify); no generalization/benchmark/SOTA claims; 0 value-surface verdict (判读权主控验收位/PI); MGD14 numbering/qualitative right PI 0 obsolescence; PR_MGD15 candidate slot PI 0 touch"
+}

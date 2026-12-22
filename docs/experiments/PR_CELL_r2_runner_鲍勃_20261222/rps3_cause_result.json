@@ -1,0 +1,230 @@
+{
+ "design": "rps3_cause_258.py — 队258 R-PS3 成因核（案头 CPU 段·鲍勃·第 361 例）\n对象＝队225 §六③：第 1 轮 A7 可加孪生 D（torch fp64 D_linear vs numpy fp64 孪生）逐 seed 相对差 min 3.56e-08／median 1.37e-05／max 1.55e-04·19/20 >1e-6。\n本件 0 改第 1 轮读数域·0 复算第 1 轮真值（真模型状态/底座本地不在位·0 下载）：\n (a) 现象回捞＝numerics_tau_per_seed.json 原样值表；\n (b) 成因①机制复现（proxy）＝numpy 孪生 joint 项因子 `1+EPS*un` 以 float32 舍入（原码 un=u.numpy()＝fp32）→用第 1 轮 20 个真实 u 向量＋proxy Wt/x 复现相对差量级；\n (c) 成因分解（CPU tiny 干跑在档训练态 a55/c164_latest_pt.pt）＝torch／numpy(fp64)／numpy(fp32 因子·原 bug 形)／longdouble 参考／稳定 JS（log1p）／fsum 归约·逐项相对差；\n (d) 尺度注＝相对差判据随 |D| 变化（JS 的 log(p/m) 比值舍入绝对误差 ~p·eps／项·D 极小时相对差放大）。\n输出＝rps3_cause_result.json（登记面·定谳归主控〔A.45〕）。\n",
+ "r1_source_sha16": "0ca6c78a4e6b13d7",
+ "a_phenomenon": {
+  "n": 20,
+  "rel_diff_min": 3.564419694723401e-08,
+  "rel_diff_median": 1.3716992456526153e-05,
+  "rel_diff_max": 0.00015505135035421026,
+  "n_gt_1e-6": 19,
+  "abs_D_torch_range": [
+   4.5436342113322856e-07,
+   0.00014358223886639843
+  ]
+ },
+ "b_cause1_fp32_factor_proxy": {
+  "proxy_scale_x": 100.0,
+  "proxy_abs_D_range": [
+   6.575782025908616e-09,
+   2.9777446933315182e-06
+  ],
+  "rel_diff_fp32_factor_min_median_max": [
+   6.605646946461354e-07,
+   2.03397068456311e-05,
+   0.000251614025079199
+  ],
+  "n_gt_1e-6": 19,
+  "mechanism": "un=u.numpy() 为 float32→(1+EPS*un) 在 float32 舍入：因子绝对误差≤6e-8（1 附近 ulp 1.19e-7 之半）→u 相对误差≤6e-6→D（ε²·φ(u)）相对误差同阶放大；单成员项 (1+EPS*eye*un[i]) 经 float64 数组运算为 fp64→joint 与 single 项因子精度不一致",
+  "note": "proxy Wt/x＝随机·非第 1 轮状态→仅复现量级与机制·非第 1 轮值复算",
+  "per_seed": [
+   {
+    "seed": 20261219,
+    "D_factor_fp64": 3.2572115270271863e-07,
+    "D_factor_fp32_original_form": 3.257262007119298e-07,
+    "rel_diff_fp32_vs_fp64_factor": 1.5497947152874703e-05,
+    "r1_observed_rel_diff": 2.23776137441475e-06
+   },
+   {
+    "seed": 20262228,
+    "D_factor_fp64": 5.716704280715267e-07,
+    "D_factor_fp32_original_form": 5.716530587000149e-07,
+    "rel_diff_fp32_vs_fp64_factor": 3.0383540338843046e-05,
+    "r1_observed_rel_diff": 1.333356263850739e-05
+   },
+   {
+    "seed": 20263237,
+    "D_factor_fp64": -4.468486881733344e-07,
+    "D_factor_fp32_original_form": -4.46813929163184e-07,
+    "rel_diff_fp32_vs_fp64_factor": 7.778698040380548e-05,
+    "r1_observed_rel_diff": 3.564419694723401e-08
+   },
+   {
+    "seed": 20264246,
+    "D_factor_fp64": 9.212273297768191e-07,
+    "D_factor_fp32_original_form": 9.212211743953303e-07,
+    "rel_diff_fp32_vs_fp64_factor": 6.681718279346237e-06,
+    "r1_observed_rel_diff": 1.4100422274544916e-05
+   },
+   {
+    "seed": 20265255,
+    "D_factor_fp64": -2.279095322712147e-06,
+    "D_factor_fp32_original_form": -2.279093817222241e-06,
+    "rel_diff_fp32_vs_fp64_factor": 6.605646946461354e-07,
+    "r1_observed_rel_diff": 2.491482160816062e-05
+   },
+   {
+    "seed": 20266264,
+    "D_factor_fp64": 9.837253825308791e-07,
+    "D_factor_fp32_original_form": 9.837085950773989e-07,
+    "rel_diff_fp32_vs_fp64_factor": 1.7065182802428526e-05,
+    "r1_observed_rel_diff": 3.053575910344689e-06
+   },
+   {
+    "seed": 20267273,
+    "D_factor_fp64": 6.575782025908616e-09,
+    "D_factor_fp32_original_form": 6.5741274669250334e-09,
+    "rel_diff_fp32_vs_fp64_factor": 0.000251614025079199,
+    "r1_observed_rel_diff": 8.638678037813444e-06
+   },
+   {
+    "seed": 20268282,
+    "D_factor_fp64": 2.2304178288291196e-07,
+    "D_factor_fp32_original_form": 2.2303940039981227e-07,
+    "rel_diff_fp32_vs_fp64_factor": 1.0681779301168262e-05,
+    "r1_observed_rel_diff": 0.00015505135035421026
+   },
+   {
+    "seed": 20269291,
+    "D_factor_fp64": -1.3377580472924907e-06,
+    "D_factor_fp32_original_form": -1.337752648280619e-06,
+    "rel_diff_fp32_vs_fp64_factor": 4.035865740240828e-06,
+    "r1_observed_rel_diff": 8.228621708338778e-06
+   },
+   {
+    "seed": 20270300,
+    "D_factor_fp64": -2.246072499138256e-07,
+    "D_factor_fp32_original_form": -2.2462005721681392e-07,
+    "rel_diff_fp32_vs_fp64_factor": 5.702087975002603e-05,
+    "r1_observed_rel_diff": 1.296931981822746e-06
+   },
+   {
+    "seed": 20271309,
+    "D_factor_fp64": -1.2607809100039068e-07,
+    "D_factor_fp32_original_form": -1.2608287118805673e-07,
+    "rel_diff_fp32_vs_fp64_factor": 3.791449908643626e-05,
+    "r1_observed_rel_diff": 4.320191213379169e-05
+   },
+   {
+    "seed": 20272318,
+    "D_factor_fp64": -2.9777446933315182e-06,
+    "D_factor_fp32_original_form": -2.9777306970098385e-06,
+    "rel_diff_fp32_vs_fp64_factor": 4.700309503065294e-06,
+    "r1_observed_rel_diff": 2.259723786759287e-05
+   },
+   {
+    "seed": 20273327,
+    "D_factor_fp64": -1.3237909305463319e-06,
+    "D_factor_fp32_original_form": -1.323842758097426e-06,
+    "rel_diff_fp32_vs_fp64_factor": 3.915085826484123e-05,
+    "r1_observed_rel_diff": 2.307177775777552e-06
+   },
+   {
+    "seed": 20274336,
+    "D_factor_fp64": 4.5704776914379654e-07,
+    "D_factor_fp32_original_form": 4.5701690844991336e-07,
+    "rel_diff_fp32_vs_fp64_factor": 6.752181274396363e-05,
+    "r1_observed_rel_diff": 8.924691226295504e-06
+   },
+   {
+    "seed": 20275345,
+    "D_factor_fp64": 5.196065792152805e-07,
+    "D_factor_fp32_original_form": 5.196188493250135e-07,
+    "rel_diff_fp32_vs_fp64_factor": 2.361423088883367e-05,
+    "r1_observed_rel_diff": 2.180185537018008e-05
+   },
+   {
+    "seed": 20276354,
+    "D_factor_fp64": 1.8098765973310518e-07,
+    "D_factor_fp32_original_form": 1.8098789276295493e-07,
+    "rel_diff_fp32_vs_fp64_factor": 1.2875455160893894e-06,
+    "r1_observed_rel_diff": 1.3145612248808438e-05
+   },
+   {
+    "seed": 20277363,
+    "D_factor_fp64": 1.3315850262591512e-06,
+    "D_factor_fp32_original_form": 1.3316229231969092e-06,
+    "rel_diff_fp32_vs_fp64_factor": 2.8460020960518008e-05,
+    "r1_observed_rel_diff": 1.5791181431820954e-05
+   },
+   {
+    "seed": 20278372,
+    "D_factor_fp64": -5.6247743761445836e-08,
+    "D_factor_fp32_original_form": -5.6252914464558476e-08,
+    "rel_diff_fp32_vs_fp64_factor": 9.192729817874034e-05,
+    "r1_observed_rel_diff": 2.1916093738345023e-05
+   },
+   {
+    "seed": 20279381,
+    "D_factor_fp64": -8.337875842872037e-08,
+    "D_factor_fp32_original_form": -8.337857692856042e-08,
+    "rel_diff_fp32_vs_fp64_factor": 2.176815334911545e-06,
+    "r1_observed_rel_diff": 2.6567765995385843e-05
+   },
+   {
+    "seed": 20280390,
+    "D_factor_fp64": -1.0508179455457318e-06,
+    "D_factor_fp32_original_form": -1.0508019957680462e-06,
+    "rel_diff_fp32_vs_fp64_factor": 1.5178440521759695e-05,
+    "r1_observed_rel_diff": 2.812696652968465e-05
+   }
+  ]
+ },
+ "c_decomposition_tiny_state": {
+  "state": "CPU tiny 干跑 a55/c164_latest_pt.pt（末位 seed 20263240·S=3）·u=uvec(seed+7)",
+  "values": {
+   "V1_torch_fp64": -2.953804542170842e-11,
+   "V2_numpy_fp64_fixed": -2.953793423289285e-11,
+   "V3_numpy_fp32_factor_original_bug": -2.953810720040881e-11,
+   "V4_longdouble_ref": -2.953789250377466e-11,
+   "V5_numpy_fp64_stable_js_log1p": -2.953792026876724e-11,
+   "V6_fsum_logits_fp64": -2.953793423289285e-11,
+   "V7_longdouble_stable_js": -2.9537892517208876e-11
+  },
+  "rel_diff_vs_V4": {
+   "V1_torch_fp64": 5.177008946790533e-06,
+   "V2_numpy_fp64_fixed": 1.4127317371021662e-06,
+   "V3_numpy_fp32_factor_original_bug": 7.268515657333224e-06,
+   "V4_longdouble_ref": 0.0,
+   "V5_numpy_fp64_stable_js_log1p": 9.399787940935949e-07,
+   "V6_fsum_logits_fp64": 1.4127317371021662e-06,
+   "V7_longdouble_stable_js": 4.548128976149133e-10
+  },
+  "torch_vs_numpy_fp64": 3.764271891781998e-06,
+  "reading": {
+   "归约顺序": "V6(fsum)−V4＝1.41e-06｜V2−V6＝0.00e+00",
+   "算法选择(JS 形式)": "V5(稳定 log1p)−V4＝9.40e-07 vs V2(log(p/m))−V4＝1.41e-06→log(p/m) 比值舍入＝tiny 尺度主因",
+   "因子精度(成因①)": "V3(fp32 因子·原 bug 形)−V4＝7.27e-06",
+   "TF32": "不适用（D 读出全程 fp64；训练 fp32 且 TF32 关）"
+  }
+ },
+ "d_scale_dependence": {
+  "rows": [
+   {
+    "x_scale": 1.0,
+    "abs_D_ref": 2.953789250377466e-11,
+    "rel_diff_torch_vs_ref": 5.177008946790533e-06
+   },
+   {
+    "x_scale": 0.3,
+    "abs_D_ref": 2.6508671093082044e-12,
+    "rel_diff_torch_vs_ref": 3.4008499957519954e-05
+   },
+   {
+    "x_scale": 0.1,
+    "abs_D_ref": 2.9430158179325755e-13,
+    "rel_diff_torch_vs_ref": 0.0003537983552989696
+   },
+   {
+    "x_scale": 0.03,
+    "abs_D_ref": 2.6479616007907716e-14,
+    "rel_diff_torch_vs_ref": 0.0010486014788678715
+   },
+   {
+    "x_scale": 0.01,
+    "abs_D_ref": 2.9419833199360273e-15,
+    "rel_diff_torch_vs_ref": 0.011808197937562749
+   }
+  ],
+  "note": "相对差随 |D| 减小而放大（log(p/m) 比值舍入绝对误差≈p·eps/项·与 D 尺度无关）→1e-6 相对差判据在 |D|≪1e-9 时由数值噪声主导·真模型 |D|≈1e-5..1e-4 量级下该项≈1e-13（外推·未机证）"
+ }
+}

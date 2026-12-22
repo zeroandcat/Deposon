@@ -1,0 +1,43 @@
+{
+ "design": "[队258 §五.5] 训练方差注入直证核·digest 口径＝step 全 8 值＋carrier 逐成员行全 8 行终态转 fp64 后 sha256[:16]（train_tensor_digest）·量级核＝‖Δstep‖₂/‖step‖₂",
+ "A1_S30": {
+  "n": 3,
+  "digest_distinct": 3,
+  "digest_all_distinct": true,
+  "noise_object_shared_A1_A8": true,
+  "digests": [
+   "f7d27a7481dc9dff",
+   "ec1cd98db610f2ea",
+   "7ea002e40a56b71d"
+  ]
+ },
+ "A1_S100": {
+  "n": 3,
+  "digest_distinct": 3,
+  "digest_all_distinct": true,
+  "noise_object_shared_A1_A8": true,
+  "digests": [
+   "8869593dffb06e40",
+   "9dcc89a1d19d66b9",
+   "f6e0e97e36cbe5f8"
+  ]
+ },
+ "A8_S30": {
+  "n": 3,
+  "digest_distinct": 3,
+  "digests": [
+   "10813cc2f46649c3",
+   "306fdfd8bbb3b702",
+   "daca4841a6e58123"
+  ]
+ },
+ "sigma_init": 0.01,
+ "magnitude_gate": 1e-06,
+ "step8_relative_distance": {
+  "definition": "‖step_k−step_j‖₂/‖step_j‖₂（A1 S=30 终态 step 向量 8 值·逐对）",
+  "min_to_seed0": 0.016964079155705056,
+  "pairwise_min": 0.015618894235874477
+ },
+ "magnitude_pass_gt_1e-6": true,
+ "all_pass": true
+}

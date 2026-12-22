@@ -2,7 +2,7 @@
 
 > 开源窗＝队174（爱丽丝-算法架构师·2026-12-20）·令源＝PI 2026-12-20 11:18:58 帧「…魔改完成且补全配置并通过双审与各项测试后即可开源」·开源门〔A.56〕四项由主控验收位定谳达致（队172/173/195 三窗验收回执）后席侧行使〔A.33/A.34/A.52〕·追认攒批·PI 一行可翻。
 >
-> **English summary.** Open-source package of the model-side modification line, working name `habit-cell-deposon` (carried from `habit-herald-deposon`): CELL-α architecture code, PR_STRC structure-edit patches, the MVP-V1 runner (fix195 revision), pre-registration files, startup / usage notes and probe readings. **Status: only the start-up chain is verified** (two GPU-less CPU hosts: integrity gate → pre-registration fingerprint pin → tokenizer load → full-load feasibility pre-check, honest exit). **Effect faces are NOT verified** — see 「未验证项」 below; nothing in this package is claimed as validated beyond that scope. Weights and full checkpoints are not included. 0 SOTA claim.
+> **English summary.** Open-source package of the model-side modification line, working name `habit-cell-deposon` (carried from `habit-herald-deposon`): CELL-α architecture code, PR_STRC structure-edit patches, the MVP-V1 runner (fix195 revision), pre-registration files, startup / usage notes and probe readings. **Status: the start-up chain is verified, and §二 items 1–3 were additionally verified once in a single GPU window on machine 2 (readings cross-checked identical to the on-record machine-1 readings); §二 items 4–6 remain unverified** (original GPU-less CPU-host start-up chain: integrity gate → pre-registration fingerprint pin → tokenizer load → full-load feasibility pre-check, honest exit). **Effect faces are NOT verified** — see 「未验证项」 below; nothing in this package is claimed as validated beyond that scope. Weights and full checkpoints are not included. 0 SOTA claim.
 
 ## 一、包内容清点（32 件＝30 清单件〔含本 README〕＋2 份 MANIFEST〔根与 `prestrc150/`·均不自列〕）
 
@@ -20,18 +20,19 @@
 - 校验＝包根 `sha256sum -c MANIFEST.sha256`（30 件·两份 MANIFEST 不自列）＋`cd prestrc150 && sha256sum -c MANIFEST.sha256`（8/8）。
 - **不入包**＝原 runner `run_mvp152.py`（缺陷版：预注册路径读包内不存在的 `prereg/` 子目录＋PRESTRC / BASE_DIR 机 1 硬编码→两机均不能从包布局启动·队173 Q5 检出·已由修复版取代）＋原 `BUNDLE_MANIFEST.sha256`（其清单含原 runner·本包改以根 `MANIFEST.sha256` 为准）。原件在项目内部档 0 触。
 
-## 二、未验证项（需卡未测·本包不声称已验证）
+## 二、未验证项（项 1–3 已于有卡窗补测·项 4–6 仍未验证）
 
-以下各项因两台验证机均为无卡、CPU 内存 cgroup 2 GiB 配置而**未实测**，待有卡环境补测；在补测完成前，本包不对这些面作出任何效果声明：
+项 1–3 原因两台验证机无卡、CPU 内存 cgroup 2 GiB 配置而未实测；**已于 2026-12-22 在机2（RTX 4090）有卡窗以本包布局补测一次**，口径见各项标注。项 4–6 仍待补测；本包不对任何面作出效果声明：
 
-1. **实触模型本体的消融读数（MVP-V1 四格 G1–G4）**——`run_mvp152_fix195.py` 的 GPU 全链路（基线臂/折叠挂载臂/切换回合/记账核）在有卡机上尚未以本包布局实跑；已有的 MVP-V1 读数出自机1 实跑窗（队152），其 runner 为本包修复前的版本，路径配置不同、机制面代码相同。
-2. **训练面数值行为**——3 步帽内 SGD 训练读数（loss/梯度范数/账面流）在有卡环境下的重现性未验。
-3. **全量模型加载**——0.6B 底座 fp32 全量加载需 ≈3.28 GB 内存，两机 cgroup 上限 2 GiB，预检即如实退出（两机各 1 次·rc=1）；**加载后的前向/读数全未触**。
+1. **实触模型本体的消融读数（MVP-V1 四格 G1–G4）**——**已验证（机2 单窗·与机1 队152/队219 读数跨机同值）**：`mvpv1/` 以本包布局在机2 GPU 全链路实跑 1 次（rc=0·`es_all_ok=true`·7/7 ok·wall 13.64 s）；G1/G2/G3 与判据块读数与机1 队152／队219 在册读数逐位同。原注（队152 runner 为修复前版本、路径配置不同、机制面代码相同）保留。
+2. **训练面数值行为**——**已验证（机2 单窗·与机1 队152/队219 读数跨机同值）**：3 步帽内 SGD 训练读数（loss／梯度范数／账面流：每步记账 8 行＋交互 12 行）在机2 GPU 域重现 1 次，与机1 在册读数逐位同。
+3. **全量模型加载**——**已验证（机2 单窗·与机1 队152/队219 读数跨机同值）**：0.6B 底座全量加载（fp32 参数 596,049,920）及加载后前向/读数在机2 完成一次（当窗 cgroup 内存上限 120 GiB·无卡两机 2 GiB 预检退出的记录保留为对照）。
 4. **strata 推理引擎 GPU 实启**——引擎目录在位（0.1.84·cuda 13）但无卡态从未实启；`engine_usable` 维持未证（到卡首步须核驱动 ≥ 580.65）。
 5. **35B 族跨版本分词探针**——35B Strata 分词器族（tiktoken 形）仅做单版本（transformers 5.26.0 机）5/5 官方清单核与 5 句回环；**跨 transformers 版本的逐 id 比对未做**；该族分词器与本包 runner（Qwen3-0.6B 族）**不通用**，范围限制如实注：本包分词器结论仅覆盖 Qwen3-0.6B 族。
 6. **patch 的语义正确性**——PR_STRC 三候选形 patch 仅自洽核（干跑 rc=0·打到临时文件与随包成品逐字节一致）；对真实模型的语义效果未验。
 
 （以上 6 项＝队195 起草段逐项原文并入·0 升格为已验证。）
+（2026-12-22 更新：项 1–3 按队254 机2 有卡窗读数升格为「已验证（机2 单窗·跨机同值）」·项 4–6 维持未验证·0 升格。）
 
 ## 三、已做验证的范围（供对照·非效果声明）
 

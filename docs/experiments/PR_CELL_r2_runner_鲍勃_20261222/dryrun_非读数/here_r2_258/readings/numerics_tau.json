@@ -1,0 +1,91 @@
+{
+ "A5": {
+  "logits_bitwise_identical": true,
+  "R": 0.0,
+  "note": "空束 carrier 不连前向→logits 逐位同＝构造性零·与冒烟档同形制（预注册 §2.3「空束 D 读数」＝D≡0）·非独立证据"
+ },
+ "A6": {
+  "repeats": [
+   {
+    "tag": "rep1",
+    "D": -6.147630006829941e-13,
+    "Wtop_sha16": "ba6fb455e5467cd1",
+    "logits_sha16": "a338caeb4fd869fb"
+   },
+   {
+    "tag": "rep2",
+    "D": -6.147630006829941e-13,
+    "Wtop_sha16": "ba6fb455e5467cd1",
+    "logits_sha16": "a338caeb4fd869fb"
+   }
+  ],
+  "abs_delta_D": 0.0,
+  "Wtop_digest_equal": true,
+  "note": "M4＝同配置两跑·归约顺序分块扰动位未实现（如实注）·digest 互异＝登记态非停报"
+ },
+ "A7": {
+  "D_twin_torch_fp64": -1.4222842776328705e-11,
+  "D_twin_numpy_fp64": -1.4222787381016984e-11,
+  "D_twin_ref_longdouble": -1.4222808050434818e-11,
+  "rel_diff_torch_vs_numpy": 3.894812914131191e-06,
+  "rel_diff_torch_vs_ref": 2.441563843321276e-06,
+  "rel_diff_numpy_vs_ref": 1.4532585802443023e-06
+ },
+ "A9": {
+  "design": "队181 F11 合成交互项注入对（κ=0 可加臂／κ*=10ε 注入臂）",
+  "D_int": 3.9941448333279216e-07,
+  "D_add": -6.147630006829941e-13,
+  "D_int_numpy": 3.994144833273834e-07,
+  "D_add_numpy": -6.147632600298105e-13,
+  "rel_agree_int": 1.3541776900826456e-11,
+  "terms_int": {
+   "joint": 3.996151521675701e-07,
+   "single_sum": 2.0066883477791e-10,
+   "xt_only_vs_base": 3.8654279434603206e-07
+  },
+  "g_u": 31.534111593518883,
+  "dy_norm": 0.0031161768109562054,
+  "ladder_D登记面": [
+   [
+    "1e-04",
+    1.2642551526361339e-11
+   ],
+   [
+    "1e-03",
+    1.6672606297369505e-10
+   ],
+   [
+    "1e-02",
+    5.15133882407471e-09
+   ],
+   [
+    "1e-01",
+    3.9941448333279216e-07
+   ]
+  ],
+  "gate": {
+   "rule": "A9_detected ⇔ D_A9(κ*) ≥ gate_mult·τ_num 且 |D_A9(κ=0)| ≤ τ_num（修订版 v2 §2.3 A9·跑前钉死·0 临场改）",
+   "gate_mult": 10.0,
+   "kappa_star": 0.1,
+   "g_u": 31.534111593518883
+  },
+  "detected": true
+ },
+ "tau": {
+  "tau_additive_twin_abs_D": 1.4222842776328705e-11,
+  "tau_additive_twin_abs_D_numpy": 1.4222787381016984e-11,
+  "tau_repeat_abs_delta_D": 0.0,
+  "tau_num": 1.4222842776328705e-11,
+  "A9_positive_control_D": 3.9941448333279216e-07,
+  "A9_int_detected": true,
+  "A9_additive_not_detected": true,
+  "A9_detected": true,
+  "A9_gate": {
+   "rule": "A9_detected ⇔ D_A9(κ*) ≥ gate_mult·τ_num 且 |D_A9(κ=0)| ≤ τ_num（修订版 v2 §2.3 A9·跑前钉死·0 临场改）",
+   "gate_mult": 10.0,
+   "kappa_star": 0.1,
+   "g_u": 31.534111593518883
+  },
+  "note": "A6 两跑/A7 单态＝点估计·95 分位以现有点集取最大值如实注"
+ }
+}

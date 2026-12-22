@@ -1,0 +1,20 @@
+--- run_mvp152_fix195.py
++++ run_mvp152_fix195_g210.py
+@@ -1,3 +1,4 @@
++# [队210 g210 变体·鲍勃·2026-12-21] 源自 handover/premod_bundle_fix195_20261220/mvpv1/run_mvp152_fix195.py (9d5b3cd704341dfa)·变更仅 1 处＝cuda 档 from_pretrained 加 device_map 直上 GPU·其余逐字同源·diff 随包
+ # -*- coding: utf-8 -*-
+ """run_mvp152_fix195.py — 队195 开源包 runner 自洽修复副本（爱丽丝-算法架构师·第 216 例）
+ 
+@@ -384,8 +385,11 @@
+         if _avail_b is not None and _need_b > _avail_b:
+             fail(f"CPU_FULL_LOAD_INFEASIBLE 全量加载不可行：估算需 ≈{_need_b} B > 可用上限 {_avail_b} B"
+                  f"（cgroup memory.max={_cg_max} B·MemAvailable={_mem_av} B）·如实退出 0 加载（队195 F5·需放宽 cgroup 或有卡机）")
++    # [队210 g210 变体·仅此一处] cuda 档加 device_map 直上 GPU（规避 fp32 先落 CPU ≈3.28 GB > 机1 cgroup 2 GiB 的 SIGKILL 风险·队193 第二跑同形）
++    #   数值口径 0 变（fp32·同权重）·cpu 档 device_map=None＝原行为·原件 run_mvp152_fix195.py 0 改
++    _dm = {"": "cuda"} if dev == "cuda" else None
+     model = AutoModelForCausalLM.from_pretrained(BASE_DIR, torch_dtype=torch.float32,
+-                                                 local_files_only=True).to(dev)
++                                                 local_files_only=True, device_map=_dm).to(dev)
+     model.eval()
+     load_s = round(time.time() - t0_load, 2)
+ 

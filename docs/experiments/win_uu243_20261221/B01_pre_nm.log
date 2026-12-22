@@ -1,0 +1,57 @@
+T0=2026-12-22 02:43:09 HOST=autodl-container-75c54eac1e-9cd3893b
+== now/PID1 ==
+2026-12-22 02:43:09 +0800
+Mon Dec 21 13:19:27 2026 bash /init/boot/boot.sh
+== nvidia (expect No devices) ==
+No devices were found
+NVSMI_RC=6
+NVDEV=0
+== cgroup ==
+2147483648
+50000 100000
+== mem ==
+               total        used        free      shared  buff/cache   available
+Mem:            1007         191         139           0         677         810
+== df ==
+Filesystem 1K-blocks Used Available Use% Mounted
+overlay 31457280 21703440 9753840 69% /
+/dev/md0 59768832 47178688 12590144 79% /root/autodl-tmp
+== dpkg snapshot ==
+LINES=624 SHA16=b5b4b5cb1bcfe57f
+== apt held ==
+libcublas-12-8
+libcublas-dev-12-8
+libcudnn9-cuda-12
+libnccl-dev
+libnccl2
+HELD_COUNT=5
+== apt sources (hosts only) ==
+      3 https://packagecloud.io
+     10 https://repo.huaweicloud.com
+== os ==
+Ubuntu 22.04.5 LTS
+== model stat (0 content read·对表在册 1,503,300,328 B) ==
+1503300328 1794275726 /root/autodl-tmp/models/Qwen3-0.6B/model.safetensors
+1503300328 1797690320 /root/autodl-tmp/work_cell150/base_qwen3_06b/model.safetensors
+== A.55 pt stat (0 content read·0 删 0 触) ==
+100072 1797700233 /root/autodl-tmp/work_cell150/a55_best_pt/m152_best_effect.pt
+39645 1797700233 /root/autodl-tmp/work_cell150/latest_pt/m152_g3_end_buffers.pt
+27093 1797700233 /root/autodl-tmp/work_cell152/pt/m152_g2_end_buffers.pt
+39645 1797700233 /root/autodl-tmp/work_cell152/pt/m152_g3_end_buffers.pt
+== premod172 gate (pre) ==
+OK=22 NONOK=0
+/root/miniconda3/bin/python3
+torch 2.7.0+cu128 cuda False ndev 0
+transformers 5.24.1
+accelerate 1.16.0
+scipy 1.14.1
+tokenizers 0.23.3
+safetensors 0.8.0
+numpy 2.2.6
+== pip list count (0 pip action) ==
+183
+== apt history tail (pre) ==
+Commandline: apt-get -y -o Dpkg::Options::=--force-confold upgrade
+Upgrade: dpkg:amd64 (1.21.1ubuntu2.6, 1.21.1ubuntu2.7), libperl5.34:amd64 (5.34.0-3ubuntu1.11, 5.34.0-3ubuntu1.13), libcups2:amd64 (2.4.1op1-1ubuntu4.21, 2.4.1op1-1ubuntu4.25), libcurl4:amd64 (7.81.0-1ubuntu1.30, 7.81.0-1ubuntu1.32), libgomp1:amd64 (12.3.0-1ubuntu1~22.04.3, 12.3.0-1ubuntu1~22.04.5), g++-11:amd64 (11.4.0-1ubuntu1~22.04.3, 11.4.0-1ubuntu1~22.04.5), libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.30, 7.81.0-1ubuntu1.32), gcc-11:amd64 (11.4.0-1ubuntu1~22.04.3, 11.4.0-1ubuntu1~22.04.5), libtsan0:amd64 (11.4.0-1ubuntu1~22.04.3, 11.4.0-1ubuntu1~22.04.5), dbus-user-session:amd64 (1.12.20-2ubuntu4.2, 1.12.20-2ubuntu4.3), perl:amd64 (5.34.0-3ubuntu1.11, 5.34.0-3ubuntu1.13), libpango-1.0-0:amd64 (1.50.6+ds-2ubuntu1, 1.50.6+ds-2ubuntu1.1), libarchive13:amd64 (3.6.0-1ubuntu1.9, 3.6.0-1ubuntu1.10), tar:amd64 (1.34+dfsg-1ubuntu0.1.22.04.6, 1.34+dfsg-1ubuntu0.1.22.04.7), libavahi-common-data:amd64 (0.8-5ubuntu5.5, 0.8-5ubuntu5.6), vim:amd64 (2:8.2.3995-1ubuntu2.36, 2:8.2.3995-1ubuntu2.37), xxd:amd64 (2:8.2.3995-1ubuntu2.36, 2:8.2.3995-1ubuntu2.37), patch:amd64 (2.7.6-7build2, 2.7.6-7ubuntu0.22.04.2), vim-common:amd64 (2:8.2.3995-1ubuntu2.36, 2:8.2.3995-1ubuntu2.37), libgfortran5:amd64 (12.3.0-1ubuntu1~22.04.3, 12.3.0-1ubuntu1~22.04.5), libpopt0:amd64 (1.18-3build1, 1.18-3ubuntu0.22.04.1), libdbus-1-3:amd64 (1.12.20-2ubuntu4.2, 1.12.20-2ubuntu4.3), libgdk-pixbuf-2.0-0:amd64 (2.42.8+dfsg-1ubuntu0.5, 2.42.8+dfsg-1ubuntu0.6), libcc1-0:amd64 (12.3.0-1ubuntu1~22.04.3, 12.3.0-1ubuntu1~22.04.5), libgphoto2-dev:amd64 (2.5.27-1ubuntu0.2, 2.5.27-1ubuntu0.3), wget:amd64 (1.21.2-2ubuntu1.5, 1.21.2-2ubuntu1.6), dpkg-dev:amd64 (1.21.1ubuntu2.6, 1.21.1ubuntu2.7), libasan6:amd64 (11.4.0-1ubuntu1~22.04.3, 11.4.0-1ubuntu1~22.04.5), libssl3:amd64 (3.0.2-0ubuntu1.31, 3.0.2-0ubuntu1.32), libpangocairo-1.0-0:amd64 (1.50.6+ds-2ubuntu1, 1.50.6+ds-2ubuntu1.1), libgphoto2-port12:amd64 (2.5.27-1ubuntu0.2, 2.5.27-1ubuntu0.3), libpangoft2-1.0-0:amd64 (1.50.6+ds-2ubuntu1, 1.50.6+ds-2ubuntu1.1), libssl-dev:amd64 (3.0.2-0ubuntu1.31, 3.0.2-0ubuntu1.32), libsqlite3-0:amd64 (3.37.2-2ubuntu0.10, 3.37.2-2ubuntu0.11), rsync:amd64 (3.2.8-0ubuntu0.22.04.1, 3.2.8-0ubuntu0.22.04.2), libgstreamer1.0-0:amd64 (1.20.3-0ubuntu1.2, 1.20.3-0ubuntu1.3), vim-runtime:amd64 (2:8.2.3995-1ubuntu2.36, 2:8.2.3995-1ubuntu2.37), libavahi-common3:amd64 (0.8-5ubuntu5.5, 0.8-5ubuntu5.6), cpp-11:amd64 (11.4.0-1ubuntu1~22.04.3, 11.4.0-1ubuntu1~22.04.5), libitm1:amd64 (12.3.0-1ubuntu1~22.04.3, 12.3.0-1ubuntu1~22.04.5), libdpkg-perl:amd64 (1.21.1ubuntu2.6, 1.21.1ubuntu2.7), perl-base:amd64 (5.34.0-3ubuntu1.11, 5.34.0-3ubuntu1.13), libgphoto2-6:amd64 (2.5.27-1ubuntu0.2, 2.5.27-1ubuntu0.3), libquadmath0:amd64 (12.3.0-1ubuntu1~22.04.3, 12.3.0-1ubuntu1~22.04.5), curl:amd64 (7.81.0-1ubuntu1.30, 7.81.0-1ubuntu1.32), libubsan1:amd64 (12.3.0-1ubuntu1~22.04.3, 12.3.0-1ubuntu1~22.04.5), liblsan0:amd64 (12.3.0-1ubuntu1~22.04.3, 12.3.0-1ubuntu1~22.04.5), gcc-11-base:amd64 (11.4.0-1ubuntu1~22.04.3, 11.4.0-1ubuntu1~22.04.5), libgd3:amd64 (2.3.0-2ubuntu2.3, 2.3.0-2ubuntu2.4), perl-modules-5.34:amd64 (5.34.0-3ubuntu1.11, 5.34.0-3ubuntu1.13), libgstreamer-plugins-base1.0-0:amd64 (1.20.1-1ubuntu0.10, 1.20.1-1ubuntu0.11), gcc-12-base:amd64 (12.3.0-1ubuntu1~22.04.3, 12.3.0-1ubuntu1~22.04.5), dbus:amd64 (1.12.20-2ubuntu4.2, 1.12.20-2ubuntu4.3), libavahi-client3:amd64 (0.8-5ubuntu5.5, 0.8-5ubuntu5.6), libgcc-11-dev:amd64 (11.4.0-1ubuntu1~22.04.3, 11.4.0-1ubuntu1~22.04.5), libstdc++-11-dev:amd64 (11.4.0-1ubuntu1~22.04.3, 11.4.0-1ubuntu1~22.04.5), libstdc++6:amd64 (12.3.0-1ubuntu1~22.04.3, 12.3.0-1ubuntu1~22.04.5), libatomic1:amd64 (12.3.0-1ubuntu1~22.04.3, 12.3.0-1ubuntu1~22.04.5), libxi6:amd64 (2:1.8-1ubuntu0.1, 2:1.8-1ubuntu0.2), openssl:amd64 (3.0.2-0ubuntu1.31, 3.0.2-0ubuntu1.32), libgcc-s1:amd64 (12.3.0-1ubuntu1~22.04.3, 12.3.0-1ubuntu1~22.04.5), libgdk-pixbuf2.0-common:amd64 (2.42.8+dfsg-1ubuntu0.5, 2.42.8+dfsg-1ubuntu0.6)
+End-Date: 2026-12-18  22:32:07
+T1=2026-12-22 02:43:24

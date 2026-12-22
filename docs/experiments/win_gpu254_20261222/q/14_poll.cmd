@@ -1,0 +1,1 @@
+date "+T %T"; tail -n 8 /root/autodl-tmp/fire214_20261221/logs/stdout.log | cut -c1-220; nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader; pgrep -af nl214_phantom2 | cut -c1-60

@@ -1,0 +1,82 @@
+T0=2026-12-22 02:44:40 HOST=autodl-container-75c54eac1e-9cd3893b
+== dpkg post vs pre ==
+PRE_SHA=b5b4b5cb1bcfe57f LINES=624
+POST_SHA=087278a2fe406d51 LINES=624
+DPKG_DIFF=PRESENT
+261c261
+< ii  libgssapi-krb5-2:amd64               1.19.2-2ubuntu0.12                      amd64        MIT Kerberos runtime libraries - krb5 GSS-API Mechanism
+---
+> ii  libgssapi-krb5-2:amd64               1.19.2-2ubuntu0.13                      amd64        MIT Kerberos runtime libraries - krb5 GSS-API Mechanism
+291c291
+< ii  libk5crypto3:amd64                   1.19.2-2ubuntu0.12                      amd64        MIT Kerberos runtime libraries - Crypto Library
+---
+> ii  libk5crypto3:amd64                   1.19.2-2ubuntu0.13                      amd64        MIT Kerberos runtime libraries - Crypto Library
+297,298c297,298
+< ii  libkrb5-3:amd64                      1.19.2-2ubuntu0.12                      amd64        MIT Kerberos runtime libraries
+< ii  libkrb5support0:amd64                1.19.2-2ubuntu0.12                      amd64        MIT Kerberos runtime libraries - Support library
+---
+> ii  libkrb5-3:amd64                      1.19.2-2ubuntu0.13                      amd64        MIT Kerberos runtime libraries
+> ii  libkrb5support0:amd64                1.19.2-2ubuntu0.13                      amd64        MIT Kerberos runtime libraries - Support library
+== apt list --upgradable (post) ==
+0
+== apt-get -s upgrade (post) ==
+0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+== held (post) ==
+libcublas-12-8
+libcublas-dev-12-8
+libcudnn9-cuda-12
+libnccl-dev
+libnccl2
+HELD_COUNT=5
+== df (post) ==
+overlay 9751680 70% /
+/dev/md0 12589912 79% /root/autodl-tmp
+== nvidia (post·expect No devices) ==
+No devices were found
+NVDEV=0
+== premod172 gate (post) ==
+OK=22 NONOK=0
+torch 2.7.0+cu128 cuda False ndev 0
+transformers 5.24.1
+accelerate 1.16.0
+scipy 1.14.1
+tokenizers 0.23.3
+safetensors 0.8.0
+numpy 2.2.6
+== model/A.55 pt stat (post·0 content read) ==
+1503300328 1794275726 /root/autodl-tmp/models/Qwen3-0.6B/model.safetensors
+1503300328 1797690320 /root/autodl-tmp/work_cell150/base_qwen3_06b/model.safetensors
+100072 1797700233 /root/autodl-tmp/work_cell150/a55_best_pt/m152_best_effect.pt
+39645 1797700233 /root/autodl-tmp/work_cell150/latest_pt/m152_g3_end_buffers.pt
+27093 1797700233 /root/autodl-tmp/work_cell152/pt/m152_g2_end_buffers.pt
+39645 1797700233 /root/autodl-tmp/work_cell152/pt/m152_g3_end_buffers.pt
+== apt lists mtime ==
+      4 2026-12-21_22:53:03
+      4 2026-12-16_11:00:46
+      3 2026-12-21_21:31:53
+== apt history tail (post) ==
+
+Start-Date: 2026-12-22  02:44:38
+Commandline: apt-get -y install --only-upgrade libgssapi-krb5-2 libk5crypto3 libkrb5-3 libkrb5support0
+Upgrade: libgssapi-krb5-2:amd64 (1.19.2-2ubuntu0.12, 1.19.2-2ubuntu0.13), libkrb5support0:amd64 (1.19.2-2ubuntu0.12, 1.19.2-2ubuntu0.13), libkrb5-3:amd64 (1.19.2-2ubuntu0.12, 1.19.2-2ubuntu0.13), libk5crypto3:amd64 (1.19.2-2ubuntu0.12, 1.19.2-2ubuntu0.13)
+End-Date: 2026-12-22  02:44:39
+== uu243 dir listing ==
+total 252
+drwxr-xr-x  2 root root  4096 Dec 22 02:44 .
+drwxr-xr-x 39 root root  4096 Dec 22 02:41 ..
+-rw-r--r--  1 root root    56 Dec 22 02:44 allow_list.txt
+-rw-r--r--  1 root root  1328 Dec 22 02:44 apt_sim_allow.out
+-rw-r--r--  1 root root  1273 Dec 22 02:44 apt_sim_upgrade.out
+-rw-r--r--  1 root root  1349 Dec 22 02:44 apt_update.out
+-rw-r--r--  1 root root 27175 Dec 22 02:44 apt_upgrade.out
+-rw-r--r--  1 root root 85031 Dec 22 02:44 dpkg_post.txt
+-rw-r--r--  1 root root 85031 Dec 22 02:43 dpkg_pre.txt
+-rw-r--r--  1 root root     0 Dec 22 02:44 exclude_list.txt
+-rw-r--r--  1 root root    56 Dec 22 02:44 inst_list.txt
+-rw-r--r--  1 root root  3014 Dec 22 02:45 post_run.log
+-rw-r--r--  1 root root  5754 Dec 22 02:43 pre_run.log
+-rw-r--r--  1 root root  2457 Dec 22 02:44 seg_post243.sh
+-rw-r--r--  1 root root  2583 Dec 22 02:44 seg_pre243.sh
+-rw-r--r--  1 root root  3408 Dec 22 02:44 seg_uu243.sh
+-rw-r--r--  1 root root  2102 Dec 22 02:44 uu_run.log
+T1=2026-12-22 02:45:01

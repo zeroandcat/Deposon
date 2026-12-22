@@ -1,0 +1,41 @@
+T0=2026-12-22 02:44:07
+== held (pre-u&u) ==
+libcublas-12-8
+libcublas-dev-12-8
+libcudnn9-cuda-12
+libnccl-dev
+libnccl2
+== apt-get update (timeout 240s·1 试) ==
+APT_UPDATE_RC=0
+GETHIT=16
+== apt-get -s upgrade (simulate·审单) ==
+APT_SIM_RC=0
+INST_COUNT=4
+Inst libkrb5-3 [1.19.2-2ubuntu0.12] (1.19.2-2ubuntu0.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [libgssapi-krb5-2:amd64 ]
+Conf libkrb5-3 (1.19.2-2ubuntu0.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [libgssapi-krb5-2:amd64 ]
+Inst libgssapi-krb5-2 [1.19.2-2ubuntu0.12] (1.19.2-2ubuntu0.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgssapi-krb5-2 (1.19.2-2ubuntu0.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+== Inst full list (pkg old -> new) ==
+libgssapi-krb5-2 1.19.2-2ubuntu0.12 -> 1.19.2-2ubuntu0.13
+libk5crypto3 1.19.2-2ubuntu0.12 -> 1.19.2-2ubuntu0.13
+libkrb5-3 1.19.2-2ubuntu0.12 -> 1.19.2-2ubuntu0.13
+libkrb5support0 1.19.2-2ubuntu0.12 -> 1.19.2-2ubuntu0.13
+== 审单择断（预置排除规则） ==
+INST_TOTAL=4 ALLOW=4 EXCLUDED=0
+-- excluded (0 改面) --
+-- allow (候选升级面) --
+libgssapi-krb5-2
+libk5crypto3
+libkrb5-3
+libkrb5support0
+== apt-get -s install --only-upgrade <allow> (二次模拟核 0 新装 0 删) ==
+SIM_ALLOW_RC=0 NEW=4 REMV=0
+== apt-get -y install --only-upgrade <allow> (实施·noninteractive·timeout 600s) ==
+APT_UPGRADE_RC=0
+/sbin/ldconfig.real: File /usr/lib/x86_64-linux-gnu/vdpau/libvdpau_nvidia.so.580.142 is empty, not checked.
+/sbin/ldconfig.real: File /usr/lib/x86_64-linux-gnu/vdpau/libvdpau_nvidia.so.1 is empty, not checked.
+/sbin/ldconfig.real: File /usr/lib/x86_64-linux-gnu/vdpau/libvdpau_nvidia.so.595.71.05 is empty, not checked.
+/sbin/ldconfig.real: File /usr/lib/x86_64-linux-gnu/vdpau/libvdpau_nvidia.so.595.58.03 is empty, not checked.
+/sbin/ldconfig.real: File /usr/lib/x86_64-linux-gnu/vdpau/libvdpau_nvidia.so.580.76.05 is empty, not checked.
+/sbin/ldconfig.real: File /usr/lib/x86_64-linux-gnu/vdpau/libvdpau_nvidia.so.580.119.02 is empty, not checked.
+T1=2026-12-22 02:44:39

@@ -1,0 +1,132 @@
+{
+ "prereg_sha16": "d41ddd50df20c812",
+ "prereg_name": "预注册_PR_CELL_第2轮修订_队255_20261222.md",
+ "versions": {
+  "torch": "2.7.0+cpu",
+  "cuda": null,
+  "cudnn": null,
+  "transformers": "5.26.0",
+  "gpu": "cpu(dryrun)",
+  "driver": "n/a",
+  "scipy": "1.14.1",
+  "numpy": "2.1.3",
+  "python": "3.12.14",
+  "dryrun": true,
+  "dryrun_tag": "干跑档·非读数·0 入 experiments 读数面",
+  "hard_deadline_src": "干跑 profile hard_deadline_s",
+  "restart_auth": null,
+  "attempt_no": 1,
+  "cublas_ws": ":4096:8",
+  "tf32_matmul_cudnn": [
+   false,
+   false
+  ],
+  "det_mode": "strict"
+ },
+ "seeds": [
+  20261222,
+  20262231,
+  20263240
+ ],
+ "S": 3,
+ "S_EXT": 5,
+ "lr": 1e-05,
+ "eps": 0.01,
+ "R": 19,
+ "optimizer_state_rule": "A2 切换（UNFOLD）时优化器状态保留＝是（SGD momentum=0·无动量状态·延展子臂自 S=30 续燃同优化器）",
+ "dtype": {
+  "train": "float32（tf32 关）",
+  "measure_D": "float64 整段重算（M1）",
+  "smoke_measure_dtype_prerun_check": "float32 logits·matmul tf32 False/cudnn tf32 True"
+ },
+ "recon_err_max_abs": 2.220446049250313e-16,
+ "keymix": {
+  "added_buffers": [
+   "habit_cell_carrier_1",
+   "habit_cell_carrier_2",
+   "habit_cell_carrier_3",
+   "habit_cell_carrier_6",
+   "habit_cell_carrier_7",
+   "habit_cell_step_1",
+   "habit_cell_step_2",
+   "habit_cell_step_6",
+   "habit_cell_step_7"
+  ],
+  "within_whitelist": true
+ },
+ "base_drift_identical": true,
+ "a55": {
+  "latest": "a55/c164_latest_pt.pt（S=30 末位 seed）",
+  "best": "a55/c164_best_effect_pt.pt（规则＝A1 各 seed final-test CE 最低者·seed=20262231）"
+ },
+ "seed_semantics": "[队181 F13·D10 甲读·主控采] 训练路径 0 随机数消费→n=%d＝同一训练态下 %d 个探针向量 uvec(seed+7) 的重复测量·配对 sd 仅反映探针方差（不含训练方差）·判据 0 改",
+ "a9_design": {
+  "kappa_star": 0.1,
+  "gate_mult": 10.0,
+  "g_u": 31.534111593518883,
+  "rule": "A9_detected ⇔ D_A9(κ*) ≥ gate_mult·τ_num 且 |D_A9(κ=0)| ≤ τ_num（修订版 v2 §2.3 A9·跑前钉死·0 临场改）"
+ },
+ "r2_design": {
+  "prereg_pin": {
+   "name": "预注册_PR_CELL_第2轮修订_队255_20261222.md",
+   "sha16": "d41ddd50df20c812",
+   "effective": [
+    "预注册_PR_CELL_第2轮修订_队255_20261222.md",
+    "d41ddd50df20c812"
+   ]
+  },
+  "sigma_init": 0.01,
+  "n_seeds": 3,
+  "seeds_first_last": [
+   20261222,
+   20263240
+  ],
+  "probe_main": "固定 u0＝uvec(SEEDS2[0])（R2-3 甲读）·登记面＝逐 seed 探针",
+  "A4_delta_generator_seed": 20261233,
+  "rng_consumption_registry": {
+   "seed 注入点": [
+    "步缓冲噪声 torch.Generator(cpu).manual_seed(seed)·randn(2,4) fp64 [队258 R2-1]",
+    "探针 uvec(seed+7)（主判据固定 u0＝uvec(SEEDS2[0])·登记面逐 seed）",
+    "A4 Generator(SEEDS2[0]+11)（R2-3 同取 u0 派生）",
+    "A3 random.Random(seed+99)"
+   ],
+   "全局 RNG": "torch.manual_seed(seed)／cuda.manual_seed_all(seed) 调用保留·训练路径 0 消费全局 RNG（model.eval 无 dropout·SGD 无动量·单批定长）"
+  },
+  "deterministic_block": {
+   "use_deterministic_algorithms": true,
+   "cublas_ws": ":4096:8",
+   "cudnn_benchmark": false,
+   "tf32": [
+    false,
+    false
+   ],
+   "det_mode": "strict"
+  },
+  "resource_gate_R2_8": {
+   "memory_limit_b": 4294967296,
+   "limit_src": "cgroup_v1.memory.limit_in_bytes",
+   "peak_b": 440344576,
+   "peak_src": [],
+   "ratio_cap": 0.9
+  },
+  "min_remain_s_gate_R2_9": 60,
+  "wall_cap_s": 900,
+  "downgrade_order": [
+   "①冒烟锚（不入判读）",
+   "②fp64 全链对照与 τ_num 分解（登记面）",
+   "③逐 seed 探针登记面",
+   "④NL 逐 seed 面",
+   "⑤S=100 延展（此时 J-CELL-1 只能出「受限说明」·0 判死）"
+  ],
+  "downgrade_core": "不可降核心＝主档 S=30 的 J1′＋J_CELL_1 机械块＋A3＋R-PS 判点",
+  "actual_order": "主环逐 seed（A0/A1/A4/A8/A3置换/S=100）→A5–A9 seed0 原块→A5–A9 逐 seed→tau_num_decomposition→冒烟锚 S=3→NL seed0→NL 逐 seed→统计/J_CELL_1→A.55",
+  "training_variance_check": {
+   "A1_S30_digest_distinct": 3,
+   "noise_object_shared_A1_A8": true,
+   "pairwise_min_distance": 0.015618894235874477
+  }
+ },
+ "wall_s": 15.1,
+ "disk_b": 294787,
+ "ts_end": "2026-12-22T10:34:59"
+}

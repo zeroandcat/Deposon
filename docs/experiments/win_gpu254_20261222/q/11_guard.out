@@ -1,0 +1,29 @@
+T0 2026-12-22 08:36:14
+ENSURE_RC=0
+  1794 Tue Dec 22 08:36:13 2026 bash /root/autodl-tmp/runs/fuse_breaker_v44.sh
+  1835 Tue Dec 22 08:36:15 2026 bash /root/autodl-tmp/runs/local_monitor_v1.sh
+  1870 Tue Dec 22 08:36:17 2026 bash /root/autodl-tmp/runs/watchdog2_v1.sh
+  1907 Tue Dec 22 08:36:19 2026 bash /root/autodl-tmp/runs/gpu_idle_gate_v1.sh
+==> fuse/gpu_idle_gate.log <==
+[2026-12-22 08:36:20] gate-start pid=1907 ver=v1 self_fp=f24d1d6cb055bf4a intv=60s idle_n=10 util_max=0 mem_min=500MiB grace=900s pe_pattern=[nl214_phantom2|run_pr_cell212_n20] action=shutdown armed=y
+
+==> fuse/watchdog2.log <==
+[2026-12-22 08:36:18] preflight tools=ok self_fp=cc751f63995cca21 pid1=bash confirm=3x60s action=alarm
+[2026-12-22 08:36:18] wd-start pid=1870 ver=v1 intv=60s guard_max_age=600s confirm=3 action=alarm mem_crit=94% self_fp=cc751f63995cca21 host=autodl-container-2f0849b6ea-fe instance=autodl-container-2f
+
+==> fuse/ensure.log <==
+[2026-12-22 08:36:22] ensure idlegate 挂载成功（proc=yes log_age=2s）
+[2026-12-22 08:36:22] ensure ensure-summary guard=armed monitor=armed watchdog=armed idlegate=armed fail_n=0 ts=2026-12-22 08:36:22（boot→ensure→gate→点火 checklist 第二位·v2 四层）
+
+[stderr]ENSURE: ensure-begin ts=2026-12-22 08:36:14 dryrun=0 only_l4=0 runs=/root/autodl-tmp/runs pid=1779（v2·四层·幂等）
+ENSURE: guard 旧 log 归档（start 双发检测防拦）
+ENSURE: guard 挂载成功（proc=yes log_age=2s）
+ENSURE: monitor 旧 log 归档（start 双发检测防拦）
+ENSURE: monitor 挂载成功（proc=yes log_age=2s）
+ENSURE: watchdog 旧 log 归档（start 双发检测防拦）
+ENSURE: watchdog 挂载成功（proc=yes log_age=2s）
+ENSURE: idlegate 旧 log 归档（start 双发检测防拦）
+ENSURE: idlegate 挂载成功（proc=yes log_age=2s）
+ENSURE: ensure-summary guard=armed monitor=armed watchdog=armed idlegate=armed fail_n=0 ts=2026-12-22 08:36:22（boot→ensure→gate→点火 checklist 第二位·v2 四层）
+
+[rc=0]

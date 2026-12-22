@@ -1,0 +1,20 @@
+T_LAUNCH 2026-12-22 07:40:35 +0800 host=autodl-container-75c54eac1e-9cd3893b
+D7 pid1_start_epoch=1797894758 remaining_s=5523
+name, driver_version, memory.used [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 4090, 580.76.05, 0 MiB, 24564 MiB
+cgroup memory.max=128849018880 cpu.max=1600000 100000
+PRE memory.events=low 0 high 0 max 0 oom 0 oom_kill 0 
+PIN mcp/thermo_core.py c6cca72307528988 expect=c6cca72307528988 MATCH
+PIN mcp/nl_ablation.py a192730dd3e15191 expect=a192730dd3e15191 MATCH
+PIN mcp/phantom_limb.en.txt 8625f2497c854769 expect=8625f2497c854769 MATCH
+PIN mocks/nl_ablation_prompt_lines.json d67f11cf62235c5e expect=d67f11cf62235c5e MATCH
+base_sha16=f47f71177f32bcd1
+T_FIRE 2026-12-22 07:40:42 +0800 design=auto(pilot<=20s->FULL)
+RC=1
+POST memory.events=low 0 high 0 max 0 oom 0 oom_kill 0 
+T_END 2026-12-22 07:41:43 +0800
+total 96
+drwxr-xr-x 2 root root    55 Dec 22 07:41 .
+drwxr-xr-x 4 root root   131 Dec 22 07:38 ..
+-rw-r--r-- 1 root root 76635 Dec 22 07:41 nl193_inloop_readings.json
+-rw-r--r-- 1 root root 19213 Dec 22 07:41 run.log
