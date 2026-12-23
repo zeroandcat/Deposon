@@ -1,0 +1,74 @@
+{
+  "ckpt_every": 400,
+  "ckpt_keep": 1,
+  "ckpt_write": true,
+  "code_expect_sha16": {
+    "habit_tx.py": "450a3b620062d0ca",
+    "habsota_core.py": "560ffd5e06dc10e7"
+  },
+  "disk_gate_bytes": 21474836480,
+  "es4": {
+    "disk_gate": true,
+    "grad_consec": 5,
+    "nonfinite": true,
+    "seg_wall_s": 600,
+    "total_wall_s": 1200
+  },
+  "evidence_boundary": "PR_MGD14 migration line T3-3 extension segment (resume from seg2 ckpt_step_0400, param_subset proven form, N=400 to global step 800): validates extension mechanics only (cross-segment resume path incl. optimizer state, resume fidelity hash check R1', incremental checkpoint write path E5, causal tape genesis verify); no generalization/benchmark/SOTA claims; 0 value-surface verdict (判读权主控验收位/PI); loss trajectory registered only, never interpreted as capability; MGD14 numbering/qualitative right PI 0 obsolescence; PR_MGD15 candidate slot PI 0 touch",
+  "forbidden_out": [
+    "/root/autodl-tmp/migtest_20261216/smoke/out",
+    "/root/autodl-tmp/migtest_20261216/seg2/out"
+  ],
+  "habit_id": "HAB-migseg3",
+  "headroom": {
+    "hard_deadline_epoch": null,
+    "hard_deadline_epoch_override": null,
+    "item_est_upper_s": 1200,
+    "open_window_cap_s": 7200
+  },
+  "lr_floor_ratio": 0.1,
+  "maxlen": 64,
+  "mode": "PRODUCTION",
+  "numeric_domain": {
+    "dtype": "bfloat16",
+    "form": "C3",
+    "optimizer": "AdamW",
+    "scaler": "none"
+  },
+  "param_mode": "subset_proven_form_seg1",
+  "param_subset": {
+    "freeze_rest": true,
+    "note": "seg1/seg2 proven form verbatim (config_seg2.json 5053293c9b449c05); 0 改形",
+    "train_embeddings": true,
+    "train_last_n_layers": 2
+  },
+  "paths": {
+    "base": "/root/autodl-tmp/models/Qwen3-4B",
+    "code": "/root/autodl-tmp/migtest_20261216/code",
+    "out": "/root/autodl-tmp/migtest_20261216/seg3/out",
+    "sealed": "/root/autodl-tmp/migtest_20261216/sealed"
+  },
+  "peak_lr": 2e-05,
+  "prereg": {
+    "name": "预注册_T3-3_扩步续燃_队283_20261223.md",
+    "path_candidates": [
+      "/root/autodl-tmp/migtest_20261216/seg3/prereg/预注册_T3-3_扩步续燃_队283_20261223.md"
+    ],
+    "sha16": "c0d717e95b93642d"
+  },
+  "resume": {
+    "ckpt_path": "/root/autodl-tmp/migtest_20261216/seg2/out/ckpts/ckpt_step_0400.pt",
+    "expect_bytes": 10408394920,
+    "expect_carrier_sha": "560ffd5e06dc10e7",
+    "expect_run_id": "RUN-MIGSEG2-20261222",
+    "expect_sha16": null,
+    "expect_step": 400,
+    "expect_wsum_sha16": "e373223c64ff9cb5"
+  },
+  "run_id": "RUN-MIGSEG3-<点火日>",
+  "schema": "habsota-tx/1.1",
+  "seg2_loss_last_reference": 0.008358,
+  "start_step": 400,
+  "steps": 400,
+  "warmup_steps": 5
+}

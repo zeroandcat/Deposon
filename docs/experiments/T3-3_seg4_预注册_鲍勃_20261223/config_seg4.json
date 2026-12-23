@@ -1,0 +1,77 @@
+{
+  "run_id": "RUN-MIGSEG4-<点火日>",
+  "mode": "PRODUCTION",
+  "prereg": {
+    "name": "预注册_T3-3_seg4续燃_队316_20261223.md",
+    "sha16": "6e02689d2af3b9e3",
+    "path_candidates": [
+      "/root/autodl-tmp/migtest_20261216/seg4/prereg/预注册_T3-3_seg4续燃_队316_20261223.md"
+    ]
+  },
+  "schema": "habsota-tx/1.1",
+  "numeric_domain": {
+    "form": "C3",
+    "dtype": "bfloat16",
+    "scaler": "none",
+    "optimizer": "AdamW"
+  },
+  "paths": {
+    "code": "/root/autodl-tmp/migtest_20261216/code",
+    "sealed": "/root/autodl-tmp/migtest_20261216/sealed",
+    "base": "/root/autodl-tmp/models/Qwen3-4B",
+    "out": "/root/autodl-tmp/migtest_20261216/seg4/out"
+  },
+  "forbidden_out": [
+    "/root/autodl-tmp/migtest_20261216/smoke/out",
+    "/root/autodl-tmp/migtest_20261216/seg2/out",
+    "/root/autodl-tmp/migtest_20261216/seg3/out",
+    "/root/autodl-tmp/migtest_20261216/seg3/out_run291r_20261223"
+  ],
+  "code_expect_sha16": {
+    "habsota_core.py": "560ffd5e06dc10e7",
+    "habit_tx.py": "450a3b620062d0ca"
+  },
+  "start_step": 800,
+  "steps": 400,
+  "peak_lr": 2e-05,
+  "warmup_steps": 5,
+  "lr_floor_ratio": 0.1,
+  "maxlen": 64,
+  "ckpt_every": 400,
+  "ckpt_keep": 1,
+  "ckpt_write": true,
+  "disk_gate_bytes": 21474836480,
+  "es4": {
+    "nonfinite": true,
+    "grad_consec": 5,
+    "seg_wall_s": 600,
+    "total_wall_s": 1200,
+    "disk_gate": true
+  },
+  "headroom": {
+    "item_est_upper_s": 1200,
+    "open_window_cap_s": 7200,
+    "hard_deadline_epoch": null,
+    "hard_deadline_epoch_override": null
+  },
+  "habit_id": "HAB-migseg4",
+  "param_mode": "subset_proven_form_seg1",
+  "param_subset": {
+    "train_last_n_layers": 2,
+    "train_embeddings": true,
+    "freeze_rest": true,
+    "note": "seg1/seg2/seg3 proven form verbatim; 0 改形"
+  },
+  "seg3_loss_last_reference": 0.004062286578118801,
+  "resume": {
+    "ckpt_path": "/root/autodl-tmp/migtest_20261216/seg3/out/ckpts/ckpt_step_0800.pt",
+    "expect_bytes": 10408394920,
+    "expect_sha16": "eccb2f42b196fb56",
+    "expect_step": 800,
+    "expect_run_id": "RUN-MIGSEG3-20261223",
+    "expect_carrier_sha": "560ffd5e06dc10e7",
+    "expect_wsum_sha16": "67e8bfd32f1c2d25"
+  },
+  "evidence_boundary": "PR_MGD14 migration line T3-3 continuation segment seg4 (resume from seg3 ckpt_step_0800, param_subset proven form, N=400 to global step 1200): validates continuation mechanics only (cross-segment resume path incl. optimizer state, resume fidelity hash check R1'', pre-ignition wall-cap re-pin E4', incremental checkpoint write path E5', causal tape genesis verify); no generalization/benchmark/SOTA claims; 0 value-surface verdict (判读权主控验收位/PI); loss trajectory registered only, never interpreted as capability; PR_MGD15 candidate slot PI 0 touch",
+  "status_note": "队316 案头件·拟定值未生效·验收定谳归主控〔A.45〕·盘面径未定→readiness=SLOT·0 点火"
+}

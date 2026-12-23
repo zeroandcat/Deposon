@@ -1,0 +1,38 @@
+6c6,7
+<     ④生产输出根改 /root/autodl-tmp/fire275_r2_20261222（全新空目录）⑤判据源钉修订件 [修正·队275] 后指纹⑥r_ps3_retest 增量级条件化门登记键 [队275 G3-修]。
+---
+>     [修正·队276 U-08]（底本 run_pr_cell_r2_275.py 64682c59be922a14·由 make_variant276.py 纯文本替换生成·审计 diff run_pr_cell_r2_276_vs_275.diff）＝binom_ci_upper scipy 径 confidence_level 显式化＝1-alpha（X11 根因＝proportion_ci(alpha) 位置参数落入 confidence_level）·新键 change_rate_ci95_upper_cp95_rev278（条目表 U-08 行键名）·旧键 change_rate_ci95_upper 保留 0 改值＋伴生注键·二分备径同口径·判据源 pin 16da55c65a2046e7 0 变（U-08 登记位＝本运行器 rs.u08_readout_rev278＋执行书草案 §八）。
+>   ④生产输出根改 /root/autodl-tmp/fire275_r2_20261222（全新空目录）⑤判据源钉修订件 [修正·队275] 后指纹⑥r_ps3_retest 增量级条件化门登记键 [队275 G3-修]。
+833,834c834,835
+< def binom_ci_upper(k, n, alpha=0.05):
+<     """Clopper-Pearson 上界（二分·无 scipy 备径）"""
+---
+> def binom_ci_upper_legacy_rev278(k, n, alpha=0.05):
+>     """[修正·队276 U-08] 旧读出径原样保留＝scipy 在位时 proportion_ci(alpha) 位置参数落入 confidence_level（alpha=0.05→5% 置信水平上界·非 95%）·仅供旧键 change_rate_ci95_upper 取值（0 改值）·二分备径比较方向勘正（底本恒收敛到 k/n）＝与 scipy 径同口径"""
+837a839,844
+>     return binom_ci_upper(k, n, alpha)
+> def binom_ci_upper(k, n, alpha=0.05):
+>     """Clopper-Pearson 双侧 (1-alpha) 置信区间上界（二分·无 scipy 备径）｜[修正·队276 U-08] scipy 在位径 confidence_level 显式化＝1-alpha（原 proportion_ci(alpha) 位置参数落入 confidence_level＝X11 根因）·与二分备径同口径"""
+>     if HAS:
+>         try: return float(sps.binomtest(k, n).proportion_ci(confidence_level=1 - alpha).high)
+>         except Exception: pass
+843,844c850,851
+<         if cdf(mid) > alpha / 2: hi = mid
+<         else: lo = mid
+---
+>         if cdf(mid) > alpha / 2: lo = mid   # [修正·队276 U-08] cdf(p) 单调递减·cdf(mid)>alpha/2 ⇒ 根在 mid 之上→lo 上移（底本方向相反＝恒收敛到 k/n·CPU canary 检出）
+>         else: hi = mid
+878c885,886
+< kchg = int(round(chg["on_vs_off"] * N_PROBES)); hi = binom_ci_upper(kchg, N_PROBES, 0.05)
+---
+> kchg = int(round(chg["on_vs_off"] * N_PROBES)); hi = binom_ci_upper_legacy_rev278(kchg, N_PROBES, 0.05)   # [修正·队276 U-08] 旧键取值径原样（5% 置信水平上界·登记保留）
+> hi_cp95 = binom_ci_upper(kchg, N_PROBES, 0.05)   # [修正·队276 U-08] 正确 95% CP 上界（双侧 alpha=0.05·confidence_level=0.95）
+880a889,891
+>        "change_rate_ci95_upper_cp95_rev278": hi_cp95,   # [修正·队276 U-08] 新键＝proportion_ci(0.95).high（条目表 U-08 行键名）
+>        "change_rate_ci95_upper_note_rev278": "旧键 change_rate_ci95_upper＝5% 置信水平上界（scipy proportion_ci(alpha) 位置参数落入 confidence_level·X11）·正确 95% CP 上界见 change_rate_ci95_upper_cp95_rev278；旧键保留 0 改值",
+>        "change_lt_5pct_cp95_rev278": bool(hi_cp95 < 0.05),   # 登记面伴生键（以新键为准的读法·旧键 change_lt_5pct 0 改）
+944c955,956
+< rs = {"prereg_sha16": pin_t0["prereg_md"][:16], "prereg_name": _PREREG_NAME, "versions": ver, "seeds": SEEDS, "S": S, "S_EXT": S_EXT, "lr": LR, "eps": EPS, "R": R, "optimizer_state_rule": split["optimizer_state_rule"],
+---
+> rs = {"u08_readout_rev278": {"status": "已落码·队276 窗内先行（原队281 要件承入）", "new_key": "change_rate_ci95_upper_cp95_rev278", "old_key_kept": "change_rate_ci95_upper（5% 置信水平上界·0 改值）", "scipy_path": "proportion_ci(confidence_level=1-alpha).high", "fallback": "二分备径（同口径 95%）", "prereg_pin_unchanged": PRCELL_PREREG_SHA16_PIN},
+>       "prereg_sha16": pin_t0["prereg_md"][:16], "prereg_name": _PREREG_NAME, "versions": ver, "seeds": SEEDS, "S": S, "S_EXT": S_EXT, "lr": LR, "eps": EPS, "R": R, "optimizer_state_rule": split["optimizer_state_rule"],

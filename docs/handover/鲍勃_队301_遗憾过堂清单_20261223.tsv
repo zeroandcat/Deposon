@@ -1,0 +1,43 @@
+位号	出处件:行号	原文verbatim摘引	性质（A已覆盖／B需补预注册／C不可预注册）	需卡与否	域标
+01	现行稿 tex 880a52b6fde0ec17:L193	a further amendment that steps the injected control (entry U-13) is frozen and unread	A·已覆盖＝总件§九 U-13（κ*=1.0·五档·gate_mult=10）。状态＝fire289 读数在盘（A9 36/40·D_int 9.695e-3）但出口 aborted（冒烟锚 OOM）·可采性呈主控〔队289r2 K1〕＝判读读数未得≠预注册缺位	需卡·RTX 4090（机1/机2）	0.6B
+02	现行稿 tex 880a52b6fde0ec17:L191,L399	the second-round death line … is not evaluated because the second round has not been run	A·已覆盖＝Ch2 修订件 16da55c65a2046e7（R2-1…R2-10）。状态＝fire276c 受阻（A9 判死线）→U-13 重试 fire289 aborted·三态出口 0 达＝需卡·需跑	需卡·RTX 4090（机1/机2）	0.6B
+03	现行稿 tex 880a52b6fde0ec17:L393	A claim about robustness across training seeds is not licensed.	A·已覆盖＝R2-1 训练方差注入＋§5.5 直证核（fire289 登记 all_pass=true·digest 40 互异·0 判读）	需卡·RTX 4090（机1/机2）	0.6B
+04	现行稿 tex 880a52b6fde0ec17:L394	The same probe set on a second trained state was not run.	A·已覆盖＝总件§五 U-04（NL 面多训练态·SEEDS2[0]/[20]）·随第 2 轮同跑读出	需卡·RTX 4090（机1/机2）	0.6B
+05	现行稿 tex 880a52b6fde0ec17:L395,L384	No benchmark, accuracy or quality measurement exists for any arm	B·需补预注册＝P-04	需卡·RTX 4090（机1/机2）	0.6B
+06	现行稿 tex 880a52b6fde0ec17:L409	the mount on any model other than Qwen3-0.6B（4B 类）	B·需补预注册＝P-01（Qwen3-4B 判据环）	需卡·RTX 4090（机2 优先·权重随盘）	4B
+07	现行稿 tex 880a52b6fde0ec17:L409,L386	the mount on any model other than Qwen3-0.6B（35B 类）／Carriers of the 4B and 35B class have not been put to the criteria	C·不可即预注册＝35B＝MoE 底座（Qwen4-35B-A3B）挂载位键位映射 0 设计件＋执行环境未过负载验证→解锁条件＝P-12 读数达∧键位适配设计件成件后另立	需卡·新机(:21730)·卡型待有卡帧	35B
+08	现行稿 tex 880a52b6fde0ec17:L386	Results on the 35B class depend on a machine whose execution environment has not been validated under load	B·需补预注册＝P-12（新机负载环境验证·条件件）	需卡·新机(:21730)·卡型待有卡帧	35B
+09	现行稿 tex 880a52b6fde0ec17:L397,L303	Attribution not established … would require separation from the sham mount	B·需补预注册＝P-09（cell-on vs sham-on 配对分离读出·在档逐探针件复算·0 新实验）	CPU 可跑	0.6B
+10	现行稿 tex 880a52b6fde0ec17:L303	localisation by the NL-C interventions（带推断）	A·已覆盖＝U-06（NL-C ablate-and-restore 带推断·需运行器增段）；区间读出补登记＝P-09	需卡·RTX 4090（机1/机2）	0.6B
+11	现行稿 tex 880a52b6fde0ec17:L303,L384	no ablate-and-restore check with inference was run	A·已覆盖＝U-06	需卡·RTX 4090（机1/机2）	0.6B
+12	现行稿 tex 880a52b6fde0ec17:L398,L371,L409	The numerical floor is a point-set maximum … not a 95% quantum quantile（reduction-order perturbation was not applied）	A·已覆盖＝U-05（A6 扰动重读 τ_num）＋R2-6 分解登记面（fire289 登记 A7 q95 6.895e-5／A6 0·两读呈主控）	需卡·RTX 4090（机1/机2）	0.6B
+13	现行稿 tex 880a52b6fde0ec17:L405	The open question of the τ_num convention, including a float64 path, is left to a later amendment	B·需补预注册＝P-06（τ_num 口径修订候选·第 2 轮出口后生效·0 回溯）	需卡·RTX 4090（机1/机2）	0.6B
+14	现行稿 tex 880a52b6fde0ec17:L400	does not cover chat-template rendering differences across library versions	B·需补预注册＝P-08（跨库版本 chat 模板渲染行为核·本地双 env）	CPU 可跑	0.6B（分词器面）
+15	现行稿 tex 880a52b6fde0ec17:L401	the detection power of the statistic at other probe vectors is not established	A·已覆盖＝U-01（逐 seed A9 门读数·fire289 登记 36/40·CP 区间读出归队293/294·0 判读）	需卡·RTX 4090（机1/机2）	0.6B
+16	现行稿 tex 880a52b6fde0ec17:L402	Twin-implementation discrepancy pending … its cause is not attributed here	A·已覆盖＝U-02（归因·CPU）＋R-PS3 复测（fire289 登记 max 8.335e-10·pass=true）	CPU 可跑	0.6B
+17	现行稿 tex 880a52b6fde0ec17:L403	The bound-count part of CELL-NULL is not evaluated	A·已覆盖＝U-07（置换循环内计 bound·需运行器增段·秒级）	需卡·RTX 4090（机1/机2）	0.6B
+18	现行稿 tex 880a52b6fde0ec17:L404	A design that does introduce it (randomised data order or initialisation, or several trained states) remains not run	B·需补预注册＝P-07（数据序随机化训练重复·条件件；初始化/多态＝A·R2-1/U-04 已覆盖）	需卡·RTX 4090（机1/机2）	0.6B
+19	现行稿 tex 880a52b6fde0ec17:L406,L363	their cause is not isolated here（J5 未中之成因）	A·已覆盖＝U-03（幻肢面禁用对照归因·需运行器增段）	需卡·RTX 4090（机1/机2）	0.6B
+20	现行稿 tex 880a52b6fde0ec17:L406	one trace, one seed and one gate configuration … do not support rate estimates	B·需补预注册＝P-05（幻肢面多迹多种子登记）	需卡·RTX 4090（机1/机2）	0.6B
+21	现行稿 tex 880a52b6fde0ec17:L386	The necessary arm … has a separate pre-registered design (sha256 prefix ef1fff149024c959) and has run once	A·已覆盖＝Ch3 定稿件 ef1fff149024c959＋读数域在档（run summary 72199f91b16c806f）·判读归主控＝非预注册缺位	已跑·读数在档	0.6B
+22	现行稿 tex 880a52b6fde0ec17:L382,L409	it unloads the structure (A2) without measuring identity metrics／any identity metric (behavioural tendency stability, ledger–behaviour coupling, self-report consistency)	B·需补预注册＝P-03（充分臂 S 轴操作化·双臂判死线 canon）	需卡·RTX 4090（机1/机2）	0.6B
+23	现行稿 tex 880a52b6fde0ec17:L409	the executor-level falsification condition of the underlying theory	C·不可预注册＝理论线证伪条件尚未操作化为指标（定义件位·归理论线/主控）	—	理论面
+24	现行稿 tex 880a52b6fde0ec17:L409	quality or fluency judgments of the changed outputs	C·不可即预注册＝评判器 0 在册（人工或模型评判器·选型属设计位且须跨族〔A.48〕）→评判器定后方可预注册	—	0.6B
+25	现行稿 tex 880a52b6fde0ec17:L409	long-horizon behaviour of the fold/unfold machine under real workloads	C·不可即预注册＝真实负载源 0 在册→负载源定后方可预注册	—	0.6B
+26	现行稿 tex 880a52b6fde0ec17:L409	any mount site other than the last layer's down_proj; bundle counts other than two; rank other than one	B·需补预注册＝P-02（结构扫描登记面；rank>1＝模块形制变更·条件子项）	需卡·RTX 4090（机1/机2）	0.6B
+27	现行稿 tex 880a52b6fde0ec17:L396	30 (or 100) steps … one learning rate（超参扫描域）	C·不可即预注册＝在册读数 mean(ΔD)≈1.5e-9 低于 τ_num 3.29e-5 约 4 个量级→步数/lr 扫描读数在现口径下不可分辨·须先过 P-06 口径位	—	0.6B
+28	现行稿 tex 880a52b6fde0ec17:L409	read-out under reduction-order perturbation	A·已覆盖＝U-05	需卡·RTX 4090（机1/机2）	0.6B
+29	现行稿 tex 880a52b6fde0ec17:L409	a practical-effect threshold δ_practical	C·属判据值面钉定（无在读数依据·判据增补位归主控/PI）·非实验	—	—
+30	现行稿 tex 880a52b6fde0ec17:L409,L303	Measured only as a point registration without interval: NL-B and NL-C effects	B·需补预注册＝P-09（在档逐探针件区间读出·前置＝逐探针件在位核）	CPU 可跑	0.6B
+31	现行稿 tex 880a52b6fde0ec17:L409	the A5, A6, A7 and A9 readings, at seed 0 and per repetition（点登记）	C·点估计/自检按构造非区间量·非缺位（逐 seed 率类区间＝U-01 已覆盖）	—	0.6B
+32	现行稿 tex 880a52b6fde0ec17:L409,L341	the ledger-face horizons h=18 and h=36／not an established linearity	B·需补预注册＝P-10（账面视界阶梯登记·CPU）	CPU 可跑	账面域
+33	现行稿 tex 880a52b6fde0ec17:L409,L374	Registered but not executed: the pseudo-bundle arm at S=100（第 2 轮起固定为登记面）	A·已覆盖＝R2-4（登记面·需随第 2 轮跑）	需卡·RTX 4090（机1/机2）	0.6B
+34	现行稿 tex 880a52b6fde0ec17:L409,L374	the S=3 smoke-scale anchor re-run（MVP-V1 形制）	A·已覆盖＝R2-4（队254 机2 替代计在档 18b43abf30d8bad7）·状态＝fire289 该登记项 CUDA OOM 未达→修复位呈主控	需卡·RTX 4090（机1/机2）	0.6B
+35	现行稿 tex 880a52b6fde0ec17:L409	Registered but not read: the supplementary entries of the unified register (U-01 to U-14)	A·已覆盖＝总件§五/§九（读数回写链归队293/294·本窗后产出·0 取用）	—	0.6B
+36	现行稿 tex 880a52b6fde0ec17:L369	The library version on the machine (transformers 5.24.1) differs from the pinned requirement (5.26.0)	A·已覆盖＝U-09（新机 5.26.0 GPU 运行读数·条件件）	需卡·新机(:21730)·卡型待有卡帧	0.6B
+37	现行稿 tex 880a52b6fde0ec17:L373	the final normalisation layer is computed internally in float32（精度边界·读出未改）	A·已覆盖＝R2-6 tau_num_fp64 登记面（fire289 是否产出＝当前材料未确认）·判据侧＝P-06	需卡·RTX 4090（机1/机2）	0.6B
+38	现行稿 tex 880a52b6fde0ec17:L382	it cannot show that the statistic would detect a real effect of a different shape	B·需补预注册＝P-11（阳性对照形状族登记）	需卡·RTX 4090（机1/机2）	0.6B
+39	现行稿 tex 880a52b6fde0ec17:L370	The isolation of the summary lines was not implemented.	B·需补预注册＝P-13（运行中摘要行隔离·流程条款·运行器增段＋CPU 干跑）	CPU 可跑	0.6B
+40	现行稿 tex 880a52b6fde0ec17:L362	A further run of the original in-loop pre-registration … registered, not adjudicated here	A·已覆盖＝U-11／X18 登记条目（稿内登记句已落·判读归主控）	已跑·读数在档	0.6B
+41	现行稿 tex 880a52b6fde0ec17:L191	a single-sub-arm reading is registered alongside it; the two readings are kept apart and not merged here	C·释义族（d 的 95% CI 档读法）＝终裁单专列候选〔A.1·X7〕·PI 保留	—	0.6B
+42	现行稿 tex 880a52b6fde0ec17:L414	The release of the modification module, the runner … is planned but not yet done	C·非实验·发布件位（队264 条件/队265 收口承载）	—	—

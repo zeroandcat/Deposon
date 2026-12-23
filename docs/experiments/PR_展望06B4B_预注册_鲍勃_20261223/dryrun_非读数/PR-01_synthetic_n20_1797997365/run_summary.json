@@ -1,0 +1,133 @@
+{
+ "item": "PR-01",
+ "profile": "tiny",
+ "backend": "synthetic",
+ "n": 20,
+ "n_tier": "功效不足档·登记面·0 充 J-CELL-1 判读读数",
+ "runner_sha16": "eb72b753e5817f5e",
+ "t_start": "2026-12-23T11:42:45+0800",
+ "selfcheck": {
+  "paired_d_known_value": true,
+  "cp_upper_k0_n40": true,
+  "j_cell_1_truth_table": true,
+  "all_ok": true
+ },
+ "prereg_pins": {
+  "00_成包总览_队295_20261223.md": "bcfb42cc3f44cbfc",
+  "PR-0.6B域_六项执行书草案汇编_队295_20261223.md": "4647672198bd1ab1",
+  "PR-01_4B载体判据环_执行书草案_队295_20261223.md": "32be622927e96d36",
+  "PR-12_新机35B负载环境验证_条件件执行书草案_队295_20261223.md": "3a8612eeedcb301a"
+ },
+ "est_upper_s": 8848,
+ "plan_gate_pre_ignition": {
+  "remain_s_recorded": NaN,
+  "est_upper_s": 8848,
+  "sufficient": false,
+  "note": "仅点火前规划面〔A.59〕·运行中 0 硬帽派生自停"
+ },
+ "seg_plan": [
+  {
+   "seg": 0,
+   "seeds": [
+    20261222,
+    20262231,
+    20263240,
+    20264249,
+    20265258
+   ]
+  },
+  {
+   "seg": 1,
+   "seeds": [
+    20266267,
+    20267276,
+    20268285,
+    20269294,
+    20270303
+   ]
+  },
+  {
+   "seg": 2,
+   "seeds": [
+    20271312,
+    20272321,
+    20273330,
+    20274339,
+    20275348
+   ]
+  },
+  {
+   "seg": 3,
+   "seeds": [
+    20276357,
+    20277366,
+    20278375,
+    20279384,
+    20280393
+   ]
+  }
+ ],
+ "J_CELL_1_synthetic": {
+  "paired": {
+   "n": 20,
+   "d_hat": 0.28057957331310074,
+   "t": 1.2547899980519583,
+   "sd": 0.000683484950393171,
+   "d_ci95_approx": [
+    -0.00010777857114548984,
+    0.0004913224026399733
+   ],
+   "ci_method": "normal_approx(骨架自检用)·生产径=非中心t反演"
+  },
+  "tau_num_synthetic": 1e-05,
+  "verdict": "dead"
+ },
+ "stage_wall": [
+  {
+   "stage": "S1",
+   "name": "smoke_anchor_s3",
+   "wall_s": 0.0
+  },
+  {
+   "stage": "S2",
+   "name": "main_loop_a1_a8_per_seed",
+   "wall_s": 0.0001
+  },
+  {
+   "stage": "S3",
+   "name": "s55_direct_check_tau_a9",
+   "wall_s": 0.0
+  },
+  {
+   "stage": "S4",
+   "name": "a3_permutation_r1999",
+   "wall_s": 0.0
+  },
+  {
+   "stage": "S5",
+   "name": "fp64_chain_reference",
+   "wall_s": 0.0
+  },
+  {
+   "stage": "S6",
+   "name": "nl_per_seed",
+   "wall_s": 0.0
+  },
+  {
+   "stage": "S7",
+   "name": "stats_exit_files",
+   "wall_s": 0.0
+  }
+ ],
+ "wall_s_total": 0.0,
+ "exit": {
+  "status": "done",
+  "readings": "dryrun_非读数",
+  "verdict_synthetic": "dead",
+  "three_state_exit": [
+   "support",
+   "dead",
+   "underdetermined"
+  ]
+ }
+}

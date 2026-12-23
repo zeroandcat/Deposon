@@ -1,0 +1,110 @@
+{
+ "window": "队321·机2 链包收口回填片段（鲍勃·2026-12-23）·键名对齐 items",
+ "chain_manifest_sha16": "b37c2499789414fa",
+ "chain_manifest_prev_sha16": "7aae556c9472766e",
+ "items": {
+  "C1": {
+   "id": "C1",
+   "readiness": "VOID",
+   "ignitable": false,
+   "_prev_队321": {
+    "readiness": "READY",
+    "ignitable": true,
+    "order": 1,
+    "note": "[修正·队321] 旧值存档·append-only·本行其余字段＝在册记录 0 触"
+   },
+   "void_队321": {
+    "basis": "队300 R11/R12 第 2 轮已干净 DONE（机2·run_ledger done 14:15:35·验收例 471）·队317 验收 §二.3 主控定谳甲读（C1 行 [修正] 标注）·队316 验收 §二.9(a) 席侧漏读采认→本窗补位",
+    "effect": "机2 slot 作废·0 点火·0 重复烧卡（互斥组 M-R2 先到卡机已点火）",
+    "status_annex": "agents/6af676c5ba1be9017e5fe8c7/win_fire317_20261223/chain_status_队317_20261223.json（队317 状态附记·C1=VOID 先例枚举）"
+   }
+  },
+  "C2": {
+   "id": "C2",
+   "name": "T3-3 续燃后续段（seg4）＝起点 ckpt_step_0800.pt（留机·sha16 `eccb2f42b196fb56`·10,408,394,920 B）·全局步 801→1,200（N=400 钉甲·散件 N1–N6 主控采认生效·验收例 479）",
+   "readiness": "READY",
+   "ignitable": true,
+   "cmd": [
+    "/root/miniconda3/bin/python3",
+    "mig_seg4.py"
+   ],
+   "cmd_note_队321": "前台同步径（rc＝运行器出口 rc·链包按项计 wall）·PY 路径沿 run_seg4.sh 默认值·T34_CONFIG 默认＝包内 config_seg4.json（运行器 L27）；run_seg4.sh（nohup 后台形·即返）不入链 cmd＝两读如实列 K1·包内件 0 触",
+   "remote_cwd": "<机上 seg4 包目录·上盘后实核填·运行器与 config 同目录>",
+   "remote_out_glob": "/root/autodl-tmp/migtest_20261216/seg4/out/*",
+   "pull_to": "experiments/T3-3读数_鲍勃_20261223/seg4_机2_<点火日>/ 下独立新目录·0 覆盖",
+   "remote_pins": [
+    {
+     "path_env": "CHAIN_C2_PREREG_REMOTE",
+     "sha16": "6e02689d2af3b9e3",
+     "note": "机上 seg4 预注册散件副本路径（config path_candidates 载 /root/autodl-tmp/migtest_20261216/seg4/prereg/·在册配置值）由执行席机上实核后经 env 传入·0 预填"
+    },
+    {
+     "path_env": "CHAIN_C2_RUNNER_REMOTE",
+     "sha16": "d99ac6428474ce91",
+     "note": "mig_seg4.py 上盘件·路径机上实核后经 env 传入·两端 sha256 对表"
+    },
+    {
+     "path_env": "CHAIN_C2_CONFIG_REMOTE",
+     "sha16": "d4b92df98c53d39e",
+     "note": "config_seg4.json 上盘件·同上"
+    },
+    {
+     "path_env": "CHAIN_C2_CKPTPINS_REMOTE",
+     "sha16": "835b32b0898df024",
+     "note": "ckpt_pins_续燃位_队316.json 上盘件·同上（登记件）"
+    },
+    {
+     "path_env": "CHAIN_C2_START_CKPT_REMOTE",
+     "sha16": "eccb2f42b196fb56",
+     "note": "起点 ckpt_step_0800.pt·在册载值（队307 机上实算）·机上路径 /root/autodl-tmp/migtest_20261216/seg3/out/ckpts/ 由运行器配置钉·有卡窗首步两端实算对表"
+    }
+   ],
+   "est_s": {
+    "upper": 1200,
+    "basis": "估·项估时上限 1,200 s＝ES-WALL total_wall 1,200 s（N=400 钉甲·config d4b92df98c53d39e）；在册线性外推 ≈115–165 s（散件 §四·估）·非读数"
+   },
+   "disk_need_bytes": 10408394920,
+   "disk_gate_mode": "pre_write_floor",
+   "disk_need_basis_队321": "disk_need_bytes＝末步 ckpt 1 件 10,408,394,920 B（在册同族 ckpt 0200/0400/0800 同值·推算·＋KB 级读数出口件未计）＝写面量登记；阻断门＝disk_gate_mode pre_write_floor＝写前 Avail ≥20 GiB 保底（判据族字面·MGD14 草稿 `5ccbfcaebe10b554` L14/L29·seg3 散件 `c0d717e95b93642d` L22·主控定谳甲-2）·写后 <20 GiB 不作本项阻断门→其后写面项点火前规划前置；在册实锚 30,581,940,224 B（队317 K1 L35·15:27·机上现值未实锚）→写后推算 20,173,545,304 B·距保底缺 1,301,291,176 B",
+   "disk_note_队321": "[修正·队316 验收 §二.2] 盘面锚刷正＝队317 实锚 30,581,940,224 B（旧锚 22,554,517,504 B 见 disk_note_队316·让位）；写前裕度 9,107,103,744 B·写后推算 20,173,545,304 B＜20 GiB 保底缺 1,301,291,176 B＝其后写面项规划前置（非 seg4 阻断门）；腾盘乙读（甲-1 维持写后门→须腾 ≥1,301,291,176 B）列 PI 一行；降项序② ckpt_write=false 0 取（主控定谳甲-3 不采）；有卡窗首步 df -B1 实读为准·与在册锚不符即如实报",
+   "criteria_source": "预注册_T3-3_seg4续燃_队316 `6e02689d2af3b9e3`/81（判据族 verbatim 承引 seg3 散件 `c0d717e95b93642d`＋MGD14 草稿 `5ccbfcaebe10b554` §二/§三 0 改写）＋总件现值 `19208a7647e4b561`＋主控采认生效（验收例 479·回执_主控_队316验收 §二.7）·N=400 钉甲（§二.6）",
+   "slot_pointer": "[队321 收口] 余前置双达＝①队316 验收达（验收例 479）②盘面径定谳（回执_主控_队316验收_20261223 §二.3 甲-2 钉甲）→转 READY；上盘与点火＝队320 机2 有卡开机条件窗〔A.52〕",
+   "ignite_steps_队321": [
+    "seg4 包件上盘（mig_seg4.py／config_seg4.json／预注册散件／ckpt_pins／run_seg4.sh＝运行必需 5 件·config_seg4_tiny.json＝CPU 冒烟配置 0 上盘）→两端 sha256 对表",
+    "CPU tiny 合成冒烟锚 rc=0（标非读数·包内 smoke/ 在档·有卡窗如重跑亦标非读数）",
+    "有卡窗首步 df -B1 实读（写前门）＋ckpt_step_0800.pt 两端实算对表",
+    "run_seg4.sh 所载同式前台点火（链 cmd）·点火后跑完为止〔A.59〕·0 嵌硬帽派生自停",
+    "点火前后手动 nvidia-smi ≥3 次采样入 K1〔队254 教训〕"
+   ],
+   "_prev_队321": {
+    "name": "T3-3 续燃后续段（seg4）＝起点 ckpt_step_0800.pt（留机·sha16 `eccb2f42b196fb56`·10,408,394,920 B）·全局步 801→1,200（甲档 N=400·拟定值未生效）",
+    "readiness": "SLOT",
+    "ignitable": false,
+    "cmd": [],
+    "remote_cwd": "",
+    "remote_out_glob": "",
+    "slot_pointer": "散件/运行器配置已回填（队316·拟定值未生效·验收定谳归主控）→**余前置＝①队316 验收达 ②盘面径定谳（主控〔A.45〕·证据件 handover/鲍勃_队316_seg4盘面径两位呈主控_20261223.md`a7414b81dbc5b60f`）**；两位达后改 readiness=READY／ignitable=true 并钉 cmd·此前 0 点火",
+    "criteria_source": "预注册_T3-3_seg4续燃_队316 `6e02689d2af3b9e3`/81（判据族 verbatim 承引 seg3 散件 `c0d717e95b93642d`＋MGD14 草稿 `5ccbfcaebe10b554` §二/§三 0 改写）＋总件现值 `19208a7647e4b561`",
+    "disk_need_bytes": 12540665856,
+    "est_s": {
+     "upper": 1200,
+     "basis": "估·沿 seg1–3 项估时上限 1,200 s（seg3 实录 wall 99–115 s）"
+    },
+    "note": "[修正·队321] 旧值存档·append-only"
+   }
+  },
+  "C3": {
+   "id": "C3",
+   "readiness": "SLOT",
+   "ignitable": false,
+   "touched": false,
+   "note": "0 触·队318 回填片段 8e995ab2d4b9bcd1 入包归队320 窗⑤（候队319 达）"
+  }
+ },
+ "disk_candidates_on_record": {
+  "candidates[0].state_队316": "[修正·队316 验收 §二.5] 已由队300 处置·机上已删·本地副本在位（旧值存 state_队316_prev_队321）",
+  "prev_key": "state_队316_prev_队321",
+  "local_free_bytes_recheck_队321": 8008343552
+ },
+ "executor": "python3 chain_m2.py --dry-run --out <窗域> [--avail-bytes N（在册实锚/合成·非机面实读）]"
+}

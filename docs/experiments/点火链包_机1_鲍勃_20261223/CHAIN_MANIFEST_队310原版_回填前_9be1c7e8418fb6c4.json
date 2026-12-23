@@ -1,0 +1,118 @@
+{
+  "chain_id": "chain_m1_310_20261223",
+  "title": "机1(:41995) 全套实验点火链包·队310·鲍勃·2026-12-23",
+  "machine": "机1(:41995)·0.6B/4B 实验域〔A.58〕",
+  "mutex_group": "M-R2：队300(机1)↔队300(机2)、队296(机1)↔队296(机2) 互斥＝先到卡机点火·另机 slot 作废·0 重复烧卡",
+  "idle_hard_gate_s": 7200,
+  "note_hard_gate": "每开机窗口 点火前已耗空转＋跑毕后预留段 ≤7200 s 方点火；实用段 0 计；点火后跑完为止〔A.59〕；无卡开机空转 0 计〔A.36〕",
+  "timeline_budget_s": {
+    "boot_to_tcp": 300,
+    "auth": 60,
+    "anchor_pin_guard": 600,
+    "between_items": 0,
+    "reserve_post": 900,
+    "basis": "预案值（估）·依据＝队307 机2 实录 S1 5 s／S2 790 s（含 8 GB 副本对表·本链包无此段故取 600）／S4 141 s 取预留 900；接令前空转 S0 不可控段（队307 实录 1,722 s）靠报信腿在位压缩·S0 实值机上钟回填后过门"
+  },
+  "guard_sig_pointer": {
+    "source": "队308 产出指针〔B.16〕",
+    "receipt": "handover/回执_主控_队308验收_20261223.md",
+    "window_manifest_sha16": "1e387682b08da45e",
+    "form": "win_sig308_20261223 drv308.py／sig308_common.py（他席私区·本窗 0 读·C.12）",
+    "m1_state_on_record": "机1 报信腿 pid 3532 armed（队308 K1·12-23 12:1x 载）·容器重启即消亡→有卡开机后须重挂",
+    "relaunch_rule": "environ 注入后 relaunch 段 unset SIG308_*（队308 验收 §四 承载）·输出仅长度/布尔·键值取 1102 帧存件机位标签直通 env〔A.17〕",
+    "watchdog": "有卡窗四层守护按〔B.16〕由有卡执行窗补挂（形制沿队254/队307）"
+  },
+  "items": [
+    {
+      "id": "C1",
+      "name": "队300 R11/R12 第 2 轮干净复跑（PR_CELL r2·n=40·含冒烟锚 MVP-V1 登记项＝U-13 残项并入）",
+      "readiness": "READY",
+      "ignitable": true,
+      "order": 1,
+      "source_task": "队300（条件件·仅候有卡开机帧→order=1〔A.52〕）",
+      "runner": {"path": "agents/6af676c5ba1be9017e5fe8c7/win_fix309_20261223/run_pr_cell_r2_309.py", "sha16": "4ddd0c18bb7f078d", "note": "309 件＝队300 现行点火运行器（回执_主控_队309验收 载值·299 件让位）"},
+      "local_pins": [
+        {"path": "agents/6af676c5ba1be9017e5fe8c7/win_fix309_20261223/run_pr_cell_r2_309.py", "sha16": "4ddd0c18bb7f078d"},
+        {"path": "experiments/预注册统一修订_鲍勃_20261222/预注册统一修订件_总件_队278_20261222.md", "sha16": "19208a7647e4b561"},
+        {"path": "experiments/PR_CELL对照系臂_预注册修订_鲍勃_20261220/预注册_PR_CELL_第2轮修订_队255_20261222.md", "sha16": "16da55c65a2046e7"}
+      ],
+      "remote_pins": [
+        {"path_env": "CHAIN_C1_PREREG_REMOTE", "sha16": "19208a7647e4b561", "note": "机上预注册件须总件现值 163 行本·旧 139 行本被钉漂移负向门拒跑（队309 干跑场景 C 直证）·路径由执行席机上实核后经 env 传入·0 预填"}
+      ],
+      "criteria_source": "修订件 `16da55c65a2046e7`＋总件现值 `19208a7647e4b561`（head-139 `c67529929c5a3e75` 恒等·判据/门值/判死线/τ 0 改）",
+      "est_s": {"smoke": 600, "main": 2400, "tail": 600, "upper": 3600, "basis": "估·主环 2,400 s＝R2-9 钉（队295 D2 载 0.6B n=40 上限 2,382 s 自洽）；冒烟/尾块各 600 s 为预案值；aborted 受阻墙钟 1,062 s（队299 K1）仅作下界参考 0 作基数"},
+      "runner_gates_note": "运行器在册：开机窗硬帽仅作点火前跑不完判据与记录基准（L163）；运行中闸＝wall 90 min＋R2-8＋2 GB（L74/L164）·性质读法（R2-9 耗时机 vs 硬帽派生自停）待主控核〔A.59〕·估时上限 3,600 s 内不触",
+      "model_req": "0.6B 底座·模型钉 `f47f71177f32bcd1`（运行器 EXPECTED_PINS 自核）·在册记录＝队289 U-13 已在机1 实跑（GPU 占用 23,819 MiB 直证·队289r2 回执载）·盘余在册 ≈12.0 GiB（队289r2 K1）·容器重启后档位是否仍在＝当前材料未确认→点火前机上先核〔PI 2337〕·缺位如实列·0 下载占位〔PI 2332〕",
+      "cmd": ["python3", "run_pr_cell_r2_309.py"],
+      "cmd_note": "参数面＝运行器 PROFILE/环境变量（机上输出根 /root/autodl-tmp/ 沿运行器头注）·点火前按执行书核·0 臆造参数",
+      "remote_cwd": "<机上运行器目录·首步实锚后填>",
+      "remote_out_glob": "<机上输出根·按运行器头注>/run_ledger* <输出根>/stats.json <输出根>/readings*",
+      "pull_to": "experiments/PR_CELL第2轮读数_鲍勃_20261223/ 下独立新目录·0 覆盖",
+      "downstream": "队293 稿侧回写（干净 DONE 读数域在档→主控清门）→队294→队264r2"
+    },
+    {
+      "id": "C2",
+      "name": "队296 0.6B/4B 展望预注册有卡执行（PR-01 4B 七段＋0.6B 六项）",
+      "readiness": "SLOT",
+      "ignitable": false,
+      "order": 2,
+      "source_task": "队296（条件＝队295 达 ✓∧队313 达∧有卡开机帧）",
+      "runner": {"path": "experiments/PR_展望06B4B_预注册_鲍勃_20261223/run_pr_outlook295.py", "sha16": "eb72b753e5817f5e", "note": "骨架件＝非可点火件（GPU 段显式桩·--backend cuda rc=2 拒跑）"},
+      "local_pins": [
+        {"path": "experiments/PR_展望06B4B_预注册_鲍勃_20261223/run_pr_outlook295.py", "sha16": "eb72b753e5817f5e"},
+        {"path": "experiments/PR_展望06B4B_预注册_鲍勃_20261223/prereg_pins_队295_20261223.json", "sha16": "f103a3ca87731e4d"},
+        {"path": "experiments/PR_展望06B4B_预注册_鲍勃_20261223/MANIFEST.sha256", "sha16": "fd72ef1cbb2ef544"}
+      ],
+      "slot_pointer": "待前置件→队313 G3 适配件承载窗（第 462 例·在册未出列）＝4B 适配＋0.6B 六项增段落码·CPU tiny 干跑·fp64 段处置·分段续跑；指纹 slot 0 预填·队313 验收达后由主控/执行席回填运行器指纹并改 readiness=READY",
+      "criteria_source": "prereg_pins `f103a3ca87731e4d`＋总件现值 `19208a7647e4b561`·J1′ 四条件/τ_num/κ*=1.0/J-CELL-1（冻结）",
+      "est_s": {"upper_06B": 2382, "upper_4B_n40": 15814, "upper_4B_n20": 8848, "basis": "估·队295 §三 D2 段级重估（4B 参数比 6.74 为上界读法·冒烟锚 S=3 实测后重估）·n=40 主档＋分段续跑 4×10 seed（队295 验收 §二.3 钉定）"},
+      "model_req": "0.6B＋4B 两档·4B 档在机1 在位与否＝当前材料未确认（在册仅机2 载 Qwen3-4B 档在位·队291 K1）·fp64 整模型段 ≈29.95 GB>24 GB→适配件须择逐层/移 CPU/略去登记（队295 §六.2）",
+      "cmd": [],
+      "remote_cwd": "",
+      "remote_out_glob": ""
+    },
+    {
+      "id": "C3",
+      "name": "魔改线需卡项＝预魔改本体 GPU 实测（mvpv1／pr_strc／prestrc150 实机验证·开源门四条件之「各项测试」）",
+      "readiness": "SLOT",
+      "ignitable": false,
+      "order": 3,
+      "source_task": "A.56 开源门定谳制·对位行魔改行「需卡未验证 6 项→到卡实测」",
+      "runner": {"path": "", "sha16": "", "note": "点火命令/运行器＝当前材料未确认·在册仅 CPU 自检面（premod172.sh `af08d5c46b3cb39f`·BUNDLE_MANIFEST `8e4feb4b36cd1615` 22/22·SELFTEST_OK＝队282 K1 载·CPU 自检非实机判定面）"},
+      "local_pins": [],
+      "slot_pointer": "待前置件→魔改线行使席（爱丽丝）提供点火命令＋估时段级＋出口件清单（行使权席侧〔A.47〕）；回填后改 readiness",
+      "criteria_source": "A.35 开源判据＋A.56 四条件·架构设计件（experiments/魔改线架构设计件_爱丽丝_20261210.md 在册）",
+      "est_s": {"upper": null, "basis": "在册 0 估时·当前材料未确认→0 臆造；回填前 0 入时间轴"},
+      "model_req": "机1 premod172 预备面在位（队282 实锚 22/22）·分词器两套 VALID_NO_DRIFT·配置 0 缺位（已兑·队282 第 409 例验收）",
+      "cmd": [],
+      "remote_cwd": "",
+      "remote_out_glob": ""
+    },
+    {
+      "id": "C4",
+      "name": "PR_CONTRAST 对照系（9 态）有卡执行",
+      "readiness": "SLOT",
+      "ignitable": false,
+      "order": 4,
+      "source_task": "队233/237/238/241/245 链（在册最近态＝队241 终稿补位窗·部分达致·第 341 例验收）",
+      "runner": {"path": "experiments/PR_CONTRAST_runner_鲍勃_20261221/run_pr_contrast237.py", "sha16": "f775ef05d5ae2d52", "note": "修订 runnerⅢ（逐态落盘/信号处理/预算闸）"},
+      "local_pins": [
+        {"path": "experiments/PR_CONTRAST_runner_鲍勃_20261221/run_pr_contrast237.py", "sha16": "f775ef05d5ae2d52"}
+      ],
+      "slot_pointer": "待前置件→主控核终态：对照系 9 态是否已有干净 DONE（队245 一读定终态回执当前材料未检得）＋在册定稿件指纹复核（两本载 `ef1fff149024c959`·本窗未重算）；核毕由主控定「仍属候卡件」或「已兑/失效」后回填",
+      "criteria_source": "定稿件＝两本载 `ef1fff149024c959`（PR_CELL对照系臂_预注册修订_队236·本窗未重算·取用前必核）",
+      "est_s": {"upper": null, "basis": "在册预估与 2 h 开机窗偏差一个量级（队233 验收注）·A.59 下可达性须重估→0 臆造"},
+      "model_req": "当前材料未确认",
+      "cmd": [],
+      "remote_cwd": "",
+      "remote_out_glob": ""
+    }
+  ],
+  "excluded": [
+    {"name": "A.28 第 2 轮项 A 续燃（T3-3 seg3→ckpt_step_0800.pt）", "reason": "机2 域件·续燃位留机2 盘面（队307 验收 §三.4）·归队311 机2 链包·0 入机1 链"},
+    {"name": "T3-2/T3-3 扩步段", "reason": "机2 域链（队256/291/291r/307）·归队311"},
+    {"name": "35B 预魔改本体/负载环境验证（队312·PR-12）", "reason": "新机域〔A.58〕·条件＝扩容帧或换机＋PI 克隆实例帧·0 占机1 有卡窗"},
+    {"name": "U-13 A5–A9 阶 n=40 读数", "reason": "已在盘并全量拉回（队289r2·24/24）·0 重复烧卡；仅登记项（冒烟锚 MVP-V1）未达→并入 C1"},
+    {"name": "机1 无卡义务（u&u／分词器两套／配置补全）", "reason": "已兑（队282·第 409 例验收）·非需卡项"}
+  ]
+}

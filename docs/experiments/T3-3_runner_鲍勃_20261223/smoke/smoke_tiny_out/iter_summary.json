@@ -1,0 +1,135 @@
+{
+ "probe": "mig_seg3",
+ "prereg": "预注册_T3-3_扩步续燃_队283_20261223.md",
+ "prereg_sha16": "c0d717e95b93642d",
+ "mode": "SMOKE_TINY_CPU(非读数·仅结构直证)",
+ "ts_start": "2026-12-23T05:08:39+0800",
+ "verdict": "MIG-SEG3-DONE",
+ "steps_done": 4,
+ "start_step": 400,
+ "end_step": 404,
+ "resume_from": {
+  "ckpt_path": "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_t3pkg290_20261223/smoke_fixture_290/ckpt_step_0400.pt",
+  "ckpt_step": 400,
+  "ckpt_bytes": 474241,
+  "ckpt_sha16": "7308f6c959c596a7",
+  "ckpt_sha16_wall_s": 0.0
+ },
+ "resume_wsum_match": true,
+ "texts_mode": "texts_fixture(SMOKE_ONLY)",
+ "run_id": "RUN-MIGSEG3-SMOKE-TINY",
+ "config": {
+  "run_id": "RUN-MIGSEG3-SMOKE-TINY",
+  "mode": "SMOKE_TINY_CPU(非读数·仅结构直证)",
+  "prereg": {
+   "name": "预注册_T3-3_扩步续燃_队283_20261223.md",
+   "sha16": "c0d717e95b93642d",
+   "path_candidates": [
+    "/home/z/my-project/experiments/T3-3_扩步_预注册_鲍勃_20261223/预注册_T3-3_扩步续燃_队283_20261223.md"
+   ]
+  },
+  "schema": "habsota-tx/1.1",
+  "numeric_domain": {
+   "form": "C3",
+   "dtype": "float32",
+   "scaler": "none",
+   "optimizer": "AdamW"
+  },
+  "paths": {
+   "code": "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_t3pkg290_20261223/smoke_fixture_290/code",
+   "sealed": "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_t3pkg290_20261223/smoke_fixture_290",
+   "base": "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_t3pkg290_20261223/smoke_fixture_290/tiny_model",
+   "out": "/home/z/my-project/experiments/T3-3_runner_鲍勃_20261223/smoke/smoke_tiny_out"
+  },
+  "forbidden_out": [],
+  "device": "cpu",
+  "code_expect_sha16": {
+   "habsota_core.py": "5630b58c53738944",
+   "habit_tx.py": "450a3b620062d0ca"
+  },
+  "start_step": 400,
+  "steps": 4,
+  "peak_lr": 2e-05,
+  "warmup_steps": 5,
+  "lr_floor_ratio": 0.1,
+  "maxlen": 64,
+  "ckpt_every": 4,
+  "ckpt_keep": 1,
+  "ckpt_write": true,
+  "disk_gate_bytes": 1073741824,
+  "es4": {
+   "nonfinite": true,
+   "grad_consec": 5,
+   "seg_wall_s": 600,
+   "total_wall_s": 1200,
+   "disk_gate": true
+  },
+  "headroom": {
+   "item_est_upper_s": 1200,
+   "open_window_cap_s": 7200,
+   "hard_deadline_epoch": null,
+   "hard_deadline_epoch_override": 1797980912.2497804
+  },
+  "habit_id": "HAB-migseg3-smoke",
+  "param_mode": "subset_proven_form_seg1(同选法)",
+  "param_subset": {
+   "train_last_n_layers": 2,
+   "train_embeddings": true,
+   "freeze_rest": true,
+   "note": "SMOKE_ONLY fixture"
+  },
+  "texts_fixture": [
+   "the carrier holds a small habit state",
+   "a sealed tape records each training step",
+   "resume loads the optimizer state as well as the weights"
+  ],
+  "seg2_loss_last_reference": 0.008358,
+  "resume": {
+   "ckpt_path": "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_t3pkg290_20261223/smoke_fixture_290/ckpt_step_0400.pt",
+   "expect_bytes": 474241,
+   "expect_sha16": "7308f6c959c596a7",
+   "expect_step": 400,
+   "expect_run_id": "RUN-MIGSEG2-20261222",
+   "expect_carrier_sha": "5630b58c53738944",
+   "expect_wsum_sha16": "67d531dbb01ea187"
+  },
+  "evidence_boundary": "SMOKE_ONLY structure proof; not a reading; 0 value-surface verdict",
+  "smoke_note": "冒烟盘门 1 GiB（SMOKE_ONLY·生产 20 GiB）·余量门 epoch 覆写（SMOKE_ONLY）·E4 帽值与生产同值 600/1,200 s"
+ },
+ "schema": "habsota-tx/1.1",
+ "carrier_sha": "5630b58c53738944",
+ "base_domain": "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_t3pkg290_20261223/smoke_fixture_290/tiny_model",
+ "param_subset_applied": {
+  "trainable_tensors": 23,
+  "frozen_tensors": 1,
+  "trainable_params": 37056,
+  "total_params": 37088
+ },
+ "load_s": 6.35,
+ "loss_first_seg3": 6.208024024963379,
+ "loss_last": 6.204976558685303,
+ "gnc_skip_steps": [],
+ "causal_verify": {
+  "ok": true,
+  "records": 4,
+  "tip": "5e0ba9158f4a84ab9970ee1813e8270b59f252b1dea106d81c60c940fe66c039",
+  "schema": "causal_v11"
+ },
+ "ckpt_write": true,
+ "ckpt_every": 4,
+ "seg2_loss_last_reference": 0.008358,
+ "headroom": {
+  "hard_deadline_src": "config_override(SMOKE_ONLY)",
+  "item_est_upper_s": 1200
+ },
+ "ckpt_records": [
+  {
+   "path": "/home/z/my-project/experiments/T3-3_runner_鲍勃_20261223/smoke/smoke_tiny_out/ckpts/ckpt_step_0404.pt",
+   "bytes": 472972,
+   "ts": "2026-12-23T05:08:51+0800"
+  }
+ ],
+ "wall_s": 11.4,
+ "ts_end": "2026-12-23T05:08:51+0800",
+ "evidence_boundary": "SMOKE_ONLY structure proof; not a reading; 0 value-surface verdict"
+}

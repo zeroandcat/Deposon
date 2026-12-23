@@ -1,0 +1,131 @@
+{
+ "probe": "mig_seg3",
+ "prereg": "预注册_T3-3_扩步续燃_队283_20261223.md",
+ "prereg_sha16": "c0d717e95b93642d",
+ "mode": "PRODUCTION",
+ "ts_start": "2026-12-23T12:41:37+0800",
+ "verdict": "MIG-SEG3-DONE",
+ "steps_done": 400,
+ "start_step": 400,
+ "end_step": 800,
+ "resume_from": {
+  "ckpt_path": "/root/autodl-tmp/migtest_20261216/seg2/out/ckpts/ckpt_step_0400.pt",
+  "ckpt_step": 400,
+  "ckpt_bytes": 10408394920,
+  "ckpt_sha16": "075a25d9f1685469",
+  "ckpt_sha16_wall_s": 10.14
+ },
+ "resume_wsum_match": true,
+ "texts_mode": "sealed_main_volume",
+ "run_id": "RUN-MIGSEG3-20261223",
+ "config": {
+  "ckpt_every": 400,
+  "ckpt_keep": 1,
+  "ckpt_write": true,
+  "code_expect_sha16": {
+   "habit_tx.py": "450a3b620062d0ca",
+   "habsota_core.py": "560ffd5e06dc10e7"
+  },
+  "disk_gate_bytes": 21474836480,
+  "es4": {
+   "disk_gate": true,
+   "grad_consec": 5,
+   "nonfinite": true,
+   "seg_wall_s": 600,
+   "total_wall_s": 1200
+  },
+  "evidence_boundary": "PR_MGD14 migration line T3-3 extension segment (resume from seg2 ckpt_step_0400, param_subset proven form, N=400 to global step 800): validates extension mechanics only (cross-segment resume path incl. optimizer state, resume fidelity hash check R1', incremental checkpoint write path E5, causal tape genesis verify); no generalization/benchmark/SOTA claims; 0 value-surface verdict (判读权主控验收位/PI); loss trajectory registered only, never interpreted as capability; MGD14 numbering/qualitative right PI 0 obsolescence; PR_MGD15 candidate slot PI 0 touch",
+  "forbidden_out": [
+   "/root/autodl-tmp/migtest_20261216/smoke/out",
+   "/root/autodl-tmp/migtest_20261216/seg2/out"
+  ],
+  "habit_id": "HAB-migseg3",
+  "headroom": {
+   "hard_deadline_epoch": null,
+   "hard_deadline_epoch_override": null,
+   "item_est_upper_s": 1200,
+   "open_window_cap_s": 7200
+  },
+  "lr_floor_ratio": 0.1,
+  "maxlen": 64,
+  "mode": "PRODUCTION",
+  "numeric_domain": {
+   "dtype": "bfloat16",
+   "form": "C3",
+   "optimizer": "AdamW",
+   "scaler": "none"
+  },
+  "param_mode": "subset_proven_form_seg1",
+  "param_subset": {
+   "freeze_rest": true,
+   "note": "seg1/seg2 proven form verbatim (config_seg2.json 5053293c9b449c05); 0 改形",
+   "train_embeddings": true,
+   "train_last_n_layers": 2
+  },
+  "paths": {
+   "base": "/root/autodl-tmp/models/Qwen3-4B",
+   "code": "/root/autodl-tmp/migtest_20261216/code",
+   "out": "/root/autodl-tmp/migtest_20261216/seg3/out",
+   "sealed": "/root/autodl-tmp/migtest_20261216/sealed"
+  },
+  "peak_lr": 2e-05,
+  "prereg": {
+   "name": "预注册_T3-3_扩步续燃_队283_20261223.md",
+   "path_candidates": [
+    "/root/autodl-tmp/migtest_20261216/seg3/prereg/预注册_T3-3_扩步续燃_队283_20261223.md"
+   ],
+   "sha16": "c0d717e95b93642d"
+  },
+  "resume": {
+   "ckpt_path": "/root/autodl-tmp/migtest_20261216/seg2/out/ckpts/ckpt_step_0400.pt",
+   "expect_bytes": 10408394920,
+   "expect_carrier_sha": "560ffd5e06dc10e7",
+   "expect_run_id": "RUN-MIGSEG2-20261222",
+   "expect_sha16": null,
+   "expect_step": 400,
+   "expect_wsum_sha16": "e373223c64ff9cb5"
+  },
+  "run_id": "RUN-MIGSEG3-<点火日>",
+  "schema": "habsota-tx/1.1",
+  "seg2_loss_last_reference": 0.008358,
+  "start_step": 400,
+  "steps": 400,
+  "warmup_steps": 5
+ },
+ "schema": "habsota-tx/1.1",
+ "carrier_sha": "560ffd5e06dc10e7",
+ "base_domain": "/root/autodl-tmp/models/Qwen3-4B",
+ "param_subset_applied": {
+  "trainable_tensors": 23,
+  "frozen_tensors": 375,
+  "trainable_params": 590817792,
+  "total_params": 4022468096
+ },
+ "load_s": 4.19,
+ "loss_first_seg3": 0.008221745491027832,
+ "loss_last": 0.004062286578118801,
+ "gnc_skip_steps": [],
+ "causal_verify": {
+  "ok": true,
+  "records": 400,
+  "tip": "71f46d283a5b92e78fc4a7cad37d518c408a2ad80a6f664f556008e29fc0a415",
+  "schema": "causal_v11"
+ },
+ "ckpt_write": true,
+ "ckpt_every": 400,
+ "seg2_loss_last_reference": 0.008358,
+ "headroom": {
+  "hard_deadline_src": "pid1+7200s",
+  "item_est_upper_s": 1200
+ },
+ "ckpt_records": [
+  {
+   "path": "/root/autodl-tmp/migtest_20261216/seg3/out/ckpts/ckpt_step_0800.pt",
+   "bytes": 10408394920,
+   "ts": "2026-12-23T12:43:31+0800"
+  }
+ ],
+ "wall_s": 114.8,
+ "ts_end": "2026-12-23T12:43:31+0800",
+ "evidence_boundary": "PR_MGD14 migration line T3-3 extension segment (resume from seg2 ckpt_step_0400, param_subset proven form, N=400 to global step 800): validates extension mechanics only (cross-segment resume path incl. optimizer state, resume fidelity hash check R1', incremental checkpoint write path E5, causal tape genesis verify); no generalization/benchmark/SOTA claims; 0 value-surface verdict (判读权主控验收位/PI); loss trajectory registered only, never interpreted as capability; MGD14 numbering/qualitative right PI 0 obsolescence; PR_MGD15 candidate slot PI 0 touch"
+}

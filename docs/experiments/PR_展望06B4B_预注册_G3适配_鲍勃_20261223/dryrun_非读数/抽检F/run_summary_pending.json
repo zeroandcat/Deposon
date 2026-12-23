@@ -1,0 +1,81 @@
+{
+ "item": "PR-01",
+ "backend": "synthetic",
+ "profile": "tiny",
+ "n": 40,
+ "segs": 4,
+ "n_tier": "判读主档",
+ "runner_sha16": "89960b28bc046f2b",
+ "skeleton_sha16": "eb72b753e5817f5e",
+ "prereg_pins": {
+  "00_成包总览_队295_20261223.md": "bcfb42cc3f44cbfc",
+  "PR-0.6B域_六项执行书草案汇编_队295_20261223.md": "4647672198bd1ab1",
+  "PR-01_4B载体判据环_执行书草案_队295_20261223.md": "32be622927e96d36",
+  "PR-12_新机35B负载环境验证_条件件执行书草案_队295_20261223.md": "3a8612eeedcb301a"
+ },
+ "fp64_mode": "layerwise",
+ "t_start": "2026-12-23T14:47:53+0800",
+ "readings": "dryrun_非读数",
+ "selfcheck": {
+  "paired_d_known_value": true,
+  "cp_upper_k0_n40": true,
+  "j_cell_1_truth_table": true,
+  "all_ok": true
+ },
+ "plan_gate_pre_ignition": {
+  "remain_s": 20000.0,
+  "est_upper_s_total": 15814,
+  "est_upper_s_per_seg": 5349.2,
+  "segments_total": 4,
+  "segments_done": 0,
+  "segments_fit": 3,
+  "segments_this_run": 1,
+  "note": "段级规划面·仅点火前〔A.59〕·运行中 0 硬帽派生自停·0 拒跑 0 降档"
+ },
+ "register": {
+  "backend": "synthetic",
+  "dryrun_non_reading": true,
+  "model": "本地随机初始化 tiny Qwen3 结构·非读数·0 权重下载",
+  "config": "tiny(hidden16/inter32/L2/V97)",
+  "data": "合成文本·非读数",
+  "mount_site": "model.layers.1.mlp.down_proj",
+  "num_hidden_layers": 2,
+  "down_proj_shape": [
+   16,
+   32
+  ],
+  "state_dict_keys": 25,
+  "bundles": 2,
+  "rows_per_bundle": 4,
+  "top_rows": 8,
+  "dryrun_sham_perturb": "A8 载体行加 1e-3·seed 派生常量偏移（仅 synthetic·非读数）"
+ },
+ "fp64_chain_reference": {
+  "mode": "layerwise",
+  "recon_max_abs": 5.551115123125783e-17,
+  "n_cached": 20,
+  "whole_model_fp64_copy": false
+ },
+ "stage_wall": [
+  {
+   "stage": "S1",
+   "wall_s": 0.018
+  },
+  {
+   "stage": "S5a",
+   "wall_s": 0.09
+  },
+  {
+   "stage": "S2",
+   "seg": 0,
+   "wall_s": 4.519
+  }
+ ],
+ "exit": {
+  "status": "segments_pending",
+  "segments_done": 1,
+  "segments_total": 4,
+  "three_state": null,
+  "note": "缺段＝0 出三态·rc=4 断点态·下窗自断点续"
+ }
+}

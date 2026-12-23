@@ -1,0 +1,39 @@
+
+--- stderr ---
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:  26%|██▌       | 81/311 [00:00<00:00, 466.81it/s]
+Loading weights:  41%|████      | 128/311 [00:00<00:00, 449.25it/s]
+Loading weights:  56%|█████▌    | 173/311 [00:00<00:00, 444.19it/s]
+Loading weights:  70%|███████   | 218/311 [00:00<00:00, 441.56it/s]
+Loading weights:  84%|████████▍ | 262/311 [00:00<00:00, 435.78it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 453.02it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 448.78it/s]
+Traceback (most recent call last):
+  File "/root/autodl-tmp/habit-cell-deposon/mvpv1/run_mvp152_fix195.py", line 937, in <module>
+    main()
+  File "/root/autodl-tmp/habit-cell-deposon/mvpv1/run_mvp152_fix195.py", line 388, in main
+    local_files_only=True).to(dev)
+                           ^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/transformers/modeling_utils.py", line 3789, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1355, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 915, in _apply
+    module._apply(fn)
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 915, in _apply
+    module._apply(fn)
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 942, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1341, in convert
+    return t.to(
+           ^^^^^
+RuntimeError: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

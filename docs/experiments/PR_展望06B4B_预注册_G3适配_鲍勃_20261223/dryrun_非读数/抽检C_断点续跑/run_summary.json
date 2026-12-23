@@ -1,0 +1,150 @@
+{
+ "item": "PR-01",
+ "backend": "synthetic",
+ "profile": "tiny",
+ "n": 40,
+ "segs": 4,
+ "n_tier": "判读主档",
+ "runner_sha16": "89960b28bc046f2b",
+ "skeleton_sha16": "eb72b753e5817f5e",
+ "prereg_pins": {
+  "00_成包总览_队295_20261223.md": "bcfb42cc3f44cbfc",
+  "PR-0.6B域_六项执行书草案汇编_队295_20261223.md": "4647672198bd1ab1",
+  "PR-01_4B载体判据环_执行书草案_队295_20261223.md": "32be622927e96d36",
+  "PR-12_新机35B负载环境验证_条件件执行书草案_队295_20261223.md": "3a8612eeedcb301a"
+ },
+ "fp64_mode": "layerwise",
+ "t_start": "2026-12-23T14:47:14+0800",
+ "readings": "dryrun_非读数",
+ "selfcheck": {
+  "paired_d_known_value": true,
+  "cp_upper_k0_n40": true,
+  "j_cell_1_truth_table": true,
+  "all_ok": true
+ },
+ "plan_gate_pre_ignition": {
+  "remain_s": NaN,
+  "est_upper_s_total": 15814,
+  "est_upper_s_per_seg": 5349.2,
+  "segments_total": 4,
+  "segments_done": 2,
+  "segments_fit": null,
+  "segments_this_run": 2,
+  "note": "段级规划面·仅点火前〔A.59〕·运行中 0 硬帽派生自停·0 拒跑 0 降档"
+ },
+ "register": {
+  "backend": "synthetic",
+  "dryrun_non_reading": true,
+  "model": "本地随机初始化 tiny Qwen3 结构·非读数·0 权重下载",
+  "config": "tiny(hidden16/inter32/L2/V97)",
+  "data": "合成文本·非读数",
+  "mount_site": "model.layers.1.mlp.down_proj",
+  "num_hidden_layers": 2,
+  "down_proj_shape": [
+   16,
+   32
+  ],
+  "state_dict_keys": 25,
+  "bundles": 2,
+  "rows_per_bundle": 4,
+  "top_rows": 8,
+  "dryrun_sham_perturb": "A8 载体行加 1e-3·seed 派生常量偏移（仅 synthetic·非读数）"
+ },
+ "fp64_chain_reference": {
+  "mode": "layerwise",
+  "recon_max_abs": 5.551115123125783e-17,
+  "n_cached": 20,
+  "whole_model_fp64_copy": false
+ },
+ "stage_wall": [
+  {
+   "stage": "S1",
+   "wall_s": 0.018
+  },
+  {
+   "stage": "S5a",
+   "wall_s": 0.09
+  },
+  {
+   "stage": "S2",
+   "seg": 2,
+   "wall_s": 4.426
+  },
+  {
+   "stage": "S2",
+   "seg": 3,
+   "wall_s": 4.456
+  },
+  {
+   "stage": "S3",
+   "wall_s": 0.474
+  },
+  {
+   "stage": "S4",
+   "wall_s": 3.914
+  },
+  {
+   "stage": "S6",
+   "wall_s": 0.31
+  },
+  {
+   "stage": "S7",
+   "wall_s": 0.688
+  }
+ ],
+ "numerics_tau": {
+  "tau_additive_twin_abs_D": 7.084716246911343e-14,
+  "tau_additive_twin_abs_D_numpy_longdouble": 7.088879788281436e-14,
+  "tau_repeat_abs_delta_D": 0.0,
+  "A9_gate_skipped_dryrun_only": true,
+  "tau_num": 7.088879788281436e-14,
+  "A9_D_int": 5.646378962753873e-07,
+  "A9_D_add": 4.952523520335388e-13,
+  "A9_detected": false,
+  "kappa_star": 1.0,
+  "gate_mult": 10.0,
+  "s55": {
+   "same_seed_rerun_digest_equal": true,
+   "digest_seed0_vs_seed1_differ": true
+  },
+  "g_u": 31.534111593518883
+ },
+ "A3": {
+  "R": 1999,
+  "p_perm_D_seed0": 0.937,
+  "unique_assign": 1959
+ },
+ "nl_per_seed": {
+  "n": 40,
+  "mean_dnll": 1.0319074228437586e-07,
+  "note": "登记面·nll 面逐 seed（fp64 缓存读出）"
+ },
+ "J_CELL_1": {
+  "J1": {
+   "n": 40,
+   "d_hat": 0.01645238408321565,
+   "t_paired": 0.10405401328572535,
+   "p_two_sided": 0.9176597601463687,
+   "d_ci95_nct": [
+    -7.905694150420948,
+    7.905694150420948
+   ],
+   "ci_method": "非中心t反演(R2-5)"
+  },
+  "mean_D_true": 4.777284809131617e-13,
+  "mean_D_sham": 4.770799091951435e-13,
+  "mean_D_pseudo": -1.2267685555911492e-08,
+  "direction_ok": true,
+  "verdict": "underdetermined"
+ },
+ "wall_s_total": 23.354,
+ "exit": {
+  "status": "done",
+  "verdict": "underdetermined",
+  "three_state_exit": [
+   "support",
+   "dead",
+   "underdetermined"
+  ]
+ }
+}

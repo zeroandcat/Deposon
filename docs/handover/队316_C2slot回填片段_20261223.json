@@ -1,0 +1,147 @@
+{
+  "fragment": "队316_C2slot回填片段",
+  "date": "2026-12-23",
+  "by": "鲍勃-实验分析师（6af676c5ba1be9017e5fe8c7）",
+  "chain_manifest_prev": {
+    "name": "CHAIN_MANIFEST_队311原版_回填前_50ff5daa984cdae7.json",
+    "sha16": "50ff5daa984cdae7",
+    "lines": 122
+  },
+  "chain_manifest_new": {
+    "name": "CHAIN_MANIFEST.json",
+    "sha16": "7aae556c9472766e"
+  },
+  "item_keys_aligned_to": "CHAIN_MANIFEST.json items[C1] 键名（id/name/readiness/ignitable/order/source_task/runner/local_pins/remote_pins/criteria_source/est_s/disk_need_bytes/model_req/cmd/remote_cwd/remote_out_glob）",
+  "C2": {
+    "id": "C2",
+    "name": "T3-3 续燃后续段（seg4）＝起点 ckpt_step_0800.pt（留机·sha16 `eccb2f42b196fb56`·10,408,394,920 B）·全局步 801→1,200（甲档 N=400·拟定值未生效）",
+    "readiness": "SLOT",
+    "ignitable": false,
+    "order": 2,
+    "source_task": "队307 验收 §三.4（起点甲读钉）＋队311 验收 §三.2（C2 缺件→队316 编立）→队316 回填（第 470 例）",
+    "runner": {
+      "path": "experiments/T3-3_seg4_预注册_鲍勃_20261223/mig_seg4.py",
+      "sha16": "d99ac6428474ce91",
+      "note": "队316 案头件＝mig_seg3.py `366a0369fb82ea7a` 机械派生（13 函数 11 个 AST 恒等·余 2 仅名面字串）·CPU tiny 合成干跑 rc=0·负向门 6 项 rc=2·ES-DISK 判死径 rc=1·有卡窗冒烟待行"
+    },
+    "local_pins": [
+      {
+        "path": "experiments/T3-3_seg4_预注册_鲍勃_20261223/mig_seg4.py",
+        "sha16": "d99ac6428474ce91"
+      },
+      {
+        "path": "experiments/T3-3_seg4_预注册_鲍勃_20261223/config_seg4.json",
+        "sha16": "d4b92df98c53d39e"
+      },
+      {
+        "path": "experiments/T3-3_seg4_预注册_鲍勃_20261223/预注册_T3-3_seg4续燃_队316_20261223.md",
+        "sha16": "6e02689d2af3b9e3"
+      },
+      {
+        "path": "experiments/T3-3_seg4_预注册_鲍勃_20261223/ckpt_pins_续燃位_队316.json",
+        "sha16": "835b32b0898df024"
+      },
+      {
+        "path": "experiments/T3-3_seg4_预注册_鲍勃_20261223/MANIFEST.sha256",
+        "sha16": "8faca63bd919d1d7"
+      },
+      {
+        "path": "experiments/预注册统一修订_鲍勃_20261222/预注册统一修订件_总件_队278_20261222.md",
+        "sha16": "19208a7647e4b561"
+      }
+    ],
+    "slot_pointer": "散件/运行器配置已回填（队316·拟定值未生效·验收定谳归主控）→**余前置＝①队316 验收达 ②盘面径定谳（主控〔A.45〕·证据件 handover/鲍勃_队316_seg4盘面径两位呈主控_20261223.md`a7414b81dbc5b60f`）**；两位达后改 readiness=READY／ignitable=true 并钉 cmd·此前 0 点火",
+    "criteria_source": "预注册_T3-3_seg4续燃_队316 `6e02689d2af3b9e3`/81（判据族 verbatim 承引 seg3 散件 `c0d717e95b93642d`＋MGD14 草稿 `5ccbfcaebe10b554` §二/§三 0 改写）＋总件现值 `19208a7647e4b561`",
+    "est_s": {
+      "upper": 1200,
+      "basis": "估·沿 seg1–3 项估时上限 1,200 s（seg3 实录 wall 99–115 s）"
+    },
+    "disk_need_bytes": 12540665856,
+    "model_req": "Qwen3-4B 底模 3 分片＋config/tokenizer 在位（队307 实锚）；续燃 ckpt 0800 留机在位（点火前复核）",
+    "cmd": [],
+    "remote_cwd": "",
+    "remote_out_glob": "",
+    "_prev_队311": {
+      "runner": {
+        "path": "",
+        "sha16": "",
+        "note": "在册 runner 包（mig_seg3.py `366a0369fb82ea7a`·MANIFEST `f749291c5cd9c9c7` -c 31/31）＝seg3 件·步号/起点/run_id/配置为 seg3 载值·seg4 运行器＝当前材料未确认·0 预填"
+      },
+      "local_pins": [],
+      "slot_pointer": "待前置件→T3-3 后续段新预注册散件＋运行器配置（起点步 800→段末步·主控编排·C.10）；回填指纹并改 readiness=READY 前 0 点火",
+      "criteria_source": "预注册_T3-3_扩步续燃_队283 `c0d717e95b93642d`（seg3 段·仅作形制沿）＋队307 验收 §三.4",
+      "source_task": "队307 验收 §三.4：续燃起点甲读钉 ckpt_step_0800.pt·后续段须新预注册散件先行〔C.10〕",
+      "note": "[修正·队316 回填] 旧值存档·append-only"
+    },
+    "remote_pins": [
+      {
+        "path_env": "CHAIN_C2_PREREG_REMOTE",
+        "sha16": "6e02689d2af3b9e3",
+        "note": "机上 seg4 预注册散件副本路径由执行席机上实核后经 env 传入·0 预填"
+      },
+      {
+        "path_env": "CHAIN_C2_START_CKPT_REMOTE",
+        "sha16": "eccb2f42b196fb56",
+        "note": "起点 ckpt_step_0800.pt·在册载值（队307 机上实算）·机上路径 /root/autodl-tmp/migtest_20261216/seg3/out/ckpts/ 由运行器配置钉·有卡窗首步两端实算对表"
+      }
+    ],
+    "ckpt_start_on_record": {
+      "path": "/root/autodl-tmp/migtest_20261216/seg3/out/ckpts/ckpt_step_0800.pt",
+      "bytes": 10408394920,
+      "sha16": "eccb2f42b196fb56",
+      "r1_wsum_sha16": "67e8bfd32f1c2d25",
+      "source": "队307 K1 §五＋seg3 读数域 training_stream 末行"
+    },
+    "disk_note_队316": "盘面需求＝末步 ckpt ≈10,408,394,920 B（推算）·机2 Avail 最近实锚 22,554,517,504 B（队307）→写后推算 12,146,122,584 B＜20 GiB·盘面径未定（腾盘/降项 ckpt_write=false/门值读法·定谳归主控）",
+    "backfill": {
+      "task": "队316",
+      "by": "鲍勃-实验分析师",
+      "date": "2026-12-23",
+      "readiness_kept": "SLOT",
+      "reason": "盘面径未定·验收未达"
+    }
+  },
+  "disk_candidates_on_record": {
+    "source": "队291r K1 §二 序③ 只读清点（机上 /root/autodl-tmp/）·队307 处置 1 件·[修正·队311 验收 §三.3＋队316 核] 见 note",
+    "local_free_bytes_at_pack": 8029241344,
+    "note": "[修正·队311 验收 §三.3] 主控定谳＝第 1 候选 8,044,982,320 B 件『已由队307 窗处置＝机上删·本地副本在位（experiments/机2盘面腾盘副本_鲍勃_20261223/·MANIFEST `67494f8873d6f90d`）』→机2 在册可腾候选现＝0。[队316 在册核对·如实列] 队291r K1 §二 序③ L20 载**两件**同名同字节 8,044,982,320 B（runs/mig4b128_20261218/ 与 runs/strcdeep4b124_20261218/）；队307 K1 §三 L26/L30 载删除件＝runs/mig4b128_20261218/·『其余 4 件候选 0 触留列』→本表第 1 行路径（strcdeep4b124）是否仍在机上＝当前材料未确认（机2 已关机）·有卡窗首步 `ls -l`/sha 实锚后呈主控·0 席侧自断。保守读法＝可腾候选 0（deletable_by_rule 置 false·0 删）。旧值存 disk_candidates_on_record_prev_队311。",
+    "candidates": [
+      {
+        "path": "/root/autodl-tmp/runs/strcdeep4b124_20261218/strcdeep4b_product_step120.safetensors",
+        "bytes": 8044982320,
+        "deletable_by_rule": false,
+        "deletable_by_rule_prev": true,
+        "state_队316": "主控定谳（队311 验收）＝已由队307 处置·机上已删；在册路径载值两读见 note·在位否未确认",
+        "local_copy": "experiments/机2盘面腾盘副本_鲍勃_20261223/strcdeep4b_product_step120.safetensors·sha256 fc941bed4699e1ee…·采认保留〔A.25/A.55〕0 删"
+      },
+      {
+        "path": "/root/autodl-tmp/runs/deepen_v1/ckpt_resume_950.pt",
+        "bytes": 2384305913,
+        "deletable_by_rule": false,
+        "why": "ckpt 族〔A.55〕0 取"
+      },
+      {
+        "path": "/root/autodl-tmp/desc_base/l2_iter3_ckpt_1500.pt",
+        "bytes": 1503364683,
+        "deletable_by_rule": false,
+        "why": "ckpt 族〔A.55〕0 取"
+      },
+      {
+        "path": "/root/autodl-tmp/work_cell150/base_qwen3_06b/model.safetensors",
+        "bytes": 1503300328,
+        "deletable_by_rule": false,
+        "why": "机内在位模型档〔PI 2337〕0 取"
+      }
+    ],
+    "freely_deletable_count_on_record": 0,
+    "local_free_bytes_recheck_队316": 8009367552,
+    "local_free_note_队316": "[队316 `df -B1` 实读] 本地盘余 8,009,367,552 B（≈7.46 GiB·74% 用量）＜单 ckpt 10,408,394,920 B→旧 step ckpt 拉回本地字节副本不可行"
+  },
+  "readiness": "SLOT",
+  "ignitable": false,
+  "cmd": [],
+  "pending_before_READY": [
+    "队316 验收达",
+    "盘面径定谳（主控〔A.45〕）"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "C3",
+ "name": "队318 G3 运行器 A8 对位修订版·机2 slot（PR-01 4B 载体判据环·n=40·4 段续跑）＝队313 件让位为派生源",
+ "readiness": "READY",
+ "ignitable": true,
+ "order": 3,
+ "readiness_note": "READY／ignitable=true 均为候选值·可燃定谳归主控〔A.45〕·回填行使＝队317 窗·依据＝回执_主控_队318验收",
+ "source_task": "队318（第 474 例·鲍勃-实验分析师）",
+ "runner": "run_pr_outlook318.py",
+ "local_pins": {
+  "run_pr_outlook318.py": "92afca949719d057",
+  "A8对位差异表_队318_20261223.md": "da1b6067c169195f",
+  "MANIFEST.sha256": "b15a8744316280dd",
+  "diff_313_to_318.patch": "74f55cbe45f26ef0",
+  "prereg_pins_队295_20261223.json": "f103a3ca87731e4d"
+ },
+ "derived_from_313_sha16": "89960b28bc046f2b",
+ "remote_pins": "<机上件 sha16·队317 首步实算后填·与 local_pins 逐项对表·不合即 SLOT 跳列>",
+ "criteria_source": "J1′／J-CELL-1／A9／SEEDS2／CP 95% 复用骨架 run_pr_outlook295.py eb72b753e5817f5e＋prereg_pins f103a3ca87731e4d（启动核·漂移 rc=2）·0 改",
+ "cmd": "python3 <机上路径>/run_pr_outlook318.py --backend cuda --profile prod --model-path <机上 4B 目录·队317 首步实读> --model-sha16 <实算> --data-dir <机上 train/dev/probes.json·缺位如实列> --segs 4",
+ "cmd_note": "占位符 4 处如实标·队317 首步实读后填；现链包 CHAIN_MANIFEST.json 的 cmd 为 argv 列表形制·回填时按空格切分·含空格路径须加引号；**运行器启动另核派生源 run_pr_outlook313.py（89960b28bc046f2b）**＝机上须置于与本件同一 experiments 布局的 PR_展望06B4B_预注册_G3适配_鲍勃_20261223/ 目录·或设环境变量 G3_SRC313 指向其路径·缺位/漂移 rc=2；骨架目录 PR_展望06B4B_预注册_鲍勃_20261223/（含 prereg_pins）同理须同布局。",
+ "remote_cwd": "<机上运行器目录·队317 首步实锚后填>",
+ "remote_out_glob": "<机上输出根>/dryrun_非读数 以外的 --out 目录/run_log.txt run_summary*.json seg_manifest.json sealed/*",
+ "pull_to": "experiments/ 下独立新目录·0 覆盖",
+ "est_s": {
+  "upper_4B_n40": 15814,
+  "per_seg": 5349,
+  "basis": "估·队295/队313 口径（×6.74 参数比上界·4B 系数 0 实测）·冒烟锚 S=3 实测后重估",
+  "per_seg_basis": "固定段 1,868 s＋逐 seed 348 s×10"
+ },
+ "prerequisites": [
+  "机2(:17068) 有卡开机帧〔A.37〕",
+  "机上 4B 底模目录与权重 sha16 实读（队317 首步）",
+  "机上 train/dev/probes.json 三件在位（缺位如实列·SLOT 跳列）",
+  "派生源 313 件＋骨架目录＋prereg_pins 机上同布局在位",
+  "点火前规划门仅点火前〔A.59〕·点火后跑完为止·0 运行中硬帽"
+ ],
+ "disk_need_bytes": "<估·输出以段件为主·队317 首步核>",
+ "model_req": "Qwen3-4B 底模·bf16 载入（席侧自择·登记）·fp64 逐层重算常驻显存待冒烟实测"
+}

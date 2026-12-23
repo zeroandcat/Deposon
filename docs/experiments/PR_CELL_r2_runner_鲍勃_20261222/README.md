@@ -28,3 +28,10 @@
 - **队276 机面用法（取代上节「用法」第 1–2 步的件名·其余沿）**：① `PRCELL_BASE_DIR=<Qwen3-0.6B 目录> PRCELL_SMOKE_PREREG=<PR_CELL_1_prereg_m152.json> python3 rps3_precheck_275.py` → rc=0 方续（G3）；② 生产径 `python3 run_pr_cell_r2_275.py`（须 `PRCELL_MVP_V1_DIR`·机内先核修订件指纹 `16da55c65a2046e7`＝pin）。余量＝仅记录；物理余量＜2,400 s＝不点火。
 - **CPU 干跑直证（非读数·窗域 win_rev275_20261222/）**：复测 tiny 同一点旧件 rc=2／新件 rc=0；运行器三场景＝余量 5,700 s 新件续跑到 DONE（rc=0）／旧件同场景自退（5,700＜6,000·rc=1）／余量 2,000 s＜2,400 s 新件 fail-loud（rc=1·budget_log aborted 落盘）。
 - 本包 MANIFEST.sha256 随本追加重生成（旧值 `08181e34de219932`/37 行·0 销·K1 承录）。
+
+## [修正·队276] 2026-12-23 00:4x 追加（鲍勃·机2 有卡窗内先行·U-08 读出修订落码〔原队281 要件承入〕）
+- **生产径本体改 `run_pr_cell_r2_276c.py`**（由 `run_pr_cell_r2_275.py` `64682c59be922a14` 纯文本替换生成·`make_variant276.py` 在窗域 win_a28_276_20261223/·审计 diff `run_pr_cell_r2_276_vs_275.diff`＋`run_pr_cell_r2_276b_vs_276.diff`＋`run_pr_cell_r2_276c_vs_276b.diff`）：①`binom_ci_upper` scipy 径 `confidence_level=1-alpha` 显式化（X11 根因）；②二分备径比较方向勘正（canary 检出·底本恒收敛到 k/n）；③新键 `change_rate_ci95_upper_cp95_rev278`＋旧键 `change_rate_ci95_upper` 保留 0 改值（legacy 取值径）＋伴生注键＋`change_lt_5pct_cp95_rev278` 登记键＋`run_summary.json` 登记块 `u08_readout_rev278`。
+- `run_pr_cell_r2_276.py`／`run_pr_cell_r2_276b.py`＝中间版本（仅 HERE 常量不同·并列留存·0 删）；判据源 pin `16da55c65a2046e7` 0 变。
+- **CPU canary rc=0**（非读数·0 入读数域·窗域 canary_u08_result.json）：k=49,n=50 新键 0.9994937720168847／旧键 0.9871955432988223／边界 k=0、k=n 各 1 例／二分备径同点偏差 7.4e-14。
+- **队276 机面用法刷正**：G3 仍 `rps3_precheck_275.py` rc=0 方续；生产径 `python3 run_pr_cell_r2_276c.py`（须 `PRCELL_MVP_V1_DIR`）·prereg 伴生件 3 件齐（含 `prompt_lines.json`）·HERE 内先落 `watchdog_verify.json`（ok:true 实核记录）·余量仅记录（＜2,400 s 不点火）。
+- 本包 MANIFEST.sha256 随本追加重生成（旧值 `a3682cdf608e8acf`/69 行·`-c` 69/69 OK 复核后·0 销·K1 承录）。

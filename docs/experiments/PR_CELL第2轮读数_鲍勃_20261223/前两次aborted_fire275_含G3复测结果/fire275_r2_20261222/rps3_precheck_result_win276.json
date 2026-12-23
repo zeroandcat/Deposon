@@ -1,0 +1,31 @@
+{
+ "design": "队258 R-PS3 点火前复测·A7 线性读出·底座态×u0",
+ "base_sha16": "f47f71177f32bcd1",
+ "abs_D_ref": 9.651313307692036e-15,
+ "D": {
+  "torch_fp64": -9.651177782498595e-15,
+  "numpy_fp64": -9.706688933828e-15,
+  "longdouble_ref": -9.651313307692036e-15,
+  "numpy_fp32_factor_original_bug_form": -9.7226705030003e-15
+ },
+ "rel_diff": {
+  "torch_vs_ref": 1.404215044323114e-05,
+  "numpy_fp64_vs_ref": 0.005737625996643312,
+  "fp32_factor_vs_ref": 0.007393521796810065
+ },
+ "gate": "[队275 G3-修] 量级条件化门：|D_ref|≥D_FLOOR→相对差≤1e-6；|D_ref|<D_FLOOR→绝对偏差≤ABS_CAP（修订件 R2-6 [修正·队275]）",
+ "gate_thresholds_rev275": {
+  "D_FLOOR": 1e-08,
+  "ABS_CAP": 1e-14,
+  "REL_GATE": 1e-06
+ },
+ "abs_diff_torch_ref": 1.3552519344137033e-19,
+ "regime_rev275": "绝对差域｜|D_ref|<D_FLOOR",
+ "pass_le_1e-6": false,
+ "pass": true,
+ "versions": {
+  "torch": "2.7.0+cu128",
+  "numpy": "2.2.6",
+  "python": "3.12.3"
+ }
+}

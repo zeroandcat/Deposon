@@ -1,0 +1,42 @@
+3c3,12
+< """队313 展望预注册运行器 G3 适配件（run_pr_outlook313.py·第 462 例·鲍勃-实验分析师·纯案头落码）
+---
+> """队318 G3 运行器 A8 sham 前向对位修订（run_pr_outlook318.py·第 474 例·鲍勃-实验分析师·纯案头落码·非读数干跑）
+> 
+> 关系如实列：
+>   * 派生源＝队313 run_pr_outlook313.py（89960b28bc046f2b·原件 0 触）：本件由其派生·启动核其指纹（漂移 rc=2）；
+>     **仅训练面折叠前向段（train_arm 内 folded 闭包）按源件对位改写**·并撤干跑专用 sham 微扰·其余段逐字同源（diff 见对位差异表）。
+>   * 对位真源（第 2 轮形制·冻结草案「臂承第 2 轮形制」所指）＝run_pr_cell_r2_299.py（ada106f149937e87·只读）：
+>       A1 真束＝FoldedHolder._fold_forward 替换式  Weff[0:8] = s_i·c_k           （成员行被 s·c 取代）
+>       A8 sham＝ShamHolder._fold_forward  加性式    Weff[0:8] = W_pristine[0:8] + s_i·c_k（假挂载·原行保留）
+>     313 件两臂同为加性式（仅换束键 1/2↔6/7·行指派同构）→A8 与 A1 数学同构·D_true≡D_sham。本件恢复源件两式。
+>   * 判据/门值/判死线/τ/读出（Wtop_of／D_model／NL）口径 0 改。
+41a51,60
+> SRC313_FILE = os.environ.get("G3_SRC313") or os.path.join(
+>     os.path.dirname(HERE), "PR_展望06B4B_预注册_G3适配_鲍勃_20261223", "run_pr_outlook313.py")
+> SRC313_SHA16 = "89960b28bc046f2b"
+> 
+> 
+> def check_src313():
+>     """[队318] 派生源指纹核：313 件缺位/漂移即 fail-loud（0 补造）。"""
+>     got = sha16(SRC313_FILE) if os.path.exists(SRC313_FILE) else None
+>     if got != SRC313_SHA16:
+>         fail("派生源 run_pr_outlook313.py 指纹漂移/缺位 %s!=%s（路径 %s·可用 G3_SRC313 指定）" % (got, SRC313_SHA16, SRC313_FILE))
+363,365d381
+<                 if self.dry and kind == "A8":   # 仅干跑：sham 臂注入确定性微扰（seed 派生）·使合成数据非退化·非读数·生产径不可达
+<                     ca = (ca.detach() + 1e-3 * g[(j + 1) % 2].to(torch.float32).mean() * torch.ones_like(ca)).requires_grad_(True)
+<                     self.register["dryrun_sham_perturb"] = "A8 载体行加 1e-3·seed 派生常量偏移（仅 synthetic·非读数）"
+371c387,391
+<                 return self.F.linear(x, torch.cat([Wr.detach()[0:8] + add, Wr.detach()[8:]], 0), self.LIN.bias)
+---
+>                 if _h["kind"] == "A8":   # [队318 对位] sham＝假挂载加性式：pristine 成员行＋s_i·c_k（源件 299 ShamHolder._fold_forward）
+>                     top = Wr.detach()[0:8] + add
+>                 else:                     # [队318 对位] A1 真束＝替换式：成员行＝s_i·c_k（源件 299/m152 FoldedHolder._fold_forward）
+>                     top = add
+>                 return self.F.linear(x, torch.cat([top, Wr.detach()[8:]], 0), self.LIN.bias)
+418a439
+>     check_src313()
+435c456
+<                "runner_sha16": sha16(os.path.abspath(__file__)), "skeleton_sha16": SKEL_SHA16, "prereg_pins": pins["files"],
+---
+>                "runner_sha16": sha16(os.path.abspath(__file__)), "derived_from_313_sha16": SRC313_SHA16, "a8_alignment": "A1 替换式／A8 加性式（源件 299 形制）", "skeleton_sha16": SKEL_SHA16, "prereg_pins": pins["files"],

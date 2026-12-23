@@ -1,0 +1,436 @@
+{
+  "prereg_id": "PR-CELL-1-mvp152",
+  "ts_start": "2026-12-23T14:15:18",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "fp32_params": 596049920,
+  "fresh_eval0_ce": 7.000234127044678,
+  "runnable_meta": {
+    "runner": "run_mvp152_fix195.py",
+    "base_sha256_16": "f47f71177f32bcd1",
+    "prereg_sha256_16": "782b156a9e18446a",
+    "prestrc": "/root/autodl-tmp/habit-cell-deposon/prestrc150",
+    "readings_face": "GPU 实机读数面"
+  },
+  "G1": {
+    "grid": "G1",
+    "config": "基线：fresh·无细胞·C3 形 fp32·SGD lr=1e-5·3 步·训练域＝成员行 r0..r7（梯度掩码）",
+    "steps": [
+      {
+        "step": 1,
+        "train_loss": 6.640249729156494,
+        "grad_rows_norm": 3.628549337387085,
+        "member_flow_sum": -0.34204145858529955,
+        "member_flows": {
+          "r0": -0.0020280960015952587,
+          "r1": -0.2777670621871948,
+          "r2": 0.03867115080356598,
+          "r3": -0.08933430910110474,
+          "r4": 0.0006126606604084373,
+          "r5": -0.0025280150584876537,
+          "r6": 0.013012956827878952,
+          "r7": -0.022680744528770447
+        },
+        "ts": "2026-12-23T14:15:18"
+      },
+      {
+        "step": 2,
+        "train_loss": 6.640120506286621,
+        "grad_rows_norm": 3.626957893371582,
+        "member_flow_sum": -0.3420058523770422,
+        "member_flows": {
+          "r0": -0.0020309952087700367,
+          "r1": -0.27778923511505127,
+          "r2": 0.03866790235042572,
+          "r3": -0.08930259197950363,
+          "r4": 0.0006107359658926725,
+          "r5": -0.002517017535865307,
+          "r6": 0.01302026491612196,
+          "r7": -0.022664915770292282
+        },
+        "ts": "2026-12-23T14:15:18"
+      },
+      {
+        "step": 3,
+        "train_loss": 6.639989376068115,
+        "grad_rows_norm": 3.6253652572631836,
+        "member_flow_sum": -0.3419699262594804,
+        "member_flows": {
+          "r0": -0.002033899538218975,
+          "r1": -0.277811199426651,
+          "r2": 0.03866465389728546,
+          "r3": -0.08927077054977417,
+          "r4": 0.0006088163936510682,
+          "r5": -0.002506067045032978,
+          "r6": 0.013027563691139221,
+          "r7": -0.022649023681879044
+        },
+        "ts": "2026-12-23T14:15:18"
+      }
+    ],
+    "eval0_ce_end": 6.99968147277832
+  },
+  "G2": {
+    "grid": "G2",
+    "config": "折叠挂载：ALG-CELL-1/2·k=2·束秩 1·W_eff[i]=s_i·c_k·3 步·训练域＝细胞 buffers only",
+    "steps": [
+      {
+        "step": 1,
+        "train_loss": 7.204473495483398,
+        "buffer_grad_norm": 4.766045940321105,
+        "ledger_contrib_rows": 8,
+        "interaction_rows": 12,
+        "ts": "2026-12-23T14:15:18"
+      },
+      {
+        "step": 2,
+        "train_loss": 7.204245090484619,
+        "buffer_grad_norm": 4.764716024040303,
+        "ledger_contrib_rows": 8,
+        "interaction_rows": 12,
+        "ts": "2026-12-23T14:15:18"
+      },
+      {
+        "step": 3,
+        "train_loss": 7.204018592834473,
+        "buffer_grad_norm": 4.76337705783581,
+        "ledger_contrib_rows": 8,
+        "interaction_rows": 12,
+        "ts": "2026-12-23T14:15:19"
+      }
+    ],
+    "start_loss": 7.204473495483398,
+    "eval0_ce_end": 8.014628410339355,
+    "eval0_js_vs_base": 0.021670648828148842
+  },
+  "J_CELL_1": {
+    "jcell": "J-CELL-1",
+    "eps": 0.01,
+    "seeds": [
+      20261219,
+      20261220,
+      20261221
+    ],
+    "metric": "末位 softmax JS nats",
+    "real_bundle": {
+      "per_seed": [
+        {
+          "seed": 20261219,
+          "R_joint": 2.5208100851159543e-07,
+          "sum_R_i": 2.1665191063391376e-07,
+          "D": 3.542909787768167e-08,
+          "R_i": [
+            2.560165057730046e-08,
+            1.779299054760486e-07,
+            -1.9921913008147385e-09,
+            -6.959396614547586e-09,
+            5.490500498694928e-09,
+            8.118746563923196e-09,
+            6.567308474814126e-09,
+            1.8953869584947824e-09
+          ],
+          "ts": "2026-12-23T14:15:19"
+        },
+        {
+          "seed": 20261220,
+          "R_joint": 3.5975062928628176e-08,
+          "sum_R_i": 3.346379706670177e-08,
+          "D": 2.511265861926404e-09,
+          "R_i": [
+            1.084720224753255e-08,
+            4.84988049720414e-08,
+            -3.1240574571711477e-09,
+            7.097327170413337e-09,
+            -1.0632980718128238e-08,
+            -1.5299024269666006e-08,
+            -7.349854058702476e-10,
+            -3.1884894724498736e-09
+          ],
+          "ts": "2026-12-23T14:15:19"
+        },
+        {
+          "seed": 20261221,
+          "R_joint": 9.683435564511456e-08,
+          "sum_R_i": 5.044489359562476e-08,
+          "D": 4.6389462049489794e-08,
+          "R_i": [
+            1.8169714621762978e-09,
+            -1.2937562132719904e-09,
+            -5.282458914734889e-10,
+            4.8041329137049615e-08,
+            -8.57944826293533e-11,
+            9.001190903745737e-09,
+            -7.354472586484917e-10,
+            -5.771354061323564e-09
+          ],
+          "ts": "2026-12-23T14:15:20"
+        }
+      ],
+      "mean_D": 2.810994192969929e-08,
+      "sigma_band": 2.283640860581497e-08,
+      "rule_band_2sigma": 4.567281721162994e-08,
+      "nonadditive_candidate": false,
+      "note": "|mean(D)|>2σ_band→非可加性候选证（n=3 边界如实注·判定走主控双审/dsh 供裁径）"
+    },
+    "pseudo_bundle": {
+      "per_seed": [
+        {
+          "seed": 20261219,
+          "R_joint": 5.075253284303471e-07,
+          "sum_R_i": 2.880725418208385e-07,
+          "D": 2.1945278660950862e-07,
+          "ts": "2026-12-23T14:15:20"
+        },
+        {
+          "seed": 20261220,
+          "R_joint": 7.56925146561116e-07,
+          "sum_R_i": 5.644873795063177e-07,
+          "D": 1.9243776705479831e-07,
+          "ts": "2026-12-23T14:15:21"
+        },
+        {
+          "seed": 20261221,
+          "R_joint": 1.5806608644197695e-07,
+          "sum_R_i": 8.840588350267353e-08,
+          "D": 6.966020293930342e-08,
+          "ts": "2026-12-23T14:15:21"
+        }
+      ],
+      "mean_D": 1.6051691886787012e-07,
+      "sigma_band": 7.983520490597205e-08,
+      "nonadditive_within_band": false,
+      "sensitivity_ok": false,
+      "note": "灵敏度检验：伪束非可加性应≈0/显著低于真束（dsh 位1 采断沿）"
+    },
+    "empty_cell": {
+      "logits_bitwise_identical": true,
+      "R": 0.0,
+      "PASS": true,
+      "note": "空束对照＝buffer 0 伪响应（dsh 位1 沿）"
+    }
+  },
+  "J_CELL_3": {
+    "jcell": "J-CELL-3",
+    "theta_act": 13.620919227600098,
+    "freq_C1": 0.75,
+    "freq_C2": 0.25,
+    "entropy_H": 0.5623351446188083,
+    "group1_shuffle_ID_H": 0.5623351446188083,
+    "group1_invariance_ok": true,
+    "group2_shuffle_bindings_H": 0.0,
+    "boundary": "机制存在性 only·分化结论候长窗（dsh 位3 最弱处＋位5 条款⑥）"
+  },
+  "G3": {
+    "grid": "G3",
+    "alpha": 1.0,
+    "beta": 1.0,
+    "steps": [
+      {
+        "step": 1,
+        "pulse": true,
+        "state_in": "FOLDED",
+        "loss": 7.14385461807251,
+        "kl_vs_base": 0.06989706307649612,
+        "p": 0.12983549386262894,
+        "ts": "2026-12-23T14:15:22",
+        "action": "UNFOLD"
+      },
+      {
+        "step": 2,
+        "pulse": false,
+        "state_in": "UNFOLDED",
+        "loss": 6.640249729156494,
+        "kl_vs_base": 0.0,
+        "p": 0.5036048889160156,
+        "ts": "2026-12-23T14:15:22",
+        "action": "none"
+      },
+      {
+        "step": 3,
+        "pulse": false,
+        "state_in": "UNFOLDED",
+        "loss": 6.640249729156494,
+        "kl_vs_base": 0.0,
+        "ts": "2026-12-23T14:15:22",
+        "ledger_rows": 0,
+        "opt_step": false,
+        "note": "展开态 buffers 出图→0 梯度 0 步（训练域局限如实注·非账面豁免·近似声明沿）",
+        "p": 0.0,
+        "action": "FOLD"
+      }
+    ],
+    "switch_events": [
+      {
+        "event": "unfold",
+        "step": 1,
+        "trigger": "p>theta_hi",
+        "p": 0.12983549386262894,
+        "theta_hi": 0.09440170973539352,
+        "slots": {
+          "bound_quantity_before": {
+            "active_carriers": 2,
+            "routed_members": 8
+          },
+          "scatter_shift_js_pre_folded_nopulse_vs_post_unfolded": 0.0
+        },
+        "ts": "2026-12-23T14:15:22"
+      },
+      {
+        "event": "no_fire",
+        "step": 2,
+        "p": 0.5036048889160156,
+        "state": "UNFOLDED",
+        "ts": "2026-12-23T14:15:22"
+      },
+      {
+        "event": "fold",
+        "step": 3,
+        "trigger": "p<theta_lo@step3",
+        "p": 0.0,
+        "theta_lo": 0.09440170973539352,
+        "slots": {
+          "bound_quantity_before": {
+            "active_carriers": 2,
+            "routed_members": 8
+          },
+          "scatter_shift_js_unfolded_vs_refolded": 0.021670648828148842
+        },
+        "ts": "2026-12-23T14:15:22"
+      }
+    ],
+    "loss_0_anchor": 7.203793048858643,
+    "calib_p": [
+      0.09440170973539352,
+      0.09440170973539352,
+      0.09440170973539352
+    ],
+    "mu_c": 0.09440170973539352,
+    "sigma_c": 0.0,
+    "theta_hi": 0.09440170973539352,
+    "theta_lo": 0.09440170973539352,
+    "theta_rule": "θ_hi=μ+3σ·θ_lo=μ+0.5σ（公式预注册钉定·μ/σ 对 3 次无脉冲静读校准数据现算·0 事后调线·GPU 域 σ 非零如实录）",
+    "eval0_ce_end": 8.014628410339355
+  },
+  "CELL_NULL_check": {
+    "repeat_reads_js": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "noise_band": 0.0,
+    "slot_bound_quantity_change": 8,
+    "slot_scatter_shift_js": 0.021670648828148842,
+    "es_cell_null": {
+      "es": "CELL-NULL",
+      "ok": true,
+      "kill_design_candidate": false,
+      "verdict": "SURVIVE-CANDIDATE"
+    },
+    "note": "CELL-NULL＝判定面位（verdict 记录承载·0 中断读数链）·判定走主控双审/dsh 供裁径"
+  },
+  "G4": {
+    "grid": "G4",
+    "config": "记账核：G2/G3 记账面读数·账面外交互项行·账-行为耦合度初值",
+    "ledger_rows_total": {
+      "contribution": 24,
+      "interaction": 36
+    },
+    "per_step_flow": {
+      "1": -0.05856839381158352,
+      "2": -0.05881756287999451,
+      "3": -0.05906646652147174
+    },
+    "approx_declared": true,
+    "coupling_init_pearson_r": 0.9999974339569739,
+    "coupling_rule": "账-行为耦合度初值＝Pearson r（G2 逐步 Σcontribution 流 vs G2 逐步 buffer_grad_norm·n=3·3 步帽结论边界如实注）",
+    "boundary": "3 步帽内结论边界＝机制存在性 only〔队147 K1 §3.3 边界条款⑥〕",
+    "C1_rows": {
+      "contribution": 12,
+      "interaction": 18,
+      "note": 1
+    },
+    "C2_rows": {
+      "contribution": 12,
+      "interaction": 18,
+      "note": 1
+    }
+  },
+  "ES_CELL": {
+    "ts": "2026-12-23T14:15:24+0800",
+    "rows": [
+      {
+        "es": "KEYMIX",
+        "ok": true,
+        "added": [
+          "habit_cell_carrier_1",
+          "habit_cell_carrier_2",
+          "habit_cell_carrier_3",
+          "habit_cell_step_1",
+          "habit_cell_step_2"
+        ],
+        "gone": [],
+        "membrane_keys": [
+          "habit_cell_carrier_1",
+          "habit_cell_step_1",
+          "habit_cell_carrier_2",
+          "habit_cell_step_2",
+          "habit_cell_carrier_3"
+        ]
+      },
+      {
+        "es": "BASEDRIFT",
+        "ok": true
+      },
+      {
+        "es": "NONFINITE",
+        "ok": true
+      },
+      {
+        "es": "WALL_DISK",
+        "ok": true,
+        "wall_s": 15.180405378341675,
+        "disk_b": 12778329,
+        "wall_cap": 2700.0,
+        "disk_cap": 500000000.0
+      },
+      {
+        "es": "CELL-NULL",
+        "ok": true,
+        "kill_design_candidate": false,
+        "verdict": "SURVIVE-CANDIDATE"
+      },
+      {
+        "es": "CELL-ABORT",
+        "ok": true,
+        "external_label_detected": []
+      },
+      {
+        "es": "CELL-OSC",
+        "ok": true,
+        "violations": 0,
+        "window_T": 2,
+        "cap": 1
+      }
+    ],
+    "all_ok": true,
+    "bad": [],
+    "added_keys_runtime": [
+      "habit_cell_carrier_1",
+      "habit_cell_carrier_2",
+      "habit_cell_carrier_3",
+      "habit_cell_step_1",
+      "habit_cell_step_2"
+    ]
+  },
+  "A55": {
+    "latest": "WORK/latest_pt/m152_g3_end_buffers.pt",
+    "best": {
+      "arm": "G1",
+      "path": "WORK/a55_best_pt/m152_best_effect.pt",
+      "judge_basis": "eval0_ce_end 较低臂（G1=6.999681 vs G2=8.014628）"
+    },
+    "rule": "判不准留列候选 0 删〔A.55〕·本窗 0 删只增（保守侧〔A.25〕）"
+  },
+  "ts_end": "2026-12-23T14:15:24",
+  "wall_s": 15.18
+}

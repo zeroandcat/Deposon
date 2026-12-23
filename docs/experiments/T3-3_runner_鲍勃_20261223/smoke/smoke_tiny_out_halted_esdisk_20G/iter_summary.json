@@ -1,0 +1,104 @@
+{
+ "probe": "mig_seg3",
+ "prereg": "预注册_T3-3_扩步续燃_队283_20261223.md",
+ "prereg_sha16": "c0d717e95b93642d",
+ "mode": "SMOKE_TINY_CPU(非读数·仅结构直证)",
+ "ts_start": "2026-12-23T05:08:52+0800",
+ "verdict": "MIG-SEG3-ES4-HALTED",
+ "es4": {
+  "kind": "DISK",
+  "record": {
+   "free_B": 16087957504,
+   "gate_B": 21474836480
+  },
+  "freeze_verdict": "COMMITTED"
+ },
+ "run_id": "RUN-MIGSEG3-SMOKE-TINY",
+ "config": {
+  "run_id": "RUN-MIGSEG3-SMOKE-TINY",
+  "mode": "SMOKE_TINY_CPU(非读数·仅结构直证)",
+  "prereg": {
+   "name": "预注册_T3-3_扩步续燃_队283_20261223.md",
+   "sha16": "c0d717e95b93642d",
+   "path_candidates": [
+    "/home/z/my-project/experiments/T3-3_扩步_预注册_鲍勃_20261223/预注册_T3-3_扩步续燃_队283_20261223.md"
+   ]
+  },
+  "schema": "habsota-tx/1.1",
+  "numeric_domain": {
+   "form": "C3",
+   "dtype": "float32",
+   "scaler": "none",
+   "optimizer": "AdamW"
+  },
+  "paths": {
+   "code": "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_t3pkg290_20261223/smoke_fixture_290/code",
+   "sealed": "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_t3pkg290_20261223/smoke_fixture_290",
+   "base": "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_t3pkg290_20261223/smoke_fixture_290/tiny_model",
+   "out": "/home/z/my-project/experiments/T3-3_runner_鲍勃_20261223/smoke/smoke_tiny_out_halted_esdisk_20G"
+  },
+  "forbidden_out": [],
+  "device": "cpu",
+  "code_expect_sha16": {
+   "habsota_core.py": "5630b58c53738944",
+   "habit_tx.py": "450a3b620062d0ca"
+  },
+  "start_step": 400,
+  "steps": 4,
+  "peak_lr": 2e-05,
+  "warmup_steps": 5,
+  "lr_floor_ratio": 0.1,
+  "maxlen": 64,
+  "ckpt_every": 4,
+  "ckpt_keep": 1,
+  "ckpt_write": true,
+  "disk_gate_bytes": 21474836480,
+  "es4": {
+   "nonfinite": true,
+   "grad_consec": 5,
+   "seg_wall_s": 600,
+   "total_wall_s": 1200,
+   "disk_gate": true
+  },
+  "headroom": {
+   "item_est_upper_s": 1200,
+   "open_window_cap_s": 7200,
+   "hard_deadline_epoch": null,
+   "hard_deadline_epoch_override": 1797980912.2497804
+  },
+  "habit_id": "HAB-migseg3-smoke",
+  "param_mode": "subset_proven_form_seg1(同选法)",
+  "param_subset": {
+   "train_last_n_layers": 2,
+   "train_embeddings": true,
+   "freeze_rest": true,
+   "note": "SMOKE_ONLY fixture"
+  },
+  "texts_fixture": [
+   "the carrier holds a small habit state",
+   "a sealed tape records each training step",
+   "resume loads the optimizer state as well as the weights"
+  ],
+  "seg2_loss_last_reference": 0.008358,
+  "resume": {
+   "ckpt_path": "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_t3pkg290_20261223/smoke_fixture_290/ckpt_step_0400.pt",
+   "expect_bytes": 474241,
+   "expect_sha16": "7308f6c959c596a7",
+   "expect_step": 400,
+   "expect_run_id": "RUN-MIGSEG2-20261222",
+   "expect_carrier_sha": "5630b58c53738944",
+   "expect_wsum_sha16": "67d531dbb01ea187"
+  },
+  "evidence_boundary": "SMOKE_ONLY structure proof; not a reading; 0 value-surface verdict",
+  "smoke_note": "HALTED 径留证：盘门取生产值 20 GiB（本机盘余 <20G→ES4 HALTED kind=DISK·rc=1）"
+ },
+ "halt_step": 400,
+ "halt_seg3_step": 0,
+ "gnc_skip_steps": [],
+ "causal_verify": "CAUSAL_VERIFY_OK",
+ "carrier_sha": "5630b58c53738944",
+ "base_domain": "/home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_t3pkg290_20261223/smoke_fixture_290/tiny_model",
+ "wall_s": 11.27,
+ "ts_end": "2026-12-23T05:09:03+0800",
+ "evidence_boundary": "SMOKE_ONLY structure proof; not a reading; 0 value-surface verdict"
+}
