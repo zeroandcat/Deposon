@@ -1,0 +1,59 @@
+--- "/home/z/my-project/experiments/\351\242\204\346\263\250\345\206\214\344\277\256\350\256\242_\344\270\215\351\201\227\346\206\276_\351\262\215\345\213\203_20261223/C3\350\277\220\350\241\214\345\231\250\346\210\220\345\214\205_\351\230\237382_20261224/run_c3_score382.py"	2026-12-24 18:53:03.943091482 +0800
++++ run_c3_score393.py	2026-12-24 23:44:21.071089434 +0800
+@@ -1,4 +1,7 @@
+ #!/usr/bin/env python3
++# [队393 修订候选·鲍勃·生效采认归主控〔A.45〕·0 自宣生效] 冻结件 run_c3_score382.py `2d0cb7d4f1635992` 的修订候选（冻结件 0 触）。
++#  本件无 r336 Machine 引用（自带 Scorer·分词器在 __init__ 挂载）→(a)(c) 不适用 0 改·仅 (b) 未捕获异常路径同样闭合
++#  exit_rc.json（段级 running 态随顶层出口闭合）＋目录迁移锚位。以下头注＝队382 原文。逐件 diff 见窗域 *_393.diff。
+ # -*- coding: utf-8 -*-
+ """队382｜C3 评分运行器增段（鲍勃-实验分析师·纯案头落码·CPU tiny 干跑≠真机验证·生效自宣 0）
+ 
+@@ -21,6 +24,7 @@
+ """
+ import argparse
+ import hashlib
++import importlib.util   # [队393] 载入共用补丁函数件所需
+ import json
+ import math
+ import os
+@@ -29,9 +33,12 @@
+ import time
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
++_sp = importlib.util.spec_from_file_location("runner_patch393", os.path.join(HERE, "runner_patch393.py"))   # [队393] 共用补丁函数件
++P = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(P)
+ EXP_ROOT = os.path.dirname(HERE)
+-HELDOUT_FILE = os.path.join(EXP_ROOT, "C3题集兑付_队381_20261224", "run_c3_heldout381.py")
++HELDOUT_DIR = "C3题集兑付_队381_20261224"   # [队393·目录迁移锚位] 目录名常量（P 载入后拼路径）
+ HELDOUT_SHA16 = "9d1d6556efb9bdfa"
++HELDOUT_FILE = os.path.join(P.BASE_ROOT, HELDOUT_DIR, "run_c3_heldout381.py")   # [队393·目录迁移锚位]
+ RC_DONE, RC_FAIL, RC_GATE = 0, 2, 3
+ SEG_FORMAT = "c3_seg_v1"
+ JUDGE_MAX_CONCURRENCY = 2
+@@ -58,6 +65,7 @@
+ def write_rc(out, rc, note=""):
+     if out:
+         os.makedirs(out, exist_ok=True)
++        P.note_running(out) if rc == "running" else None   # [队393 (b)] 段级 running 态登记
+         with open(os.path.join(out, "exit_rc.json"), "w", encoding="utf-8") as f:
+             json.dump({"rc": rc, "note": note, "t": time.strftime("%Y-%m-%dT%H:%M:%S%z")}, f, ensure_ascii=False)
+ 
+@@ -407,7 +415,7 @@
+     man = json.load(open(a.arms_manifest, encoding="utf-8"))
+     a.arms, a.benches = man["arms"], parse_benches(a.bench)
+     if not a.plan_upper_s:
+-        a.plan_upper_s = float(json.load(open(os.path.join(HERE, "budget_arith382.json"), encoding="utf-8"))["segment_upper_s"])
++        a.plan_upper_s = float(json.load(open(os.path.join(P.BASE_ROOT, "C3运行器成包_队382_20261224", "budget_arith382.json"), encoding="utf-8"))["segment_upper_s"])
+     os.makedirs(a.out, exist_ok=True)
+     if a.combine:
+         return combine(a)
+@@ -521,6 +529,9 @@
+     except SystemExit as e:
+         rc = int(e.code) if isinstance(e.code, int) else RC_FAIL
+         note = "fail-loud（见 stderr）"
++    except BaseException as e:   # [队393 (b)] 未捕获异常路径同样闭合出口件（traceback 落 log·非零 rc）
++        rc, note = P.handle_uncaught(a.out, "run_log.txt", e)
++    P.close_stale_running(rc, note)   # [队393 (b)] 段级 running 态一并闭合
+     write_rc(a.out, rc, note)
+     sys.exit(rc)
+ 

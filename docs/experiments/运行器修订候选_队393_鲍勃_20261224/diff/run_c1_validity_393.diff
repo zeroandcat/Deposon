@@ -1,0 +1,91 @@
+--- "/home/z/my-project/experiments/\351\242\204\346\263\250\345\206\214\344\277\256\350\256\242_\344\270\215\351\201\227\346\206\276_\351\262\215\345\213\203_20261223/\347\224\237\346\225\210\346\224\266\345\217\243_\351\230\237378_20261224/run_c1_validity378.py"	2026-12-24 17:33:23.577453304 +0800
++++ run_c1_validity393.py	2026-12-24 23:44:21.069089362 +0800
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env python3
++# [队393 修订候选·鲍勃·生效采认归主控〔A.45〕·0 自宣生效] 冻结件 run_c1_validity378.py `f76a6e7866870af9` 的修订候选（冻结件 0 触）。
++#  改动三类＝(a) Machine 新建后挂载分词器〔runner_patch393.mount_tokenizer·形制沿 r337 L575〕＋复验口 --tokenizer-path；
++#  (b) 未捕获异常路径同样闭合 exit_rc.json；(c) 底本引用 r336→r337 `8a5b57fc057e6d8f`〔内存态改指·371 件 0 触〕。
++#  以下头注＝队378 原文（其中「run_pr_outlook336.py `8050a367d4df27cf`」一行已由 (c) 改指 r337·原句留档）。逐件 diff 见窗域 *_393.diff。
+ # -*- coding: utf-8 -*-
+ """队378｜C1 运行器＝A6 三变体子进程复用落盘态文件（鲍勃-实验分析师·纯案头落码·CPU tiny 干跑≠真机验证）
+ 
+@@ -32,7 +36,9 @@
+ import time
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-PRE371_DIR = os.path.join(os.path.dirname(HERE), "生效前置_队371_20261224")
++_sp = importlib.util.spec_from_file_location("runner_patch393", os.path.join(HERE, "runner_patch393.py"))   # [队393] 共用补丁函数件
++P = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(P)
++PRE371_DIR = os.path.join(P.BASE_ROOT, "生效前置_队371_20261224")   # [队393·目录迁移锚位]
+ RUN371_FILE = os.path.join(PRE371_DIR, "run_c1_validity371.py")
+ RUN371_SHA16 = "688357a532d6ce48"
+ RC_DONE, RC_FAIL, RC_GATE = 0, 2, 3
+@@ -67,6 +73,7 @@
+     """出口 rc 落文件〔队352 教训〕。"""
+     if out:
+         os.makedirs(out, exist_ok=True)
++        P.note_running(out) if rc == "running" else None   # [队393 (b)] 段级 running 态登记
+         with open(os.path.join(out, "exit_rc.json"), "w", encoding="utf-8") as f:
+             json.dump({"rc": rc, "note": note, "t": time.strftime("%Y-%m-%dT%H:%M:%S%z")}, f, ensure_ascii=False)
+ 
+@@ -81,6 +88,7 @@
+ 
+ def run(a):
+     R = load_runner371()
++    R337 = P.repoint_336_to_337(R)   # [队393 (c)] 底本引用 r336→r337（内存态·371 件 0 触）
+     payload = R.load_freeze()
+     if abs(a.eps - payload["eps"]) > 1e-15:
+         fail("--eps 与冻结件 eps 不合（口径 0 改）%r vs %r" % (a.eps, payload["eps"]))
+@@ -93,6 +101,7 @@
+     sfile = os.path.join(out, STATE_FILE)
+     t_all = time.time()
+     M = R.load_runner336().Machine(a, open(os.path.join(out, "run_log.txt"), "a", encoding="utf-8"))
++    tokrec = P.mount_tokenizer(M, a, a.tokenizer_path)   # [队393 (a)] Machine 新建后·首次 cache_seq／ids_of 之前挂载分词器
+     asg = M.assign_default()
+     chk = {"kappa_star_is_1.0": sk.A9["kappa_star"] == 1.0, "gate_mult_is_10": sk.A9["gate_mult"] == 10.0,
+            "cp_known_k0_n40": abs(sk.cp_interval(0, 40)[1] - (1 - 0.025 ** (1 / 40))) < 1e-9,
+@@ -124,7 +133,7 @@
+             fail("落盘态回读等价自检不达（CPU tiny 须逐位合）maxdiff=%r" % maxdiff)
+         R.load_runner336().jdump({"a6_child": True, "format": STATE_FORMAT, "states_file_sha16": a.states_sha16,
+                                   "env": {k: os.environ.get(k) for k in ("CUBLAS_WORKSPACE_CONFIG",)},
+-                                  "n_rows": len(rows), "seeds": st_all["seeds"], "selfcheck": chk, "roundtrip": roundtrip, "rows": rows},
++                                  "n_rows": len(rows), "seeds": st_all["seeds"], "selfcheck": chk, "tokenizer_mount": tokrec, "roundtrip": roundtrip, "rows": rows},
+                                  os.path.join(out, "a6_child.json"))
+         print("rc=0 a6_child rows=%d roundtrip_maxdiff=%r out=%s" % (len(rows), maxdiff, out))
+         return RC_DONE
+@@ -161,6 +170,8 @@
+         cout = os.path.join(out, "a6_" + name)
+         cmd = [sys.executable, os.path.abspath(__file__), "--backend", a.backend, "--a6-child", "--out", cout,
+                "--states-file", sfile, "--states-sha16", ssha]
++        if a.tokenizer_path:   # [队393 (a)] 子进程同径挂载
++            cmd += ["--tokenizer-path", a.tokenizer_path]
+         if a.backend == "cuda":
+             cmd += ["--model-path", a.model_path, "--model-sha16", a.model_sha16, "--data-dir", a.data_dir,
+                     "--load-dtype", a.load_dtype, "--fp64-mode", a.fp64_mode]
+@@ -194,7 +205,7 @@
+     n_ctrl = [r for r in rows if r["zero_injection_control"]]
+     summ = {"item": "C1 有效性门·逐 probe 读出（队378 A6 复用落盘态件）", "backend": a.backend, "dryrun_non_reading": a.backend == "synthetic",
+             "readings": "dryrun_非读数" if a.backend == "synthetic" else "readings", "runner_sha16": sha16(os.path.abspath(__file__)),
+-            "runner371_sha16": RUN371_SHA16, "runner336_sha16": R.RUN336_SHA16, "freeze_file_sha16": R.FREEZE_SHA16,
++            "runner371_sha16": RUN371_SHA16, "runner337_sha16": R.RUN336_SHA16, "tokenizer_mount": tokrec, "freeze_file_sha16": R.FREEZE_SHA16,
+             "freeze_payload_sha16": R.FREEZE_PAYLOAD_SHA16, "selfcheck": chk, "n_states": len(seeds), "seeds": seeds,
+             "n_probes": payload["n_probes"], "n_unit": n, "n_unit_planned": payload["n_unit"]["value"],
+             "n_unit_rule": "n＝probe×冻结态单元数（主控 [A.45] 钉定·回执_主控_队371验收 §三.3）", "kappa_star": sk.A9["kappa_star"],
+@@ -228,6 +239,7 @@
+     ap.add_argument("--max-states", type=int, default=0, help="仅干跑可降冻结态数（0＝冻结件全量）")
+     ap.add_argument("--a6-child", action="store_true", help="内部：子进程 A6 环境变体·回读落盘态只算 D_model")
+     ap.add_argument("--states-file", default=""); ap.add_argument("--states-sha16", default="")
++    ap.add_argument("--tokenizer-path", default="", help="[队393 复验专用口] 仅 synthetic：本地 tokenizer 件目录·走真实 ids_of／cache_seq 路径（非读数）")
+     ap.add_argument("--plan-remain-s", type=float, default=float("nan"))
+     ap.add_argument("--plan-upper-s", type=float, default=6819.2,
+                     help="规划面估时上限（budget_arith378.json 保守读法 6,819.2 s＝主控钉定 5,619.2＋2×子进程启动段上界 600·仅点火前）")
+@@ -239,6 +251,9 @@
+     except SystemExit as e:
+         rc = int(e.code) if isinstance(e.code, int) else RC_FAIL
+         note = "fail-loud（见 stderr）"
++    except BaseException as e:   # [队393 (b)] 未捕获异常路径同样闭合出口件（traceback 落 log·非零 rc）
++        rc, note = P.handle_uncaught(a.out, "run_log.txt", e)
++    P.close_stale_running(rc, note)   # [队393 (b)] 段级 running 态一并闭合
+     write_rc(a.out, rc, note)
+     sys.exit(rc)
+ 

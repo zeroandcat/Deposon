@@ -1,0 +1,100 @@
+{
+ "item": "队412 暗物质四臂预注册链包估时（规划面·估·未生效·阈值与 n 0 预填＝以 n_seeds×g 为参）",
+ "per_run_s": {
+  "gen_greedy": 5.45,
+  "score_nll": 6.8,
+  "jump_measure_lo": 0.0,
+  "jump_measure_hi_proxy": 6.8,
+  "reg_access_scan": 0.004,
+  "lo": 12.254,
+  "hi": 19.054,
+  "note": "每跑＝1 seed×1 径×1 r 网格点；单位＝每 seed 的 NL 段（段内题数在册未定位→s/题不可换算·如实列）"
+ },
+ "fixed_s": {
+  "smoke": 13.64,
+  "stats": 30.0,
+  "tail": 600.0,
+  "sum": 643.64
+ },
+ "formula": "total_s = fixed + n_seeds × g × 2 × per_run_s",
+ "break_even_runs": {
+  "single_gate_hi": 344,
+  "upper_cap_hi": 1400
+ },
+ "illustrative_unpinned": {
+  "note": "示算输入未钉（n/g/阈值 0 预填维持）·仅示量级·非读数非预算冻结值",
+  "n10_g3_lo": {
+   "n_seeds": 10,
+   "r_grid_points": 3,
+   "runs_two_paths": 60,
+   "total_s": 1378.9,
+   "gpu_h": 0.383,
+   "yuan": 0.83,
+   "x1p45_upper_s": 1999.4,
+   "under_single_gate": true,
+   "under_upper_cap": true
+  },
+  "n10_g3_hi": {
+   "n_seeds": 10,
+   "r_grid_points": 3,
+   "runs_two_paths": 60,
+   "total_s": 1786.9,
+   "gpu_h": 0.4964,
+   "yuan": 1.08,
+   "x1p45_upper_s": 2591.0,
+   "under_single_gate": true,
+   "under_upper_cap": true
+  },
+  "n20_g5_hi": {
+   "n_seeds": 20,
+   "r_grid_points": 5,
+   "runs_two_paths": 200,
+   "total_s": 4454.4,
+   "gpu_h": 1.2373,
+   "yuan": 2.7,
+   "x1p45_upper_s": 6458.9,
+   "under_single_gate": true,
+   "under_upper_cap": true
+  }
+ },
+ "segment_resume": {
+  "unit": "1 seed 块＝g×2 跑",
+  "per_block_hi_s_formula": "g × 2 × per_run_hi",
+  "block_cap_s": 6556.36,
+  "max_g_per_block_at_hi": 172,
+  "resume_point": "已完成 seed 块序号（run_ledger.jsonl start/exit 事件式·run_pr_contrast237.py L282–L291/L331 形制）",
+  "checkpoint_files": [
+   "reg_ledger.jsonl（hash 链·append-only·重开 recover）",
+   "per_seed.json（逐 seed 读数·已读件在档＝中断保险）",
+   "run_ledger.jsonl（start/blocked/exit）",
+   "a55/<tag>_best_effect_pt.pt（最优效果 pt〔A.55〕）"
+  ]
+ },
+ "inputs": {
+  "R1_nl_greedy_s": 109.0,
+  "R1_nl_nll_s": 136.0,
+  "R1_n_seeds": 20,
+  "R1_src": "experiments/PR_展望06B4B_预注册_鲍勃_20261223/估时实算_段级_队295_20261223.py L5 R1_NL=136+109（第 1 轮 NL 段·n=20·0.6B·该轮机位 GPU 型号行本窗未定位→如实列）",
+  "R2_fullchain_wall_s": 1605.6,
+  "R2_n_seeds": 20,
+  "R2_src": "experiments/PR_CELL第2轮读数_鲍勃_20261223/readings_fire300_done/fire288_a9k_r2_20261223/readings/budget_log.json wall_s=1605.6（n=20 全链）＋同目录 run_summary.json L17 gpu=RTX 4090",
+  "smoke_s": 13.64,
+  "smoke_src": "同 R1 脚本 L9 SMOKE（队254 e 项 wall 13.64 s·实测）",
+  "stats_s": 30.0,
+  "stats_src": "同 R1 脚本 L13 STATS=30（估）",
+  "tail_s": 600.0,
+  "tail_src": "experiments/点火链包_机2_鲍勃_20261223/CHAIN_MANIFEST.json items[C1].est_s.tail=600（估）",
+  "reg_scan_s_per_run": 0.004,
+  "reg_scan_src": "本窗 tiny 读数（win_pkg412_20261225/tiny_readings_412.json·单场景 ≤0.0024 s·登记＋扫描·量级上读·窗域证据）",
+  "single_window_gate_s": 7200.0,
+  "gate_src": "同 CHAIN_MANIFEST.json idle_hard_gate_s=7200",
+  "upper_cap_s": 27330.0,
+  "upper_src": "任务书载值「上限 27,330 s」（本窗对表用）",
+  "price_yuan_per_gpu_h": 2.18
+ },
+ "not_estimated": [
+  "诱导径若取丙读（他模型输出）→外部模型调用段在册 0 锚·不估（如实列）",
+  "臂 C 若取 R5 乙读（外部文本嵌入空间）→外部嵌入模型调用·在册 0 锚·不估",
+  "4B 载体域→在册 0.6B→4B 换算系数仅队392 一例（非同族量度）·0 外推"
+ ]
+}

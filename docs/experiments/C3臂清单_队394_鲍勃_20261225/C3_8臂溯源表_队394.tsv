@@ -1,0 +1,9 @@
+臂	溯源状态	状态文件需求	seed 数	step	机上件路径	本地 states sha16（4 段）	依据
+base	命中	无需	—	—	—	—	fold=pristine 无需状态文件（382 件 L112–113）
+cell-off	命中（读法在册）	无需	—	—	—	—	P-04 判死线「base≠cell-off 逐位→fail-loud」＝cell-off 与 base 逐位同（382 件 L286–290 机械列）→pristine 无需状态文件
+cell-on	材料命中·口径不合	需	40	30	未确认（机2 已关机）	f97b3baddc52d176；5f795f9e09d9775a；73a305ef6350af75；a07e757460d9ea2d	r336 四段 states 'A1' 束键 1/2（替换式）·r336 四段 states 形制＝{seed:{'A1':[S,C],'A8':[S,C]}}·S 束键 A1=1/2・A8=6/7（各 (4,)）・C (9728,)＝Qwen3-4B intermediate 维；C3 运行器（382 件 L107–120・L420–423）要求 format=c1_states_v1 且 states {seed:[S,C]}・C 维＝0.6B W.shape[1]→格式与模型域双重不合＝不可直接挂载
+sham	材料命中·口径不合	需	40	30	未确认（机2 已关机）	f97b3baddc52d176；5f795f9e09d9775a；73a305ef6350af75；a07e757460d9ea2d	r336 四段 states 'A8' 束键 6/7（加性式）·r336 四段 states 形制＝{seed:{'A1':[S,C],'A8':[S,C]}}·S 束键 A1=1/2・A8=6/7（各 (4,)）・C (9728,)＝Qwen3-4B intermediate 维；C3 运行器（382 件 L107–120・L420–423）要求 format=c1_states_v1 且 states {seed:[S,C]}・C 维＝0.6B W.shape[1]→格式与模型域双重不合＝不可直接挂载
+A4	缺位	需	—	—	—	—	r336 读数域/链包 items/成包域均无 A4 臂状态件与 fold 定义（D-04 仅列名）
+NL-C ablate	缺位	需	—	—	—	—	无独立状态件；算子位在册＝zero_step（382 件 L130–131）·作用对象（A1 态）在册未指名
+NL-C swap	缺位	需	—	—	—	—	无独立状态件；算子位在册＝swap_bundles（382 件 L132–133）·作用对象未指名
+NL-C clamp-rescue	缺位	需	—	—	—	—	无独立状态件；算子位在册＝clamp_step（382 件 L134–135）·作用对象与 value 未指名

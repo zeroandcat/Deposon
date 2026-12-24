@@ -1,0 +1,18 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 10012.88it/s]
+Traceback (most recent call last):
+  File "/root/autodl-tmp/exp_g3_318/预注册修订_不遗憾_鲍勃_20261223/生效收口_队378_20261224/run_c1_validity378.py", line 247, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/root/autodl-tmp/exp_g3_318/预注册修订_不遗憾_鲍勃_20261223/生效收口_队378_20261224/run_c1_validity378.py", line 238, in main
+    rc = run(a)
+         ^^^^^^
+  File "/root/autodl-tmp/exp_g3_318/预注册修订_不遗憾_鲍勃_20261223/生效收口_队378_20261224/run_c1_validity378.py", line 138, in run
+    M.cache_seq("dev0", M.texts["dev"][0])
+  File "/root/autodl-tmp/exp_g3_318/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/run_pr_outlook336.py", line 319, in cache_seq
+    ids = self.ids_of(text)
+          ^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/exp_g3_318/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/run_pr_outlook336.py", line 245, in ids_of
+    return self.tok(s, truncation=True, max_length=64, return_tensors="pt").input_ids.to(self.dev)
+           ^^^^^^^^
+AttributeError: 'Machine' object has no attribute 'tok'

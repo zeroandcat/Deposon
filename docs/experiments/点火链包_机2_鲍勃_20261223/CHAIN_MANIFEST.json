@@ -317,8 +317,8 @@
     {
       "id": "C3",
       "name": "队351 G3 运行器重建核门核形状对齐修订版 r336（径甲·主控定谳＝回执_主控_队352验收 §二.3·kimi 回单同向；r334/r335 让位为修订底本）·机2 slot（PR-01 4B 载体判据环·n=40·4 段续跑）＝队318 件让位为修订底本（313 件让位为派生源）",
-      "readiness": "READY",
-      "ignitable": true,
+      "readiness": "VOID",
+      "ignitable": false,
       "order": 3,
       "readiness_note": "[修正·队351] READY／ignitable=true＝席侧回填值·案头级（ast rc=0＋合成径干跑＋自核门⑥逐位回核 ≤1e-14 达）·门核重建位改整序列形状（径甲）·容差 1e-6／门值／判据／判死线／读数口径 0 改·真机复跑逐位回核＝队354（S1 冒烟锚＋S5a 重建核门）·主控验收达方生效〔A.45〕；[修正·队350] BLOCKED／ignitable=false＝队349 真机实锚 r334 不可点火（C3.log rc=2 fp64 重建核失配 2.569e-06·与 r333 同值·读数 0 产生·队349 K1 §三）·主控定谳〔队349 验收·A.45〕·防下次开机帧重燃空耗〔A.52/B.2〕·解锁须运行器再修订＋主控定谳；[修正·队346] READY／ignitable=true＝席侧回填值·案头级（CPU 通路＋合成径干跑达）·真机首证＝下一开机帧首步（S1 冒烟锚＋S5a 重建核门）·主控验收达方生效〔A.45〕；[修正·队346] BLOCKED／ignitable=false＝队335 真机实锚不可点火（C3.log rc=2 fp64 重建核失配 2.569e-06·读数 0 产生）·防下次开机帧重燃空耗〔A.52/B.2〕；[修正·队333] READY／ignitable=true＝席侧回填值·可燃定谳归主控〔A.45〕；修订达（r333·ast rc=0·合成径冒烟锚在档·CPU 假 tok 非 dry 通路达）→READY；真 cuda 冒烟锚未证＝下一开机帧机上首步即冒烟锚（锚不达即 fail 停）",
       "source_task": "队318（第 474 例·回执_主控_队318验收 §三.3/§三.4）＋队320 受阻（验收例 501）→队333 修订回填（第 502 例·鲍勃-实验分析师）→队351 修订回填（第 526 例·鲍勃-实验分析师）",
@@ -414,7 +414,33 @@
         "basis": "估·队295/队313 口径（×6.74 参数比上界·4B 系数 0 实测）·冒烟锚 S=3 真机实测后重估",
         "per_seg_basis": "固定段 1,868 s＋逐 seed 348 s×10",
         "note_队333": "估时口径 0 改（回执_主控_队318验收 §三.3 载值沿）",
-        "note_队351": "[修正·队351] 估时口径 0 改（链包估时沿·队295/队313 口径·4B 系数 0 实测；在册无全段真机实算——r333/r334/r335 均止于 S5a 自检 28–29 s＝非段估时依据）·卡时预算上界 15814 s≈4.39 h≈9.58 元〔A.36·单价 2.18 元/(卡·时)·平铺直算〕·冒烟锚 S=3 真机实测后重估"
+        "note_队351": "[修正·队351] 估时口径 0 改（链包估时沿·队295/队313 口径·4B 系数 0 实测；在册无全段真机实算——r333/r334/r335 均止于 S5a 自检 28–29 s＝非段估时依据）·卡时预算上界 15814 s≈4.39 h≈9.58 元〔A.36·单价 2.18 元/(卡·时)·平铺直算〕·冒烟锚 S=3 真机实测后重估",
+        "reestimate_队392": {
+          "tag": "[修正·队392]",
+          "orig_upper_4B_n40": 15814,
+          "orig_per_seg": 5349,
+          "orig_note": "原值整存 0 回改（上两键＋basis/per_seg_basis）",
+          "measured_wall_s_total": 303.118,
+          "measured_stage_wall_s": {
+            "S1": 0.606,
+            "S5a": 12.229,
+            "S2_seg0": 29.955,
+            "S2_seg1": 29.195,
+            "S2_seg2": 29.796,
+            "S2_seg3": 31.269,
+            "S3": 2.804,
+            "S4": 58.041,
+            "S6": 88.327,
+            "S7": 0.22
+          },
+          "measured_unattributed_s": 20.676,
+          "ratio_orig_upper_over_measured": 52.2,
+          "est_upper_s_total_队392": 607,
+          "est_upper_s_per_seg_队392": 63,
+          "basis": "重估依据＝队354 真机 4 段 S2 全齐实测（逐段 29.195–31.269 s·极差 2.074 s≈7.1%）与各段墙钟（stage_wall 10 项）·上界取实测 2 倍裕度（席侧自择·303.118×2≈607 s／单段 31.269×2≈63 s）；条件＝机2 RTX 4090·Qwen3-4B bf16 载入·n=40·S=30·fp64 layerwise·R=1999",
+          "card_time_cost_队392": "607 s≈0.169 h≈0.37 元〔A.36·2.18 元/(卡·时)·平铺直算〕；全窗卡时（开机→出口 1,987 s≈0.55 h）另见卡时增行件〔队354〕",
+          "no_extrapolation": "机1／新机域 0 外推（硬件与在位模型档不同·4B 系数仅机2 实测 1 次）；估时口径仅规划面〔A.59〕·运行中 0 硬帽派生自停"
+        }
       },
       "disk_need_bytes": 2147483648,
       "disk_note_队333": "盘面门＝链包默认 need_plus_floor（写前 Avail−20 GiB ≥2 GiB）；队320 实锚＝C2 写后 Avail 20,172,021,760 B＜保底→C3 排在写面项之后必被拒；有卡窗首步 df -B1 实读为准",
@@ -508,6 +534,14 @@
           "readiness_now": "READY",
           "what": "C3 行回填 READY 指向 r336（门核重建位改整序列形状·径甲·主控定谳＝回执_主控_队352验收 §二.3·kimi 回单同向）·旧值存档 _prev_队351_blocked·cmd/pins/出口 glob 同步·chain_m2.py 0 触",
           "chain_manifest_prev_sha16": "6fbfbf9cabbbe0a4"
+        },
+        {
+          "task": "队392",
+          "date": "2026-12-24",
+          "by": "鲍勃-实验分析师",
+          "readiness_prev": "READY",
+          "readiness_now": "VOID（已燃·重燃防护）",
+          "what": "C3 行回填＝已燃（队354 真机 rc=0·303.118 s）＋verdict 暂挂注＋读数域指针＋est_s 口径重估〔A.59〕（原值整存）·order 3 0 改·chain_m2.py 0 触"
         }
       ],
       "_prev_队311": {
@@ -629,7 +663,23 @@
         "remote_out_glob": "/root/autodl-tmp/g3out_r334/*",
         "prerequisite_1": "r334 上盘（机内 r333 件留对表）至 remote_cwd 并两端 sha256 对表（现机内仅 318 件）",
         "note": "[修正·队351] 旧值存档·append-only"
-      }
+      },
+      "_prev_队392": {
+        "readiness": "READY",
+        "ignitable": true,
+        "order": 3,
+        "note": "[修正·队392] 旧值存档·append-only·本行其余字段＝在册记录 0 触"
+      },
+      "state_队392": "已燃（队354 真机点火 rc=0·wall_s_total 303.118 s·验收例 588）",
+      "verdict_队392": "出口载值 dead＝统计件缺陷嫌疑·暂挂〔回执_主控_队354验收 §二.3〕＝d_ci95_nct 两端同为 −50/√40 边界值·非区间；离线复算 CI95=[0.630900387784418, 1.3971013191282369]→机械核候选 support（登记·定谳归主控〔A.45〕·读数原值 0 回改）",
+      "void_队392": {
+        "task": "队392",
+        "by": "鲍勃-实验分析师",
+        "date": "2026-12-24",
+        "basis": "C3 已燃＝队354 真机点火达并跑完（r336·rc=0·wall 303.118 s·验收例 588）→readiness 取 VOID＝重燃防护（与 C2 已达先例同形·chain_m2 READINESS_ENUM 内取值·「已燃」载 state_队392 字段）",
+        "effect": "C3 slot 作废·0 重复点火；出口 verdict 暂挂·修订候选 r337 生效采认归主控→如需重燃须主控编排新项（0 自排）"
+      },
+      "readings_pointer_队392": "experiments/G3读数_r336_鲍勃_20261224/（run_summary.json 68a4144128d97c02・sealed/per_seed.csv c785b57e9a77f84b）＋离线复算件 experiments/G3读数_r336_离线复算_鲍勃_20261224/"
     }
   ],
   "excluded": [
@@ -743,6 +793,14 @@
       "by": "鲍勃-实验分析师",
       "what": "C3 BLOCKED→READY（r336 重建核门核形状对齐修订件·径甲）",
       "chain_manifest_prev_sha16": "6fbfbf9cabbbe0a4"
+    },
+    {
+      "task": "队392",
+      "date": "2026-12-24",
+      "by": "鲍勃-实验分析师",
+      "chain_manifest_prev_sha16": "3fc355a27e4c00d4",
+      "what": "C3 READY→VOID（已燃·重燃防护·chain_m2 READINESS_ENUM 内取值·「已燃」载 state_队392）＋verdict 暂挂＋est_s 重估〔A.59〕",
+      "backup": "CHAIN_MANIFEST_队392回填前_3fc355a27e4c00d4.json"
     }
   ]
 }

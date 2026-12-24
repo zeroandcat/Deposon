@@ -1,0 +1,196 @@
+{
+ "item": "PR-01",
+ "backend": "cuda",
+ "profile": "prod",
+ "n": 40,
+ "segs": 4,
+ "n_tier": "判读主档",
+ "runner_sha16": "8050a367d4df27cf",
+ "derived_from_313_sha16": "89960b28bc046f2b",
+ "a8_alignment": "A1 替换式／A8 加性式（源件 299 形制）",
+ "skeleton_sha16": "eb72b753e5817f5e",
+ "prereg_pins": {
+  "00_成包总览_队295_20261223.md": "bcfb42cc3f44cbfc",
+  "PR-0.6B域_六项执行书草案汇编_队295_20261223.md": "4647672198bd1ab1",
+  "PR-01_4B载体判据环_执行书草案_队295_20261223.md": "32be622927e96d36",
+  "PR-12_新机35B负载环境验证_条件件执行书草案_队295_20261223.md": "3a8612eeedcb301a"
+ },
+ "fp64_mode": "layerwise",
+ "t_start": "2026-12-24T22:22:59+0800",
+ "readings": "readings",
+ "selfcheck": {
+  "paired_d_known_value": true,
+  "cp_upper_k0_n40": true,
+  "j_cell_1_truth_table": true,
+  "all_ok": true
+ },
+ "plan_gate_pre_ignition": {
+  "remain_s": NaN,
+  "est_upper_s_total": 15814,
+  "est_upper_s_per_seg": 5349.2,
+  "segments_total": 4,
+  "segments_done": 0,
+  "segments_fit": null,
+  "segments_this_run": 4,
+  "note": "段级规划面·仅点火前〔A.59〕·运行中 0 硬帽派生自停·0 拒跑 0 降档"
+ },
+ "register": {
+  "backend": "cuda",
+  "dryrun_non_reading": false,
+  "model": "/root/autodl-tmp/models/Qwen3-4B",
+  "model_sha16": {
+   "model-00001-of-00003.safetensors": "328a91d3122359d5",
+   "model-00002-of-00003.safetensors": "6cd087b316306a68",
+   "model-00003-of-00003.safetensors": "e4bf436957184f4e"
+  },
+  "load_dtype": "bf16",
+  "dtype_note": "bf16 载入＝席侧自择（4B fp32≈16 GB＋fp64 常驻≈5 GB 逼近 24 GB）·训练/读出精度面待冒烟重估",
+  "data": {
+   "train": "984683fc4dc7b896",
+   "dev": "f3cb185d51464ba0",
+   "probes": "d95e6f4ed006d398"
+  },
+  "nvidia_smi_pre": [
+   "NVIDIA GeForce RTX 4090, 8124 MiB, 24564 MiB",
+   "NVIDIA GeForce RTX 4090, 8124 MiB, 24564 MiB",
+   "NVIDIA GeForce RTX 4090, 8124 MiB, 24564 MiB"
+  ],
+  "mount_site": "model.layers.35.mlp.down_proj",
+  "num_hidden_layers": 36,
+  "down_proj_shape": [
+   2560,
+   9728
+  ],
+  "state_dict_keys": 399,
+  "bundles": 2,
+  "rows_per_bundle": 4,
+  "top_rows": 8,
+  "nvidia_smi_post": [
+   "NVIDIA GeForce RTX 4090, 17194 MiB, 24564 MiB",
+   "NVIDIA GeForce RTX 4090, 17194 MiB, 24564 MiB",
+   "NVIDIA GeForce RTX 4090, 17194 MiB, 24564 MiB"
+  ]
+ },
+ "fp64_chain_reference": {
+  "mode": "layerwise",
+  "recon_max_abs": 2.1316282072803006e-14,
+  "n_cached": 56,
+  "gate_variant": "fullseq〔队351·径甲 形状对齐〕＝recon_fullseq（整序列过库 RMSNorm 代码路径后取末位）",
+  "recon_max_abs_lastrow_diag": 2.568695169458124e-06,
+  "recon_max_gate_ele_absmax": 2.1316282072803006e-14,
+  "shape_convention": {
+   "gate_recon": "整序列形状（norm 多行）后取末位",
+   "reference": "lm_head 对整序列调用（norm 多行形状）",
+   "logits_last_D_model_D_a9": "单行形状 norm64(h[-1][None])（口径 0 改·Q3 披露候选）",
+   "nll_top": "整序列形状（口径 0 改）"
+  },
+  "rev351": "门核形状对齐（径甲）·容差/门值/判据/判死线/读数口径 0 改·单行变体降诊断字段",
+  "whole_model_fp64_copy": false,
+  "reference": "lm_head 模块 fp64 输出（模型出口转型前）〔队346·E1〕",
+  "recon_max_abs_vs_model_out_ungated": 2.568695169458124e-06,
+  "max_abs_logit": 22.13028586672132,
+  "tol_abs": 1e-06,
+  "rev346": "重建核参照位修订（甲径消源）·容差/判据/门值 0 改"
+ },
+ "stage_wall": [
+  {
+   "stage": "S1",
+   "wall_s": 0.606
+  },
+  {
+   "stage": "S5a",
+   "wall_s": 12.229
+  },
+  {
+   "stage": "S2",
+   "seg": 0,
+   "wall_s": 29.955
+  },
+  {
+   "stage": "S2",
+   "seg": 1,
+   "wall_s": 29.195
+  },
+  {
+   "stage": "S2",
+   "seg": 2,
+   "wall_s": 29.796
+  },
+  {
+   "stage": "S2",
+   "seg": 3,
+   "wall_s": 31.269
+  },
+  {
+   "stage": "S3",
+   "wall_s": 2.804
+  },
+  {
+   "stage": "S4",
+   "wall_s": 58.041
+  },
+  {
+   "stage": "S6",
+   "wall_s": 88.327
+  },
+  {
+   "stage": "S7",
+   "wall_s": 0.22
+  }
+ ],
+ "numerics_tau": {
+  "tau_additive_twin_abs_D": 6.705703216602542e-05,
+  "tau_additive_twin_abs_D_numpy_longdouble": 6.705703216614334e-05,
+  "tau_repeat_abs_delta_D": 0.0,
+  "A9_gate_skipped_dryrun_only": false,
+  "tau_num": 6.705703216614334e-05,
+  "A9_D_int": 0.0034659697173461002,
+  "A9_D_add": 1.2584827980526826e-08,
+  "A9_detected": true,
+  "kappa_star": 1.0,
+  "gate_mult": 10.0,
+  "s55": {
+   "same_seed_rerun_digest_equal": true,
+   "digest_seed0_vs_seed1_differ": true
+  },
+  "g_u": 31.534111593518883
+ },
+ "A3": {
+  "R": 1999,
+  "p_perm_D_seed0": 1.0,
+  "unique_assign": 1959
+ },
+ "nl_per_seed": {
+  "n": 40,
+  "mean_dnll": -0.0001676243116298215,
+  "note": "登记面·nll 面逐 seed（fp64 缓存读出）"
+ },
+ "J_CELL_1": {
+  "J1": {
+   "n": 40,
+   "d_hat": 1.018339831024526,
+   "t_paired": 6.440546596217002,
+   "p_two_sided": 1.2672311173714654e-07,
+   "d_ci95_nct": [
+    -7.905694150420948,
+    -7.905694150420948
+   ],
+   "ci_method": "非中心t反演(R2-5)"
+  },
+  "mean_D_true": 1.238832727519499e-08,
+  "mean_D_sham": 1.2370522889804928e-08,
+  "mean_D_pseudo": -5.608411988663414e-08,
+  "direction_ok": true,
+  "verdict": "dead"
+ },
+ "wall_s_total": 303.118,
+ "exit": {
+  "status": "done",
+  "verdict": "dead",
+  "three_state_exit": [
+   "support",
+   "dead",
+   "underdetermined"
+  ]
+ }
+}

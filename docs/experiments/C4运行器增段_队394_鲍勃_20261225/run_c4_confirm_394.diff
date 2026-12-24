@@ -1,0 +1,90 @@
+--- run_c1_validity393.py
++++ run_c4_confirm394.py
+@@ -37,5 +37,6 @@
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-_sp = importlib.util.spec_from_file_location("runner_patch393", os.path.join(HERE, "runner_patch393.py"))   # [队393] 共用补丁函数件
++P_BASE393 = "/home/z/my-project/experiments/运行器修订候选_队393_鲍勃_20261224"   # [队394·目录迁移锚位]
++_sp = importlib.util.spec_from_file_location("runner_patch393", os.path.join(P_BASE393, "runner_patch393.py"))   # [队394·目录迁移锚位] 393 补丁件只读复用
+ P = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(P)
+ PRE371_DIR = os.path.join(P.BASE_ROOT, "生效前置_队371_20261224")   # [队393·目录迁移锚位]
+@@ -87,4 +88,62 @@
+ 
+ 
++# ================================================================ [队394·C4 增段] 4B 独立确认门（候选·未生效）
++# 来源：C4 件 233290875f771c4a「C1 同型有效性门先行」＋D-10 smoke 门未达→受阻存档·0 降 n 0 改阈值。
++MODEL_4B_SHA16 = ("328a91d3122359d5", "6cd087b316306a68", "e4bf436957184f4e")   # 机2 链包 C3 行 model_req（队320 实锚·三分片）·0 下载
++VRAM_TOTAL_MIB_ON_RECORD = 24576.0      # 「RTX 4090 24G」名义 24 GiB（链包 C3 行／队372 K1 §二 机面实锚）＝名义值·机上 nvidia-smi 实读为准
++PEAK_MIB_ON_RECORD = 17194.0            # 队354 K1 L28：r336（4B bf16＋fp64 layerwise）运行中峰值 17,194 MiB＝在册实测锚
++PEAK_MARGIN = 1.10                      # 裕度系数（席侧拟定·待主控采认）
++RC_C1_GATE, RC_VRAM_GATE = 4, 5         # 固定出口码：C1 有效性门未达／显存门不足（0 绕过）
++
++
++def sha16_file(path):   # [队394·C4 增段] 文件 sha256 前 16 位（门用）
++    h = hashlib.sha256()
++    with open(path, "rb") as f:
++        for blk in iter(lambda: f.read(1 << 20), b""):
++            h.update(blk)
++    return h.hexdigest()[:16]
++
++
++def gate_c1_validity(a):
++    """「C1 同型有效性门先行」硬门：--c1-verdict-file 缺位／非 pass／配套 exit_rc≠0 → rc=4。cuda 径无条件必过；synthetic 仅登记。"""
++    rec = {"required": a.backend != "synthetic", "file": a.c1_verdict_file}
++    if a.backend == "synthetic" and not a.c1_verdict_file:
++        return dict(rec, skipped="synthetic 干跑·门未行使（登记）")
++    if not a.c1_verdict_file or not os.path.exists(a.c1_verdict_file):
++        fail("C1 同型有效性门先行：verdict 件缺位→拒点火 rc=%d" % RC_C1_GATE, code=RC_C1_GATE)
++    v = json.load(open(a.c1_verdict_file, encoding="utf-8"))
++    ex = os.path.join(os.path.dirname(os.path.abspath(a.c1_verdict_file)), "exit_rc.json")
++    ex_rc = json.load(open(ex, encoding="utf-8")).get("rc") if os.path.exists(ex) else None
++    rec.update(verdict=v.get("validity_verdict"), exit_rc=ex_rc)
++    if v.get("validity_verdict") != "pass" or ex_rc != 0:
++        fail("C1 同型有效性门未达（verdict=%r exit_rc=%r）→拒点火 rc=%d" % (v.get("validity_verdict"), ex_rc, RC_C1_GATE), code=RC_C1_GATE)
++    return dict(rec, passed=True)
++
++
++def gate_vram(a, total_mib=None, used_mib=None):
++    """显存门机械算：需用＝在册峰值锚×裕度；余量＝总量−已占−需用；余量<0 → rc=5。算式落件·0 采模型自估〔A.36〕。"""
++    total = VRAM_TOTAL_MIB_ON_RECORD if not total_mib else total_mib
++    used = 0.0 if not used_mib else used_mib
++    need = PEAK_MIB_ON_RECORD * PEAK_MARGIN
++    free = total - used - need
++    rec = {"formula": "need = peak_on_record × margin；free = total − used − need；门＝free ≥ 0",
++           "peak_on_record_mib": PEAK_MIB_ON_RECORD, "margin": PEAK_MARGIN, "need_mib": need,
++           "total_mib": total, "total_basis": "在册名义 24 GiB（机上 nvidia-smi 实读为准）", "used_mib": used, "free_mib": free,
++           "pass": free >= 0.0,
++           "param_arith": "权重 bf16 字节＝2×N_params；N_params 以机上 config 实读为准（在册未钉·本件 0 预填）；fp64 逐层孪生不含于本式→以在册实测峰值为需用锚"}
++    if not rec["pass"]:
++        fail("显存门不足：free=%.0f MiB（need=%.0f）→拒点火 rc=%d" % (free, need, RC_VRAM_GATE), code=RC_VRAM_GATE)
++    return rec
++
++
++def gate_model_4b(a):
++    """4B 模型档 sha 钉：cuda 径 --model-path 下 safetensors 分片 sha16 全量对表·不符 rc=2。"""
++    if a.backend == "synthetic":
++        return {"skipped": "synthetic 干跑（tiny 夹具）·4B sha 门未行使"}
++    fs = sorted(f for f in os.listdir(a.model_path) if f.endswith(".safetensors"))
++    got = tuple(sha16_file(os.path.join(a.model_path, f)) for f in fs)
++    if got != MODEL_4B_SHA16:
++        fail("4B 模型档指纹不符/缺位 %r（在册 %r）rc=2" % (got, MODEL_4B_SHA16))
++    return {"files": fs, "sha16": got, "match": True}
+ def run(a):
+     R = load_runner371()
+@@ -98,5 +157,7 @@
+     out = a.out or os.path.join(HERE, "dryrun_非读数", "c1_%s_%d" % (a.backend, int(time.time())))
+     os.makedirs(out, exist_ok=True)
+-    write_rc(out, "running")
++    gates = {"c1_validity": gate_c1_validity(a), "vram": gate_vram(a, a.vram_total_mib, a.vram_used_mib),   # [队394·C4 增段] 三门先行·任一未过即拒点火
++              "model_4b": gate_model_4b(a)}
++    json.dump(gates, open(os.path.join(out, "gates_c4.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+     sfile = os.path.join(out, STATE_FILE)
+     t_all = time.time()
+@@ -244,4 +305,7 @@
+     ap.add_argument("--plan-upper-s", type=float, default=6819.2,
+                     help="规划面估时上限（budget_arith378.json 保守读法 6,819.2 s＝主控钉定 5,619.2＋2×子进程启动段上界 600·仅点火前）")
++    ap.add_argument("--c1-verdict-file", default="", help="[队394·C4 增段] C1 同型有效性门 verdict 件（JSON·须含 validity_verdict=pass·同目录 exit_rc.json rc=0）·cuda 径必给")
++    ap.add_argument("--vram-total-mib", type=float, default=0.0)
++    ap.add_argument("--vram-used-mib", type=float, default=0.0, help="[队394·C4 增段] 显存门输入（机上 nvidia-smi 实读·0＝在册名义值）")
+     ap.add_argument("--enforce-plan-gate", action="store_true")
+     a = ap.parse_args()

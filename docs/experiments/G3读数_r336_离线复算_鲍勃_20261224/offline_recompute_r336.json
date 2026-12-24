@@ -1,0 +1,92 @@
+{
+ "item": "r336 J1 区间离线复算（登记面·原出口值 0 回改·verdict 候选非定谳）",
+ "t_gen": "2026-12-24T23:22:34+0800",
+ "inputs_sha16": {
+  "experiments/G3读数_r336_鲍勃_20261224/g3out_r336/sealed/per_seed.csv": "c785b57e9a77f84b",
+  "experiments/G3读数_r336_鲍勃_20261224/g3out_r336/run_summary.json": "68a4144128d97c02",
+  "experiments/PR_展望06B4B_预注册_鲍勃_20261223/run_pr_outlook295.py": "eb72b753e5817f5e",
+  "experiments/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/run_pr_outlook336.py": "8050a367d4df27cf"
+ },
+ "scipy": "1.14.1",
+ "numpy": "2.1.3",
+ "per_seed": {
+  "n": 40,
+  "D_true_gt_D_sham": 35,
+  "mean_D_true": 1.238832727519499e-08,
+  "mean_D_sham": 1.2370522889804928e-08,
+  "mean_D_pseudo": -5.608411988663414e-08
+ },
+ "recomputed": {
+  "d_hat": 1.018339831024526,
+  "t_paired": 6.440546596217002,
+  "p_two_sided": 1.2672311173714654e-07,
+  "ci95_nct_brentq": [
+   0.630900387784418,
+   1.3971013191282369
+  ],
+  "ci95_nct_bisec_r337": [
+   0.6309003877844179,
+   1.3971013191282369
+  ],
+  "ci95_bootstrap_pct_B20000_seed20261224": [
+   0.6436998152473882,
+   1.592124111809161
+  ],
+  "ci95_normal_wald": [
+   0.6364600733491229,
+   1.4002195886999291
+  ],
+  "ci90_nct": [
+   0.6916174058984212,
+   1.3346539206254426
+  ],
+  "ci99_nct": [
+   0.5126833309651816,
+   1.5195641374176057
+  ],
+  "ci_contains_d_hat": true,
+  "tail_residuals": {
+   "sf_at_dL_minus_a": 4.5102810375396984e-17,
+   "cdf_at_dU_minus_a": -6.938893903907228e-18
+  }
+ },
+ "vs_run_summary": {
+  "d_hat_equal": true,
+  "t_equal": true,
+  "p_equal": true,
+  "ci_run_summary_orig": [
+   -7.905694150420948,
+   -7.905694150420948
+  ],
+  "ci_orig_is_minus50_over_sqrtn": true,
+  "ci_orig_contains_d_hat": false,
+  "master_brentq_ref_631_1397": [
+   0.631,
+   1.397
+  ],
+  "master_ref_match_3dp": true
+ },
+ "mechanical_check": {
+  "thresholds_verbatim": {
+   "J1P": {
+    "d_min": 0.8,
+    "p_max": 0.05,
+    "ci": 0.95,
+    "dir": "true>pseudo and true>sham"
+   },
+   "JCELL1": {
+    "dead_if_ci95_upper_below": 0.5
+   },
+   "tau_num": 6.705703216614334e-05
+  },
+  "c1_d_hat_ge_0.8": true,
+  "c2_p_lt_0.05": true,
+  "c3_ci_lo_gt_tau_num": true,
+  "c4_direction_ok": true,
+  "dead_if_ci_upper_below_0.5": false,
+  "supported_all4": true
+ },
+ "verdict_run_summary_orig": "dead",
+ "verdict_candidate_recomputed": "support",
+ "note": "verdict_candidate＝机械核登记候选·判读定谳归主控〔A.45〕·0 自判生死 0 入稿·终裁/翻案权 PI〔A.46〕"
+}

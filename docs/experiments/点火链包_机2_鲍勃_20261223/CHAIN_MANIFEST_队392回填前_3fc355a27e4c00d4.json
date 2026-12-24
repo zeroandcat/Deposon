@@ -1,0 +1,748 @@
+{
+  "chain_id": "chain_m2_311_20261223",
+  "title": "机2(:17068) 全套实验点火链包·队311·鲍勃·2026-12-23",
+  "machine": "机2(:17068)·0.6B/4B 实验域〔A.58〕·RTX 4090 24,564 MiB（队307 实锚）",
+  "mutex_group": "M-R2：队300(机1↔机2)、队296(机1↔机2) 互斥＝先到卡机点火·另机 slot 作废·0 重复烧卡（机1 链包＝experiments/点火链包_机1_鲍勃_20261223/·C1 同源同运行器）",
+  "idle_hard_gate_s": 7200,
+  "note_hard_gate": "每开机窗口 点火前已耗空转＋跑毕后预留段 ≤7200 s 方点火；实用段 0 计；点火后跑完为止〔A.59〕；无卡开机空转 0 计〔A.36〕；项估时上限 0 再占硬帽",
+  "timeline_budget_s": {
+    "boot_to_tcp": 300,
+    "auth": 60,
+    "anchor_pin_guard": 900,
+    "disk_step_if_needed": 1500,
+    "between_items": 0,
+    "reserve_post": 900,
+    "basis": "预案值（估）·依据＝队291r 实录 S2 165 s／队307 实录 S2 790 s（含 8 GB 副本拉回＋指纹对表）／S4 141 s；机2 特有首步多出守护四层补挂（队256 实录 ≈11 s）＋报信腿 fresh-mount＋上盘件 sha 对表→anchor 段取 900；腾盘段 1,500 s 仅在盘面门触发时计入（拉回 8 GB ≈5 min＋两端 sha ≈3.5 min·队307 实录）；接令前空转 S0 不可控段（队291r 2,075 s／队307 1,722 s）靠报信腿在位压缩·S0 实值机上钟回填后过门"
+  },
+  "guard_sig_pointer": {
+    "source": "队308 产出指针〔B.16〕",
+    "receipt": "handover/回执_主控_队308验收_20261223.md",
+    "window_manifest_sha16": "1e387682b08da45e",
+    "form": "win_sig308_20261223 drv308.py／sig308_common.py（他席私区·本窗 0 读·C.12）",
+    "m2_state_on_record": "机2 报信腿＝队308 未核未挂（机2 关机 refused·队308 K1 表行）→有卡开机后须 fresh-mount·属机2 连机窗首步（队307 验收 §四 [偏离] 承载→本链包执行书承载）",
+    "relaunch_rule": "environ 注入后 relaunch 段 unset SIG308_*（队308 验收 §四 承载）·输出仅长度/布尔·键值取 1102 帧存件机位标签直通 env〔A.17〕·帧存件本链包 0 读",
+    "watchdog": "有卡窗四层守护按〔B.16〕由有卡执行窗补挂（套件 handover/guard176_patch_20261220/·形制沿队256/291r/307）·闸腿 pe_pattern 须覆盖本链就绪项运行器名"
+  },
+  "first_steps_m2": [
+    {
+      "id": "F1",
+      "name": "连机/实锚",
+      "detail": "TCP 1 试（refused 即 fail-loud·重开归平台侧〔A.37〕）→SSH 唯一 1 次认证→nvidia-smi ≥3 次采样〔队254 教训〕→机内在位模型档先核〔PI 2337〕·0 下载〔PI 2332〕"
+    },
+    {
+      "id": "F2",
+      "name": "守护四层补挂＋报信腿 fresh-mount",
+      "detail": "guard/monitor/watchdog/idlegate 四层 armed 直证〔B.16〕＋报信腿 armed 直证（队308 形制·指针见 guard_sig_pointer）·缺位如实列"
+    },
+    {
+      "id": "F3",
+      "name": "在册 ckpt 0100/0200/0400/0800 在位复核",
+      "detail": "队307 验收 §三.5 留列（0100/0200 上窗未复核）·只读核·0 触"
+    },
+    {
+      "id": "F4",
+      "name": "盘面门（腾盘为首步）",
+      "detail": "按就绪项盘面需求核 Avail；不足→盘面腾盘径（队307 主控钉定径＝最小集·先拉回本地字节副本 sha 逐位合后方删·ckpt 族 0 取〔A.55〕·模型档 0 取〔PI 2337〕）·本地盘余不足或候选不达＝fail-loud 0 点火"
+    }
+  ],
+  "disk_candidates_on_record": {
+    "source": "队291r K1 §二 序③ 只读清点（机上 /root/autodl-tmp/）·队307 处置 1 件·[修正·队311 验收 §三.3＋队316 核] 见 note·[修正·队321] 第 1 候选行丙位收敛",
+    "local_free_bytes_at_pack": 8029241344,
+    "note": "[修正·队311 验收 §三.3] 主控定谳＝第 1 候选 8,044,982,320 B 件『已由队307 窗处置＝机上删·本地副本在位（experiments/机2盘面腾盘副本_鲍勃_20261223/·MANIFEST `67494f8873d6f90d`）』→机2 在册可腾候选现＝0。[队316 在册核对·如实列] 队291r K1 §二 序③ L20 载**两件**同名同字节 8,044,982,320 B（runs/mig4b128_20261218/ 与 runs/strcdeep4b124_20261218/）；队307 K1 §三 L26/L30 载删除件＝runs/mig4b128_20261218/·『其余 4 件候选 0 触留列』→本表第 1 行路径（strcdeep4b124）是否仍在机上＝当前材料未确认（机2 已关机）·有卡窗首步 `ls -l`/sha 实锚后呈主控·0 席侧自断。保守读法＝可腾候选 0（deletable_by_rule 置 false·0 删）。旧值存 disk_candidates_on_record_prev_队311。 ‖[修正·队316 验收 §二.5 丙位收敛] 第 1 候选行＝runs/strcdeep4b124_20261218/strcdeep4b_product_step120.safetensors 8,044,982,320 B 已由**队300 窗**按执行书腾盘径删（删前两端 sha 实算同·本地副本 experiments/机2盘面腾盘副本_鲍勃_20261223/ 在位·真源＝回执_主控_队300验收_20261223 §二.4 `2ca37aa9f7411624`/40）；与队307 所删 mig4b128 路径件＝两件·算术自洽（22,554,517,504＋8,044,982,320＝30,599,499,824 B·对队317 实锚余 −17,559,600 B 属窗内增减·0 断言）→上段「在位否未确认」读法让位·有卡窗首步 ls＋df -B1 实锚兜底。",
+    "candidates": [
+      {
+        "path": "/root/autodl-tmp/runs/strcdeep4b124_20261218/strcdeep4b_product_step120.safetensors",
+        "bytes": 8044982320,
+        "deletable_by_rule": false,
+        "deletable_by_rule_prev": true,
+        "state_队316": "[修正·队316 验收 §二.5] 已由队300 处置·机上已删·本地副本在位（旧值存 state_队316_prev_队321）",
+        "local_copy": "experiments/机2盘面腾盘副本_鲍勃_20261223/strcdeep4b_product_step120.safetensors·sha256 fc941bed4699e1ee…·采认保留〔A.25/A.55〕0 删",
+        "state_队316_prev_队321": "主控定谳（队311 验收）＝已由队307 处置·机上已删；在册路径载值两读见 note·在位否未确认"
+      },
+      {
+        "path": "/root/autodl-tmp/runs/deepen_v1/ckpt_resume_950.pt",
+        "bytes": 2384305913,
+        "deletable_by_rule": false,
+        "why": "ckpt 族〔A.55〕0 取"
+      },
+      {
+        "path": "/root/autodl-tmp/desc_base/l2_iter3_ckpt_1500.pt",
+        "bytes": 1503364683,
+        "deletable_by_rule": false,
+        "why": "ckpt 族〔A.55〕0 取"
+      },
+      {
+        "path": "/root/autodl-tmp/work_cell150/base_qwen3_06b/model.safetensors",
+        "bytes": 1503300328,
+        "deletable_by_rule": false,
+        "why": "机内在位模型档〔PI 2337〕0 取"
+      }
+    ],
+    "freely_deletable_count_on_record": 0,
+    "local_free_bytes_recheck_队316": 8009367552,
+    "local_free_note_队316": "[队316 `df -B1` 实读] 本地盘余 8,009,367,552 B（≈7.46 GiB·74% 用量）＜单 ckpt 10,408,394,920 B→旧 step ckpt 拉回本地字节副本不可行",
+    "note_prev_队321": "[修正·队311 验收 §三.3] 主控定谳＝第 1 候选 8,044,982,320 B 件『已由队307 窗处置＝机上删·本地副本在位（experiments/机2盘面腾盘副本_鲍勃_20261223/·MANIFEST `67494f8873d6f90d`）』→机2 在册可腾候选现＝0。[队316 在册核对·如实列] 队291r K1 §二 序③ L20 载**两件**同名同字节 8,044,982,320 B（runs/mig4b128_20261218/ 与 runs/strcdeep4b124_20261218/）；队307 K1 §三 L26/L30 载删除件＝runs/mig4b128_20261218/·『其余 4 件候选 0 触留列』→本表第 1 行路径（strcdeep4b124）是否仍在机上＝当前材料未确认（机2 已关机）·有卡窗首步 `ls -l`/sha 实锚后呈主控·0 席侧自断。保守读法＝可腾候选 0（deletable_by_rule 置 false·0 删）。旧值存 disk_candidates_on_record_prev_队311。",
+    "local_free_bytes_recheck_队321": 8008343552,
+    "local_free_note_队321": "[队321 `df -B1` 实读·16:09:06] 本地盘余 8008343552 B（≈7.46 GiB）＜单 ckpt 10,408,394,920 B→腾盘径本地段（拉回字节副本）仍不达·seg4 写前门口径下 0 需腾盘"
+  },
+  "items": [
+    {
+      "id": "C1",
+      "name": "队300 R11/R12 第 2 轮干净复跑·机2 slot（PR_CELL r2·n=40·含冒烟锚 MVP-V1 登记项）＝A.28 第 2 轮项 A 同一实验线",
+      "readiness": "VOID",
+      "ignitable": false,
+      "order": 1,
+      "source_task": "队300（条件件·仅候有卡开机帧→order=1〔A.52〕）；A.28 第 2 轮项 A（队256 G5 余量门 ≥6,000 s 未达 0 点火·队291r §六 4,812 s 未达 0 点火）＝同一修订件同一实验线→并入本项·旧 6,000 s 门读法由队275 G5 改「余量仅记录」＋A.59 刷正＝席侧对表读法·呈主控",
+      "runner": {
+        "path": "agents/6af676c5ba1be9017e5fe8c7/win_fix309_20261223/run_pr_cell_r2_309.py",
+        "sha16": "4ddd0c18bb7f078d",
+        "note": "309 件＝队300 现行点火运行器（回执_主控_队309验收 载值）·在册实跑记录仅机1（队289/289r2）·机2 未实跑"
+      },
+      "local_pins": [
+        {
+          "path": "agents/6af676c5ba1be9017e5fe8c7/win_fix309_20261223/run_pr_cell_r2_309.py",
+          "sha16": "4ddd0c18bb7f078d"
+        },
+        {
+          "path": "experiments/预注册统一修订_鲍勃_20261222/预注册统一修订件_总件_队278_20261222.md",
+          "sha16": "19208a7647e4b561"
+        },
+        {
+          "path": "experiments/PR_CELL对照系臂_预注册修订_鲍勃_20261220/预注册_PR_CELL_第2轮修订_队255_20261222.md",
+          "sha16": "16da55c65a2046e7"
+        }
+      ],
+      "remote_pins": [
+        {
+          "path_env": "CHAIN_C1_PREREG_REMOTE",
+          "sha16": "19208a7647e4b561",
+          "note": "机上预注册件须总件现值 163 行本（旧 139 行本被钉漂移负向门拒跑·队309 干跑场景 C）·路径由执行席机上实核后经 env 传入·0 预填"
+        }
+      ],
+      "criteria_source": "修订件 `16da55c65a2046e7`＋总件现值 `19208a7647e4b561`（head-139 恒等·判据 0 改）",
+      "est_s": {
+        "smoke": 600,
+        "main": 2400,
+        "tail": 600,
+        "upper": 3600,
+        "basis": "估·与机1 C1 同式（主环 2,400 s＝R2-9 钉）·机2 无实跑校准"
+      },
+      "runner_gates_note": "运行中闸 wall 90 min＝R2-9 预注册耗时机·维持 0 移除·非硬帽派生自停〔A.59〕（回执_主控_队310验收 §三.1 定谳·同运行器沿用）·估时上限 3,600 s 内不触",
+      "disk_need_bytes": 2147483648,
+      "model_req": "0.6B 底座·模型钉 `f47f71177f32bcd1`（运行器自核）·机2 在位记录＝队256 G6 ✓（12-22）；运行器机内路径钉（L58 HERE／L62 SMOKE_PREREG／L63 BASE_DIR／L64 PRESTRC）＝机1 布局载值·机2 上 MVP-V1 布局与 prereg 目录在位与否＝当前材料未确认→点火前逐径核·缺位 fail-loud 0 下载占位〔PI 2332〕·上盘件（运行器/总件 163 行本/precheck 件）经 scp 上盘后两端 sha 对表",
+      "cmd": [
+        "python3",
+        "run_pr_cell_r2_309.py"
+      ],
+      "cmd_note": "参数面＝运行器 PROFILE/环境变量（机上输出根见头注·生产根须全新空目录）·点火前按执行书核·0 臆造参数",
+      "remote_cwd": "<机上运行器目录·首步实锚后填>",
+      "remote_out_glob": "<机上输出根·按运行器头注>/run_ledger* <输出根>/stats.json <输出根>/readings*",
+      "pull_to": "experiments/PR_CELL第2轮读数_鲍勃_20261223/ 下独立新目录·0 覆盖",
+      "downstream": "队293 稿侧回写→队294→队264r2",
+      "_prev_队321": {
+        "readiness": "READY",
+        "ignitable": true,
+        "order": 1,
+        "note": "[修正·队321] 旧值存档·append-only·本行其余字段＝在册记录 0 触"
+      },
+      "void_队321": {
+        "basis": "队300 R11/R12 第 2 轮已干净 DONE（机2·run_ledger done 14:15:35·验收例 471）·队317 验收 §二.3 主控定谳甲读（C1 行 [修正] 标注）·队316 验收 §二.9(a) 席侧漏读采认→本窗补位",
+        "effect": "机2 slot 作废·0 点火·0 重复烧卡（互斥组 M-R2 先到卡机已点火）",
+        "status_annex": "agents/6af676c5ba1be9017e5fe8c7/win_fire317_20261223/chain_status_队317_20261223.json（队317 状态附记·C1=VOID 先例枚举）"
+      }
+    },
+    {
+      "id": "C2",
+      "name": "T3-3 续燃后续段（seg4）＝起点 ckpt_step_0800.pt（留机·sha16 `eccb2f42b196fb56`·10,408,394,920 B）·全局步 801→1,200（N=400 钉甲·散件 N1–N6 主控采认生效·验收例 479）",
+      "readiness": "VOID",
+      "ignitable": false,
+      "order": 2,
+      "source_task": "队307 验收 §三.4（起点甲读钉）＋队311 验收 §三.2（C2 缺件→队316 编立）→队316 回填（第 470 例）",
+      "runner": {
+        "path": "experiments/T3-3_seg4_预注册_鲍勃_20261223/mig_seg4.py",
+        "sha16": "d99ac6428474ce91",
+        "note": "队316 案头件＝mig_seg3.py `366a0369fb82ea7a` 机械派生（13 函数 11 个 AST 恒等·余 2 仅名面字串）·CPU tiny 合成干跑 rc=0·负向门 6 项 rc=2·ES-DISK 判死径 rc=1·有卡窗冒烟待行"
+      },
+      "local_pins": [
+        {
+          "path": "experiments/T3-3_seg4_预注册_鲍勃_20261223/mig_seg4.py",
+          "sha16": "d99ac6428474ce91"
+        },
+        {
+          "path": "experiments/T3-3_seg4_预注册_鲍勃_20261223/config_seg4.json",
+          "sha16": "d4b92df98c53d39e"
+        },
+        {
+          "path": "experiments/T3-3_seg4_预注册_鲍勃_20261223/预注册_T3-3_seg4续燃_队316_20261223.md",
+          "sha16": "6e02689d2af3b9e3"
+        },
+        {
+          "path": "experiments/T3-3_seg4_预注册_鲍勃_20261223/ckpt_pins_续燃位_队316.json",
+          "sha16": "835b32b0898df024"
+        },
+        {
+          "path": "experiments/T3-3_seg4_预注册_鲍勃_20261223/MANIFEST.sha256",
+          "sha16": "8faca63bd919d1d7"
+        },
+        {
+          "path": "experiments/预注册统一修订_鲍勃_20261222/预注册统一修订件_总件_队278_20261222.md",
+          "sha16": "19208a7647e4b561"
+        }
+      ],
+      "slot_pointer": "[队321 收口] 余前置双达＝①队316 验收达（验收例 479）②盘面径定谳（回执_主控_队316验收_20261223 §二.3 甲-2 钉甲）→转 READY；上盘与点火＝队320 机2 有卡开机条件窗〔A.52〕",
+      "criteria_source": "预注册_T3-3_seg4续燃_队316 `6e02689d2af3b9e3`/81（判据族 verbatim 承引 seg3 散件 `c0d717e95b93642d`＋MGD14 草稿 `5ccbfcaebe10b554` §二/§三 0 改写）＋总件现值 `19208a7647e4b561`＋主控采认生效（验收例 479·回执_主控_队316验收 §二.7）·N=400 钉甲（§二.6）",
+      "est_s": {
+        "upper": 1200,
+        "basis": "估·项估时上限 1,200 s＝ES-WALL total_wall 1,200 s（N=400 钉甲·config d4b92df98c53d39e）；在册线性外推 ≈115–165 s（散件 §四·估）·非读数"
+      },
+      "disk_need_bytes": 10408394920,
+      "model_req": "Qwen3-4B 底模 3 分片＋config/tokenizer 在位（队307 实锚）；续燃 ckpt 0800 留机在位（点火前复核）",
+      "cmd": [
+        "/root/miniconda3/bin/python3",
+        "mig_seg4.py"
+      ],
+      "remote_cwd": "<机上 seg4 包目录·上盘后实核填·运行器与 config 同目录>",
+      "remote_out_glob": "/root/autodl-tmp/migtest_20261216/seg4/out/*",
+      "_prev_队311": {
+        "runner": {
+          "path": "",
+          "sha16": "",
+          "note": "在册 runner 包（mig_seg3.py `366a0369fb82ea7a`·MANIFEST `f749291c5cd9c9c7` -c 31/31）＝seg3 件·步号/起点/run_id/配置为 seg3 载值·seg4 运行器＝当前材料未确认·0 预填"
+        },
+        "local_pins": [],
+        "slot_pointer": "待前置件→T3-3 后续段新预注册散件＋运行器配置（起点步 800→段末步·主控编排·C.10）；回填指纹并改 readiness=READY 前 0 点火",
+        "criteria_source": "预注册_T3-3_扩步续燃_队283 `c0d717e95b93642d`（seg3 段·仅作形制沿）＋队307 验收 §三.4",
+        "source_task": "队307 验收 §三.4：续燃起点甲读钉 ckpt_step_0800.pt·后续段须新预注册散件先行〔C.10〕",
+        "note": "[修正·队316 回填] 旧值存档·append-only"
+      },
+      "remote_pins": [
+        {
+          "path_env": "CHAIN_C2_PREREG_REMOTE",
+          "sha16": "6e02689d2af3b9e3",
+          "note": "机上 seg4 预注册散件副本路径（config path_candidates 载 /root/autodl-tmp/migtest_20261216/seg4/prereg/·在册配置值）由执行席机上实核后经 env 传入·0 预填"
+        },
+        {
+          "path_env": "CHAIN_C2_RUNNER_REMOTE",
+          "sha16": "d99ac6428474ce91",
+          "note": "mig_seg4.py 上盘件·路径机上实核后经 env 传入·两端 sha256 对表"
+        },
+        {
+          "path_env": "CHAIN_C2_CONFIG_REMOTE",
+          "sha16": "d4b92df98c53d39e",
+          "note": "config_seg4.json 上盘件·同上"
+        },
+        {
+          "path_env": "CHAIN_C2_CKPTPINS_REMOTE",
+          "sha16": "835b32b0898df024",
+          "note": "ckpt_pins_续燃位_队316.json 上盘件·同上（登记件）"
+        },
+        {
+          "path_env": "CHAIN_C2_START_CKPT_REMOTE",
+          "sha16": "eccb2f42b196fb56",
+          "note": "起点 ckpt_step_0800.pt·在册载值（队307 机上实算）·机上路径 /root/autodl-tmp/migtest_20261216/seg3/out/ckpts/ 由运行器配置钉·有卡窗首步两端实算对表"
+        }
+      ],
+      "ckpt_start_on_record": {
+        "path": "/root/autodl-tmp/migtest_20261216/seg3/out/ckpts/ckpt_step_0800.pt",
+        "bytes": 10408394920,
+        "sha16": "eccb2f42b196fb56",
+        "r1_wsum_sha16": "67e8bfd32f1c2d25",
+        "source": "队307 K1 §五＋seg3 读数域 training_stream 末行"
+      },
+      "disk_note_队316": "盘面需求＝末步 ckpt ≈10,408,394,920 B（推算）·机2 Avail 最近实锚 22,554,517,504 B（队307）→写后推算 12,146,122,584 B＜20 GiB·盘面径未定（腾盘/降项 ckpt_write=false/门值读法·定谳归主控）",
+      "backfill": {
+        "task": "队316",
+        "by": "鲍勃-实验分析师",
+        "date": "2026-12-23",
+        "readiness_kept": "SLOT",
+        "reason": "盘面径未定·验收未达"
+      },
+      "_prev_队321": {
+        "name": "T3-3 续燃后续段（seg4）＝起点 ckpt_step_0800.pt（留机·sha16 `eccb2f42b196fb56`·10,408,394,920 B）·全局步 801→1,200（甲档 N=400·拟定值未生效）",
+        "readiness": "SLOT",
+        "ignitable": false,
+        "cmd": [],
+        "remote_cwd": "",
+        "remote_out_glob": "",
+        "slot_pointer": "散件/运行器配置已回填（队316·拟定值未生效·验收定谳归主控）→**余前置＝①队316 验收达 ②盘面径定谳（主控〔A.45〕·证据件 handover/鲍勃_队316_seg4盘面径两位呈主控_20261223.md`a7414b81dbc5b60f`）**；两位达后改 readiness=READY／ignitable=true 并钉 cmd·此前 0 点火",
+        "criteria_source": "预注册_T3-3_seg4续燃_队316 `6e02689d2af3b9e3`/81（判据族 verbatim 承引 seg3 散件 `c0d717e95b93642d`＋MGD14 草稿 `5ccbfcaebe10b554` §二/§三 0 改写）＋总件现值 `19208a7647e4b561`",
+        "disk_need_bytes": 12540665856,
+        "est_s": {
+          "upper": 1200,
+          "basis": "估·沿 seg1–3 项估时上限 1,200 s（seg3 实录 wall 99–115 s）"
+        },
+        "note": "[修正·队321] 旧值存档·append-only"
+      },
+      "disk_gate_mode": "pre_write_floor",
+      "disk_need_basis_队321": "disk_need_bytes＝末步 ckpt 1 件 10,408,394,920 B（在册同族 ckpt 0200/0400/0800 同值·推算·＋KB 级读数出口件未计）＝写面量登记；阻断门＝disk_gate_mode pre_write_floor＝写前 Avail ≥20 GiB 保底（判据族字面·MGD14 草稿 `5ccbfcaebe10b554` L14/L29·seg3 散件 `c0d717e95b93642d` L22·主控定谳甲-2）·写后 <20 GiB 不作本项阻断门→其后写面项点火前规划前置；在册实锚 30,581,940,224 B（队317 K1 L35·15:27·机上现值未实锚）→写后推算 20,173,545,304 B·距保底缺 1,301,291,176 B",
+      "cmd_note_队321": "前台同步径（rc＝运行器出口 rc·链包按项计 wall）·PY 路径沿 run_seg4.sh 默认值·T34_CONFIG 默认＝包内 config_seg4.json（运行器 L27）；run_seg4.sh（nohup 后台形·即返）不入链 cmd＝两读如实列 K1·包内件 0 触",
+      "pull_to": "experiments/T3-3读数_鲍勃_20261223/seg4_机2_<点火日>/ 下独立新目录·0 覆盖",
+      "disk_note_队321": "[修正·队316 验收 §二.2] 盘面锚刷正＝队317 实锚 30,581,940,224 B（旧锚 22,554,517,504 B 见 disk_note_队316·让位）；写前裕度 9,107,103,744 B·写后推算 20,173,545,304 B＜20 GiB 保底缺 1,301,291,176 B＝其后写面项规划前置（非 seg4 阻断门）；腾盘乙读（甲-1 维持写后门→须腾 ≥1,301,291,176 B）列 PI 一行；降项序② ckpt_write=false 0 取（主控定谳甲-3 不采）；有卡窗首步 df -B1 实读为准·与在册锚不符即如实报",
+      "ignite_steps_队321": [
+        "seg4 包件上盘（mig_seg4.py／config_seg4.json／预注册散件／ckpt_pins／run_seg4.sh＝运行必需 5 件·config_seg4_tiny.json＝CPU 冒烟配置 0 上盘）→两端 sha256 对表",
+        "CPU tiny 合成冒烟锚 rc=0（标非读数·包内 smoke/ 在档·有卡窗如重跑亦标非读数）",
+        "有卡窗首步 df -B1 实读（写前门）＋ckpt_step_0800.pt 两端实算对表",
+        "run_seg4.sh 所载同式前台点火（链 cmd）·点火后跑完为止〔A.59〕·0 嵌硬帽派生自停",
+        "点火前后手动 nvidia-smi ≥3 次采样入 K1〔队254 教训〕"
+      ],
+      "backfill_队321": {
+        "task": "队321",
+        "by": "鲍勃-实验分析师",
+        "date": "2026-12-23",
+        "readiness_prev": "SLOT",
+        "readiness_now": "READY",
+        "reason": "余前置双达（验收例 479＋盘面径定谳甲-2）"
+      },
+      "_prev_队325": {
+        "readiness": "READY",
+        "ignitable": true,
+        "order": 2
+      },
+      "void_队325": {
+        "task": "队325",
+        "by": "鲍勃-实验分析师",
+        "date": "2026-12-23",
+        "basis": "seg4 已达＝队320 机2 实跑 rc=0（验收例 501 采认）·出口 iter_summary `5cb88aec0a7e262a` verdict MIG-SEG4-DONE·steps 800→1200·ckpt_step_1200.pt 留机 seg4/out/ckpts/→重燃防护：0 重燃（再跑＝重复烧卡且起点 ckpt_step_0800.pt 已被续燃链消费）；后继段 seg5 在册 0 预注册＝候选位〔队333 K1 §五〕·立否归编排·本条目留档",
+        "readiness_prev": "READY",
+        "ignitable_prev": true
+      },
+      "amend_log": [
+        {
+          "by": "队325·鲍勃",
+          "tag": "[修正·队325·鲍勃]",
+          "what": "READY→VOID／ignitable true→false（重燃防护·供料注两本承载·队333 验收 §三.5）·旧值存 _prev_队325·order 2 0 改"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "队351 G3 运行器重建核门核形状对齐修订版 r336（径甲·主控定谳＝回执_主控_队352验收 §二.3·kimi 回单同向；r334/r335 让位为修订底本）·机2 slot（PR-01 4B 载体判据环·n=40·4 段续跑）＝队318 件让位为修订底本（313 件让位为派生源）",
+      "readiness": "READY",
+      "ignitable": true,
+      "order": 3,
+      "readiness_note": "[修正·队351] READY／ignitable=true＝席侧回填值·案头级（ast rc=0＋合成径干跑＋自核门⑥逐位回核 ≤1e-14 达）·门核重建位改整序列形状（径甲）·容差 1e-6／门值／判据／判死线／读数口径 0 改·真机复跑逐位回核＝队354（S1 冒烟锚＋S5a 重建核门）·主控验收达方生效〔A.45〕；[修正·队350] BLOCKED／ignitable=false＝队349 真机实锚 r334 不可点火（C3.log rc=2 fp64 重建核失配 2.569e-06·与 r333 同值·读数 0 产生·队349 K1 §三）·主控定谳〔队349 验收·A.45〕·防下次开机帧重燃空耗〔A.52/B.2〕·解锁须运行器再修订＋主控定谳；[修正·队346] READY／ignitable=true＝席侧回填值·案头级（CPU 通路＋合成径干跑达）·真机首证＝下一开机帧首步（S1 冒烟锚＋S5a 重建核门）·主控验收达方生效〔A.45〕；[修正·队346] BLOCKED／ignitable=false＝队335 真机实锚不可点火（C3.log rc=2 fp64 重建核失配 2.569e-06·读数 0 产生）·防下次开机帧重燃空耗〔A.52/B.2〕；[修正·队333] READY／ignitable=true＝席侧回填值·可燃定谳归主控〔A.45〕；修订达（r333·ast rc=0·合成径冒烟锚在档·CPU 假 tok 非 dry 通路达）→READY；真 cuda 冒烟锚未证＝下一开机帧机上首步即冒烟锚（锚不达即 fail 停）",
+      "source_task": "队318（第 474 例·回执_主控_队318验收 §三.3/§三.4）＋队320 受阻（验收例 501）→队333 修订回填（第 502 例·鲍勃-实验分析师）→队351 修订回填（第 526 例·鲍勃-实验分析师）",
+      "runner": {
+        "path": "experiments/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/run_pr_outlook336.py",
+        "sha16": "8050a367d4df27cf",
+        "note": "r336＝r335 派生修订（队351·G1 门核重建位改整序列过库 RMSNorm 代码路径后取末位＝门值即 recon_fullseq·G2 单行变体降诊断字段 recon_lastrow·G3 增逐元素差诊断字段族＋s5a_gate_ele_diff.pt·G4 合成径自核门⑥·容差/判据/值面 0 改）·ast.parse rc=0·合成径干跑 S5a 门过（自核门⑥ 20/20 位 ≤1e-14）·真 cuda 冒烟锚＋重建核真机复跑逐位回核＝队354"
+      },
+      "derived_from_313_sha16": "89960b28bc046f2b",
+      "derived_from_318_sha16": "92afca949719d057",
+      "local_pins": [
+        {
+          "path": "experiments/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/run_pr_outlook336.py",
+          "sha16": "8050a367d4df27cf"
+        },
+        {
+          "path": "experiments/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/run_pr_outlook333.py",
+          "sha16": "3b7af2defe4bf972",
+          "note": "r334＝修订底本（队349 真机实跑件）·机上启动不核·留对表"
+        },
+        {
+          "path": "experiments/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/run_pr_outlook335.py",
+          "sha16": "df6c4c55975eaaed",
+          "note": "r335＝诊断件（队352 真机诊断读数源·根因定位件）·留对表·0 入 cmd"
+        },
+        {
+          "path": "experiments/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/run_pr_outlook318.py",
+          "sha16": "92afca949719d057",
+          "note": "修订底本·机上启动不核·留对表"
+        },
+        {
+          "path": "agents/6af676c5ba1be9017e5fe8c7/win_rev333_20261223/rev333_diff.txt",
+          "sha16": "7287cecd14721bf6",
+          "note": "318→333 差异登记件"
+        },
+        {
+          "path": "experiments/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/A8对位差异表_队318_20261223.md",
+          "sha16": "da1b6067c169195f"
+        },
+        {
+          "path": "experiments/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/MANIFEST.sha256",
+          "sha16": "b15a8744316280dd",
+          "note": "队318 包清单 3/3 OK·本窗 0 触（r333 由本链 local_pins 与窗域 MANIFEST 承载）"
+        },
+        {
+          "path": "experiments/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/diff_313_to_318.patch",
+          "sha16": "74f55cbe45f26ef0"
+        },
+        {
+          "path": "experiments/PR_展望06B4B_预注册_G3适配_鲍勃_20261223/run_pr_outlook313.py",
+          "sha16": "89960b28bc046f2b"
+        },
+        {
+          "path": "experiments/PR_展望06B4B_预注册_鲍勃_20261223/run_pr_outlook295.py",
+          "sha16": "eb72b753e5817f5e"
+        },
+        {
+          "path": "experiments/PR_展望06B4B_预注册_鲍勃_20261223/prereg_pins_队295_20261223.json",
+          "sha16": "f103a3ca87731e4d"
+        }
+      ],
+      "remote_pins": [
+        {
+          "path_env": "CHAIN_C3_RUNNER_REMOTE",
+          "sha16": "8050a367d4df27cf",
+          "note": "r336 上盘件（机内现有 r334/r335 件 0 覆盖·须上盘）·路径机上实核后经 env 传入·两端 sha256 对表"
+        },
+        {
+          "path_env": "CHAIN_C3_RUNNER318_REMOTE",
+          "sha16": "92afca949719d057",
+          "note": "318 件机上在位对表（队320 实跑件·路径 /root/autodl-tmp/exp_g3_318/…/run_pr_outlook318.py·traceback 载）"
+        },
+        {
+          "path_env": "CHAIN_C3_SRC313_REMOTE",
+          "sha16": "89960b28bc046f2b",
+          "note": "派生源·机上同布局或 G3_SRC313·运行器启动自核（队320 实跑已过 PINS ok）"
+        },
+        {
+          "path_env": "CHAIN_C3_SKEL_REMOTE",
+          "sha16": "eb72b753e5817f5e",
+          "note": "骨架件·运行器启动自核"
+        },
+        {
+          "path_env": "CHAIN_C3_PINS_REMOTE",
+          "sha16": "f103a3ca87731e4d",
+          "note": "prereg_pins·运行器启动自核（判据/门值 0 改）"
+        }
+      ],
+      "criteria_source": "J1′／J-CELL-1／A9／SEEDS2／CP 95% 复用骨架 run_pr_outlook295.py eb72b753e5817f5e＋prereg_pins f103a3ca87731e4d（启动核·漂移 rc=2）·0 改",
+      "est_s": {
+        "upper_4B_n40": 15814,
+        "per_seg": 5349,
+        "basis": "估·队295/队313 口径（×6.74 参数比上界·4B 系数 0 实测）·冒烟锚 S=3 真机实测后重估",
+        "per_seg_basis": "固定段 1,868 s＋逐 seed 348 s×10",
+        "note_队333": "估时口径 0 改（回执_主控_队318验收 §三.3 载值沿）",
+        "note_队351": "[修正·队351] 估时口径 0 改（链包估时沿·队295/队313 口径·4B 系数 0 实测；在册无全段真机实算——r333/r334/r335 均止于 S5a 自检 28–29 s＝非段估时依据）·卡时预算上界 15814 s≈4.39 h≈9.58 元〔A.36·单价 2.18 元/(卡·时)·平铺直算〕·冒烟锚 S=3 真机实测后重估"
+      },
+      "disk_need_bytes": 2147483648,
+      "disk_note_队333": "盘面门＝链包默认 need_plus_floor（写前 Avail−20 GiB ≥2 GiB）；队320 实锚＝C2 写后 Avail 20,172,021,760 B＜保底→C3 排在写面项之后必被拒；有卡窗首步 df -B1 实读为准",
+      "model_req": "Qwen3-4B 底模·bf16 载入（席侧自择·登记）·fp64 逐层重算常驻显存待冒烟实测·机上模型档 /root/autodl-tmp/models/Qwen3-4B（三分片 328a91d3122359d5／6cd087b316306a68／e4bf436957184f4e·队320 实锚）0 下载",
+      "machine_note": "机2 有卡开机帧〔A.37/A.52〕",
+      "cmd": [
+        "/root/miniconda3/bin/python3",
+        "run_pr_outlook336.py",
+        "--backend",
+        "cuda",
+        "--profile",
+        "prod",
+        "--model-path",
+        "/root/autodl-tmp/models/Qwen3-4B",
+        "--model-sha16",
+        "328a91d3122359d5",
+        "--data-dir",
+        "/root/autodl-tmp/exp_g3_318/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/g3data319",
+        "--segs",
+        "4",
+        "--n",
+        "40",
+        "--out",
+        "/root/autodl-tmp/g3out_r336"
+      ],
+      "cmd_note": "[修正·队333] 承队320 实跑 argv（chain320.sh L32–34·机内路径与 DST＝g3data319/ 实值沿）·仅换运行器名与 --out（新目录·0 与 gpu320_20261223/g3out 混写；运行器出口件 0 覆盖守卫内置）；n=40 默认显式写；数据件三件机上指纹（队320 K1 §一）train 984683fc4dc7b896／dev f3cb185d51464ba0／probes d95e6f4ed006d398",
+      "remote_cwd": "/root/autodl-tmp/exp_g3_318/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223",
+      "remote_out_glob": "/root/autodl-tmp/g3out_r336/*",
+      "pull_to": "experiments/ 下独立新目录·0 覆盖（拉回径以队323 定案为准）",
+      "prerequisites": [
+        "机2(:17068) 有卡开机帧〔A.37〕",
+        "r336 上盘（机内 r334/r335 件留对表）至 remote_cwd 并两端 sha256 对表（现机内仅 r334/r335 前代件）",
+        "机上 4B 底模与 g3data319/ 三件在位（队320 实锚·首步复核）",
+        "派生源 313 件＋骨架目录＋prereg_pins 机上同布局在位（队320 实跑启动核已过）",
+        "真 cuda 冒烟锚＝机上首步（S1·S=3）·锚不达即 fail 停",
+        "点火前规划门仅点火前〔A.59〕·点火后跑完为止·0 运行中硬帽"
+      ],
+      "order_note_队333": "[修正·队333] 链包 order 字段 0 改（C1=1·C2=2·C3=3）；队320 实跑序 C3→C2＝席侧盘面规划自择先例（队320 K1 §五）·仅注记 0 回写",
+      "candidate_note_队333": "[修正·队333] 队320 K1 §六-5 候选 [修正]＝C3 标 BLOCKED 待运行器修订——该候选链包内 0 落盘（队320 窗链包 0 触）；本窗修订达→按回执_主控_队318验收 §三.3 口径回填 READY·318 件让位为修订底本",
+      "amend_log": [
+        {
+          "task": "队333",
+          "date": "2026-12-23",
+          "by": "鲍勃-实验分析师",
+          "readiness_prev": "SLOT",
+          "readiness_now": "READY",
+          "what": "C3 行回填（r333 修订件·cmd／pins／估时／出口 glob）·order 0 改",
+          "chain_manifest_prev_sha16": "b37c2499789414fa"
+        },
+        {
+          "task": "队333",
+          "date": "2026-12-23",
+          "by": "鲍勃-实验分析师",
+          "what": "[修正·自错] 首版回填（本件中间态 e34d5477f1b7590f·r333 首版 5d0c37f44f2bb7f3）因修订件 D3 行行尾注释吞行→合成径干跑 rc=1 检出→链包按改前字节备份 b37c2499789414fa 回写后重做本回填；首版件留证窗域",
+          "chain_manifest_prev_sha16": "b37c2499789414fa"
+        },
+        {
+          "task": "队346",
+          "date": "2026-12-24",
+          "by": "鲍勃-实验分析师",
+          "step": "首步",
+          "readiness_prev": "READY",
+          "readiness_now": "BLOCKED",
+          "what": "队335 真机实锚不可点火·待 r334（队346 K1 §一-1）·旧值存 _prev_队346_blocked·cmd/pins 暂沿 r333（BLOCKED 态 0 点火）",
+          "chain_manifest_prev_sha16": "d7457fa10f71d99a"
+        },
+        {
+          "task": "队346",
+          "date": "2026-12-24",
+          "by": "鲍勃-实验分析师",
+          "step": "尾项",
+          "readiness_prev": "BLOCKED",
+          "readiness_now": "READY",
+          "what": "r334 CPU 通路验证达→C3 行回填 READY 指向 r334（sha 实算 644b9bbe8e8c1b8a）·注「案头级·真机首证＝下一开机帧首步·主控验收达方生效」·cmd/pins/出口 glob 同步",
+          "chain_manifest_prev_sha16": "bf0a388c4e522997"
+        },
+        {
+          "task": "队350",
+          "date": "2026-12-24",
+          "by": "鲍勃-实验分析师",
+          "readiness_prev": "READY",
+          "readiness_now": "BLOCKED",
+          "what": "C3 行标 BLOCKED／ignitable=false（队349 真机实锚 r334 不可点火）·runner/cmd/pins 0 改（r335 诊断件本窗未点火·不入链包）·chain_m2.py 0 触",
+          "chain_manifest_prev_sha16": "c4a0fadc2127f1c6"
+        },
+        {
+          "task": "队351",
+          "date": "2026-12-24",
+          "by": "鲍勃-实验分析师",
+          "readiness_prev": "BLOCKED",
+          "readiness_now": "READY",
+          "what": "C3 行回填 READY 指向 r336（门核重建位改整序列形状·径甲·主控定谳＝回执_主控_队352验收 §二.3·kimi 回单同向）·旧值存档 _prev_队351_blocked·cmd/pins/出口 glob 同步·chain_m2.py 0 触",
+          "chain_manifest_prev_sha16": "6fbfbf9cabbbe0a4"
+        }
+      ],
+      "_prev_队311": {
+        "name": "队296 0.6B/4B 展望预注册有卡执行·机2 slot（PR-01 4B 七段＋0.6B 六项）",
+        "readiness": "SLOT",
+        "ignitable": false,
+        "order": 3,
+        "source_task": "队296（条件＝队295 达 ✓∧队313 达∧有卡开机帧）",
+        "runner": {
+          "path": "experiments/PR_展望06B4B_预注册_鲍勃_20261223/run_pr_outlook295.py",
+          "sha16": "eb72b753e5817f5e",
+          "note": "骨架件＝非可点火件（GPU 段显式桩·--backend cuda rc=2 拒跑）"
+        },
+        "local_pins": [
+          {
+            "path": "experiments/PR_展望06B4B_预注册_鲍勃_20261223/run_pr_outlook295.py",
+            "sha16": "eb72b753e5817f5e"
+          },
+          {
+            "path": "experiments/PR_展望06B4B_预注册_鲍勃_20261223/prereg_pins_队295_20261223.json",
+            "sha16": "f103a3ca87731e4d"
+          },
+          {
+            "path": "experiments/PR_展望06B4B_预注册_鲍勃_20261223/MANIFEST.sha256",
+            "sha16": "fd72ef1cbb2ef544"
+          }
+        ],
+        "slot_pointer": "待前置件→队313 G3 适配件承载窗（在册未出列）；机2＝4B 载体优先机（在册 4B 档在位直证＝队307；机1 4B 在位未确认）·适配达后优先回填本 slot",
+        "criteria_source": "prereg_pins `f103a3ca87731e4d`＋总件现值 `19208a7647e4b561`·J1′/τ_num/κ*=1.0/J-CELL-1（冻结）",
+        "est_s": {
+          "upper_06B": 2382,
+          "upper_4B_n40": 15814,
+          "upper_4B_n20": 8848,
+          "basis": "估·队295 §三 D2 段级重估·冒烟锚 S=3 实测后重估·n=40 主档＋分段续跑 4×10 seed"
+        },
+        "disk_need_bytes": 2147483648,
+        "model_req": "0.6B＋4B 两档·机2 在位记录＝4B ✓（队307）／0.6B ✓（队256 G6）；fp64 整模型段 ≈29.95 GB>24 GB→适配件择径（队295 §六.2）",
+        "cmd": [],
+        "remote_cwd": "",
+        "remote_out_glob": ""
+      },
+      "_prev_队346_blocked": {
+        "readiness": "READY",
+        "ignitable": true,
+        "note": "[修正·队346] 旧值存档·append-only"
+      },
+      "_prev_队346_ready": {
+        "readiness": "BLOCKED",
+        "ignitable": false,
+        "runner": {
+          "path": "experiments/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/run_pr_outlook333.py",
+          "sha16": "3b7af2defe4bf972",
+          "note": "r333＝318 件派生修订（rev333_diff +11/−4·5 hunk·D1–D4 设备面修订·判据/值面 0 改）·ast.parse rc=0·合成径 dry 冒烟锚在档·真 cuda 冒烟锚待开机帧"
+        },
+        "note": "[修正·队346] 旧值存档·append-only"
+      },
+      "_prev_队350_ready": {
+        "readiness": "READY",
+        "ignitable": true,
+        "readiness_note": "[修正·队346] READY／ignitable=true＝席侧回填值·案头级（CPU 通路＋合成径干跑达）·真机首证＝下一开机帧首步（S1 冒烟锚＋S5a 重建核门）·主控验收达方生效〔A.45〕；[修正·队346] BLOCKED／ignitable=false＝队335 真机实锚不可点火（C3.log rc=2 fp64 重建核失配 2.569e-06·读数 0 产生）·防下次开机帧重燃空耗〔A.52/B.2〕；[修正·队333] READY／ignitable=true＝席侧回填值·可燃定谳归主控〔A.45〕；修订达（r333·ast rc=0·合成径冒烟锚在档·CPU 假 tok 非 dry 通路达）→READY；真 cuda 冒烟锚未证＝下一开机帧机上首步即冒烟锚（锚不达即 fail 停）",
+        "note": "[修正·队350] 旧值存档·append-only"
+      },
+      "_prev_队351_blocked": {
+        "readiness": "BLOCKED",
+        "ignitable": false,
+        "readiness_note": "[修正·队350] BLOCKED／ignitable=false＝队349 真机实锚 r334 不可点火（C3.log rc=2 fp64 重建核失配 2.569e-06·与 r333 同值·读数 0 产生·队349 K1 §三）·主控定谳〔队349 验收·A.45〕·防下次开机帧重燃空耗〔A.52/B.2〕·解锁须运行器再修订＋主控定谳；[修正·队346] READY／ignitable=true＝席侧回填值·案头级（CPU 通路＋合成径干跑达）·真机首证＝下一开机帧首步（S1 冒烟锚＋S5a 重建核门）·主控验收达方生效〔A.45〕；[修正·队346] BLOCKED／ignitable=false＝队335 真机实锚不可点火（C3.log rc=2 fp64 重建核失配 2.569e-06·读数 0 产生）·防下次开机帧重燃空耗〔A.52/B.2〕；[修正·队333] READY／ignitable=true＝席侧回填值·可燃定谳归主控〔A.45〕；修订达（r333·ast rc=0·合成径冒烟锚在档·CPU 假 tok 非 dry 通路达）→READY；真 cuda 冒烟锚未证＝下一开机帧机上首步即冒烟锚（锚不达即 fail 停）",
+        "runner": {
+          "path": "experiments/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/run_pr_outlook334.py",
+          "sha16": "644b9bbe8e8c1b8a",
+          "note": "r334＝r333 派生修订（rev334_diff 7 hunk·+24/−5·E1 重建核参照位改 lm_head fp64 输出·容差/判据/值面 0 改）·ast.parse rc=0·合成径干跑 rc=0（skipA9）＋A9 门 rc=2（预期）·真 cuda 冒烟锚＋重建核真机首证＝下一开机帧 S1/S5a"
+        },
+        "cmd": [
+          "/root/miniconda3/bin/python3",
+          "run_pr_outlook336.py",
+          "--backend",
+          "cuda",
+          "--profile",
+          "prod",
+          "--model-path",
+          "/root/autodl-tmp/models/Qwen3-4B",
+          "--model-sha16",
+          "328a91d3122359d5",
+          "--data-dir",
+          "/root/autodl-tmp/exp_g3_318/PR_展望06B4B_预注册_G3适配A8对位_鲍勃_20261223/g3data319",
+          "--segs",
+          "4",
+          "--n",
+          "40",
+          "--out",
+          "/root/autodl-tmp/g3out_r336"
+        ],
+        "remote_pins": [
+          {
+            "path_env": "CHAIN_C3_RUNNER_REMOTE",
+            "sha16": "8050a367d4df27cf",
+            "note": "r336 上盘件（机内现有 r334/r335 件 0 覆盖·须上盘）·路径机上实核后经 env 传入·两端 sha256 对表"
+          },
+          {
+            "path_env": "CHAIN_C3_RUNNER318_REMOTE",
+            "sha16": "92afca949719d057",
+            "note": "318 件机上在位对表（队320 实跑件·路径 /root/autodl-tmp/exp_g3_318/…/run_pr_outlook318.py·traceback 载）"
+          },
+          {
+            "path_env": "CHAIN_C3_SRC313_REMOTE",
+            "sha16": "89960b28bc046f2b",
+            "note": "派生源·机上同布局或 G3_SRC313·运行器启动自核（队320 实跑已过 PINS ok）"
+          },
+          {
+            "path_env": "CHAIN_C3_SKEL_REMOTE",
+            "sha16": "eb72b753e5817f5e",
+            "note": "骨架件·运行器启动自核"
+          },
+          {
+            "path_env": "CHAIN_C3_PINS_REMOTE",
+            "sha16": "f103a3ca87731e4d",
+            "note": "prereg_pins·运行器启动自核（判据/门值 0 改）"
+          }
+        ],
+        "remote_out_glob": "/root/autodl-tmp/g3out_r334/*",
+        "prerequisite_1": "r334 上盘（机内 r333 件留对表）至 remote_cwd 并两端 sha256 对表（现机内仅 318 件）",
+        "note": "[修正·队351] 旧值存档·append-only"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "name": "T3-3 seg1/seg2/seg3 扩步段",
+      "reason": "已兑（队256 项 B·队291/291r·队307 出口 MIG-SEG3-DONE·第 464 例验收达）·0 重复烧卡"
+    },
+    {
+      "name": "PR_CONTRAST 对照系（9 态）",
+      "reason": "已兑（队245 run_ledger done·回执_主控_队310验收 §三.2 主控定谳）·非候卡件"
+    },
+    {
+      "name": "A.28 第 2 轮项 A（旧 G5 余量门 ≥6,000 s 读法）",
+      "reason": "与队300 R11/R12 第 2 轮＝同一修订件同一实验线→并入 C1；6,000 s 门已由队275 G5 改「余量仅记录」（唯一余量类硬门＝物理余量＜估时上限→运行器内置）＋A.59 刷正·续燃属实用段 0 占硬帽"
+    },
+    {
+      "name": "T3-3 seg3 ckpt 写径补行／seg3 腾盘",
+      "reason": "已兑（队307·第 464 例验收达）·腾盘仅作 C2 盘面门前置步保留（first_steps_m2 F4）"
+    },
+    {
+      "name": "队289 A9 κ 阶梯／U-13 n=40 读数",
+      "reason": "机1 域已兑并全量拉回（队289r2）·0 重复烧卡"
+    },
+    {
+      "name": "35B 预魔改本体/PR-12",
+      "reason": "新机域〔A.58〕·0 占机2 有卡窗"
+    },
+    {
+      "name": "魔改线预魔改本体 GPU 实测",
+      "reason": "机1 链包 C3 slot（候队315 供料）·在册预备面 premod172 在机1·机2 无在册预备面记录→0 入本链"
+    }
+  ],
+  "disk_candidates_on_record_prev_队311": {
+    "source": "队291r K1 §二 序③ 只读清点（机上 /root/autodl-tmp/）·队307 已处置第 1 件",
+    "local_free_bytes_at_pack": 8029241344,
+    "note": "路径/字节＝在册载值·sha 0 预填（取用时两端实算）；本地盘余（包制时实读 ≈8.03 GB）＜第 1 候选 8.04 GB＋2 GiB→当前腾盘径本地段即不达＝如实列·处置归主控编排（队307 验收 §三.3 本地副本处置候选同源）",
+    "candidates": [
+      {
+        "path": "/root/autodl-tmp/runs/strcdeep4b124_20261218/strcdeep4b_product_step120.safetensors",
+        "bytes": 8044982320,
+        "deletable_by_rule": true
+      },
+      {
+        "path": "/root/autodl-tmp/runs/deepen_v1/ckpt_resume_950.pt",
+        "bytes": 2384305913,
+        "deletable_by_rule": false,
+        "why": "ckpt 族〔A.55〕0 取"
+      },
+      {
+        "path": "/root/autodl-tmp/desc_base/l2_iter3_ckpt_1500.pt",
+        "bytes": 1503364683,
+        "deletable_by_rule": false,
+        "why": "ckpt 族〔A.55〕0 取"
+      },
+      {
+        "path": "/root/autodl-tmp/work_cell150/base_qwen3_06b/model.safetensors",
+        "bytes": 1503300328,
+        "deletable_by_rule": false,
+        "why": "机内在位模型档〔PI 2337〕0 取"
+      }
+    ]
+  },
+  "backfill_log": [
+    {
+      "task": "队316",
+      "date": "2026-12-23",
+      "by": "鲍勃-实验分析师",
+      "what": "C2 slot 回填（散件/运行器配置/钉件指纹·readiness 维持 SLOT）＋disk_candidates_on_record [修正·队311 验收]",
+      "chain_manifest_prev_sha16": "50ff5daa984cdae7"
+    },
+    {
+      "task": "队321",
+      "date": "2026-12-23",
+      "by": "鲍勃-实验分析师",
+      "what": "C1 [修正] VOID 入包＋C2 seg4 转 READY（写前门口径·cmd 钉·remote_pins 扩）＋disk_candidates 第 1 候选行 [修正·队316 验收]·chain_m2.py 盘面门读法对齐（改后指纹见窗域 MANIFEST）",
+      "chain_manifest_prev_sha16": "7aae556c9472766e",
+      "annex": "队317 状态附记件 C1=VOID 先例枚举"
+    },
+    {
+      "task": "队333",
+      "date": "2026-12-23",
+      "by": "鲍勃-实验分析师",
+      "what": "C3 SLOT→READY 回填（r333 cuda 径修订件·队320 受阻补位）·order 0 改",
+      "chain_manifest_prev_sha16": "b37c2499789414fa",
+      "self_correction_队333": "首版回填中间态 e34d5477f1b7590f 已撤回（r333 首版 5d0c37f44f2bb7f3 行尾注释自错·干跑检出）·改前字节备份回写后重做·首版件留证于 agents/6af676c5ba1be9017e5fe8c7/win_rev333_20261223/"
+    },
+    {
+      "task": "队325",
+      "date": "2026-12-23",
+      "by": "鲍勃-实验分析师",
+      "what": "C2 [修正] READY→VOID（seg4 已达·重燃防护）＋chain_m2.py L357 VOID 取值 null 兜底 1 行（他项 0 变）",
+      "chain_manifest_prev_sha16": "817d5a477f1d86c8"
+    },
+    {
+      "task": "队346",
+      "date": "2026-12-24",
+      "by": "鲍勃-实验分析师",
+      "what": "C3 READY→BLOCKED（队335 真机受阻·重燃防护）",
+      "chain_manifest_prev_sha16": "d7457fa10f71d99a"
+    },
+    {
+      "task": "队346",
+      "date": "2026-12-24",
+      "by": "鲍勃-实验分析师",
+      "what": "C3 BLOCKED→READY（r334 重建核参照位修订件）",
+      "chain_manifest_prev_sha16": "bf0a388c4e522997"
+    },
+    {
+      "task": "队351",
+      "date": "2026-12-24",
+      "by": "鲍勃-实验分析师",
+      "what": "C3 BLOCKED→READY（r336 重建核门核形状对齐修订件·径甲）",
+      "chain_manifest_prev_sha16": "6fbfbf9cabbbe0a4"
+    }
+  ]
+}

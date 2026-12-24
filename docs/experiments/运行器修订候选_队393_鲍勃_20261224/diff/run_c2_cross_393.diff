@@ -1,0 +1,99 @@
+--- "/home/z/my-project/experiments/\351\242\204\346\263\250\345\206\214\344\277\256\350\256\242_\344\270\215\351\201\227\346\206\276_\351\262\215\345\213\203_20261223/C2\345\242\236\346\256\265_b4_\351\230\237379_20261224/run_c2_cross379.py"	2026-12-24 17:59:11.108144135 +0800
++++ run_c2_cross393.py	2026-12-24 23:44:21.070089398 +0800
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env python3
++# [队393 修订候选·鲍勃·生效采认归主控〔A.45〕·0 自宣生效] 冻结件 run_c2_cross379.py `bb2f3a5896cc4cbb` 的修订候选（冻结件 0 触）。
++#  改动三类＝(a) Machine 新建后挂载分词器〔runner_patch393.mount_tokenizer·形制沿 r337 L575〕＋复验口 --tokenizer-path；
++#  (b) 未捕获异常路径同样闭合 exit_rc.json；(c) 底本引用 r336→r337 `8a5b57fc057e6d8f`（d_ci_nct 修正件）＋CI 已知值自检〔供料注③〕。
++#  以下头注＝队379 原文（其中「run_pr_outlook336.py `8050a367d4df27cf`」一行已由 (c) 改指 r337·原句留档）。逐件 diff 见窗域 *_393.diff。
+ # -*- coding: utf-8 -*-
+ """队379｜C2 运行器增段＝训练重复×多探针×初始化交叉（含 b4 carrier initialisation 单独随机化臂）
+ 
+@@ -39,8 +43,10 @@
+ import time
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
++_sp = importlib.util.spec_from_file_location("runner_patch393", os.path.join(HERE, "runner_patch393.py"))   # [队393] 共用补丁函数件
++P = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(P)
+ EXP_ROOT = os.path.dirname(HERE)
+-RUN378_FILE = os.path.join(EXP_ROOT, "生效收口_队378_20261224", "run_c1_validity378.py")
++RUN378_FILE = os.path.join(P.BASE_ROOT, "生效收口_队378_20261224", "run_c1_validity378.py")   # [队393·目录迁移锚位]
+ RUN378_SHA16 = "f76a6e7866870af9"
+ RC_DONE, RC_FAIL, RC_GATE = 0, 2, 3
+ SEG_FORMAT = "c2_seg_v1"
+@@ -78,13 +84,14 @@
+     m378 = importlib.util.module_from_spec(spec)
+     spec.loader.exec_module(m378)
+     R = m378.load_runner371()
+-    return m378, R, R.load_runner336()
++    return m378, R, P.repoint_336_to_337(R)   # [队393 (c)] 底本引用 r336→r337（内存态·371 件 0 触）
+ 
+ 
+ def write_rc(out, rc, note=""):
+     """出口 rc 落文件〔队352 教训〕。"""
+     if out:
+         os.makedirs(out, exist_ok=True)
++        P.note_running(out) if rc == "running" else None   # [队393 (b)] 段级 running 态登记
+         with open(os.path.join(out, "exit_rc.json"), "w", encoding="utf-8") as f:
+             json.dump({"rc": rc, "note": note, "t": time.strftime("%Y-%m-%dT%H:%M:%S%z")}, f, ensure_ascii=False)
+ 
+@@ -195,6 +202,7 @@
+ 
+ def run_segment(a):
+     m378, R, R336 = load_base()
++    cirec = P.ci_known_value_check(R336)   # [队393·供料注③] C2 CI 位复验＝修订件 d_ci_nct 已知值（不合 rc=2）
+     payload = R.load_freeze()
+     if abs(a.eps - payload["eps"]) > 1e-15:
+         fail("--eps 与冻结件 eps 不合（口径 0 改）%r vs %r" % (a.eps, payload["eps"]))
+@@ -212,6 +220,7 @@
+         fail("规划门：物理余量 %.0f s＜段估时上限 %.0f s→0 点火" % (a.plan_remain_s, a.plan_upper_s), code=RC_GATE)
+     t_all = time.time()
+     M = R336.Machine(a, open(os.path.join(out, "run_log.txt"), "a", encoding="utf-8"))
++    tokrec = P.mount_tokenizer(M, a, a.tokenizer_path)   # [队393 (a)] Machine 新建后·首次 cache_seq／ids_of 之前挂载分词器
+     asg = M.assign_default()
+     seeds = list(sk.SEEDS2)
+     if a.backend == "synthetic" and a.max_seeds:
+@@ -220,7 +229,7 @@
+            "cp_known_k0_n40": abs(sk.cp_interval(0, 40)[1] - (1 - 0.025 ** (1 / 40))) < 1e-9,
+            "probe_p07_g_zero": payload["probes"][7]["g_u"] == 0.0, "n_probes_is_8": payload["n_probes"] == 8,
+            "n_seeds_is_40_or_dryrun": len(seeds) == 40 or a.backend == "synthetic",
+-           "plan_upper_matches_budget": abs(PLAN_UPPER_S[a.tier] - a.plan_upper_s) < 1e-6}
++           "plan_upper_matches_budget": abs(PLAN_UPPER_S[a.tier] - a.plan_upper_s) < 1e-6, "ci95_known_value": cirec["ok"]}
+     M.cache_seq("dev0", M.texts["dev"][0])
+     train_ids = M.torch.cat([M.ids_of(t) for t in M.texts["train"]], dim=1)
+     al = None
+@@ -253,7 +262,7 @@
+            "arm_factor": ARM_FACTOR[a.arm], "tier": a.tier, "steps": a.steps, "backend": a.backend,
+            "dryrun_non_reading": a.backend == "synthetic", "readings": "dryrun_非读数" if a.backend == "synthetic" else "readings",
+            "runner_sha16": sha16(os.path.abspath(__file__)), "runner378_sha16": RUN378_SHA16, "runner371_sha16": m378.RUN371_SHA16,
+-           "runner336_sha16": R.RUN336_SHA16, "skeleton_sha16": R336.SKEL_SHA16,
++           "runner337_sha16": R.RUN336_SHA16, "skeleton_sha16": R336.SKEL_SHA16, "tokenizer_mount": tokrec, "ci95_known_value": cirec,
+            "freeze_file_sha16": R.FREEZE_SHA16, "freeze_payload_sha16": R.FREEZE_PAYLOAD_SHA16,
+            "b4_params": ({"sigma_c": B4_SIGMA_C, "c_seed_rule": "B4_CBASE+r·r＝重复序", "c_base": B4_CBASE, "status": "候选拟定值·待主控钉·0 生效"}
+                          if a.arm == "b4_carrier_rand" else None),
+@@ -291,6 +300,7 @@
+ 
+ def combine(a):
+     m378, R, R336 = load_base()
++    P.ci_known_value_check(R336)   # [队393·供料注③] CI 位复验
+     payload = R.load_freeze(); sk = R336.load_skeleton()
+     root = a.out
+     segs, files = {}, {}
+@@ -394,6 +404,7 @@
+     ap.add_argument("--load-dtype", default="bf16", choices=["bf16", "fp32"])
+     ap.add_argument("--model-path", default=""); ap.add_argument("--model-sha16", default=""); ap.add_argument("--data-dir", default="")
+     ap.add_argument("--max-seeds", type=int, default=0, help="仅干跑可降重复数（0＝40）")
++    ap.add_argument("--tokenizer-path", default="", help="[队393 复验专用口] 仅 synthetic：本地 tokenizer 件目录·走真实 ids_of／cache_seq 路径（非读数）")
+     ap.add_argument("--plan-remain-s", type=float, default=float("nan"))
+     ap.add_argument("--plan-upper-s", type=float, default=0.0, help="0＝档位默认（budget_arith379.json 段上限·仅点火前）")
+     ap.add_argument("--enforce-plan-gate", action="store_true")
+@@ -408,6 +419,9 @@
+     except SystemExit as e:
+         rc = int(e.code) if isinstance(e.code, int) else RC_FAIL
+         note = "fail-loud（见 stderr）"
++    except BaseException as e:   # [队393 (b)] 未捕获异常路径同样闭合出口件（traceback 落 log·非零 rc）
++        rc, note = P.handle_uncaught(a.out, "run_log.txt", e)
++    P.close_stale_running(rc, note)   # [队393 (b)] 段级 running 态一并闭合
+     write_rc(a.out, rc, note)
+     sys.exit(rc)
+ 
