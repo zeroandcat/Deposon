@@ -1,0 +1,195 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand*\HyPL@Entry[1]{}
+\HyPL@Entry{0<</S/D>>}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Question.}{1}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What is tested.}{1}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Positioning.}{2}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What this paper contributes.}{2}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Inherited design vocabulary.}{2}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}The candidate structure}{2}{section.2}\protected@file@percent }
+\newlabel{sec:structure}{{2}{2}{The candidate structure}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Mount site and modulation.}{2}{section*.6}\protected@file@percent }
+\newlabel{eq:mod}{{1}{2}{Mount site and modulation}{equation.2.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Base architecture (Qwen3-0.6B) versus the CELL-$\alpha $ / MVP-V1 trunk-level modification (working name \texttt  {habit-cell-deposon}, in candidate state). \textbf  {Panel A}: the public Qwen3-0.6B decoder as released (28 layers, hidden size 1{,}024, grouped-query attention (GQA) with 16 query / 8 key--value (KV) heads, SwiGLU MLP of width 3{,}072, vocabulary 151{,}936; 311 state-dict keys, each weight node carried one-to-one; no structure-edit site). \textbf  {Panel B}: CELL-$\alpha $ keeps the backbone key-for-key untouched (kill line \textsc  {basedrift}: base-file sha256 identical before and after the exercise; kill line \textsc  {keymix}: added keys restricted to the cell-membrane whitelist; MVP-V1 run: 5 buffers added, 0 removed, 0 new parameters) and side-mounts four parts: (i) the \emph  {cell nucleus}, a bundle-level carrier set mounted through \texttt  {register\_buffer}; (ii) the \emph  {cell membrane}, the bundle-boundary key whitelist; (iii) the \emph  {cell cytoplasm}, the bundle member rows bound many-to-one to one carrier (C1 = r0..r3, C2 = r4..r7 of the last-layer \texttt  {mlp.down\_proj.weight}; k = 2 bundles, rank 1), modulated in the forward pass as $W_{\mathrm  {eff}}[i] = s_i \cdot c_k$; (iv) the \emph  {pressure governor} $p_t = \alpha \,|\mathrm  {loss}_t - \mathrm  {loss}_{t-1}| + \beta \,\mathrm  {KL}(p^{\mathrm  {logit}}_t \,\|\, p^{\mathrm  {logit}}_{\mathrm  {base}})$, computed from internal state only (external labels trigger the \textsc  {cell-abort} kill line), which drives the wither/flourish state machine (\textsc  {folded} $\leftrightarrow $ \textsc  {unfolded}, at most one switch per hysteresis window, \textsc  {cell-osc}), together with an append-only credit ledger (per-node contribution rows plus off-ledger interaction rows, coupled to the conservation ledger). Blue parts mark inherited Deposon canon that is carried over without rewriting any definition: the habit layer (channels / deposition; cells are a channel-bundle organisation form, no new layer), the append-only conservation ledger (cell abolition = bundle release, not ledger erasure), the scattering law $T + R + A = 1$ (the shares of Appendix\nobreakspace  {}\ref  {sec:canon}) observed read-only in the settlement lane, the dual-aspect organs and the true double binding (definitions untouched; the cell is a bundle-level intermediate condensed-phase candidate), the C-14 ablation canon (giving the \textsc  {cell-null} kill line: a form whose switch produces no observable change is not established), and the inherited numeric regime. The dashed blue frame is the external harness plug-in line (active face; outside the backbone and identical in A and B). Lanes show the forward / settlement / backward data flow. Bottom strip: pre-registered criteria J-CELL-1--3 and kill lines ES-CELL, with the MVP-V1 minimal slice PR-CELL-1 (Qwen3-0.6B $\times $ 3 steps, four cells G1--G4, pinned before the run). The bottom strip describes the smoke-scale minimal slice; the registered experiment reported in this paper uses the criteria of Section\nobreakspace  {}\ref  {sec:design}, not those of the strip. The MVP-V1 buffer count in the caption text (5) is the smoke-run count; the formal ring added 9 buffers, 0 removed, 0 new parameters (Appendix\nobreakspace  {}\ref  {app:artefacts}). This figure asserts no new structure and loads no readings.}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:arch}{{1}{3}{Base architecture (Qwen3-0.6B) versus the CELL-$\alpha $ / MVP-V1 trunk-level modification (working name \texttt {habit-cell-deposon}, in candidate state). \textbf {Panel A}: the public Qwen3-0.6B decoder as released (28 layers, hidden size 1{,}024, grouped-query attention (GQA) with 16 query / 8 key--value (KV) heads, SwiGLU MLP of width 3{,}072, vocabulary 151{,}936; 311 state-dict keys, each weight node carried one-to-one; no structure-edit site). \textbf {Panel B}: CELL-$\alpha $ keeps the backbone key-for-key untouched (kill line \textsc {basedrift}: base-file sha256 identical before and after the exercise; kill line \textsc {keymix}: added keys restricted to the cell-membrane whitelist; MVP-V1 run: 5 buffers added, 0 removed, 0 new parameters) and side-mounts four parts: (i) the \emph {cell nucleus}, a bundle-level carrier set mounted through \texttt {register\_buffer}; (ii) the \emph {cell membrane}, the bundle-boundary key whitelist; (iii) the \emph {cell cytoplasm}, the bundle member rows bound many-to-one to one carrier (C1 = r0..r3, C2 = r4..r7 of the last-layer \texttt {mlp.down\_proj.weight}; k = 2 bundles, rank 1), modulated in the forward pass as $W_{\mathrm {eff}}[i] = s_i \cdot c_k$; (iv) the \emph {pressure governor} $p_t = \alpha \,|\mathrm {loss}_t - \mathrm {loss}_{t-1}| + \beta \,\mathrm {KL}(p^{\mathrm {logit}}_t \,\|\, p^{\mathrm {logit}}_{\mathrm {base}})$, computed from internal state only (external labels trigger the \textsc {cell-abort} kill line), which drives the wither/flourish state machine (\textsc {folded} $\leftrightarrow $ \textsc {unfolded}, at most one switch per hysteresis window, \textsc {cell-osc}), together with an append-only credit ledger (per-node contribution rows plus off-ledger interaction rows, coupled to the conservation ledger). Blue parts mark inherited Deposon canon that is carried over without rewriting any definition: the habit layer (channels / deposition; cells are a channel-bundle organisation form, no new layer), the append-only conservation ledger (cell abolition = bundle release, not ledger erasure), the scattering law $T + R + A = 1$ (the shares of Appendix~\ref {sec:canon}) observed read-only in the settlement lane, the dual-aspect organs and the true double binding (definitions untouched; the cell is a bundle-level intermediate condensed-phase candidate), the C-14 ablation canon (giving the \textsc {cell-null} kill line: a form whose switch produces no observable change is not established), and the inherited numeric regime. The dashed blue frame is the external harness plug-in line (active face; outside the backbone and identical in A and B). Lanes show the forward / settlement / backward data flow. Bottom strip: pre-registered criteria J-CELL-1--3 and kill lines ES-CELL, with the MVP-V1 minimal slice PR-CELL-1 (Qwen3-0.6B $\times $ 3 steps, four cells G1--G4, pinned before the run). The bottom strip describes the smoke-scale minimal slice; the registered experiment reported in this paper uses the criteria of Section~\ref {sec:design}, not those of the strip. The MVP-V1 buffer count in the caption text (5) is the smoke-run count; the formal ring added 9 buffers, 0 removed, 0 new parameters (Appendix~\ref {app:artefacts}). This figure asserts no new structure and loads no readings}{figure.1}{}}
+\citation{houlsby2019}
+\citation{lan2019albert}
+\citation{ding2021repvgg}
+\citation{houlsby2019}
+\citation{hu2021lora}
+\citation{li2021prefixtuning}
+\citation{he2021unified}
+\citation{meng2022rome}
+\citation{decacao2021editing}
+\citation{ilharco2022taskarithmetic}
+\citation{sclar2023formatspread}
+\citation{melis2017evaluation}
+\citation{dodge2019show}
+\citation{mizrahi2024multiprompt}
+\citation{bouthillier2021}
+\citation{madaan2024}
+\citation{srivastava2022bigbench}
+\citation{qwen3}
+\@writefile{toc}{\contentsline {paragraph}{Relation to parameter-efficient adaptation and model editing.}{4}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Related work}{4}{section.3}\protected@file@percent }
+\newlabel{sec:related}{{3}{4}{Related work}{section.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Parameter sharing and re-parameterisation.}{4}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Adapters and parameter-efficient adaptation.}{4}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Model editing.}{4}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Behaviour and variance evaluation.}{4}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Pre-registered design}{4}{section.4}\protected@file@percent }
+\newlabel{sec:design}{{4}{4}{Pre-registered design}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Base model, training, and the meaning of the 20 repetitions}{4}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:design-seeds}{{4.1}{4}{Base model, training, and the meaning of the 20 repetitions}{subsection.4.1}{}}
+\citation{pytorch}
+\citation{bouthillier2021}
+\citation{madaan2024}
+\citation{holm1979}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}The statistic $D$ and the noise floor $\tau _{\mathrm  {num}}$}{5}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:design-D}{{4.2}{5}{The statistic $D$ and the noise floor $\taunum $}{subsection.4.2}{}}
+\newlabel{eq:D}{{2}{5}{The statistic $D$ and the noise floor $\taunum $}{equation.4.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Arms}{5}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:design-arms}{{4.3}{5}{Arms}{subsection.4.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Criteria fixed before the run}{5}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:design-criteria}{{4.4}{5}{Criteria fixed before the run}{subsection.4.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Thirteen arms. The injected term of A9 enters the read-out in the joint state only, by construction of the runner; the stronger statement that $g(u)$ itself vanishes in a single-member state is not made here (Section\nobreakspace  {}\ref  {sec:results-round2}); the pinned gate is $D_{A9}(\kappa ^\ast )\ge 10\,\tau _{\mathrm  {num}}$ together with $|D_{A9}(\kappa =0)|\le \tau _{\mathrm  {num}}$.}}{6}{table.1}\protected@file@percent }
+\newlabel{tab:arms}{{1}{6}{Thirteen arms. The injected term of A9 enters the read-out in the joint state only, by construction of the runner; the stronger statement that $g(u)$ itself vanishes in a single-member state is not made here (Section~\ref {sec:results-round2}); the pinned gate is $D_{A9}(\kappa ^\ast )\ge 10\,\taunum $ together with $|D_{A9}(\kappa =0)|\le \taunum $}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Design of the second round, as frozen before its run}{7}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:design-round2}{{4.5}{7}{Design of the second round, as frozen before its run}{subsection.4.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Provenance of the pre-registration}{7}{subsection.4.6}\protected@file@percent }
+\newlabel{sec:design-prereg}{{4.6}{7}{Provenance of the pre-registration}{subsection.4.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Provenance of the per-repetition extension.}{7}{section*.12}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Non-additivity readings $D$ of all ablation arms, formal ring. (a) The five $n=20$ arms (dots = per-probe values, diamonds denote the mean $\pm $ 95\% CI) and the A5/A6/A7/A9 point estimates (stars; point estimates, not $n=20$; no CI). Shaded regions show the measured $\tau _{\mathrm  {num}}$ band $\pm 3.29\times 10^{-5}$ (maximum of the A6/A7 point set, not a 95\% quantile), the float32 ulp band at 1.0, the seed-0 permutation null 95\% interval ($R=1999$), and the A9 gate $10\,\tau _{\mathrm  {num}}$. The A4 pseudo-bundle readings are negative and about $10^{-6}$; the A1, A8 and $S=100$ readings lie within the grey ulp band; the additive-twin $|D|$ and the A9 positive control sit above the band. (b) Registered $D(\kappa )$ ladder of the A9 injected arm; the detection gate is passed at $\kappa ^\ast =0.1$ and the additive arm is not detected. The horizontal axis of (a) is symlog with a linear threshold of $10^{-8}$; values are clipped at zero on the linear part. Readings are shown as registered.}}{8}{figure.2}\protected@file@percent }
+\newlabel{fig:ablation}{{2}{8}{Non-additivity readings $D$ of all ablation arms, formal ring. (a) The five $n=20$ arms (dots = per-probe values, diamonds denote the mean $\pm $ 95\% CI) and the A5/A6/A7/A9 point estimates (stars; point estimates, not $n=20$; no CI). Shaded regions show the measured $\taunum $ band $\pm 3.29\times 10^{-5}$ (maximum of the A6/A7 point set, not a 95\% quantile), the float32 ulp band at 1.0, the seed-0 permutation null 95\% interval ($R=1999$), and the A9 gate $10\,\taunum $. The A4 pseudo-bundle readings are negative and about $10^{-6}$; the A1, A8 and $S=100$ readings lie within the grey ulp band; the additive-twin $|D|$ and the A9 positive control sit above the band. (b) Registered $D(\kappa )$ ladder of the A9 injected arm; the detection gate is passed at $\kappa ^\ast =0.1$ and the additive arm is not detected. The horizontal axis of (a) is symlog with a linear threshold of $10^{-8}$; values are clipped at zero on the linear part. Readings are shown as registered}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{8}{section.5}\protected@file@percent }
+\newlabel{sec:results}{{5}{8}{Results}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Implementation self-checks and the numerical floor}{8}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:results-self}{{5.1}{8}{Implementation self-checks and the numerical floor}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}J1$'$ in round one: non-additivity is not supported}{8}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:results-j1}{{5.2}{8}{J1$'$ in round one: non-additivity is not supported}{subsection.5.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Self-check readings. A6's reduction-order perturbation was not applied (deviation 3, Section\nobreakspace  {}\ref  {sec:deviations}), so the determinism statement is limited to ``same configuration, two runs, bit-identical''. A9's detection power holds, at the seed-0 probe vector, for the synthetic interaction term only and is not extrapolated to real effects or to other probe vectors (Section\nobreakspace  {}\ref  {sec:results-perseed}; Limitations, item\nobreakspace  {}10).}}{9}{table.2}\protected@file@percent }
+\newlabel{tab:self}{{2}{9}{Self-check readings. A6's reduction-order perturbation was not applied (deviation 3, Section~\ref {sec:deviations}), so the determinism statement is limited to ``same configuration, two runs, bit-identical''. A9's detection power holds, at the seed-0 probe vector, for the synthetic interaction term only and is not extrapolated to real effects or to other probe vectors (Section~\ref {sec:results-perseed}; Limitations, item~10)}{table.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Primary criterion J1$'$: paired difference between true-bundle and sham mounts over 20 probe repetitions on one trained state. Condition (a), $d\ge 0.8$: not met ($d=0.397$). Condition (b), $p<0.05$: not met. Condition (c), lower 95\% bound $>\tau _{\mathrm  {num}}$: not met (the interval contains zero and lies four orders of magnitude below $\tau _{\mathrm  {num}}$). Condition (d), direction true $>$ pseudo and true $>$ sham: met. Verdict: \textbf  {not supported}. The statistics file stores the paired $t$ statistic $\overline  {\Delta D}/(\mathrm  {sd}/\sqrt  {n})$ under the key name \texttt  {d\_paired}; that key is not the effect size and is reported here as $t(19)$. The pseudo-bundle arm was not run at $S=100$ (deviation 6), so condition (d) at $S=100$ is evaluated for true $>$ sham only.}}{9}{table.3}\protected@file@percent }
+\newlabel{tab:j1}{{3}{9}{Primary criterion J1$'$: paired difference between true-bundle and sham mounts over 20 probe repetitions on one trained state. Condition (a), $d\ge 0.8$: not met ($d=0.397$). Condition (b), $p<0.05$: not met. Condition (c), lower 95\% bound $>\taunum $: not met (the interval contains zero and lies four orders of magnitude below $\taunum $). Condition (d), direction true $>$ pseudo and true $>$ sham: met. Verdict: \textbf {not supported}. The statistics file stores the paired $t$ statistic $\overline {\Delta D}/(\mathrm {sd}/\sqrt {n})$ under the key name \texttt {d\_paired}; that key is not the effect size and is reported here as $t(19)$. The pseudo-bundle arm was not run at $S=100$ (deviation 6), so condition (d) at $S=100$ is evaluated for true $>$ sham only}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}J3$'$: division of labour is not supported}{9}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:results-j3}{{5.3}{9}{J3$'$: division of labour is not supported}{subsection.5.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}CELL-NULL: an observability reading with its magnitude}{9}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:results-null}{{5.4}{9}{CELL-NULL: an observability reading with its magnitude}{subsection.5.4}{}}
+\citation{clopper1934}
+\citation{clopper1934}
+\citation{lakens2017}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Natural-language usage readings on 50 probes from a single trained state. (a) Per-probe $\Delta \mathrm  {NLL}=\mathrm  {NLL}(\text  {mounted})-\mathrm  {NLL}(\text  {unmounted})$, teacher-forced, for cell-on versus cell-off and sham-on versus cell-off; diamonds denote the mean $\pm $ 95\% CI. The grey band is the pre-registered equivalence bound $\pm 0.01$ nat. Base and cell-off NLL are bit-identical on all 50 probes. (b) Subgroup and language stratification (five probes per cell). (c) NL-B prompt-line controls. (d) NL-C interventions relative to cell-on. (e) Greedy output change rates with Clopper--Pearson 95\% intervals computed for this figure (not registered by the runner)\nobreakspace  {}\cite  {clopper1934}. Panels (c) and (d) are point registrations without interval estimates in the registered statistics; no inference is drawn from them.}}{10}{figure.3}\protected@file@percent }
+\newlabel{fig:nl}{{3}{10}{Natural-language usage readings on 50 probes from a single trained state. (a) Per-probe $\dnll =\mathrm {NLL}(\text {mounted})-\mathrm {NLL}(\text {unmounted})$, teacher-forced, for cell-on versus cell-off and sham-on versus cell-off; diamonds denote the mean $\pm $ 95\% CI. The grey band is the pre-registered equivalence bound $\pm 0.01$ nat. Base and cell-off NLL are bit-identical on all 50 probes. (b) Subgroup and language stratification (five probes per cell). (c) NL-B prompt-line controls. (d) NL-C interventions relative to cell-on. (e) Greedy output change rates with Clopper--Pearson 95\% intervals computed for this figure (not registered by the runner)~\cite {clopper1934}. Panels (c) and (d) are point registrations without interval estimates in the registered statistics; no inference is drawn from them}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Natural-language usage: a footprint, registered}{10}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:results-nl}{{5.5}{10}{Natural-language usage: a footprint, registered}{subsection.5.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces NL-A readings. Every number is a registered reading, except the sham-on interval, which is a recomputation from the per-probe file, and the 95\% upper bound of the greedy output change rate, which is a recomputation from 49 of 50 (the registered statistics file stores 0.987 under that key name; see text); the Clopper--Pearson intervals of Fig.\nobreakspace  {}\ref  {fig:nl}(e) are computed for the figure and are not registered by the runner. The direction is an \emph  {increase} in NLL when the mount is on.}}{11}{table.4}\protected@file@percent }
+\newlabel{tab:nl}{{4}{11}{NL-A readings. Every number is a registered reading, except the sham-on interval, which is a recomputation from the per-probe file, and the 95\% upper bound of the greedy output change rate, which is a recomputation from 49 of 50 (the registered statistics file stores 0.987 under that key name; see text); the Clopper--Pearson intervals of Fig.~\ref {fig:nl}(e) are computed for the figure and are not registered by the runner. The direction is an \emph {increase} in NLL when the mount is on}{table.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Supplementary registration sheets P-06, P-09 and P-10.}{11}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Supplemental paired intervals from a CPU re-read.}{11}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Per-repetition registration.}{11}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Pre-registered per-repetition extension and cross-machine repetition}{11}{subsection.5.6}\protected@file@percent }
+\newlabel{sec:results-perseed}{{5.6}{11}{Pre-registered per-repetition extension and cross-machine repetition}{subsection.5.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Per-repetition extension readings. Every number is quoted from the extension's readings files. In R-PS4 the numerical floor is recomputed for each repetition's probe vector (the larger of the twin $|D|$ in the two implementations and the repeat $|\Delta D|$); the registered floor $\tau _{\mathrm  {num}}$ of the main analysis is the seed-0 value and is unchanged. None of these faces is a criterion.}}{12}{table.5}\protected@file@percent }
+\newlabel{tab:perseed}{{5}{12}{Per-repetition extension readings. Every number is quoted from the extension's readings files. In R-PS4 the numerical floor is recomputed for each repetition's probe vector (the larger of the twin $|D|$ in the two implementations and the repeat $|\Delta D|$); the registered floor $\taunum $ of the main analysis is the seed-0 value and is unchanged. None of these faces is a criterion}{table.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{One trained state, on record.}{12}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Cross-machine repetition.}{12}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Two positions not resolved here.}{12}{section*.18}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces J1$'$ of the second round: paired difference between true-bundle and sham mounts over 40 training repetitions at one fixed probe vector. Condition (a), $d\ge 0.8$: not met. Condition (c), lower 95\% bound $>\tau _{\mathrm  {num}}$: not met. Condition (d), true $>$ pseudo and true $>$ sham: not met (true $>$ sham fails at both step counts; true $>$ pseudo holds, the pseudo-bundle value being the registered face of deviation 6). Condition (b) is a bare two-sided reading with a negative mean (see text). Verdict at both step counts: \textbf  {not supported}. The intervals of $d$ are obtained by non-central-$t$ inversion; the approximation formula registered alongside gives $[-58.6822,\,-37.0284]$ ($S=30$) and $[-58.9018,\,-37.167]$ ($S=100$) and the same verdict. Every value is generated from the statistics file of the round.}}{13}{table.6}\protected@file@percent }
+\newlabel{tab:j1r2}{{6}{13}{J1$'$ of the second round: paired difference between true-bundle and sham mounts over 40 training repetitions at one fixed probe vector. Condition (a), $d\ge 0.8$: not met. Condition (c), lower 95\% bound $>\taunum $: not met. Condition (d), true $>$ pseudo and true $>$ sham: not met (true $>$ sham fails at both step counts; true $>$ pseudo holds, the pseudo-bundle value being the registered face of deviation 6). Condition (b) is a bare two-sided reading with a negative mean (see text). Verdict at both step counts: \textbf {not supported}. The intervals of $d$ are obtained by non-central-$t$ inversion; the approximation formula registered alongside gives $[-58.6822,\,-37.0284]$ ($S=30$) and $[-58.9018,\,-37.167]$ ($S=100$) and the same verdict. Every value is generated from the statistics file of the round}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}Two registrations outside every criterion, reported in appendices}{13}{subsection.5.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ledger-face registration on a separate probe (Appendix\nobreakspace  {}\ref  {sec:results-qmc2}).}{13}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Model-in-the-loop probe of the ledger's phantom face (Appendix\nobreakspace  {}\ref  {sec:results-phantom}).}{13}{section*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.8}Second round: the pre-registered death rule is met}{13}{subsection.5.8}\protected@file@percent }
+\newlabel{sec:results-round2}{{5.8}{13}{Second round: the pre-registered death rule is met}{subsection.5.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{Run facts.}{13}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{J1$'$ in round two: not supported at either step count.}{13}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The death line, mechanically.}{14}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What the verdict covers.}{14}{section*.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Positive control of the round.}{14}{section*.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Other registered faces of the round.}{14}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Natural-language face on 40 trained states.}{14}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Two items of deviation 6, registered in round two.}{15}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.9}Deviations from the pre-registration}{15}{subsection.5.9}\protected@file@percent }
+\newlabel{sec:deviations}{{5.9}{15}{Deviations from the pre-registration}{subsection.5.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}What the run does and does not show}{17}{section.6}\protected@file@percent }
+\newlabel{sec:discussion}{{6}{17}{What the run does and does not show}{section.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Round two closes the question as pre-registered.}{17}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Outlook, not evidence.}{17}{section*.30}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Limitations}{17}{section.7}\protected@file@percent }
+\newlabel{sec:limits}{{7}{17}{Limitations}{section.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Supplemental read-out-floor registration, outside adjudication.}{19}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Not measured, itemised.}{19}{section*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Data and code availability}{19}{section.8}\protected@file@percent }
+\newlabel{sec:data}{{8}{19}{Data and code availability}{section.8}{}}
+\bibcite{houlsby2019}{1}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Use of AI}{20}{section.9}\protected@file@percent }
+\newlabel{sec:ai}{{9}{20}{Use of AI}{section.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {10}Conclusion}{20}{section.10}\protected@file@percent }
+\newlabel{sec:conclusion}{{10}{20}{Conclusion}{section.10}{}}
+\bibcite{lan2019albert}{2}
+\bibcite{ding2021repvgg}{3}
+\bibcite{hu2021lora}{4}
+\bibcite{li2021prefixtuning}{5}
+\bibcite{he2021unified}{6}
+\bibcite{meng2022rome}{7}
+\bibcite{decacao2021editing}{8}
+\bibcite{ilharco2022taskarithmetic}{9}
+\bibcite{sclar2023formatspread}{10}
+\bibcite{melis2017evaluation}{11}
+\bibcite{dodge2019show}{12}
+\bibcite{mizrahi2024multiprompt}{13}
+\bibcite{bouthillier2021}{14}
+\bibcite{madaan2024}{15}
+\bibcite{srivastava2022bigbench}{16}
+\bibcite{qwen3}{17}
+\bibcite{pytorch}{18}
+\bibcite{holm1979}{19}
+\bibcite{clopper1934}{20}
+\bibcite{lakens2017}{21}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Architecture facts and the mount in numbers}{22}{appendix.A}\protected@file@percent }
+\newlabel{app:arch}{{A}{22}{Architecture facts and the mount in numbers}{appendix.A}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Registered artefacts}{22}{appendix.B}\protected@file@percent }
+\newlabel{app:artefacts}{{B}{22}{Registered artefacts}{appendix.B}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Tokenizer integrity record}{23}{appendix.C}\protected@file@percent }
+\newlabel{app:tok}{{C}{23}{Tokenizer integrity record}{appendix.C}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Inherited design vocabulary and operational roles}{24}{appendix.D}\protected@file@percent }
+\newlabel{sec:canon}{{D}{24}{Inherited design vocabulary and operational roles}{appendix.D}{}}
+\@writefile{toc}{\contentsline {paragraph}{Scattering law.}{24}{section*.34}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Conservation ledger.}{24}{section*.35}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Habit layer.}{24}{section*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Executor requirement.}{24}{section*.37}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ablation canon.}{24}{section*.38}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Dual-aspect organs.}{24}{section*.39}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {E}A ledger-face registration on a separate probe}{25}{appendix.E}\protected@file@percent }
+\newlabel{sec:results-qmc2}{{E}{25}{A ledger-face registration on a separate probe}{appendix.E}{}}
+\@writefile{toc}{\contentsline {paragraph}{Supplemental horizon ladder on CPU.}{25}{section*.40}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {F}A model-in-the-loop probe of the ledger's phantom face}{26}{appendix.F}\protected@file@percent }
+\newlabel{sec:results-phantom}{{F}{26}{A model-in-the-loop probe of the ledger's phantom face}{appendix.F}{}}
+\@writefile{toc}{\contentsline {paragraph}{Design, as pinned.}{26}{section*.41}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Run facts.}{26}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Mechanical checks.}{26}{section*.43}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The phantom face triggered.}{26}{section*.44}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What the model answered, reported without a verdict.}{26}{section*.45}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Counting unit and misses of check J5. Every cell of the probe (arm $\times $ prompt line) is run twice from a fresh ledger; the target key and its value are the same at every narrow probe. The readings file records the context status of each probe and the answer of each run; this table is derived from it mechanically, and the answers of run 2 are identical to those of run 1 in every probe. The broad read with the target in the context was answered correctly in every case.}}{27}{table.7}\protected@file@percent }
+\newlabel{tab:probe-miss}{{7}{27}{Counting unit and misses of check J5. Every cell of the probe (arm $\times $ prompt line) is run twice from a fresh ledger; the target key and its value are the same at every narrow probe. The readings file records the context status of each probe and the answer of each run; this table is derived from it mechanically, and the answers of run 2 are identical to those of run 1 in every probe. The broad read with the target in the context was answered correctly in every case}{table.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Two comparisons of record.}{27}{section*.46}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{A further run on record, not adjudicated.}{27}{section*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Limits of this probe.}{27}{section*.48}\protected@file@percent }
+\gdef \@abspage@last{27}

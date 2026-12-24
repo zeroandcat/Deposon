@@ -1,0 +1,55 @@
+{
+ "item": "C3 评分段卡时算术（队382·规划面拟定值·未生效）",
+ "inputs": {
+  "per_question_s": 0.54375,
+  "per_question_anchor": "P-04 870 s÷(4 态×2×200 题)〔A8〕",
+  "upper_factor": 1.45,
+  "n_questions": 200,
+  "n_bench": 2,
+  "model_load_s": 4.07,
+  "load_anchor": "队254 机2 4090 实锚 4.07 s",
+  "win_smoke_s": 600.0,
+  "win_tail_s": 600.0,
+  "single_window_gate_s": 7200.0,
+  "price_yuan_per_gpu_h": 2.18
+ },
+ "segment_upper_s": 163.6,
+ "segment_rule": "一段＝一臂×一基准·段目录续点·断点文件＝c3_per_question.json＋c3_seg.json＋exit_rc.json〔A.55 保留制〕",
+ "by_arms": {
+  "arms_4": {
+   "n_segments": 8,
+   "total": {
+    "upper_s": 2508.8,
+    "gpu_h": 0.6969,
+    "yuan": 1.52
+   },
+   "under_single_gate": true,
+   "windows_if_segmented": 1,
+   "judge_calls_cap": 800,
+   "judge_concurrency_max": 2,
+   "judge_time_est": "不估（smoke 后定）"
+  },
+  "arms_8": {
+   "n_segments": 16,
+   "total": {
+    "upper_s": 3817.6,
+    "gpu_h": 1.0604,
+    "yuan": 2.31
+   },
+   "under_single_gate": true,
+   "windows_if_segmented": 1,
+   "judge_calls_cap": 1600,
+   "judge_concurrency_max": 2,
+   "judge_time_est": "不估（smoke 后定）"
+  }
+ },
+ "not_estimated": [
+  "生成面段（50 题×2 基准×32 token 贪心）＝在册 0 单位锚·不估不冻结·读数窗 smoke 后补",
+  "评审段（评判器双评）＝不估（主控钉定 (5)）"
+ ],
+ "candidate_forward_count": {
+  "per_arm_per_bench": 800,
+  "note": "题集 B 3 题 3 选 1→实际 797＜800·按 800 读＝保守侧"
+ },
+ "freeze_rule": "拟定值·有卡窗 smoke 锁定后先于读数冻结（S2 §三）·运行中 0 硬帽派生自停〔A.59〕"
+}

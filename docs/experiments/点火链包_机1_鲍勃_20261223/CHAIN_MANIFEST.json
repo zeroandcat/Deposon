@@ -75,7 +75,8 @@
       "remote_out_glob": "<机上输出根·按运行器头注>/run_ledger* <输出根>/stats.json <输出根>/readings*",
       "pull_to": "experiments/PR_CELL第2轮读数_鲍勃_20261223/ 下独立新目录·0 覆盖",
       "downstream": "队293 稿侧回写（干净 DONE 读数域在档→主控清门）→队294→队264r2",
-      "runner_gates_note_prev": "运行器在册：开机窗硬帽仅作点火前跑不完判据与记录基准（L163）；运行中闸＝wall 90 min＋R2-8＋2 GB（L74/L164）·性质读法（R2-9 耗时机 vs 硬帽派生自停）待主控核〔A.59〕·估时上限 3,600 s 内不触"
+      "runner_gates_note_prev": "运行器在册：开机窗硬帽仅作点火前跑不完判据与记录基准（L163）；运行中闸＝wall 90 min＋R2-8＋2 GB（L74/L164）·性质读法（R2-9 耗时机 vs 硬帽派生自停）待主控核〔A.59〕·估时上限 3,600 s 内不触",
+      "machine_note_队325": "机1 或机2 有卡开机帧均可·0 前后同机要求〔PI 2026-12-23 19:15:27 帧「0.6B相关不注重前后同机的实验，可考虑机2代机1」·供料注经两本承载〕；链包 machine 字段仍载机1＝编排默认机位；代机2 时以 --tcp-host/--tcp-port 17068 指向机2·机上钉路径经 env 传入·机上件在位与否点火前先核〔PI 2337〕；chain_m1.py 关机径/台账件名仍为机1 形制·代机2 行使前须核（当前材料未确认）；C1 专用注＝309 运行器在册实跑仅机1（队289/289r2）·机上输出根/运行器目录在机2 在位与否＝当前材料未确认→代机2 前先核"
     },
     {
       "id": "C2",
@@ -114,31 +115,108 @@
       "model_req": "0.6B＋4B 两档·4B 档在机1 在位与否＝当前材料未确认（在册仅机2 载 Qwen3-4B 档在位·队291 K1）·fp64 整模型段 ≈29.95 GB>24 GB→适配件须择逐层/移 CPU/略去登记（队295 §六.2）",
       "cmd": [],
       "remote_cwd": "",
-      "remote_out_glob": ""
+      "remote_out_glob": "",
+      "machine_note_队325": "0.6B 段适用「机1 或机2 有卡开机帧均可·0 前后同机要求」〔PI 19:15:27 帧〕；4B 段以 4B 底座在位机为准（在册仅机2 载 Qwen3-4B 档在位·队291 K1）·跨机代跑许可帧文义限 0.6B 相关实验→4B 段 0 外推",
+      "runner_candidate_note_队325": "主控供料注（两本承载·队333 验收 §三.5）载「C3 回填 runner 取用 r333（318 件让位·队333 K1 §七取用表）」→两读并注：甲读＝字面套 items[C3].runner=r333——r333（run_pr_outlook333.py `3b7af2defe4bf972`·G3 展望运行器·机2 链包 C3 行）非魔改线点火件·与 C3 魔改线 cmd 不相容→0 取；乙读＝r333 属本链包展望槽（C2）运行器候选（318 件让位）——C2 回填不在本窗范围（原书「链包其余项 0 改」·4B 底座机1 在位未确认·g3data319 未上盘机1）→留后呈主控；本窗 0 改 C2 runner/readiness"
     },
     {
       "id": "C3",
-      "name": "魔改线需卡项＝预魔改本体 GPU 实测（mvpv1／pr_strc／prestrc150 实机验证·开源门四条件之「各项测试」）",
-      "readiness": "SLOT",
-      "ignitable": false,
+      "name": "魔改线需卡项＝预魔改本体 GPU 实测（开源门「各项测试」〔A.56〕·本片段承载＝开源包 README §二 项 1–3 的机1 复测形：包布局 runner 一跑覆盖项 1 四格 G1–G4／项 2 训练面 3 步帽／项 3 全量加载；项 4/5＝新机域·项 6＝判据缺位·均 0 入本片段 cmd）",
+      "readiness": "READY",
+      "ignitable": true,
       "order": 3,
-      "source_task": "A.56 开源门定谳制·对位行魔改行「需卡未验证 6 项→到卡实测」",
+      "source_task": "队315（爱丽丝·第 468 例·令源 PI 2026-12-23 11:20:00 帧＋A.56/A.32）",
       "runner": {
-        "path": "",
-        "sha16": "",
-        "note": "点火命令/运行器＝当前材料未确认·在册仅 CPU 自检面（premod172.sh `af08d5c46b3cb39f`·BUNDLE_MANIFEST `8e4feb4b36cd1615` 22/22·SELFTEST_OK＝队282 K1 载·CPU 自检非实机判定面）"
+        "path": "（机上）/root/autodl-tmp/premod172/mvpv1/run_mvp152_fix195.py",
+        "sha16": "9d5b3cd704341dfa",
+        "note": "本地同值件＝repos/Deposon/habit-cell-deposon/mvpv1/run_mvp152_fix195.py 与 handover/premod_bundle_fix195_20261220/mvpv1/run_mvp152_fix195.py〔实算〕·premod172 预备面在位（机1 队282 22/22·机2 队254 在位）·机上 sha 由 remote_pins 行使前核"
       },
-      "local_pins": [],
-      "slot_pointer": "待前置件→魔改线行使席（爱丽丝）提供点火命令＋估时段级＋出口件清单（行使权席侧〔A.47〕）；回填后改 readiness",
-      "criteria_source": "A.35 开源判据＋A.56 四条件·架构设计件（experiments/魔改线架构设计件_爱丽丝_20261210.md 在册）",
+      "local_pins": [
+        {
+          "path": "repos/Deposon/habit-cell-deposon/mvpv1/run_mvp152_fix195.py",
+          "sha16": "9d5b3cd704341dfa"
+        },
+        {
+          "path": "repos/Deposon/habit-cell-deposon/mvpv1/PR_CELL_1_prereg_m152.json",
+          "sha16": "782b156a9e18446a"
+        }
+      ],
+      "slot_pointer": "已回填（队325）→有卡开机帧点火窗（机1 或机2）·机上钉 3 道经 env 传入后行使",
+      "criteria_source": "预注册件 PR_CELL_1_prereg_m152.json `782b156a9e18446a`（MVP-V1·runner 启动即核·漂移 fail-loud）＋开源包 README §二 项 1–3 原文＋队254 机2 读数域（跨机同值对表基准）",
       "est_s": {
-        "upper": null,
-        "basis": "在册 0 估时·当前材料未确认→0 臆造；回填前 0 入时间轴"
+        "smoke": 60,
+        "main": 600,
+        "tail": 60,
+        "upper_plan_s": 720,
+        "hard_cap_s": 2700,
+        "basis": "估·在册实测 wall 13.64 s（队254 机2 RTX 4090·m152_progress.jsonl 相位戳：钉核/分词器 08:40:52→53·加载 load_s 4.07·四格+J-CELL 至 08:41:02·A.55 保存至 08:41:03）；分段＝预案余量（冒烟 ≤60／主体 ≤600／尾块 ≤60·席侧预案值·非在册判据）；硬帽＝预注册 wall_cap_min 45＝2,700 s（运行器内闸 fail-loud）；机1 同卡型 4090（队72 实锚）算力比 1:1 假设如实注"
       },
-      "model_req": "机1 premod172 预备面在位（队282 实锚 22/22）·分词器两套 VALID_NO_DRIFT·配置 0 缺位（已兑·队282 第 409 例验收）",
-      "cmd": [],
-      "remote_cwd": "",
-      "remote_out_glob": ""
+      "model_req": "Qwen3-0.6B 底座 /root/autodl-tmp/models/Qwen3-0.6B（model.safetensors sha16 f47f71177f32bcd1·机1 在位＝队282 VALID_NO_DRIFT·机2 在位＝队210/队254）·fp32 全量加载 596,049,920 参数·盘面＝预注册 disk_cap 500 MB 量级（小件读数·pt 为 buffers 量级·机1 md0 余 12.57 G 在册）·重启后档位在位否＝点火前先核〔PI 2337〕·0 下载占位〔PI 2332〕",
+      "cmd": [
+        "env",
+        "MVP152_DEVICE=cuda",
+        "MVP152_BASE_DIR=/root/autodl-tmp/models/Qwen3-0.6B",
+        "MVP152_OUT=/root/autodl-tmp/runs/premod315_<点火窗日期>/mvp/out",
+        "MVP152_PT_DIR=/root/autodl-tmp/runs/premod315_<点火窗日期>/mvp/pt",
+        "MVP152_A55_LATEST=/root/autodl-tmp/runs/premod315_<点火窗日期>/mvp/a55/latest_pt",
+        "MVP152_A55_BEST=/root/autodl-tmp/runs/premod315_<点火窗日期>/mvp/a55/best_pt",
+        "/root/miniconda3/bin/python3",
+        "mvpv1/run_mvp152_fix195.py"
+      ],
+      "remote_cwd": "/root/autodl-tmp/premod172",
+      "remote_out_glob": "/root/autodl-tmp/runs/premod315_<点火窗日期>/mvp/out/*",
+      "_prev_队325": {
+        "name": "魔改线需卡项＝预魔改本体 GPU 实测（mvpv1／pr_strc／prestrc150 实机验证·开源门四条件之「各项测试」）",
+        "readiness": "SLOT",
+        "ignitable": false,
+        "order": 3,
+        "source_task": "A.56 开源门定谳制·对位行魔改行「需卡未验证 6 项→到卡实测」",
+        "runner": {
+          "path": "",
+          "sha16": "",
+          "note": "点火命令/运行器＝当前材料未确认·在册仅 CPU 自检面（premod172.sh `af08d5c46b3cb39f`·BUNDLE_MANIFEST `8e4feb4b36cd1615` 22/22·SELFTEST_OK＝队282 K1 载·CPU 自检非实机判定面）"
+        },
+        "local_pins": [],
+        "remote_pins": null,
+        "slot_pointer": "待前置件→魔改线行使席（爱丽丝）提供点火命令＋估时段级＋出口件清单（行使权席侧〔A.47〕）；回填后改 readiness",
+        "criteria_source": "A.35 开源判据＋A.56 四条件·架构设计件（experiments/魔改线架构设计件_爱丽丝_20261210.md 在册）",
+        "est_s": {
+          "upper": null,
+          "basis": "在册 0 估时·当前材料未确认→0 臆造；回填前 0 入时间轴"
+        },
+        "model_req": "机1 premod172 预备面在位（队282 实锚 22/22）·分词器两套 VALID_NO_DRIFT·配置 0 缺位（已兑·队282 第 409 例验收）",
+        "cmd": [],
+        "remote_cwd": "",
+        "remote_out_glob": ""
+      },
+      "remote_pins": [
+        {
+          "path_env": "CHAIN_C3_RUNNER_REMOTE",
+          "sha16": "9d5b3cd704341dfa",
+          "note": "机上 runner 路径经 env 传入·0 预填"
+        },
+        {
+          "path_env": "CHAIN_C3_PREREG_REMOTE",
+          "sha16": "782b156a9e18446a",
+          "note": "机上预注册件路径经 env 传入"
+        },
+        {
+          "path_env": "CHAIN_C3_BASE_REMOTE",
+          "sha16": "f47f71177f32bcd1",
+          "note": "机上 model.safetensors 路径经 env 传入"
+        }
+      ],
+      "cmd_note": "参数面逐项取在册值（README §四 运行前提＋队210 run_p1_m210.sh L23/L26 env 四路径＋队254 本包布局缺省 prereg/prestrc）；仅输出根 4 值的目录名＝新目录候选（<点火窗日期> 回填时实填·唯一可变位）；0 臆造 runner 参数。解释器用全径＝env_premod172.sh PREMOD172_PY（SSH 非登录不读 rc·队172 注）；A.55 目录缺省落新目录＝机1 既有 A.55 pt 0 触",
+      "remote_out_glob_note": "chain_m1.py pull()＝单串整体 quote 的 scp 形制（L114–118）→本片段给单 glob（out/* 递归含 logs/registry/ledgers）；pt 件留机（队254 同径）；stdout 由编排器回传面承载",
+      "pull_to": "experiments/魔改线GPU实测读数_爱丽丝_<日期>/ 下独立新目录·0 覆盖",
+      "downstream": "读数与队254 机2 run_summary `18b43abf30d8bad7` 逐位对表（跨机同值否）→主控定谳〔A.45〕→开源门「各项测试」面的机1 复测记录",
+      "candidate_note": "命令与估时齐→READY 候选。性质如实注＝项 1–3 已于机2 有卡窗验证（队254·第 357 例验收采认）→本条为机1 跨机复测形，非缺位补测；是否占机1 开机窗实用段归主控定谳〔A.45〕／回填归鲍勃。",
+      "optional_tail_note_队325": "可选尾项语义〔主控队315 验收 §三.1 定谳〕＝项 1–3 已于机2 有卡窗验证（队254·第 357 例验收采认）→本条为跨机复测形·非缺位补测·order 置 C1/C2 后·余量充裕方点火·0 占主序；如实注＝chain_m1.py 现无「可选尾项」逐项余量门（READY 项按序全点火·门仅点火前一次）→是否点火由点火窗席侧按余量自择（ignitable 置 false 后链包即跳过）",
+      "machine_note_队325": "机1 或机2 有卡开机帧均可·0 前后同机要求〔PI 2026-12-23 19:15:27 帧「0.6B相关不注重前后同机的实验，可考虑机2代机1」·供料注经两本承载〕；链包 machine 字段仍载机1＝编排默认机位；代机2 时以 --tcp-host/--tcp-port 17068 指向机2·机上钉路径经 env 传入·机上件在位与否点火前先核〔PI 2337〕；chain_m1.py 关机径/台账件名仍为机1 形制·代机2 行使前须核（当前材料未确认）",
+      "placeholder_note_队325": "cmd/remote_out_glob 内 <点火窗日期>＝片段占位（唯一可变位·0 预填）→chain_m1.py 无占位替换机制（逐元素 quote 原样下发）·点火窗须在点火前实填并重生成链包清单·未实填即 0 点火",
+      "readiness_note_队325": "READY＝命令与估时齐（队315 片段·验收例 490 采认）；跨机复测可选尾项",
+      "readiness_candidate": "READY",
+      "ignitable_candidate": true
     },
     {
       "id": "C4",
@@ -170,6 +248,160 @@
       "remote_out_glob": "",
       "readiness_prev": "SLOT",
       "amend_note": "[修正·队310 验收·队311 回填] 已兑→slot 销记：run_ledger 末事件 status=done·2026-12-21T23:23:50（回执_主控_队245验收_20261222·回执_主控_队310验收 §三.2）"
+    },
+    {
+      "id": "C5",
+      "fragment_id": "C3-strc-326",
+      "name": "魔改线项6＝patch 的语义正确性（开源门「各项测试」〔A.56〕·判据候选 P-326-06·未生效＋写面修订件·丙形行使器）·链包条目 C5（回填自队326 二批片段·判据候选 P-326-06 经主控验收例 495 采认生效）·[修正·队339] 入口换 r328 修订件（CMD-6R·增列 C6-5 t0 前向对照片段）·r326 件 bc304ec7e8f9403c 让位（旧值整存 _prev_队339）",
+      "readiness": "READY",
+      "ignitable": true,
+      "order": 5,
+      "order_note_队325": "C4（EXCLUDED·order 4）为已兑留档条目·本条 order=5 置其后＝C1/C2 后尾段",
+      "source_task": "队326（爱丽丝·第 491 例）·回填＝队325（鲍勃）＋队328 slot 增补片段 `70617a55abcf8970`/115（爱丽丝·验收例 508 采认为回填候选）·回填＝队339（鲍勃）",
+      "runner": {
+        "path": "（机上）<PKG_DIR>/strc_edit_c_v1_outroot_r328.py",
+        "sha16": "bbeb16be9802f092",
+        "note": "r326 修订件 bc304ec7e8f9403c（+7/−1 vs 原件）之上增列 C6-5 采集段＝vs r326 +68/−0·vs 原件 f2462a2b325f6883 +75/−1·原件触及仅 L14·值面 0 改·r326/原件 0 触；本地件位＝魔改线行使席私区 win_premod328_20261223/（他席私区·本窗只读 0 触）；ast.parse rc=0＝队328 K1 §三.2 载值；实机首跑＝点火窗首步·真机冒烟锚未证如实注；r326 修订件 bc304ec7e8f9403c 让位"
+      },
+      "local_pins": [
+        {
+          "path": "agents/6af675ea2ac8b49dca4b0351/win_premod328_20261223/strc_edit_c_v1_outroot_r328.py",
+          "sha16": "bbeb16be9802f092",
+          "note": "r328 修订件（私区·只读）·队339 实算 MATCH"
+        },
+        {
+          "path": "repos/Deposon/habit-cell-deposon/pr_strc/strc_edit_c_v1.py",
+          "sha16": "f2462a2b325f6883"
+        },
+        {
+          "path": "handover/爱丽丝_队326_P项6_patch语义正确性判据候选_20261223.md",
+          "sha16": "23e124aacac41873",
+          "note": "C6-1–4·已生效（验收例 495）·队325 增列沿·队339 实算 MATCH"
+        },
+        {
+          "path": "handover/爱丽丝_队328_P项6_C6-5增补_20261223.md",
+          "sha16": "46af6ecdb3fb4e8f",
+          "note": "C6-5a/b·生效预注册增补（验收例 508）·队339 增列·实算 MATCH"
+        }
+      ],
+      "remote_pins": [
+        {
+          "path_env": "CHAIN_C3D_STRC_R_REMOTE",
+          "sha16": "bbeb16be9802f092",
+          "note": "机上修订件路径经 env 传入（r328·sha bbeb16be9802f092）"
+        },
+        {
+          "path_env": "CHAIN_C3D_BASE_REMOTE",
+          "sha16": "f47f71177f32bcd1",
+          "note": "沿二批"
+        }
+      ],
+      "slot_pointer": "[修正·队339] 已回填（队325 回填→队339 入口换 r328）→机1 或机2 有卡开机帧点火窗（后继机面窗＝队335／队340 及后继机1 点火窗取用）·机上钉 2 道经 env 传入后行使",
+      "criteria_source": "handover/爱丽丝_队326_P项6_patch语义正确性判据候选_20261223.md（C6-1–4·已生效）＋handover/爱丽丝_队328_P项6_C6-5增补_20261223.md（C6-5a/b·增补·生效（主控采认后））＋README §二 项6 原文＋队72 段档基准＋增补件 P-328-06 `46af6ecdb3fb4e8f`/40（生效预注册增补·回执_主控_队328验收 §三.1·验收例 508）",
+      "est_s": {
+        "smoke": 60,
+        "main": 120,
+        "tail": 60,
+        "upper_plan_s": 240,
+        "hard_cap_s": 600,
+        "basis": "估·队72 回执 L29 实录 wall 70.2 s（load 32.6／train 27.1／save 10.5·4090）；×2 重复 ≤480 s；硬帽＝行使器内闸 WALL_CAP_S 600"
+      },
+      "model_req": "Qwen3-0.6B /root/autodl-tmp/models/Qwen3-0.6B（sha16 f47f71177f32bcd1·机1 队282／机2 队254 在位）·bf16·显存 ≥20 GB（队72 实录 20,391 MiB）·DISK 门 10 GB（SAVE 前 12 GB）",
+      "cmd": [
+        "env",
+        "STRC_EDIT_WORK=/root/autodl-tmp/runs/premod328_<点火窗日期>/strc_c",
+        "/root/miniconda3/bin/python3",
+        "<PKG_DIR>/strc_edit_c_v1_outroot_r328.py"
+      ],
+      "cmd_note": "全串（修订件 sha 钉 bbeb16be9802f092＋底座 sha 钉）见 win_premod328_20261223/premod328_cmds.sh CMD-6R；_r2 重复＝改 STRC_EDIT_WORK 后缀 _r2；守卫 rc=20 沿；CMD-6R 与本 cmd 逐项对位核达（队339：STRC_EDIT_WORK／解释器全径／修订件名三要素同·CMD-6R 内两道 sha 钉由 remote_pins 段承载·cd <PKG_DIR>＝remote_cwd）；_r2 重复＝改 STRC_EDIT_WORK 后缀 _r2（第二条命令·本条目仅载首跑·沿队325 注）",
+      "remote_cwd": "<PKG_DIR>",
+      "remote_out_glob": "/root/autodl-tmp/runs/premod328_<点火窗日期>/strc_c*/* /root/autodl-tmp/runs/premod328_<点火窗日期>/strc_c*/strc_c6_5_t0_forward.json",
+      "remote_out_glob_note": "[修正·队339] 出口根 premod326→premod328；母件 glob strc_c*/* 沿队325 核定形；增列件 strc_c6_5_t0_forward.json（r328 L174 写入 STRC_EDIT_WORK＝…/strc_c/）另列单 glob＝显式钉·模式上为母 glob 所覆盖（该件将被重复 scp 一次·同字节·代价 1 件）·两 glob 空格分列＝chain_m1.py pull() 逐 glob 形制可达（pulltest325_out.json）；pt 件留机沿",
+      "pull_to": "experiments/魔改线GPU实测读数_爱丽丝_<日期>/ 下独立新目录·0 覆盖",
+      "downstream": "C6-1–4＋C6-5a/b 机械对表＋队72 三计数对表→主控定谳〔A.45〕→README §二 项6 升格候选（结构位句＋训练前前向等价采集面句·0 行为语义效果声明）",
+      "machine_note_队325": "机1 或机2 有卡开机帧均可·0 前后同机要求〔PI 2026-12-23 19:15:27 帧「0.6B相关不注重前后同机的实验，可考虑机2代机1」·供料注经两本承载〕；链包 machine 字段仍载机1＝编排默认机位；代机2 时以 --tcp-host/--tcp-port 17068 指向机2·机上钉路径经 env 传入·机上件在位与否点火前先核〔PI 2337〕；chain_m1.py 关机径/台账件名仍为机1 形制·代机2 行使前须核（当前材料未确认）",
+      "readiness_note_队325": "READY＝判据已生效（验收例 495）＋命令在册（CMD-6·修订件 `bc304ec7e8f9403c`/224·队326 K1 载值）·参数面以队326 K1 §二③为准·增补候选 C6-5 归队328",
+      "prerequisites_队325": [
+        "机1 或机2 有卡开机帧",
+        "修订件 strc_edit_c_v1_outroot_r326.py 上盘（本地源件在属席私区·共享位缺）＋两端 sha256 对表＝bc304ec7e8f9403c",
+        "<PKG_DIR>／<点火窗日期> 实填后重生成链包清单",
+        "底座 model.safetensors sha16 f47f71177f32bcd1 机上先核〔PI 2337〕"
+      ],
+      "placeholder_note_队325": "<PKG_DIR>／<点火窗日期>＝片段占位（0 预填）·chain_m1.py 无占位替换机制→点火窗实填后方可点火",
+      "candidate_note": "命令（修订件·写面改独立新目录）＋判据候选齐；readiness＝判据生效后方可入读数面（主控定谳②）；t0 前向对照片段＝缺口①（判据增补候选 C6-5·待主控定夺）",
+      "readiness_candidate": "READY",
+      "ignitable_candidate": true,
+      "machine_domain": "机1/机2 通用（Qwen3-0.6B 底座在位·队282/队254）",
+      "machine_condition": "机1/机2 有卡开机帧 ∧ 判据 P-326-06 生效 ∧ 增补件 P-328-06 生效 ∧ 底座 sha f47f71177f32bcd1 在位",
+      "_prev_队339": {
+        "name": "魔改线项6＝patch 的语义正确性（开源门「各项测试」〔A.56〕·判据候选 P-326-06·未生效＋写面修订件·丙形行使器）·链包条目 C5（回填自队326 二批片段·判据候选 P-326-06 经主控验收例 495 采认生效）",
+        "source_task": "队326（爱丽丝·第 491 例）·回填＝队325（鲍勃）",
+        "runner": {
+          "path": "（机上）<PKG_DIR>/strc_edit_c_v1_outroot_r326.py",
+          "sha16": "bc304ec7e8f9403c",
+          "note": "原件 strc_edit_c_v1.py `f2462a2b325f6883`（包内·0 触·写面 WORK 硬编码 L14）→修订件仅改写面（env STRC_EDIT_WORK＋守卫 rc=20）·diff 登记见窗域 rev326_diff.txt；本地件位＝魔改线行使席私区 win_premod326_20261223/（他席私区·本窗 0 读〔C.12〕）→不列 local_pins·sha16 取队326 K1 §四载值·机上钉行使前核同值"
+        },
+        "local_pins": [
+          {
+            "path": "agents/6af675ea2ac8b49dca4b0351/win_premod326_20261223/strc_edit_c_v1_outroot_r326.py",
+            "sha16": "bc304ec7e8f9403c"
+          },
+          {
+            "path": "repos/Deposon/habit-cell-deposon/pr_strc/strc_edit_c_v1.py",
+            "sha16": "f2462a2b325f6883"
+          },
+          {
+            "path": "handover/爱丽丝_队326_P项6_patch语义正确性判据候选_20261223.md",
+            "sha16": "23e124aacac41873",
+            "note": "片段载「见 K1 指纹表」→队325 实算回填"
+          }
+        ],
+        "remote_pins": [
+          {
+            "path_env": "CHAIN_C3D_STRC_R_REMOTE",
+            "sha16": "bc304ec7e8f9403c",
+            "note": "机上修订件路径经 env 传入"
+          },
+          {
+            "path_env": "CHAIN_C3D_BASE_REMOTE",
+            "sha16": "f47f71177f32bcd1",
+            "note": "机上 model.safetensors 路径经 env 传入"
+          }
+        ],
+        "slot_pointer": "已回填（队325）→机1 或机2 有卡开机帧点火窗·机上钉 2 道经 env 传入后行使",
+        "criteria_source": "handover/爱丽丝_队326_P项6_patch语义正确性判据候选_20261223.md（C6-1–4·未生效）＋README §二 项6 原文＋队72 段档基准（判据候选 `23e124aacac41873`·主控验收例 495 采认生效）",
+        "cmd": [
+          "env",
+          "STRC_EDIT_WORK=/root/autodl-tmp/runs/premod326_<点火窗日期>/strc_c",
+          "/root/miniconda3/bin/python3",
+          "<PKG_DIR>/strc_edit_c_v1_outroot_r326.py"
+        ],
+        "cmd_note": "全串（含修订件 sha 钉＋底座 sha 钉）见 premod326_cmds.sh CMD-6；_r2 重复＝改 STRC_EDIT_WORK 后缀 _r2；0 落队72 段档域 strcedit62_c_20261217（守卫 rc=20）；片段所载 _r2 重复（改 STRC_EDIT_WORK 后缀 _r2）＝第二条命令·本条目仅载首跑·是否拆为独立条目见呈主控位",
+        "remote_out_glob": "/root/autodl-tmp/runs/premod326_<点火窗日期>/strc_c*/*",
+        "remote_out_glob_note": "多文件列举形＝chain_m1.py pull() 单串整体 quote 形制下是否可达未核〔队315 顺带检出·队325 核修〕→回填时按属席核定形单 glob strc_c*/*→队325 核定＝采片段建议形单 glob strc_c*/*（含 _r2 目录）·修正后 pull() 逐 glob 分列·空格多 glob 亦可达（pulltest325_out.json）",
+        "downstream": "C6-1–4 机械对表＋队72 三计数对表→主控定谳〔A.45〕→README §二 项6 升格候选（仅结构位句·0 效果声明）",
+        "readiness_note_队325": "READY＝判据已生效（验收例 495）＋命令在册（CMD-6·修订件 `bc304ec7e8f9403c`/224·队326 K1 载值）·参数面以队326 K1 §二③为准·增补候选 C6-5 归队328",
+        "prerequisites_队325": [
+          "机1 或机2 有卡开机帧",
+          "修订件 strc_edit_c_v1_outroot_r326.py 上盘（本地源件在属席私区·共享位缺）＋两端 sha256 对表＝bc304ec7e8f9403c",
+          "<PKG_DIR>／<点火窗日期> 实填后重生成链包清单",
+          "底座 model.safetensors sha16 f47f71177f32bcd1 机上先核〔PI 2337〕"
+        ],
+        "candidate_note": "命令（修订件·写面改独立新目录）＋判据候选齐；readiness＝判据生效后方可入读数面（主控定谳②）；t0 前向对照片段＝缺口①（判据增补候选 C6-5·待主控定夺）",
+        "readiness_candidate": "CMD_READY_AWAIT_CRITERIA",
+        "ignitable_candidate": false,
+        "machine_condition": "机1/机2 有卡开机帧 ∧ 判据 P-326-06 生效 ∧ 底座 sha f47f71177f32bcd1 在位"
+      },
+      "est_s_basis_addendum_队339": "t0 段估时不写（在册 0 同形前向实测）·hard_cap_s=600 0 改·段耗时以 ignite_log C6_5_T0 行段级回填；二批 est_s 数值 0 改（未计 t0 段如实注）；est_s 数值 0 改（smoke 60／main 120／tail 60／upper_plan_s 240／hard_cap_s 600）＝t0 段未计如实注·点火窗按 ignite_log C6_5_T0 行回填后重估",
+      "prerequisites_队339": [
+        "机1 或机2 有卡开机帧",
+        "修订件 strc_edit_c_v1_outroot_r328.py 上盘（本地源件在属席私区 win_premod328_20261223/）＋两端 sha256 对表＝bbeb16be9802f092",
+        "<PKG_DIR>／<点火窗日期> 实填后重生成链包清单",
+        "底座 model.safetensors sha16 f47f71177f32bcd1 机上先核〔PI 2337〕",
+        "判据 P-326-06（验收例 495）＋增补件 P-328-06（验收例 508）均生效＝已达"
+      ],
+      "readiness_note_队339": "[修正·队339] readiness=READY／ignitable=true 维持现值（非升格）＝判据 P-326-06＋P-328-06 均生效（增补件载 CMD_READY_AWAIT_CRITERIA 的待采认条件已由队328 验收清除）＋命令 CMD-6R 在册＋估时齐；r328 实机首跑未证＝点火窗首步冒烟锚·锚不达即 fail 停",
+      "disk_need_bytes_note_队339": "disk_need_bytes＝在册 0 载值·本窗 0 臆造（增补片段未列）；运行器内闸＝DISK_GATE_B 10,000,000,000 B（写前）／SAVE 前 12,000,000,000 B（r328 L25/L100/L214·队328 件载值）＝机上 Avail 门·非本地点位需求；chain_m1.py 现无 disk_need_bytes 消费段→本窗无派生值可重算·如实列"
     }
   ],
   "excluded": [
@@ -196,6 +428,16 @@
     {
       "name": "C4 PR_CONTRAST 对照系（9 态）",
       "reason": "[修正·队310 验收·队311 回填] 已兑（队245 run_ledger done 直证·主控定谳）→非候卡件·items 内条目留档 readiness=EXCLUDED"
+    },
+    {
+      "name": "魔改线项4＝strata 推理引擎 GPU 实启（C3-strata-326）",
+      "reason": "[修正·队325·鲍勃] 新机(:21730) 域〔主控队326 验收定谳②／GOAL 两本承载〕→机1 链包 0 入·归新机链",
+      "note_队339": "[修正·队339] 增补片段 C3-strata-326（`70617a55abcf8970`）＝probe_request 占位态 FORM_PLACEHOLDER_NOT_EXECUTABLE（形制件 handover/爱丽丝_队328_P项4_推理探针请求形制_20261223.md·协议源 S1–S4）＋增补件 P-328-04 生效（验收例 508）；本机链包 items 0 在册该片段 id→0 强入·维持 excluded；probe_request 0 入 cmd·协议源补位归后继新机点火窗"
+    },
+    {
+      "name": "魔改线项5＝35B 族跨版本分词探针 A 臂 CPU 前置项（C3-tok-326）",
+      "reason": "[修正·队325·鲍勃] 鲍勃自择〔A.47〕0 列入 items＝①A 臂（5.24.1 基准）对表命令 CMD-5C 未编制（队328 未出列）→0 可回填命令 ②CPU 项入有卡窗编排器＝落 S2 准备段计空转〔A.36〕占空转门 ③B/S 臂属新机域；A 臂件编制达后可另立 CPU 条目/无卡窗行使",
+      "note_队339": "[修正·队339] 增补片段 C3-tok-326（`70617a55abcf8970`）＝A 臂条目 readiness 候选 CMD_READY_AWAIT_ACCEPT（a_arm 块＝cmds `36544beecd4eec17` CMD5E/5A/5C2＋a_env `53d01957c40ab797`＋增补件 P-328-05 `84031344ce34f74e` 生效·验收例 508）；本机链包 items 0 在册该片段 id→0 强入·维持 excluded；本窗 0 入 cmd 可执行声明·执行归机面条件窗（队340 在册）"
     }
   ],
   "amend_log": [
@@ -208,6 +450,32 @@
         "C1.runner_gates_note 回填（旧值存 runner_gates_note_prev）",
         "C4 readiness SLOT→EXCLUDED（旧值存 readiness_prev）",
         "C3 0 预填维持（候队315）"
+      ]
+    },
+    {
+      "by": "队325·鲍勃",
+      "tag": "[修正·队325·鲍勃]",
+      "chain_manifest_sha16_before": "66bfe9ed4e05a69f",
+      "archived_as": "agents/6af676c5ba1be9017e5fe8c7/win_chain325_20261223/CHAIN_MANIFEST_机1_队325回填前_66bfe9ed4e05a69f.json",
+      "changes": [
+        "C3 回填（队315 片段 13 键）＋readiness SLOT→READY／ignitable false→true（旧值整存 C3._prev_队325）·order 3 0 改·可选尾项注记",
+        "C5 新条目（项6·队326 二批片段 C3-strc-326·判据已生效）READY／order 5",
+        "C1/C2/C3/C5 增 machine_note_队325（机1 或机2 有卡开机帧均可·增列 0 改值）",
+        "C2 增 runner_candidate_note_队325（r333 两读并注·0 改值）",
+        "excluded 增 2 行（项4 新机域 0 入／项5 A 臂 CPU 前置项自择 0 列）",
+        "chain_m1.py pull() 单串整体 quote→逐 glob 分列（+21/−4 行·diff 登记窗域 rev325_m1_diff.txt）"
+      ]
+    },
+    {
+      "by": "队339·鲍勃",
+      "tag": "[修正·队339·鲍勃]",
+      "chain_manifest_sha16_before": "70709c2ecbbcbaaa",
+      "archived_as": "agents/6af676c5ba1be9017e5fe8c7/win_chain339_20261223/CHAIN_MANIFEST_机1_队339回填前_70709c2ecbbcbaaa.json",
+      "changes": [
+        "C5 入口换 r328（runner／local_pins／remote_pins／cmd／cmd_note／criteria_source／downstream／出口 glob 根 premod326→premod328 并增列 strc_c6_5_t0_forward.json）·旧值整存 C5._prev_队339·增 est_s_basis_addendum_队339／prerequisites_队339／readiness_note_队339／disk_need_bytes_note_队339",
+        "C5 readiness=READY／ignitable=true 维持现值·order 5 0 改·est_s 数值 0 改",
+        "excluded 项4／项5 两行追加 note_队339 指针（片段 id 不属本链包 items→0 强入）",
+        "chain_m1.py 0 触"
       ]
     }
   ]

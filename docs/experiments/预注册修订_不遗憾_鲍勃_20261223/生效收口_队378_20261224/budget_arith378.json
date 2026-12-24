@@ -1,0 +1,96 @@
+{
+ "item": "C1 卡时预算重算（队378·优化后上界·拟定值·未生效）",
+ "inputs": {
+  "smoke": 600.0,
+  "train_per_state": 23.3625,
+  "fp64_cache": 1173.0,
+  "readout_per_unit": 68.0,
+  "stats": 30.0,
+  "n_probes": 8,
+  "n_states": 10,
+  "child_start_upper": 600.0,
+  "price_yuan_per_gpu_h": 2.18,
+  "single_window_gate_s": 7200,
+  "anchors": "S2_C1-C3卡时预算口径_队371 §一 A1/A2/A4（只读）"
+ },
+ "current_code_path": {
+  "smoke": 600.0,
+  "train_states": 233.625,
+  "fp64_cache": 1173.0,
+  "readout_8probe": 544.0,
+  "a6_two_children": 5851.875,
+  "stats": 30.0,
+  "upper_s": 8432.5,
+  "gpu_h": 2.3424,
+  "yuan": 5.11
+ },
+ "optimized_pinned_by_controller": {
+  "formula": "现码径 − 2×(fp64 缓存 1,173＋重训 234)＝5,619.2（回执_主控_队371验收 §二.3 值）",
+  "upper_s": 5619.2,
+  "gpu_h": 1.5609,
+  "yuan": 3.4,
+  "note": "子进程启动段 0 计"
+ },
+ "optimized_conservative": {
+  "smoke": 600.0,
+  "train_states": 233.625,
+  "fp64_cache": 1173.0,
+  "readout_8probe": 544.0,
+  "a6_two_children": 4238.625,
+  "stats": 30.0,
+  "upper_s": 6819.2,
+  "gpu_h": 1.8942,
+  "yuan": 4.13,
+  "note": "子进程启动段 2×600 计入（保守上界读法·席侧补列）"
+ },
+ "under_single_window_gate": {
+  "pinned": true,
+  "conservative": true,
+  "margin_conservative_s": 380.8
+ },
+ "segmented_fallback": {
+  "segment_s": [
+   5233.3,
+   4633.3,
+   4104.6
+  ],
+  "total_s": 13971.2,
+  "each_under_gate": true,
+  "detail": [
+   {
+    "with_smoke": true,
+    "n_states": 4,
+    "smoke": 600.0,
+    "train_states": 93.45,
+    "fp64_cache": 1173.0,
+    "readout_8probe": 217.6,
+    "a6_two_children": 3119.25,
+    "stats": 30.0,
+    "upper_s": 5233.3
+   },
+   {
+    "with_smoke": false,
+    "n_states": 4,
+    "smoke": 0,
+    "train_states": 93.45,
+    "fp64_cache": 1173.0,
+    "readout_8probe": 217.6,
+    "a6_two_children": 3119.25,
+    "stats": 30.0,
+    "upper_s": 4633.3
+   },
+   {
+    "with_smoke": false,
+    "n_states": 2,
+    "smoke": 0,
+    "train_states": 46.725,
+    "fp64_cache": 1173.0,
+    "readout_8probe": 108.8,
+    "a6_two_children": 2746.125,
+    "stats": 30.0,
+    "upper_s": 4104.6
+   }
+  ]
+ },
+ "freeze_rule": "预算为规划面拟定值·有卡窗 smoke 锁定后、先于读数冻结（S2 §三）·运行中 0 硬帽派生自停〔A.59〕"
+}

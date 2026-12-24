@@ -1,0 +1,152 @@
+{
+ "schema": "cpu303_readings_v1",
+ "window": "队303 预注册修订 CPU 可跑登记项即排窗（第 448 例）",
+ "seat": "鲍勃-实验分析师（6af676c5ba1be9017e5fe8c7）",
+ "gpu_hours": 0.0,
+ "cpu_wall_minutes_p10": 1.8,
+ "exit_table": [
+  {
+   "item": "P-06",
+   "exit_state": "登记出口（证据件·fire289 aborted 面）",
+   "reading": {
+    "rho_seed0": 0.9999999999981185,
+    "rho_q95": 1.000000000001517
+   },
+   "gate_verbatim": "rho＜0.1→升格候选；rho≥0.1→无实益·销记候选",
+   "mechanical_side": "rho≥0.1 侧",
+   "death_line": "0（登记面）·未触发",
+   "scope_caveat": "tau_num_fp64 范围＝读出全链 fp64/longdouble·训练 dtype 仍 fp32（fp64 训练重算未实现）→P-06 H1「fp64 全链」未被该读数覆盖"
+  },
+  {
+   "item": "P-08",
+   "exit_state": "环境缺位（受阻）",
+   "reading": {
+    "rendered_with": "transformers 5.26.0 only",
+    "inputs_sha16": "5e3dd5e078d4d683",
+    "token_ids_sha16": "62009454ba4006cf",
+    "n_inputs": 20
+   },
+   "gate": "跨版本 20/20 对比未执行",
+   "death_line": "未触发·前置（本地双 env）未达"
+  },
+  {
+   "item": "P-09",
+   "exit_state": "机械读数：TOST 字面成立（90% CI 整体在 ±0.01 nat 内）·95% CI 未整体落在 ±0.01 外·但 95% CI 不含 0",
+   "reading": {
+    "sep_mean": -0.006188149639526408,
+    "ci95": [
+     -0.0069922057766525,
+     -0.005384093502400316
+    ],
+    "ci90": [
+     -0.0068589585793989655,
+     -0.00551734069965385
+    ],
+    "TOST_equiv_accepted": true,
+    "ci95_entirely_outside_pm0.01": false,
+    "ci95_excludes_zero": true
+   },
+   "death_line": "base≠cell-off 逐位核＝50/50 相等·未触发"
+  },
+  {
+   "item": "P-10",
+   "exit_state": "自洽保持（机械面：5/5 点 SELF-CONSISTENT·门 0 触发·同点重复 5/5 逐位同）",
+   "reading": {
+    "points": {
+     "12": {
+      "digest": "7c074aebae6bded5",
+      "repeat_equal": true,
+      "anchor_match": true,
+      "verdict": "SELF-CONSISTENT",
+      "r_share": 0.9411764705882353,
+      "util_R": 0.8951048951048951,
+      "util_A": 0.9459007352941177,
+      "phantom_pain": 0.0011077210097751521,
+      "selectivity": 0.9988922789902248,
+      "n_reads": 267,
+      "D": 257285,
+      "delta_r_share": 0.0,
+      "delta_util_R": 0.0,
+      "gate_3_256": false
+     },
+     "24": {
+      "digest": "20230071275921a3",
+      "repeat_equal": true,
+      "anchor_match": true,
+      "verdict": "SELF-CONSISTENT",
+      "r_share": 0.9411764705882353,
+      "util_R": 0.8951048951048951,
+      "util_A": 0.9465625,
+      "phantom_pain": 0.0018060707280601247,
+      "selectivity": 0.9981939292719398,
+      "n_reads": 279,
+      "D": 257465,
+      "delta_r_share": 0.0,
+      "delta_util_R": 0.0,
+      "gate_3_256": false
+     },
+     "30": {
+      "digest": "4623a62281a2b658",
+      "repeat_equal": true,
+      "anchor_match": null,
+      "verdict": "SELF-CONSISTENT",
+      "r_share": 0.9411764705882353,
+      "util_R": 0.8951048951048951,
+      "util_A": 0.9468933823529412,
+      "phantom_pain": 0.002154879540292365,
+      "selectivity": 0.9978451204597076,
+      "n_reads": 285,
+      "D": 257555,
+      "delta_r_share": 0.0,
+      "delta_util_R": 0.0,
+      "gate_3_256": false
+     },
+     "42": {
+      "digest": "604fa718d59d8388",
+      "repeat_equal": true,
+      "anchor_match": null,
+      "verdict": "SELF-CONSISTENT",
+      "r_share": 0.9411764705882353,
+      "util_R": 0.8951048951048951,
+      "util_A": 0.9475551470588235,
+      "phantom_pain": 0.00285176634915708,
+      "selectivity": 0.9971482336508429,
+      "n_reads": 297,
+      "D": 257735,
+      "delta_r_share": 0.0,
+      "delta_util_R": 0.0,
+      "gate_3_256": false
+     },
+     "48": {
+      "digest": "f9b135261cfed585",
+      "repeat_equal": true,
+      "anchor_match": true,
+      "verdict": "SELF-CONSISTENT",
+      "r_share": 0.9411764705882353,
+      "util_R": 0.8951048951048951,
+      "util_A": 0.9478860294117647,
+      "phantom_pain": 0.0031998448560069813,
+      "selectivity": 0.996800155143993,
+      "n_reads": 303,
+      "D": 257825,
+      "delta_r_share": 0.0,
+      "delta_util_R": 0.0,
+      "gate_3_256": false
+     }
+    }
+   },
+   "death_line": "守恒不自洽→未触发"
+  }
+ ],
+ "cross_family_check": {
+  "calls": 1,
+  "max_calls": 3,
+  "model_requested": "kimi-k3.1-pro",
+  "model_field": "kimi-k3.1-pro（对表合）",
+  "http": 200,
+  "finish": "length",
+  "resp_chars": 0,
+  "verdict": "不达（回单正文 0 字）·按供料注 0 重试·替代＝席侧机械实算〔A.48②〕"
+ },
+ "judgement": "0 自断·出口态机械呈主控〔A.45〕"
+}

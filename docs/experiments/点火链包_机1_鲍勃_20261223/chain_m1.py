@@ -112,11 +112,28 @@ def tcp_open(host, port, timeout=4):
 
 
 def pull(ctx, remote_glob, local_dir):
-    """提取式拉回（按项 globs）·失败不中断链·记事件"""
+    """提取式拉回（按项 globs）·失败不中断链·记事件
+    [修正·队325·鲍勃] 单串整体 quote（"u@h:a/* b/*"）→逐 glob 分列各自 quote（u@h:a/* u@h:b/* …）
+    依据＝CPU 干跑复现（win_chain325_20261223/pulltest325_out.json·本地假 scp·非真 scp）：
+      旧协议语义＝仅首词作源（静默漏拉）／SFTP 语义＝含空格整串无匹配 rc=1
+    逐 glob 分次 scp：一条 glob 失败不拦其余·返回 rc=首个非 0·err 载「失败数/总数＋末错」
+    局限：glob 内路径含空格、brace {a,b} 展开形不在本件支持面→出口件用空格分隔的多条单 glob"""
+    globs = remote_glob.split()
+    if not globs:
+        return 2, "remote_out_glob 为空·0 拉回"
     os.makedirs(local_dir, exist_ok=True)
-    full = ctx["scp_cmd"] + " -r " + shlex.quote(ctx["remote_user_host"] + ":" + remote_glob) + " " + shlex.quote(local_dir)
-    p = subprocess.run(full, shell=True, capture_output=True, text=True, timeout=1800)
-    return p.returncode, (p.stderr or "").strip()[-300:]
+    nfail, rc_first, err_last = 0, 0, ""
+    for g in globs:
+        full = ctx["scp_cmd"] + " -r " + shlex.quote(ctx["remote_user_host"] + ":" + g) + " " + shlex.quote(local_dir)
+        p = subprocess.run(full, shell=True, capture_output=True, text=True, timeout=1800)
+        if p.returncode != 0:
+            nfail += 1
+            if rc_first == 0:
+                rc_first = p.returncode
+            err_last = (p.stderr or "").strip()[-300:]
+    if nfail:
+        return rc_first, "glob 拉回失败 %d/%d（其余已拉·链不中断）·末错：%s" % (nfail, len(globs), err_last)
+    return 0, "glob 拉回 %d/%d OK" % (len(globs), len(globs))
 
 
 class Ledger(object):

@@ -1,0 +1,115 @@
+{
+ "_note": "队328 slot 回填片段增补件（爱丽丝·魔改线行使席·第 496 例·纯案头 0 机面 0 SSH 0 下载）＝对二批片段三条候选条目的字段级候选覆盖·未列字段沿二批原值；二批片段 0 改（append-only）·回填归鲍勃〔队325/后继链包窗〕·爱丽丝 0 改链包〔C.12〕",
+ "batch": "增补（二批之上·队328）",
+ "base": {
+  "path": "handover/队326_C3slot回填片段二批_20261223.json",
+  "sha16": "d97f76640a80b3a0",
+  "lines": 202
+ },
+ "effective_condition": "增补件经主控采认生效后方可回填（P-328-04/05/06 增补件＋r328 修订件采认）·机位条件沿二批各条 machine_condition",
+ "apply_by": "鲍勃〔队325/后继链包窗〕",
+ "_patches": [
+  {
+   "id": "C3-strc-326",
+   "reason": "项6 入口换 r328 修订件（增列 C6-5 t0 前向对照片段·r326 CMD-6 代以 CMD-6R）",
+   "set": {
+    "readiness_candidate": "CMD_READY_AWAIT_CRITERIA",
+    "candidate_note": "命令（r328 修订件·写面改独立新目录＋C6-5 采集段）＋判据 P-326-06 已生效；增补件 P-328-06（C6-5）候选待主控采认；readiness＝判据生效后方可入读数面；机位＝机1/机2 有卡开机帧",
+    "runner": {
+     "path": "（机上）<PKG_DIR>/strc_edit_c_v1_outroot_r328.py",
+     "sha16": "bbeb16be9802f092",
+     "note": "r326 修订件 bc304ec7e8f9403c（+7/−1 vs 原件）之上增列 C6-5 采集段＝vs r326 +68/−0·vs 原件 f2462a2b325f6883 +75/−1·原件触及仅 L14·值面 0 改·r326/原件 0 触"
+    },
+    "local_pins": [
+     {
+      "path": "agents/6af675ea2ac8b49dca4b0351/win_premod328_20261223/strc_edit_c_v1_outroot_r328.py",
+      "sha16": "bbeb16be9802f092"
+     },
+     {
+      "path": "repos/Deposon/habit-cell-deposon/pr_strc/strc_edit_c_v1.py",
+      "sha16": "f2462a2b325f6883"
+     }
+    ],
+    "remote_pins": [
+     {
+      "path_env": "CHAIN_C3D_STRC_R_REMOTE",
+      "sha16": "bbeb16be9802f092",
+      "note": "机上修订件路径经 env 传入（r328）"
+     },
+     {
+      "path_env": "CHAIN_C3D_BASE_REMOTE",
+      "sha16": "f47f71177f32bcd1",
+      "note": "沿二批"
+     }
+    ],
+    "cmd": [
+     "env",
+     "STRC_EDIT_WORK=/root/autodl-tmp/runs/premod328_<点火窗日期>/strc_c",
+     "/root/miniconda3/bin/python3",
+     "<PKG_DIR>/strc_edit_c_v1_outroot_r328.py"
+    ],
+    "cmd_note": "全串（修订件 sha 钉 bbeb16be9802f092＋底座 sha 钉）见 win_premod328_20261223/premod328_cmds.sh CMD-6R；_r2 重复＝改 STRC_EDIT_WORK 后缀 _r2；守卫 rc=20 沿",
+    "remote_out_glob": "/root/autodl-tmp/runs/premod328_<点火窗日期>/strc_c*/strc_c6_5_t0_forward.json",
+    "remote_out_glob_note": "增列件＝strc_c6_5_t0_forward.json；母件五件 glob 沿二批·多文件列举形在 chain_m1 pull() 形制下达否仍归属席〔队325〕核",
+    "criteria_source": "handover/爱丽丝_队326_P项6_patch语义正确性判据候选_20261223.md（C6-1–4·已生效）＋handover/爱丽丝_队328_P项6_C6-5增补_20261223.md（C6-5a/b·增补·生效（主控采认后））＋README §二 项6 原文＋队72 段档基准",
+    "est_s_basis_addendum": "t0 段估时不写（在册 0 同形前向实测）·hard_cap_s=600 0 改·段耗时以 ignite_log C6_5_T0 行段级回填；二批 est_s 数值 0 改（未计 t0 段如实注）",
+    "downstream": "C6-1–4＋C6-5a/b 机械对表＋队72 三计数对表→主控定谳〔A.45〕→README §二 项6 升格候选（结构位句＋训练前前向等价采集面句·0 行为语义效果声明）"
+   }
+  },
+  {
+   "id": "C3-tok-326",
+   "reason": "项5 A 臂来源钉甲读（队326 验收 §三.2）＋A 臂基准件编制（版本先核/探针/对表命令）",
+   "set": {
+    "readiness_candidate": "CMD_READY_AWAIT_ACCEPT",
+    "candidate_note": "A 臂（5.24.1·机1 优先/机2 备·CPU 域）命令编制就绪（CMD-5E/5A/5C2）＋增补件 P-328-05 候选待主控采认；前置③′＝分词器 5 件自新机中转上盘（仅新机在位）；B/S 臂沿队326",
+    "a_arm": {
+     "criteria_addendum": "handover/爱丽丝_队328_P项5_增补_20261223.md",
+     "machine_domain": "机1 优先·机2 备（CPU 域·CUDA_VISIBLE_DEVICES=''·0 卡时）",
+     "label": "5.24.1_<机位>",
+     "env_script": {
+      "path": "agents/6af675ea2ac8b49dca4b0351/win_premod328_20261223/premod328_a_env.sh",
+      "sha16": "53d01957c40ab797"
+     },
+     "cmds_file": {
+      "path": "agents/6af675ea2ac8b49dca4b0351/win_premod328_20261223/premod328_cmds.sh",
+      "sha16": "36544beecd4eec17",
+      "tags": [
+       "CMD5E",
+       "CMD5A",
+       "CMD5C2"
+      ]
+     },
+     "probe_out": "/root/autodl-tmp/runs/premod328_<点火窗日期>/tok_5.24.1_<机位>.json",
+     "tokenizer_dir": "/root/autodl-tmp/runs/premod328_<点火窗日期>/tok35b_strata（5 件中转·七道 sha 钉见 CMD-5A·目录内只放 5 件）",
+     "prerequisite_add": "分词器 5 件新机→本地→机1/机2 中转（合 18,153,475 B·非权重·席侧拟呈主控）",
+     "compare": {
+      "a": "tok_5.24.1_<机位>.json",
+      "b": "tok_5.26.0.json",
+      "out": "tok_compare_5.24.1_<机位>_vs_5.26.0.json",
+      "exec_site": "本地工作区（拟）"
+     }
+    },
+    "criteria_source": "handover/爱丽丝_队326_P项5_35B跨版本分词探针判据候选_20261223.md（C5-0/1/2·已生效）＋handover/爱丽丝_队328_P项5_增补_20261223.md（A 臂·生效（主控采认后））＋README §二 项5 原文",
+    "slot_pointer": "P-326-05 已生效＋A 臂甲读已钉→增补件采认＋机1（或机2）可达＋分词器中转→回填"
+   }
+  },
+  {
+   "id": "C3-strata-326",
+   "reason": "项4 推理探针请求形制编制（在册 0 记载位如实列）＋E2 门释读增补",
+   "set": {
+    "candidate_note": "判据 P-326-04 已生效；增补件 P-328-04（E2 门甲读释读＋Q1–Q4）与请求形制件候选待主控采认；推理探针命令 0 入 cmd（协议源补位前 0 可执行形）；机位条件＝新机有卡开机帧",
+    "readiness_candidate": "CMD_READY_AWAIT_CRITERIA",
+    "probe_request": {
+     "status": "FORM_PLACEHOLDER_NOT_EXECUTABLE",
+     "file": "handover/爱丽丝_队328_P项4_推理探针请求形制_20261223.md",
+     "in_register": "port=8080／access=local／api_key=null／listen=null（队187 计划 settings）",
+     "not_in_register": "端点路径/方法/请求体/响应 schema/鉴权头/协议族",
+     "protocol_sources": "S1 机上 CLI 帮助文／S2 分发目录 README／S3 实启后计划文／S4 实启 stdout"
+    },
+    "criteria_source": "handover/爱丽丝_队326_P项4_strata引擎GPU实启判据候选_20261223.md（E1–E4·已生效）＋handover/爱丽丝_队328_P项4_增补_20261223.md（E2 释读＋Q1–Q4·生效（主控采认后））＋README §二 项4 原文",
+    "e2_gate_note": "引擎组件拉取＝主控钉甲读许可（点火窗内先核在位 0 重复·清单/体量入 K1·非模型档）·乙读列 PI 一行·feed 可达性风险如实列（队187 45 s RC=6）"
+   }
+  }
+ ],
+ "_not_included": "二批三条原字段未列者＝原值沿（本件 0 复述·0 双写〔C.16〕）；est_s smoke/main/tail 数值 0 改"
+}

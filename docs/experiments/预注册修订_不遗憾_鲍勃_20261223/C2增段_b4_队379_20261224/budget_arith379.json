@@ -1,0 +1,101 @@
+{
+ "item": "C2 三臂（all-ones／noisy-step-buffer／b4 carrier 单独随机化）×两档 卡时预算增补（队379·规划面拟定值·未生效）",
+ "inputs": {
+  "main40_s30_upper_x1p45": 1355.0,
+  "upper_factor": 1.45,
+  "central_total_check_s": 1642.5,
+  "probe_readout_per_unit_s": 68.0,
+  "n_probes": 8,
+  "n_arms": 3,
+  "win_smoke": 600.0,
+  "win_tail": 600.0,
+  "validity_readout_est_s": 1000.0,
+  "single_window_gate_s": 7200.0,
+  "price_yuan_per_gpu_h": 2.18,
+  "anchors": "队295 估时实算_段级（R2_MAIN40 等）＋S2_C1-C3卡时预算口径_队371 A1–A3＋A.36 单价"
+ },
+ "per_segment_arm_tier": {
+  "S30": {
+   "steps": 30,
+   "main_upper_s": 1355.0,
+   "nl_upper_s": 710.5,
+   "smoke_anchor_s55_other_fp64_upper_s": 272.6,
+   "stats_s": 30.0,
+   "probe_readout_upper_s": 544.0,
+   "upper_s": 2912.1
+  },
+  "S100": {
+   "steps": 100,
+   "main_upper_s": 4516.8,
+   "nl_upper_s": 710.5,
+   "smoke_anchor_s55_other_fp64_upper_s": 272.6,
+   "stats_s": 30.0,
+   "probe_readout_upper_s": 544.0,
+   "upper_s": 6073.9
+  }
+ },
+ "total": {
+  "upper_s": 29158.0,
+  "gpu_h": 8.0994,
+  "yuan": 17.66,
+  "windows": 5,
+  "multiple_of_single_gate": 4.05
+ },
+ "window_plan": [
+  {
+   "window": "W1",
+   "contents": [
+    "smoke",
+    "arm×S30",
+    "arm×S30",
+    "tail"
+   ],
+   "upper_s": 7024.2,
+   "under_gate": true,
+   "margin_s": 175.8
+  },
+  {
+   "window": "W2",
+   "contents": [
+    "arm×S30",
+    "validity",
+    "tail"
+   ],
+   "upper_s": 4512.1,
+   "under_gate": true,
+   "margin_s": 2687.9
+  },
+  {
+   "window": "W3",
+   "contents": [
+    "arm×S100",
+    "tail"
+   ],
+   "upper_s": 6673.9,
+   "under_gate": true,
+   "margin_s": 526.1
+  },
+  {
+   "window": "W4",
+   "contents": [
+    "arm×S100",
+    "tail"
+   ],
+   "upper_s": 6673.9,
+   "under_gate": true,
+   "margin_s": 526.1
+  },
+  {
+   "window": "W5",
+   "contents": [
+    "arm×S100",
+    "tail"
+   ],
+   "upper_s": 6673.9,
+   "under_gate": true,
+   "margin_s": 526.1
+  }
+ ],
+ "s100_note": "S=100 段＝主环整体按步数线性放大（训练／读出在册未分项计时→保守上界·估）·smoke 后重冻结",
+ "freeze_rule": "拟定值·有卡窗 smoke 锁定后先于读数冻结（S2 §三）·运行中 0 硬帽派生自停〔A.59〕·分段形制＝一段一臂×一档·续点＝段目录·断点文件＝c2_seg.json＋exit_rc.json"
+}

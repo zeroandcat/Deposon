@@ -1,0 +1,202 @@
+{
+  "_note": "队326 C3 slot 回填片段二批（爱丽丝·魔改线行使席·第 491 例·纯案头 0 机面 0 SSH）＝链包条目候选件三段（项4/5/6）。键名对齐 CHAIN_MANIFEST items 条目（底本＝handover/队315_C3slot回填片段_20261223.json `33da9f5e388bbde8`/54·只读）。回填动作＝链包属席鲍勃行使（主控编排·C.12·爱丽丝 0 改链包）；本片段 _items 为数组＝三条候选条目（是否分立为 C3a/C3b/C3c 或并入 C3 归鲍勃/主控）。readiness/ignitable 现载＝候选自评值·回填时由属席定。",
+  "batch": "二批",
+  "source_task": "队326（爱丽丝·第 491 例·令源 PI 2026-12-23 11:20:00／11:24:14 帧＋主控队315 验收 §三 定谳 1–3）",
+  "machine_domain_note": "项4/5＝新机(:21730) 域→机1/机2 链包 0 入〔主控定谳②〕；项6＝机1/机2 通用形（机1/机2 链包候选）·新机 0.6B 底座在位未核→0 入",
+  "_items": [
+    {
+      "id": "C3-strata-326",
+      "name": "魔改线项4＝strata 推理引擎 GPU 实启（开源门「各项测试」〔A.56〕·判据候选 P-326-04·预注册拟定值未生效→生效后方可点火）",
+      "readiness": "SLOT",
+      "ignitable": false,
+      "readiness_candidate": "CMD_READY_AWAIT_CRITERIA",
+      "ignitable_candidate": false,
+      "candidate_note": "命令＋判据候选齐·判据未经主控采认生效＝readiness 如实＝判据生效后方可入读数面；机位条件＝新机有卡开机帧（扩容帧或换机克隆帧〔A.37〕）",
+      "machine_domain": "新机(:21730)",
+      "machine_condition": "新机有卡开机帧 ∧ 驱动 ≥580.65 ∧ plan 门 engine_missing=false（按卡引擎组件若须拉取＝下载类·归 PI/主控·席侧 0 自行〔PI 2332〕）",
+      "source_task": "队326（爱丽丝·第 491 例）",
+      "runner": {
+        "path": "（机上）<PKG_DIR>/premod326_strata_ignite.sh",
+        "sha16": "174e6a5ca9605aef",
+        "note": "本地同值件＝agents/6af675ea2ac8b49dca4b0351/win_premod326_20261223/premod326_strata_ignite.sh；形制底本＝队187 seg_C01/C04 launch --plan 串；<PKG_DIR> 回填时实填"
+      },
+      "local_pins": [
+        {
+          "path": "agents/6af675ea2ac8b49dca4b0351/win_premod326_20261223/premod326_strata_ignite.sh",
+          "sha16": "174e6a5ca9605aef"
+        },
+        {
+          "path": "handover/爱丽丝_队326_P项4_strata引擎GPU实启判据候选_20261223.md",
+          "sha16": "见 K1 指纹表"
+        }
+      ],
+      "remote_pins": [
+        {
+          "path_env": "CHAIN_C3B_STRATA_MODEL_REMOTE",
+          "sha16": "0 值·在册为 size 对表（22,636,199,936 B·队187 scan verified=size）·sha 终值＝拉回位",
+          "note": "机上 Balanced.strata 路径经 env 传入·0 预填"
+        },
+        {
+          "path_env": "CHAIN_C3B_STRATA_SCRIPT_REMOTE",
+          "sha16": "174e6a5ca9605aef",
+          "note": "机上点火脚本路径经 env 传入"
+        }
+      ],
+      "slot_pointer": "队326 判据候选 P-326-04 主控采认→生效→候新机有卡帧→回填",
+      "criteria_source": "handover/爱丽丝_队326_P项4_strata引擎GPU实启判据候选_20261223.md（E1–E4·未生效）＋开源包 README §二 项4 原文",
+      "est_s": {
+        "smoke": null,
+        "main": null,
+        "tail": null,
+        "upper_plan_s": null,
+        "hard_cap_s": 900,
+        "basis": "估时不写＝在册 0 实启实测；hard_cap_s＝预案值（STRATA326_CAP_S·非估时）；采样段预案 6×30 s"
+      },
+      "model_req": "Qwen4-35B-A3B-Strata Balanced.strata＋PLE-Q4.gguf（新机在位·队187 官方 SHA256SUMS 合·重启后先核〔PI 2337〕·0 下载）；显存需求＝引擎自评（plan 面）·0 预填",
+      "cmd": [
+        "bash",
+        "<PKG_DIR>/premod326_strata_ignite.sh"
+      ],
+      "cmd_env": {
+        "STRATA326_OUT": "/root/autodl-tmp/runs/premod326_<点火窗日期>/strata[_r2]"
+      },
+      "cmd_note": "全串见 win_premod326_20261223/premod326_cmds.sh CMD-4；<PKG_DIR>／<点火窗日期> 回填时实填",
+      "remote_cwd": "/root/autodl-tmp/runs",
+      "remote_out_glob": "/root/autodl-tmp/runs/premod326_<点火窗日期>/strata/*",
+      "pull_to": "experiments/魔改线GPU实测读数_爱丽丝_<日期>/ 下独立新目录·0 覆盖",
+      "downstream": "E1–E4 机械对表→主控定谳〔A.45〕→README §二 项4 升格候选"
+    },
+    {
+      "id": "C3-tok-326",
+      "name": "魔改线项5＝35B 族跨版本分词探针（开源门「各项测试」〔A.56〕·判据候选 P-326-05·未生效·CPU 径非需卡）",
+      "readiness": "SLOT",
+      "ignitable": false,
+      "readiness_candidate": "CMD_PARTIAL",
+      "ignitable_candidate": false,
+      "candidate_note": "B 臂（5.26.0·新机）＋S 臂命令就绪；A 臂（5.24.1 基准）来源两读未定（甲 机1/机2 CPU 域／乙 新机第二环境）＝对表命令 CMD-5c 待 A 臂件·如实＝部分就绪；判据生效后 B/S 臂可行使·对表待 A 臂",
+      "machine_domain": "新机(:21730) CPU 域",
+      "machine_condition": "新机可达（无卡即可·TCP 1 试·拒即 fail-loud 停报）",
+      "source_task": "队326（爱丽丝·第 491 例）",
+      "runner": {
+        "path": "（机上）<PKG_DIR>/premod326_tok_probe.py",
+        "sha16": "973ee5c34975c60a",
+        "note": "对表脚本 premod326_tok_compare.py `54adfafe8778026c`；输入件 premod326_probe_inputs.json `7d4f09d9771acac4`"
+      },
+      "local_pins": [
+        {
+          "path": "agents/6af675ea2ac8b49dca4b0351/win_premod326_20261223/premod326_tok_probe.py",
+          "sha16": "973ee5c34975c60a"
+        },
+        {
+          "path": "agents/6af675ea2ac8b49dca4b0351/win_premod326_20261223/premod326_probe_inputs.json",
+          "sha16": "7d4f09d9771acac4"
+        },
+        {
+          "path": "handover/爱丽丝_队326_P项5_35B跨版本分词探针判据候选_20261223.md",
+          "sha16": "见 K1 指纹表"
+        }
+      ],
+      "remote_pins": [
+        {
+          "path_env": "CHAIN_C3C_TOKDIR_REMOTE",
+          "sha16": "acfb8b5f1aefe5b6",
+          "note": "机上分词器目录经 env 传入·tokenizer.json sha16 基准（余 4 件见 P-326-05 C5-0）"
+        }
+      ],
+      "slot_pointer": "队326 判据候选 P-326-05 采认＋A 臂来源定谳→回填",
+      "criteria_source": "handover/爱丽丝_队326_P项5_35B跨版本分词探针判据候选_20261223.md（C5-0/1/2·未生效）＋README §二 项5 原文",
+      "est_s": {
+        "smoke": 60,
+        "main": 120,
+        "tail": 30,
+        "upper_plan_s": 210,
+        "hard_cap_s": null,
+        "basis": "估·队187 seg_C01 全段 24 s（含 5 句回环 RC_TOK=0）；分段＝预案余量；CPU 0 卡时"
+      },
+      "model_req": "仅分词器 5 件（新机 /root/autodl-tmp/Qwen4-35B-A3B-Strata/tokenizer 在位·队187 官方 SHA256SUMS 合）·0 模型前向 0 下载",
+      "cmd": [
+        "/root/miniconda3/bin/python3",
+        "<PKG_DIR>/premod326_tok_probe.py",
+        "--tokenizer-dir",
+        "/root/autodl-tmp/Qwen4-35B-A3B-Strata/tokenizer",
+        "--inputs",
+        "<PKG_DIR>/premod326_probe_inputs.json",
+        "--out",
+        "/root/autodl-tmp/runs/premod326_<点火窗日期>/tok_5.26.0.json",
+        "--label",
+        "5.26.0"
+      ],
+      "cmd_note": "全串（含 sha 钉两道）见 premod326_cmds.sh CMD-5；S 臂＝同串改 --out …tok_5.26.0_r2.json；对表 CMD-5c 待 A 臂件",
+      "remote_cwd": "/root/autodl-tmp/runs",
+      "remote_out_glob": "/root/autodl-tmp/runs/premod326_<点火窗日期>/tok_*.json",
+      "pull_to": "experiments/魔改线GPU实测读数_爱丽丝_<日期>/ 下独立新目录·0 覆盖",
+      "downstream": "C5-0/1/2 机械对表→主控定谳〔A.45〕→README §二 项5 升格候选"
+    },
+    {
+      "id": "C3-strc-326",
+      "name": "魔改线项6＝patch 的语义正确性（开源门「各项测试」〔A.56〕·判据候选 P-326-06·未生效＋写面修订件·丙形行使器）",
+      "readiness": "SLOT",
+      "ignitable": false,
+      "readiness_candidate": "CMD_READY_AWAIT_CRITERIA",
+      "ignitable_candidate": false,
+      "candidate_note": "命令（修订件·写面改独立新目录）＋判据候选齐；readiness＝判据生效后方可入读数面（主控定谳②）；t0 前向对照片段＝缺口①（判据增补候选 C6-5·待主控定夺）",
+      "machine_domain": "机1/机2 通用（Qwen3-0.6B 底座在位·队282/队254）",
+      "machine_condition": "机1/机2 有卡开机帧 ∧ 判据 P-326-06 生效 ∧ 底座 sha f47f71177f32bcd1 在位",
+      "source_task": "队326（爱丽丝·第 491 例）",
+      "runner": {
+        "path": "（机上）<PKG_DIR>/strc_edit_c_v1_outroot_r326.py",
+        "sha16": "bc304ec7e8f9403c",
+        "note": "原件 strc_edit_c_v1.py `f2462a2b325f6883`（包内·0 触·写面 WORK 硬编码 L14）→修订件仅改写面（env STRC_EDIT_WORK＋守卫 rc=20）·diff 登记见窗域 rev326_diff.txt"
+      },
+      "local_pins": [
+        {
+          "path": "agents/6af675ea2ac8b49dca4b0351/win_premod326_20261223/strc_edit_c_v1_outroot_r326.py",
+          "sha16": "bc304ec7e8f9403c"
+        },
+        {
+          "path": "repos/Deposon/habit-cell-deposon/pr_strc/strc_edit_c_v1.py",
+          "sha16": "f2462a2b325f6883"
+        },
+        {
+          "path": "handover/爱丽丝_队326_P项6_patch语义正确性判据候选_20261223.md",
+          "sha16": "见 K1 指纹表"
+        }
+      ],
+      "remote_pins": [
+        {
+          "path_env": "CHAIN_C3D_STRC_R_REMOTE",
+          "sha16": "bc304ec7e8f9403c",
+          "note": "机上修订件路径经 env 传入"
+        },
+        {
+          "path_env": "CHAIN_C3D_BASE_REMOTE",
+          "sha16": "f47f71177f32bcd1",
+          "note": "机上 model.safetensors 路径经 env 传入"
+        }
+      ],
+      "slot_pointer": "队326 判据候选 P-326-06 主控采认→生效→候有卡帧→回填",
+      "criteria_source": "handover/爱丽丝_队326_P项6_patch语义正确性判据候选_20261223.md（C6-1–4·未生效）＋README §二 项6 原文＋队72 段档基准",
+      "est_s": {
+        "smoke": 60,
+        "main": 120,
+        "tail": 60,
+        "upper_plan_s": 240,
+        "hard_cap_s": 600,
+        "basis": "估·队72 回执 L29 实录 wall 70.2 s（load 32.6／train 27.1／save 10.5·4090）；×2 重复 ≤480 s；硬帽＝行使器内闸 WALL_CAP_S 600"
+      },
+      "model_req": "Qwen3-0.6B /root/autodl-tmp/models/Qwen3-0.6B（sha16 f47f71177f32bcd1·机1 队282／机2 队254 在位）·bf16·显存 ≥20 GB（队72 实录 20,391 MiB）·DISK 门 10 GB（SAVE 前 12 GB）",
+      "cmd": [
+        "env",
+        "STRC_EDIT_WORK=/root/autodl-tmp/runs/premod326_<点火窗日期>/strc_c",
+        "/root/miniconda3/bin/python3",
+        "<PKG_DIR>/strc_edit_c_v1_outroot_r326.py"
+      ],
+      "cmd_note": "全串（含修订件 sha 钉＋底座 sha 钉）见 premod326_cmds.sh CMD-6；_r2 重复＝改 STRC_EDIT_WORK 后缀 _r2；0 落队72 段档域 strcedit62_c_20261217（守卫 rc=20）",
+      "remote_cwd": "<PKG_DIR>",
+      "remote_out_glob": "/root/autodl-tmp/runs/premod326_<点火窗日期>/strc_c*/{verdict.json,strc_j1_base_axes.json,strc_j2_product_diff.json,strc_j3_callchain.json,ignite_log.txt}",
+      "remote_out_glob_note": "多文件列举形＝chain_m1.py pull() 单串整体 quote 形制下是否可达未核〔队315 顺带检出·队325 核修〕→回填时按属席核定形单 glob strc_c*/*",
+      "pull_to": "experiments/魔改线GPU实测读数_爱丽丝_<日期>/ 下独立新目录·0 覆盖",
+      "downstream": "C6-1–4 机械对表＋队72 三计数对表→主控定谳〔A.45〕→README §二 项6 升格候选（仅结构位句·0 效果声明）"
+    }
+  ]
+}

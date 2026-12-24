@@ -1,0 +1,31 @@
+{
+ "item": "P-06 tau_num 口径修订 rho 登记（aborted 登记面·证据件·0 充判读读数）",
+ "source_files": {
+  "tau_num_decomposition.json": "d43e33d969eaaba3",
+  "numerics_tau_per_seed.json": "4d7a29b6d7a2b313",
+  "numerics_tau.json": "834e56edb220f159"
+ },
+ "seed0_block": {
+  "tau_num(criterion·A7 torch)": 5.0464771961150856e-05,
+  "tau_num_fp64(A7 ref_longdouble)": 5.046477196105591e-05,
+  "rho_seed0 = fp64/tau_num": 0.9999999999981185,
+  "A7_numpy": 5.046477196098107e-05,
+  "rho_numpy/tau_num": 0.9999999999966356,
+  "A6_abs_delta_D": 0.0
+ },
+ "per_seed_n": 40,
+ "per_seed_distribution": {
+  "A7_torch_abs_q95": 6.89510188107652e-05,
+  "A7_ref_longdouble_abs_q95": 6.89510188108698e-05,
+  "rho_q95 = q95(fp64)/q95(torch)": 1.000000000001517,
+  "rho_pairwise_min": 0.9999999999881488,
+  "rho_pairwise_max": 1.0000000008335062,
+  "A6_abs_delta_q95": 0.0
+ },
+ "in_register_q95_A7": 6.89510188107652e-05,
+ "scope_note_verbatim": "读出全链 fp64/longdouble（模型 fp64 副本→norm→lm_head→JS）；训练 dtype 仍 fp32（fp64 训练重算未实现·成本注见 K1）·0 入判据",
+ "criterion_form_verbatim": "0 改＝seed0 原块 max(|A7 torch|,|A7 numpy|,A6|ΔD|)（v2 §四.1(c)·n20 修订件 R-PS2）",
+ "gate_verbatim(P-06)": "rho＜0.1→(c) 地板改取 fp64 径的修订候选升格呈主控；rho≥0.1→口径修订无实益·登记销记候选。判死线＝0（登记面）；fp64 全链内存不足→受阻存档",
+ "run_state": "fire289 aborted（run_ledger exit 08:29:49·R2-4 冒烟锚复跑 rc=1）＝登记面证据件·tau_num_decomposition 为 aborted 前已落盘读数",
+ "judgement": "0 自断·呈主控〔A.45〕"
+}

@@ -354,7 +354,7 @@ def run_machine(man, args, out_dir):
     # ⑤ 项间 0 空等·逐项点火→跑完为止→提取式拉回
     for it in man["items"]:
         if it.get("readiness") != "READY":
-            why = it.get("void_队321", {}).get("basis", "") if it.get("readiness") == "VOID" else it.get("slot_pointer", "")
+            why = (it.get("void_队321") or it.get("void_队325") or {}).get("basis", "") if it.get("readiness") == "VOID" else it.get("slot_pointer", "")  # [修正·队325·鲍勃] 显式 null 时 .get(k,{}) 不兜底→AttributeError 中断链；改 (… or {})·并承 void_队325
             events.append(("skip", "%s 就绪度 %s（%s）·0 点火" % (it["id"], it.get("readiness"), why)))
             continue
         cmd = "cd " + shlex.quote(it["remote_cwd"]) + " && " + " ".join(shlex.quote(c) for c in it["cmd"])

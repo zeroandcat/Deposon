@@ -1,0 +1,648 @@
+{
+ "schema": "cpu303_p10_horizon_ladder_v1",
+ "item": "P-10 账面视界阶梯登记",
+ "env": {
+  "python": "3.12.14",
+  "impl": "CPython",
+  "machine": "x86_64",
+  "cpu_count": 2
+ },
+ "pins": {
+  "irreversible_executor.py": "d2189f2c4f1e585e",
+  "thermo_core.py": "f47d4ab7700c4533"
+ },
+ "pins_expect": true,
+ "sweep1_ledger_sha16": "d8040c125f31f78e",
+ "baseline_cfg": {
+  "Q": 1000,
+  "c_A": 10,
+  "c_P": 50,
+  "c_T": 100,
+  "cap": 256,
+  "g_policy": "p1",
+  "horizon": 12,
+  "k_max": 8,
+  "lam": 1,
+  "phantom_k": 3,
+  "phantom_ttl": 1000
+ },
+ "ladder": [
+  12,
+  24,
+  30,
+  42,
+  48
+ ],
+ "repeat_per_point": 2,
+ "floor_3_256": 0.01171875,
+ "in_register_digest_anchors": {
+  "12": "7c074aebae6bded5",
+  "3": "cb24de02cf7a0e09",
+  "6": "baf55f8b1e16754d",
+  "24": "20230071275921a3",
+  "48": "f9b135261cfed585"
+ },
+ "points": [
+  {
+   "horizon": 12,
+   "digest_1": "7c074aebae6bded5",
+   "digest_2": "7c074aebae6bded5",
+   "same_point_repeat_equal": true,
+   "full_reading_equal": {
+    "cfg": true,
+    "overrides": true,
+    "settle_period": true,
+    "metrics": true,
+    "probe_phantom_hits": true,
+    "probe_real_hits": true,
+    "live_read_hits": true,
+    "digest": true
+   },
+   "anchor_in_register": "7c074aebae6bded5",
+   "anchor_match": true,
+   "metrics": {
+    "tick": 540,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257285,
+    "U": 14715,
+    "util_A": 0.9459007352941177,
+    "util_U": 0.054099264705882354,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9988922789902248,
+    "phantom_pain": 0.0011077210097751521,
+    "D_by": {
+     "reject": 10,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205563,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 267,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "probe_phantom_hits": 256,
+   "probe_real_hits": 0,
+   "live_read_hits": 15,
+   "settle_period": {
+    "period": {
+     "epoch": 1,
+     "tick": 284,
+     "close": false,
+     "d_phi": 0,
+     "d_R": 0,
+     "d_D": 241275,
+     "d_D_by": {
+      "reject": 0,
+      "decay": 35712,
+      "evict": 0,
+      "horizon": 205563,
+      "supersede": 0,
+      "close": 0
+     },
+     "deposited": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 0,
+      "horizon": 241,
+      "supersede": 0,
+      "close": 0
+     },
+     "materialized": 738
+    },
+    "D_by": {
+     "reject": 10,
+     "decay": 35712,
+     "evict": 16000,
+     "horizon": 205563,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 0
+   },
+   "wall_s": [
+    9.52,
+    10.6
+   ],
+   "vs_h12_baseline": {
+    "delta_r_share": 0.0,
+    "delta_util_R": 0.0,
+    "gate_3_256_triggered": false
+   }
+  },
+  {
+   "horizon": 24,
+   "digest_1": "20230071275921a3",
+   "digest_2": "20230071275921a3",
+   "same_point_repeat_equal": true,
+   "full_reading_equal": {
+    "cfg": true,
+    "overrides": true,
+    "settle_period": true,
+    "metrics": true,
+    "probe_phantom_hits": true,
+    "probe_real_hits": true,
+    "live_read_hits": true,
+    "digest": true
+   },
+   "anchor_in_register": "20230071275921a3",
+   "anchor_match": true,
+   "metrics": {
+    "tick": 552,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257465,
+    "U": 14535,
+    "util_A": 0.9465625,
+    "util_U": 0.0534375,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9981939292719398,
+    "phantom_pain": 0.0018060707280601247,
+    "D_by": {
+     "reject": 10,
+     "decay": 38784,
+     "evict": 16000,
+     "horizon": 202671,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 279,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "probe_phantom_hits": 256,
+   "probe_real_hits": 0,
+   "live_read_hits": 15,
+   "settle_period": {
+    "period": {
+     "epoch": 1,
+     "tick": 296,
+     "close": false,
+     "d_phi": 0,
+     "d_R": 0,
+     "d_D": 241455,
+     "d_D_by": {
+      "reject": 0,
+      "decay": 38784,
+      "evict": 0,
+      "horizon": 202671,
+      "supersede": 0,
+      "close": 0
+     },
+     "deposited": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 0,
+      "horizon": 241,
+      "supersede": 0,
+      "close": 0
+     },
+     "materialized": 738
+    },
+    "D_by": {
+     "reject": 10,
+     "decay": 38784,
+     "evict": 16000,
+     "horizon": 202671,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 0
+   },
+   "wall_s": [
+    9.78,
+    9.67
+   ],
+   "vs_h12_baseline": {
+    "delta_r_share": 0.0,
+    "delta_util_R": 0.0,
+    "gate_3_256_triggered": false
+   }
+  },
+  {
+   "horizon": 30,
+   "digest_1": "4623a62281a2b658",
+   "digest_2": "4623a62281a2b658",
+   "same_point_repeat_equal": true,
+   "full_reading_equal": {
+    "cfg": true,
+    "overrides": true,
+    "settle_period": true,
+    "metrics": true,
+    "probe_phantom_hits": true,
+    "probe_real_hits": true,
+    "live_read_hits": true,
+    "digest": true
+   },
+   "anchor_in_register": null,
+   "anchor_match": null,
+   "metrics": {
+    "tick": 558,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257555,
+    "U": 14445,
+    "util_A": 0.9468933823529412,
+    "util_U": 0.053106617647058825,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9978451204597076,
+    "phantom_pain": 0.002154879540292365,
+    "D_by": {
+     "reject": 10,
+     "decay": 40320,
+     "evict": 16000,
+     "horizon": 201225,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 285,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "probe_phantom_hits": 256,
+   "probe_real_hits": 0,
+   "live_read_hits": 15,
+   "settle_period": {
+    "period": {
+     "epoch": 1,
+     "tick": 302,
+     "close": false,
+     "d_phi": 0,
+     "d_R": 0,
+     "d_D": 241545,
+     "d_D_by": {
+      "reject": 0,
+      "decay": 40320,
+      "evict": 0,
+      "horizon": 201225,
+      "supersede": 0,
+      "close": 0
+     },
+     "deposited": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 0,
+      "horizon": 241,
+      "supersede": 0,
+      "close": 0
+     },
+     "materialized": 738
+    },
+    "D_by": {
+     "reject": 10,
+     "decay": 40320,
+     "evict": 16000,
+     "horizon": 201225,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 0
+   },
+   "wall_s": [
+    9.85,
+    12.17
+   ],
+   "vs_h12_baseline": {
+    "delta_r_share": 0.0,
+    "delta_util_R": 0.0,
+    "gate_3_256_triggered": false
+   }
+  },
+  {
+   "horizon": 42,
+   "digest_1": "604fa718d59d8388",
+   "digest_2": "604fa718d59d8388",
+   "same_point_repeat_equal": true,
+   "full_reading_equal": {
+    "cfg": true,
+    "overrides": true,
+    "settle_period": true,
+    "metrics": true,
+    "probe_phantom_hits": true,
+    "probe_real_hits": true,
+    "live_read_hits": true,
+    "digest": true
+   },
+   "anchor_in_register": null,
+   "anchor_match": null,
+   "metrics": {
+    "tick": 570,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257735,
+    "U": 14265,
+    "util_A": 0.9475551470588235,
+    "util_U": 0.05244485294117647,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.9971482336508429,
+    "phantom_pain": 0.00285176634915708,
+    "D_by": {
+     "reject": 10,
+     "decay": 43392,
+     "evict": 16000,
+     "horizon": 198333,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 297,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "probe_phantom_hits": 256,
+   "probe_real_hits": 0,
+   "live_read_hits": 15,
+   "settle_period": {
+    "period": {
+     "epoch": 1,
+     "tick": 314,
+     "close": false,
+     "d_phi": 0,
+     "d_R": 0,
+     "d_D": 241725,
+     "d_D_by": {
+      "reject": 0,
+      "decay": 43392,
+      "evict": 0,
+      "horizon": 198333,
+      "supersede": 0,
+      "close": 0
+     },
+     "deposited": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 0,
+      "horizon": 241,
+      "supersede": 0,
+      "close": 0
+     },
+     "materialized": 738
+    },
+    "D_by": {
+     "reject": 10,
+     "decay": 43392,
+     "evict": 16000,
+     "horizon": 198333,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 0
+   },
+   "wall_s": [
+    13.37,
+    10.24
+   ],
+   "vs_h12_baseline": {
+    "delta_r_share": 0.0,
+    "delta_util_R": 0.0,
+    "gate_3_256_triggered": false
+   }
+  },
+  {
+   "horizon": 48,
+   "digest_1": "f9b135261cfed585",
+   "digest_2": "f9b135261cfed585",
+   "same_point_repeat_equal": true,
+   "full_reading_equal": {
+    "cfg": true,
+    "overrides": true,
+    "settle_period": true,
+    "metrics": true,
+    "probe_phantom_hits": true,
+    "probe_real_hits": true,
+    "live_read_hits": true,
+    "digest": true
+   },
+   "anchor_in_register": "f9b135261cfed585",
+   "anchor_match": true,
+   "metrics": {
+    "tick": 576,
+    "epoch": 1,
+    "verdict": "SELF-CONSISTENT",
+    "E0_rows": 272000,
+    "E0_q": 14300,
+    "E0": 286300,
+    "phi": 1500,
+    "R": 12800,
+    "D": 257825,
+    "U": 14175,
+    "util_A": 0.9478860294117647,
+    "util_U": 0.052113970588235296,
+    "util_T": 0.1048951048951049,
+    "util_R": 0.8951048951048951,
+    "selectivity": 0.996800155143993,
+    "phantom_pain": 0.0031998448560069813,
+    "D_by": {
+     "reject": 10,
+     "decay": 44928,
+     "evict": 16000,
+     "horizon": 196887,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_reads": 303,
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 256,
+    "n_corrupt": 0,
+    "live_rows": 15,
+    "cap": 256,
+    "phantoms": 257,
+    "phantoms_felt": 257,
+    "r_share": 0.9411764705882353
+   },
+   "probe_phantom_hits": 256,
+   "probe_real_hits": 0,
+   "live_read_hits": 15,
+   "settle_period": {
+    "period": {
+     "epoch": 1,
+     "tick": 320,
+     "close": false,
+     "d_phi": 0,
+     "d_R": 0,
+     "d_D": 241815,
+     "d_D_by": {
+      "reject": 0,
+      "decay": 44928,
+      "evict": 0,
+      "horizon": 196887,
+      "supersede": 0,
+      "close": 0
+     },
+     "deposited": {
+      "reject": 0,
+      "decay": 0,
+      "evict": 0,
+      "horizon": 241,
+      "supersede": 0,
+      "close": 0
+     },
+     "materialized": 738
+    },
+    "D_by": {
+     "reject": 10,
+     "decay": 44928,
+     "evict": 16000,
+     "horizon": 196887,
+     "supersede": 0,
+     "close": 0
+    },
+    "deposited_by_cause": {
+     "reject": 0,
+     "decay": 0,
+     "evict": 16,
+     "horizon": 241,
+     "supersede": 0,
+     "close": 0
+    },
+    "n_tx": 15,
+    "n_rj": 1,
+    "n_ph": 0
+   },
+   "wall_s": [
+    10.45,
+    10.52
+   ],
+   "vs_h12_baseline": {
+    "delta_r_share": 0.0,
+    "delta_util_R": 0.0,
+    "gate_3_256_triggered": false
+   }
+  }
+ ],
+ "done": true
+}

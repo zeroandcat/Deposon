@@ -1,0 +1,54 @@
+{
+  "_note": "队315 C3 slot 回填片段（爱丽丝·魔改线行使席·第 468 例·纯案头 0 机面）＝机1(:41995) 链包 experiments/点火链包_机1_鲍勃_20261223/CHAIN_MANIFEST.json items[C3] 回填候选件。键名对齐链包条目。回填动作＝链包属席鲍勃行使（主控编排·C.12·爱丽丝 0 改链包）；readiness/ignitable 现值原样保留＝改值属回填动作。取源＝队310 K1 §二① C3 行＋链包现值 `66bfe9ed4e05a69f`/214（任务书载 `9be1c7e8418fb6c4`＝队311 回填前原版·同目录存档件指纹合）。",
+  "id": "C3",
+  "name": "魔改线需卡项＝预魔改本体 GPU 实测（开源门「各项测试」〔A.56〕·本片段承载＝开源包 README §二 项 1–3 的机1 复测形：包布局 runner 一跑覆盖项 1 四格 G1–G4／项 2 训练面 3 步帽／项 3 全量加载；项 4/5＝新机域·项 6＝判据缺位·均 0 入本片段 cmd）",
+  "readiness": "SLOT",
+  "ignitable": false,
+  "readiness_candidate": "READY",
+  "ignitable_candidate": true,
+  "candidate_note": "命令与估时齐→READY 候选。性质如实注＝项 1–3 已于机2 有卡窗验证（队254·第 357 例验收采认）→本条为机1 跨机复测形，非缺位补测；是否占机1 开机窗实用段归主控定谳〔A.45〕／回填归鲍勃。",
+  "order": 3,
+  "source_task": "队315（爱丽丝·第 468 例·令源 PI 2026-12-23 11:20:00 帧＋A.56/A.32）",
+  "runner": {
+    "path": "（机上）/root/autodl-tmp/premod172/mvpv1/run_mvp152_fix195.py",
+    "sha16": "9d5b3cd704341dfa",
+    "note": "本地同值件＝repos/Deposon/habit-cell-deposon/mvpv1/run_mvp152_fix195.py 与 handover/premod_bundle_fix195_20261220/mvpv1/run_mvp152_fix195.py〔实算〕·premod172 预备面在位（机1 队282 22/22·机2 队254 在位）·机上 sha 由 remote_pins 行使前核"
+  },
+  "local_pins": [
+    {"path": "repos/Deposon/habit-cell-deposon/mvpv1/run_mvp152_fix195.py", "sha16": "9d5b3cd704341dfa"},
+    {"path": "repos/Deposon/habit-cell-deposon/mvpv1/PR_CELL_1_prereg_m152.json", "sha16": "782b156a9e18446a"}
+  ],
+  "remote_pins": [
+    {"path_env": "CHAIN_C3_RUNNER_REMOTE", "sha16": "9d5b3cd704341dfa", "note": "机上 runner 路径经 env 传入·0 预填"},
+    {"path_env": "CHAIN_C3_PREREG_REMOTE", "sha16": "782b156a9e18446a", "note": "机上预注册件路径经 env 传入"},
+    {"path_env": "CHAIN_C3_BASE_REMOTE", "sha16": "f47f71177f32bcd1", "note": "机上 model.safetensors 路径经 env 传入"}
+  ],
+  "slot_pointer": "队315 供料件已出列→本片段供鲍勃回填（改 readiness/ignitable·D 输出根实值·remote_pins env 路径）；回填后 dry-run 复证",
+  "criteria_source": "预注册件 PR_CELL_1_prereg_m152.json `782b156a9e18446a`（MVP-V1·runner 启动即核·漂移 fail-loud）＋开源包 README §二 项 1–3 原文＋队254 机2 读数域（跨机同值对表基准）",
+  "est_s": {
+    "smoke": 60,
+    "main": 600,
+    "tail": 60,
+    "upper_plan_s": 720,
+    "hard_cap_s": 2700,
+    "basis": "估·在册实测 wall 13.64 s（队254 机2 RTX 4090·m152_progress.jsonl 相位戳：钉核/分词器 08:40:52→53·加载 load_s 4.07·四格+J-CELL 至 08:41:02·A.55 保存至 08:41:03）；分段＝预案余量（冒烟 ≤60／主体 ≤600／尾块 ≤60·席侧预案值·非在册判据）；硬帽＝预注册 wall_cap_min 45＝2,700 s（运行器内闸 fail-loud）；机1 同卡型 4090（队72 实锚）算力比 1:1 假设如实注"
+  },
+  "model_req": "Qwen3-0.6B 底座 /root/autodl-tmp/models/Qwen3-0.6B（model.safetensors sha16 f47f71177f32bcd1·机1 在位＝队282 VALID_NO_DRIFT·机2 在位＝队210/队254）·fp32 全量加载 596,049,920 参数·盘面＝预注册 disk_cap 500 MB 量级（小件读数·pt 为 buffers 量级·机1 md0 余 12.57 G 在册）·重启后档位在位否＝点火前先核〔PI 2337〕·0 下载占位〔PI 2332〕",
+  "cmd": [
+    "env",
+    "MVP152_DEVICE=cuda",
+    "MVP152_BASE_DIR=/root/autodl-tmp/models/Qwen3-0.6B",
+    "MVP152_OUT=/root/autodl-tmp/runs/premod315_<点火窗日期>/mvp/out",
+    "MVP152_PT_DIR=/root/autodl-tmp/runs/premod315_<点火窗日期>/mvp/pt",
+    "MVP152_A55_LATEST=/root/autodl-tmp/runs/premod315_<点火窗日期>/mvp/a55/latest_pt",
+    "MVP152_A55_BEST=/root/autodl-tmp/runs/premod315_<点火窗日期>/mvp/a55/best_pt",
+    "/root/miniconda3/bin/python3",
+    "mvpv1/run_mvp152_fix195.py"
+  ],
+  "cmd_note": "参数面逐项取在册值（README §四 运行前提＋队210 run_p1_m210.sh L23/L26 env 四路径＋队254 本包布局缺省 prereg/prestrc）；仅输出根 4 值的目录名＝新目录候选（<点火窗日期> 回填时实填·唯一可变位）；0 臆造 runner 参数。解释器用全径＝env_premod172.sh PREMOD172_PY（SSH 非登录不读 rc·队172 注）；A.55 目录缺省落新目录＝机1 既有 A.55 pt 0 触",
+  "remote_cwd": "/root/autodl-tmp/premod172",
+  "remote_out_glob": "/root/autodl-tmp/runs/premod315_<点火窗日期>/mvp/out/*",
+  "remote_out_glob_note": "chain_m1.py pull()＝单串整体 quote 的 scp 形制（L114–118）→本片段给单 glob（out/* 递归含 logs/registry/ledgers）；pt 件留机（队254 同径）；stdout 由编排器回传面承载",
+  "pull_to": "experiments/魔改线GPU实测读数_爱丽丝_<日期>/ 下独立新目录·0 覆盖",
+  "downstream": "读数与队254 机2 run_summary `18b43abf30d8bad7` 逐位对表（跨机同值否）→主控定谳〔A.45〕→开源门「各项测试」面的机1 复测记录"
+}

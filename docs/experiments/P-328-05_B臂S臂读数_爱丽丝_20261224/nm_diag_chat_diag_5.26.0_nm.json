@@ -1,0 +1,1039 @@
+{
+ "schema": "premod348_chatdiag/v2",
+ "label": "5.26.0_nm",
+ "transformers": "5.26.0",
+ "tokenizers": "0.23.3",
+ "python": "3.12.3",
+ "host": "autodl-container-64874a965d-1e7bcce3",
+ "inputs_sha16": "7d4f09d9771acac4",
+ "n": 20,
+ "tracebacks": {
+  "per_record_render_dict_form": "Traceback (most recent call last):\n  File \"/root/autodl-tmp/runs/premod348_20261224/diag/chat_diag348.py\", line 53, in call\n    return fn(), None\n           ^^^^\n  File \"/root/autodl-tmp/runs/premod348_20261224/diag/chat_diag348.py\", line 65, in <lambda>\n    r, e = call(\"per_record_render_dict_form\", lambda: tk.apply_chat_template(msgs[i], tokenize=False, add_generation_prompt=True))\n                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/miniconda3/lib/python3.12/site-packages/transformers/tokenization_utils_base.py\", line 3167, in apply_chat_template\n    conversations = [_normalize_chat_messages(conversation) for conversation in conversations]\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/miniconda3/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py\", line 720, in _normalize_chat_messages\n    raise TypeError(f\"Chat messages should be dicts, dataclasses or pydantic models, but got {message!r}.\")\nTypeError: Chat messages should be dicts, dataclasses or pydantic models, but got 'role'.\n",
+  "per_record_apply_chat_tokenize_true_dict_form": "Traceback (most recent call last):\n  File \"/root/autodl-tmp/runs/premod348_20261224/diag/chat_diag348.py\", line 53, in call\n    return fn(), None\n           ^^^^\n  File \"/root/autodl-tmp/runs/premod348_20261224/diag/chat_diag348.py\", line 87, in <lambda>\n    ids3, ex3 = call(\"per_record_apply_chat_tokenize_true_dict_form\", lambda: dict(tk.apply_chat_template(msgs[i], tokenize=True, add_generation_prompt=True))[\"input_ids\"])\n                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/miniconda3/lib/python3.12/site-packages/transformers/tokenization_utils_base.py\", line 3167, in apply_chat_template\n    conversations = [_normalize_chat_messages(conversation) for conversation in conversations]\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/miniconda3/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py\", line 720, in _normalize_chat_messages\n    raise TypeError(f\"Chat messages should be dicts, dataclasses or pydantic models, but got {message!r}.\")\nTypeError: Chat messages should be dicts, dataclasses or pydantic models, but got 'role'.\n",
+  "i0_dict_form_render": "Traceback (most recent call last):\n  File \"/root/autodl-tmp/runs/premod348_20261224/diag/chat_diag348.py\", line 53, in call\n    return fn(), None\n           ^^^^\n  File \"/root/autodl-tmp/runs/premod348_20261224/diag/chat_diag348.py\", line 97, in <lambda>\n    rd0, ed0 = call(\"i0_dict_form_render\", lambda: tk.apply_chat_template(m0, tokenize=False, add_generation_prompt=True))\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/miniconda3/lib/python3.12/site-packages/transformers/tokenization_utils_base.py\", line 3167, in apply_chat_template\n    conversations = [_normalize_chat_messages(conversation) for conversation in conversations]\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/miniconda3/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py\", line 720, in _normalize_chat_messages\n    raise TypeError(f\"Chat messages should be dicts, dataclasses or pydantic models, but got {message!r}.\")\nTypeError: Chat messages should be dicts, dataclasses or pydantic models, but got 'role'.\n"
+ },
+ "frames_ctx": {
+  "per_record_render_dict_form": [
+   {
+    "file": "/root/miniconda3/lib/python3.12/site-packages/transformers/tokenization_utils_base.py",
+    "line": 3167,
+    "func": "apply_chat_template",
+    "source_context": [
+     {
+      "lno": 3161,
+      "text": "            is_batched = True"
+     },
+     {
+      "lno": 3162,
+      "text": "        else:"
+     },
+     {
+      "lno": 3163,
+      "text": "            conversations = [conversation]"
+     },
+     {
+      "lno": 3164,
+      "text": "            is_batched = False"
+     },
+     {
+      "lno": 3165,
+      "text": ""
+     },
+     {
+      "lno": 3166,
+      "text": "        # Normalize: convert message objects to dicts and drop the keys whose value is None"
+     },
+     {
+      "lno": 3167,
+      "text": "        conversations = [_normalize_chat_messages(conversation) for conversation in conversations]"
+     },
+     {
+      "lno": 3168,
+      "text": ""
+     },
+     {
+      "lno": 3169,
+      "text": "        if continue_final_message:"
+     },
+     {
+      "lno": 3170,
+      "text": "            if add_generation_prompt:"
+     },
+     {
+      "lno": 3171,
+      "text": "                raise ValueError("
+     },
+     {
+      "lno": 3172,
+      "text": "                    \"continue_final_message and add_generation_prompt are not compatible. Use continue_final_message when you want the model to continue the final message, and add_generation_prompt when you want to add a header that will prompt it to start a new assistant message instead.\""
+     },
+     {
+      "lno": 3173,
+      "text": "                )"
+     }
+    ]
+   },
+   {
+    "file": "/root/miniconda3/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py",
+    "line": 720,
+    "func": "_normalize_chat_messages",
+    "source_context": [
+     {
+      "lno": 714,
+      "text": "    # We do this before anything else touches the chat, because control token sanitization and media loading"
+     },
+     {
+      "lno": 715,
+      "text": "    # only know how to walk dicts and lists."
+     },
+     {
+      "lno": 716,
+      "text": "    messages = _message_objects_to_dicts(getattr(conversation, \"messages\", conversation))"
+     },
+     {
+      "lno": 717,
+      "text": "    normalized_messages = []"
+     },
+     {
+      "lno": 718,
+      "text": "    for message in messages:"
+     },
+     {
+      "lno": 719,
+      "text": "        if not isinstance(message, dict):"
+     },
+     {
+      "lno": 720,
+      "text": "            raise TypeError(f\"Chat messages should be dicts, dataclasses or pydantic models, but got {message!r}.\")"
+     },
+     {
+      "lno": 721,
+      "text": "        # Next, drop the keys whose value is None. Some APIs (e.g. OpenAI) return `content=None` or `tool_calls=None`,"
+     },
+     {
+      "lno": 722,
+      "text": "        # but many chat templates crash or produce wrong output (e.g. rendering literal \"None\") on them, while they"
+     },
+     {
+      "lno": 723,
+      "text": "        # handle a missing key."
+     },
+     {
+      "lno": 724,
+      "text": "        normalized_messages.append({key: value for key, value in message.items() if value is not None})"
+     },
+     {
+      "lno": 725,
+      "text": "    return normalized_messages"
+     },
+     {
+      "lno": 726,
+      "text": ""
+     }
+    ]
+   }
+  ],
+  "per_record_apply_chat_tokenize_true_dict_form": [
+   {
+    "file": "/root/miniconda3/lib/python3.12/site-packages/transformers/tokenization_utils_base.py",
+    "line": 3167,
+    "func": "apply_chat_template",
+    "source_context": [
+     {
+      "lno": 3161,
+      "text": "            is_batched = True"
+     },
+     {
+      "lno": 3162,
+      "text": "        else:"
+     },
+     {
+      "lno": 3163,
+      "text": "            conversations = [conversation]"
+     },
+     {
+      "lno": 3164,
+      "text": "            is_batched = False"
+     },
+     {
+      "lno": 3165,
+      "text": ""
+     },
+     {
+      "lno": 3166,
+      "text": "        # Normalize: convert message objects to dicts and drop the keys whose value is None"
+     },
+     {
+      "lno": 3167,
+      "text": "        conversations = [_normalize_chat_messages(conversation) for conversation in conversations]"
+     },
+     {
+      "lno": 3168,
+      "text": ""
+     },
+     {
+      "lno": 3169,
+      "text": "        if continue_final_message:"
+     },
+     {
+      "lno": 3170,
+      "text": "            if add_generation_prompt:"
+     },
+     {
+      "lno": 3171,
+      "text": "                raise ValueError("
+     },
+     {
+      "lno": 3172,
+      "text": "                    \"continue_final_message and add_generation_prompt are not compatible. Use continue_final_message when you want the model to continue the final message, and add_generation_prompt when you want to add a header that will prompt it to start a new assistant message instead.\""
+     },
+     {
+      "lno": 3173,
+      "text": "                )"
+     }
+    ]
+   },
+   {
+    "file": "/root/miniconda3/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py",
+    "line": 720,
+    "func": "_normalize_chat_messages",
+    "source_context": [
+     {
+      "lno": 714,
+      "text": "    # We do this before anything else touches the chat, because control token sanitization and media loading"
+     },
+     {
+      "lno": 715,
+      "text": "    # only know how to walk dicts and lists."
+     },
+     {
+      "lno": 716,
+      "text": "    messages = _message_objects_to_dicts(getattr(conversation, \"messages\", conversation))"
+     },
+     {
+      "lno": 717,
+      "text": "    normalized_messages = []"
+     },
+     {
+      "lno": 718,
+      "text": "    for message in messages:"
+     },
+     {
+      "lno": 719,
+      "text": "        if not isinstance(message, dict):"
+     },
+     {
+      "lno": 720,
+      "text": "            raise TypeError(f\"Chat messages should be dicts, dataclasses or pydantic models, but got {message!r}.\")"
+     },
+     {
+      "lno": 721,
+      "text": "        # Next, drop the keys whose value is None. Some APIs (e.g. OpenAI) return `content=None` or `tool_calls=None`,"
+     },
+     {
+      "lno": 722,
+      "text": "        # but many chat templates crash or produce wrong output (e.g. rendering literal \"None\") on them, while they"
+     },
+     {
+      "lno": 723,
+      "text": "        # handle a missing key."
+     },
+     {
+      "lno": 724,
+      "text": "        normalized_messages.append({key: value for key, value in message.items() if value is not None})"
+     },
+     {
+      "lno": 725,
+      "text": "    return normalized_messages"
+     },
+     {
+      "lno": 726,
+      "text": ""
+     }
+    ]
+   }
+  ],
+  "i0_dict_form_render": [
+   {
+    "file": "/root/miniconda3/lib/python3.12/site-packages/transformers/tokenization_utils_base.py",
+    "line": 3167,
+    "func": "apply_chat_template",
+    "source_context": [
+     {
+      "lno": 3161,
+      "text": "            is_batched = True"
+     },
+     {
+      "lno": 3162,
+      "text": "        else:"
+     },
+     {
+      "lno": 3163,
+      "text": "            conversations = [conversation]"
+     },
+     {
+      "lno": 3164,
+      "text": "            is_batched = False"
+     },
+     {
+      "lno": 3165,
+      "text": ""
+     },
+     {
+      "lno": 3166,
+      "text": "        # Normalize: convert message objects to dicts and drop the keys whose value is None"
+     },
+     {
+      "lno": 3167,
+      "text": "        conversations = [_normalize_chat_messages(conversation) for conversation in conversations]"
+     },
+     {
+      "lno": 3168,
+      "text": ""
+     },
+     {
+      "lno": 3169,
+      "text": "        if continue_final_message:"
+     },
+     {
+      "lno": 3170,
+      "text": "            if add_generation_prompt:"
+     },
+     {
+      "lno": 3171,
+      "text": "                raise ValueError("
+     },
+     {
+      "lno": 3172,
+      "text": "                    \"continue_final_message and add_generation_prompt are not compatible. Use continue_final_message when you want the model to continue the final message, and add_generation_prompt when you want to add a header that will prompt it to start a new assistant message instead.\""
+     },
+     {
+      "lno": 3173,
+      "text": "                )"
+     }
+    ]
+   },
+   {
+    "file": "/root/miniconda3/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py",
+    "line": 720,
+    "func": "_normalize_chat_messages",
+    "source_context": [
+     {
+      "lno": 714,
+      "text": "    # We do this before anything else touches the chat, because control token sanitization and media loading"
+     },
+     {
+      "lno": 715,
+      "text": "    # only know how to walk dicts and lists."
+     },
+     {
+      "lno": 716,
+      "text": "    messages = _message_objects_to_dicts(getattr(conversation, \"messages\", conversation))"
+     },
+     {
+      "lno": 717,
+      "text": "    normalized_messages = []"
+     },
+     {
+      "lno": 718,
+      "text": "    for message in messages:"
+     },
+     {
+      "lno": 719,
+      "text": "        if not isinstance(message, dict):"
+     },
+     {
+      "lno": 720,
+      "text": "            raise TypeError(f\"Chat messages should be dicts, dataclasses or pydantic models, but got {message!r}.\")"
+     },
+     {
+      "lno": 721,
+      "text": "        # Next, drop the keys whose value is None. Some APIs (e.g. OpenAI) return `content=None` or `tool_calls=None`,"
+     },
+     {
+      "lno": 722,
+      "text": "        # but many chat templates crash or produce wrong output (e.g. rendering literal \"None\") on them, while they"
+     },
+     {
+      "lno": 723,
+      "text": "        # handle a missing key."
+     },
+     {
+      "lno": 724,
+      "text": "        normalized_messages.append({key: value for key, value in message.items() if value is not None})"
+     },
+     {
+      "lno": 725,
+      "text": "    return normalized_messages"
+     },
+     {
+      "lno": 726,
+      "text": ""
+     }
+    ]
+   }
+  ]
+ },
+ "render": {
+  "list_form_i0": {
+   "sha16": "f19e1b91d44a6fa0",
+   "len_chars": 125,
+   "head80": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>user\n你",
+   "tail40": "<|im_end|>\n<|im_start|>assistant\n<think>"
+  },
+  "list_form_all20_sha16_probe_formula": "001e2759ae3f39f9",
+  "dict_form_all20_err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+ },
+ "variants_i0": {
+  "T1_call_kw_false": {
+   "ok": true,
+   "err": null,
+   "n": 26,
+   "ids_sha16": "b3be4273c77c3bf6"
+  },
+  "T2_call_default": {
+   "ok": true,
+   "err": null,
+   "n": 26,
+   "ids_sha16": "b3be4273c77c3bf6"
+  },
+  "T3_call_kw_true": {
+   "ok": true,
+   "err": null,
+   "n": 26,
+   "ids_sha16": "b3be4273c77c3bf6"
+  },
+  "T4_encode_kw_false": {
+   "ok": true,
+   "err": null,
+   "n": 26,
+   "ids_sha16": "b3be4273c77c3bf6"
+  },
+  "T5_specialliteral_kw_false": {
+   "ok": true,
+   "err": null,
+   "n": 3
+  },
+  "T6_plain_kw_false": {
+   "ok": true,
+   "err": null,
+   "n": 1
+  },
+  "T7_rawinput_kw_false": {
+   "ok": true,
+   "err": null,
+   "n": 4,
+   "ids_sha16": "1b52ab604302a862"
+  },
+  "T8_apply_chat_tokenize_true_list_form": {
+   "ok": true,
+   "err": null,
+   "n": 26,
+   "ids_sha16": "b3be4273c77c3bf6"
+  },
+  "default_first6_tokens": [
+   "<|im_start|>",
+   "system",
+   "Ċ",
+   "Reason",
+   "ing",
+   "Ġeffort"
+  ],
+  "default_last4_tokens": [
+   "<|im_start|>",
+   "assistant",
+   "Ċ",
+   "<think>"
+  ]
+ },
+ "per_record": [
+  {
+   "i": 0,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "f19e1b91d44a6fa0",
+    "len_chars": 125
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 26,
+    "ids_sha16": "b3be4273c77c3bf6"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 26,
+    "ids_sha16": "b3be4273c77c3bf6"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 1,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "2d473344b49a782b",
+    "len_chars": 163
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 32,
+    "ids_sha16": "96ca343377ce27d9"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 32,
+    "ids_sha16": "96ca343377ce27d9"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 2,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "a762d25aa733bfac",
+    "len_chars": 152
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 46,
+    "ids_sha16": "27bda5136d2f8661"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 46,
+    "ids_sha16": "27bda5136d2f8661"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 3,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "02923697a8652a96",
+    "len_chars": 147
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 37,
+    "ids_sha16": "361d21b0030f4e20"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 37,
+    "ids_sha16": "361d21b0030f4e20"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 4,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "49533d0dada1993f",
+    "len_chars": 130
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 29,
+    "ids_sha16": "398a8cafa4855db9"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 29,
+    "ids_sha16": "398a8cafa4855db9"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 5,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "277c7d6c49d04e02",
+    "len_chars": 143
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 36,
+    "ids_sha16": "bad038ac00e911df"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 36,
+    "ids_sha16": "bad038ac00e911df"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 6,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "ed7bc0167299448b",
+    "len_chars": 182
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 34,
+    "ids_sha16": "1d75ce12661ffb1e"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 34,
+    "ids_sha16": "1d75ce12661ffb1e"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 7,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "6b99ee4cc084c762",
+    "len_chars": 168
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 38,
+    "ids_sha16": "7f94dc5db098c8e2"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 38,
+    "ids_sha16": "7f94dc5db098c8e2"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 8,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "dfd0be3ea1248087",
+    "len_chars": 171
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 50,
+    "ids_sha16": "8ae9af4ad4776b70"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 50,
+    "ids_sha16": "8ae9af4ad4776b70"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 9,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "cbfcb5c111a2ffe8",
+    "len_chars": 319
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 47,
+    "ids_sha16": "a765a3b72a250b65"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 47,
+    "ids_sha16": "a765a3b72a250b65"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 10,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "205e3ac9ebdabdab",
+    "len_chars": 135
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 35,
+    "ids_sha16": "93f35526e891e665"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 35,
+    "ids_sha16": "93f35526e891e665"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 11,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "38310f82325ff1d0",
+    "len_chars": 167
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 37,
+    "ids_sha16": "5e1d5ca9b1acc05d"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 37,
+    "ids_sha16": "5e1d5ca9b1acc05d"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 12,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "1e2436bad743b916",
+    "len_chars": 153
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 48,
+    "ids_sha16": "4b6a41d48f991940"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 48,
+    "ids_sha16": "4b6a41d48f991940"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 13,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "6b9659a1445886c2",
+    "len_chars": 137
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 35,
+    "ids_sha16": "2dc229c8a3ec2bee"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 35,
+    "ids_sha16": "2dc229c8a3ec2bee"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 14,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "75ff31a369429d27",
+    "len_chars": 158
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 36,
+    "ids_sha16": "07d18b8d16047cd0"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 36,
+    "ids_sha16": "07d18b8d16047cd0"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 15,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "a69f336e62cede4a",
+    "len_chars": 140
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 33,
+    "ids_sha16": "0ce5665760f992a7"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 33,
+    "ids_sha16": "0ce5665760f992a7"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 16,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "b9dd5f148849712e",
+    "len_chars": 183
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 44,
+    "ids_sha16": "0d465cc926adcfbc"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 44,
+    "ids_sha16": "0d465cc926adcfbc"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 17,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "c7c96feb23ab0186",
+    "len_chars": 188
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 47,
+    "ids_sha16": "931bb98d7ff67a25"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 47,
+    "ids_sha16": "931bb98d7ff67a25"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 18,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "b29268e502b745d2",
+    "len_chars": 147
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 48,
+    "ids_sha16": "955d08d2abb0ad58"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 48,
+    "ids_sha16": "955d08d2abb0ad58"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  },
+  {
+   "i": 19,
+   "render_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   },
+   "render_list_form": {
+    "ok": true,
+    "err": null,
+    "sha16": "4f7875728a510a50",
+    "len_chars": 124
+   },
+   "call_kw_false_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 25,
+    "ids_sha16": "8119be7088e5019e"
+   },
+   "call_default_on_list_form_render": {
+    "ok": true,
+    "err": null,
+    "n": 25,
+    "ids_sha16": "8119be7088e5019e"
+   },
+   "apply_chat_tokenize_true_dict_form": {
+    "ok": false,
+    "err": "TypeError:Chat messages should be dicts, dataclasses or pydantic models, but got 'role'."
+   }
+  }
+ ],
+ "class": "TokenizersBackend",
+ "class_mro": [
+  "TokenizersBackend",
+  "PreTrainedTokenizerBase",
+  "PushToHubMixin",
+  "object"
+ ],
+ "msgs_elem_type": "dict"
+}
