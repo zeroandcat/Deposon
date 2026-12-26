@@ -1,0 +1,74 @@
+--- "experiments/habit_cell\350\277\255\344\273\243_r3\344\277\256\350\256\242_\347\210\261\344\270\275\344\270\235_20261226/mvp152_r3.py"	2026-12-26 05:39:49.899080380 +0800
++++ "experiments/habit_cell\350\277\255\344\273\243_r4\344\277\256\350\256\242_\347\210\261\344\270\275\344\270\235_20261226/mvp152_r4.py"	2026-12-26 07:02:56.232247597 +0800
+@@ -13,6 +13,15 @@
+ 等价核：equiv_r3.py（以 equiv_r2 为底·原 48 例 pre↔r3 回归全保持＋失败面/G3 分支矩阵/dtype·布局/文件集清单/同 OUT 重复隔离/JsonlWriter 边界扩面·CPU tiny 逐位 0 容差·seed=435）。
+ 运行形制与配置面沿底本（env 覆写·本目录非包布局→须设 MVP152_PRESTRC 指向 prestrc150·见等价核）；
+ r3 改＝输出目录缺省转 MVP152_WORKDIR/run_<id>/ 每运行独立子目录（原 HERE 相对废止）·RunContext 构造参数可注入覆写·/proc 平台门控。
++[队494 r4 修订·爱丽丝·2026-12-26·候选态·0 自宣生效 0 入包 0 自推]（append 注·上文 r3 沿革字样 0 回改）·本件自 mvp152_r3.py 派生：
++  (a) N1 修复〔回执_主控_队491验收_20261226 §二 定谳 2/4·主控甲读钉定·s3 账面取值时序＝遥测/账面正确性缺陷·非模型/训练机制面〕＝
++      FoldedHolder 内加训练专用快照位（_train_y／_train_ygrad／_train_y_pending）＝仅 requires_grad 前向入位·其后首次反传配对·
++      eval no_grad 前向 0 触账面状态（既有 _last_x／_last_y／_last_ygrad 语义 0 改＝旁路快照）·ledger_rows_for_step 改取成对快照·
++      未成对（训练前向后未反传）即 fail-loud。配对口径边界（如实注）＝「最近训练前向×其后首次反传」＝本件全部账面调用点
++      （g2 步序・s3 折叠步）均一前向一反传严格成对；跨多训练前向单反传＝取最近·未配对声明域外。
++      g1 member_flow 读数位 0 触（r3 步序内本就前向→反传成对·最小改动）。
++  (b) 机制面 0 改〔A.27〕＝前向/损失/kl_3/opt.step/梯度值/浮点运算次序 0 触；直证＝win_rev494_20261226/mech_face_r3_r4.py（r3↔r4 训练损失路径逐位 0 容差）。
++  (c) 取用面＝runnable_meta 新增键 candidate_round（有意差异·等价核 intentional 登记）。收敛判定归主控〔A.45〕·本件 0 自评分。
+ """
+ import copy
+ import json
+@@ -214,6 +223,10 @@
+         self._last_x = None
+         self._last_y = None
+         self._last_ygrad = None
++        # [队494 N1] 训练专用快照位（账面取用面）：仅 requires_grad 前向入位·其后首次反传配对·eval no_grad 前向 0 触
++        self._train_y = None
++        self._train_ygrad = None
++        self._train_y_pending = False
+         self.cells = {}
+         self.whitelist = prereg["cell_structure"]["membrane_keys_whitelist"]
+         self.registry = registry
+@@ -225,9 +238,15 @@
+     def _fw_hook(self, mod, inp, out):
+         self._last_x = inp[0].detach()
+         self._last_y = out if out.requires_grad else out.detach()
++        if out.requires_grad:              # [队494 N1] 仅训练前向图入账面快照·eval no_grad 前向 0 触账面状态
++            self._train_y = out.detach()
++            self._train_y_pending = True
+ 
+     def _bw_hook(self, mod, grad_input, grad_output):
+         self._last_ygrad = grad_output[0].detach()
++        if self._train_y_pending:        # [队494 N1] 与最近训练前向成对（一前向一反传＝严格成对）
++            self._train_ygrad = grad_output[0].detach()
++            self._train_y_pending = False
+ 
+     def _fold_forward(self, x):
+         W = self.lin.weight
+@@ -310,11 +329,13 @@
+                [c["step"] for c in self.cells.values() if not c["empty"]]
+ 
+     def ledger_rows_for_step(self, step):
+-        """加法式账面行（一阶流形制·队151 同构·近似声明沿 ALG-CELL-5）。"""
+-        y = self._last_y
+-        gy = self._last_ygrad
+-        if y is None or gy is None:
+-            IoKit.fail("ledger 遥测缺位（hooks 未触发）fail-loud")
++        """加法式账面行（一阶流形制·队151 同构·近似声明沿 ALG-CELL-5）。
++        [队494 N1] y/gy 取训练专用成对快照（_train_y×_train_ygrad＝同源于训练前向图）·0 取 _last_y（r3＝随每次前向覆写＝
++        s3 步序〔训练前向→eval no_grad 前向→反传→账面〕下 y 取自 eval 前向＝语义混入/形状失配·回执_主控_队491验收 §二 定谳 2）。"""
++        y = self._train_y
++        gy = self._train_ygrad
++        if y is None or gy is None or self._train_y_pending:
++            IoKit.fail("ledger 遥测缺位（hooks 未触发或训练前向未配对反传）fail-loud")
+         contribs, inters = [], []
+         yy = y[0].float()
+         gg = gy[0].float()
+@@ -518,7 +539,8 @@
+                "gpu": gpu_name, "fp32_params": n_params, "fresh_eval0_ce": ce_fresh,
+                "runnable_meta": {"runner": os.path.basename(__file__), "base_sha256_16": _base_sha16,   # [队490 c 改] 实际文件名（原底本字面 run_mvp152_fix195.py＝有意差异·等价核登记）   # [队195 F1/F3/F5] 启动配置面登记
+                                  "prereg_sha256_16": _prereg_sha16, "prestrc": PRESTRC,
+-                                 "readings_face": "非 GPU 读数面（启动链探针档·0 入 experiments）" if DEVICE == "cpu" else "GPU 实机读数面"}}
++                                 "readings_face": "非 GPU 读数面（启动链探针档·0 入 experiments）" if DEVICE == "cpu" else "GPU 实机读数面",   # [队494 r4] 下行新增键＝有意差异·等价核 intentional 登记
++                                 "candidate_round": "r4"}}
+ 
+ 
+ 

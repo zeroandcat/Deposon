@@ -1,0 +1,389 @@
+{
+  "window": "队494 r3↔r4 机制面逐位对表（A.27·CPU tiny stub·0 容差）",
+  "torch": "2.7.0+cpu",
+  "n_scenarios": 5,
+  "all_equal": true,
+  "rows": [
+    {
+      "scenario": "M1 缺省 prereg(train 21/eval 12)·自然轨迹",
+      "r3": {
+        "exc": [
+          "none",
+          ""
+        ],
+        "n_loss": 15,
+        "n_kl": 6,
+        "n_bwd": 6,
+        "n_opt": 6,
+        "n_fwd": 104,
+        "n_save": 7,
+        "ledger": [
+          [
+            1,
+            8,
+            12
+          ],
+          [
+            2,
+            8,
+            12
+          ],
+          [
+            3,
+            8,
+            12
+          ]
+        ]
+      },
+      "r4": {
+        "exc": [
+          "none",
+          ""
+        ],
+        "n_loss": 15,
+        "n_kl": 6,
+        "n_bwd": 6,
+        "n_opt": 6,
+        "n_fwd": 104,
+        "n_save": 7,
+        "ledger": [
+          [
+            1,
+            8,
+            12
+          ],
+          [
+            2,
+            8,
+            12
+          ],
+          [
+            3,
+            8,
+            12
+          ]
+        ]
+      },
+      "mech_equal_r3_r4": true,
+      "ok": true
+    },
+    {
+      "scenario": "M2 G3 prereg(12/12)·S2 折叠 s3 opt 步",
+      "r3": {
+        "exc": [
+          "none",
+          ""
+        ],
+        "n_loss": 15,
+        "n_kl": 6,
+        "n_bwd": 7,
+        "n_opt": 7,
+        "n_fwd": 101,
+        "n_save": 7,
+        "ledger": [
+          [
+            1,
+            8,
+            12
+          ],
+          [
+            2,
+            8,
+            12
+          ],
+          [
+            3,
+            8,
+            12
+          ],
+          [
+            4,
+            8,
+            12
+          ]
+        ]
+      },
+      "r4": {
+        "exc": [
+          "none",
+          ""
+        ],
+        "n_loss": 15,
+        "n_kl": 6,
+        "n_bwd": 7,
+        "n_opt": 7,
+        "n_fwd": 101,
+        "n_save": 7,
+        "ledger": [
+          [
+            1,
+            8,
+            12
+          ],
+          [
+            2,
+            8,
+            12
+          ],
+          [
+            3,
+            8,
+            12
+          ],
+          [
+            4,
+            8,
+            12
+          ]
+        ]
+      },
+      "mech_equal_r3_r4": true,
+      "ok": true
+    },
+    {
+      "scenario": "M3 G3 prereg(12/12)·S1 u1-f2-s3folded",
+      "r3": {
+        "exc": [
+          "none",
+          ""
+        ],
+        "n_loss": 15,
+        "n_kl": 6,
+        "n_bwd": 7,
+        "n_opt": 7,
+        "n_fwd": 104,
+        "n_save": 7,
+        "ledger": [
+          [
+            1,
+            8,
+            12
+          ],
+          [
+            2,
+            8,
+            12
+          ],
+          [
+            3,
+            8,
+            12
+          ],
+          [
+            4,
+            8,
+            12
+          ]
+        ]
+      },
+      "r4": {
+        "exc": [
+          "none",
+          ""
+        ],
+        "n_loss": 15,
+        "n_kl": 6,
+        "n_bwd": 7,
+        "n_opt": 7,
+        "n_fwd": 104,
+        "n_save": 7,
+        "ledger": [
+          [
+            1,
+            8,
+            12
+          ],
+          [
+            2,
+            8,
+            12
+          ],
+          [
+            3,
+            8,
+            12
+          ],
+          [
+            4,
+            8,
+            12
+          ]
+        ]
+      },
+      "mech_equal_r3_r4": true,
+      "ok": true
+    },
+    {
+      "scenario": "M4 缺省 prereg(21/12)·S2 折叠 s3＝r3 崩登记＋r3 旁路 vs r4",
+      "r3": {
+        "exc": [
+          "RuntimeError",
+          "The size of tensor a (21) must match the size of tensor b (12) at non-singleton dimension 0"
+        ],
+        "n_loss": 14,
+        "n_kl": 6,
+        "n_bwd": 7,
+        "n_opt": 6,
+        "n_fwd": 95,
+        "n_save": 2,
+        "ledger": [
+          [
+            1,
+            8,
+            12
+          ],
+          [
+            2,
+            8,
+            12
+          ],
+          [
+            3,
+            8,
+            12
+          ],
+          [
+            4,
+            "RAISE",
+            "The size of tensor a (21) must match the size of tensor b (12) at non-singleton "
+          ]
+        ]
+      },
+      "r4": {
+        "exc": [
+          "none",
+          ""
+        ],
+        "n_loss": 15,
+        "n_kl": 6,
+        "n_bwd": 7,
+        "n_opt": 7,
+        "n_fwd": 101,
+        "n_save": 7,
+        "ledger": [
+          [
+            1,
+            8,
+            12
+          ],
+          [
+            2,
+            8,
+            12
+          ],
+          [
+            3,
+            8,
+            12
+          ],
+          [
+            4,
+            8,
+            12
+          ]
+        ]
+      },
+      "mech_equal_r3_r4": false,
+      "r3_bypass": {
+        "exc": [
+          "none",
+          ""
+        ],
+        "n_loss": 15,
+        "n_kl": 6,
+        "n_bwd": 7,
+        "n_opt": 7,
+        "n_fwd": 101,
+        "n_save": 7,
+        "ledger": [
+          [
+            1,
+            8,
+            12
+          ],
+          [
+            2,
+            8,
+            12
+          ],
+          [
+            3,
+            8,
+            12
+          ],
+          [
+            4,
+            "RAISE",
+            "The size of tensor a (21) must match the size of tensor b (12) at non-singleton "
+          ]
+        ]
+      },
+      "mech_equal_r3bypass_r4": true,
+      "r3_unpatched_crash": true,
+      "ok": true
+    },
+    {
+      "scenario": "M5 缺省 prereg·seed=777·自然轨迹",
+      "r3": {
+        "exc": [
+          "none",
+          ""
+        ],
+        "n_loss": 15,
+        "n_kl": 6,
+        "n_bwd": 6,
+        "n_opt": 6,
+        "n_fwd": 104,
+        "n_save": 7,
+        "ledger": [
+          [
+            1,
+            8,
+            12
+          ],
+          [
+            2,
+            8,
+            12
+          ],
+          [
+            3,
+            8,
+            12
+          ]
+        ]
+      },
+      "r4": {
+        "exc": [
+          "none",
+          ""
+        ],
+        "n_loss": 15,
+        "n_kl": 6,
+        "n_bwd": 6,
+        "n_opt": 6,
+        "n_fwd": 104,
+        "n_save": 7,
+        "ledger": [
+          [
+            1,
+            8,
+            12
+          ],
+          [
+            2,
+            8,
+            12
+          ],
+          [
+            3,
+            8,
+            12
+          ]
+        ]
+      },
+      "mech_equal_r3_r4": true,
+      "ok": true
+    }
+  ]
+}
