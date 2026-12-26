@@ -1,0 +1,389 @@
+{
+  "window": "队435 habit-cell-deposon 迭代 r2·行为等价核（CPU tiny·含 main() 路径）",
+  "pre_file": "/home/z/my-project/repos/Deposon/habit-cell-deposon/mvpv1/run_mvp152_fix195.py",
+  "post_file": "/home/z/my-project/experiments/habit_cell迭代_r2_爱丽丝_20261225/mvp152_r2.py",
+  "pre_ast_whole_file": {
+    "class": 2,
+    "top_func": 13
+  },
+  "post_ast_whole_file": {
+    "class": 9,
+    "top_func": 1
+  },
+  "pre_main_lines": 632,
+  "main_in_scope": true,
+  "strip_keys_non_bitwise": {
+    "ts": "时间戳类",
+    "ts_start": "时间戳类",
+    "ts_end": "时间戳类",
+    "wall_s": "计时类",
+    "load_s": "计时类",
+    "mem_available_b": "宿主内存读数类",
+    "avail_cap_b": "宿主内存读数类",
+    "cgroup_memory_max_b": "宿主内存读数类",
+    "disk_b": "盘占用读数类（随时间戳字节长变）",
+    "base_dir": "路径类",
+    "credit_ledger_ref": "路径类"
+  },
+  "torch": "2.7.0+cpu",
+  "threads": 2,
+  "n_cases": 48,
+  "n_equal": 48,
+  "all_equal": true,
+  "n_main_cases": 14,
+  "rows": [
+    {
+      "case": "sha256_file[0B]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "sha256_file[1B]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "sha256_file[1048581B]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "sha256_file[3145721B]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "dump[bytes]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "load_json[roundtrip]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "fail[raise-msg]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "last_dist(1, 5, 97)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "batch_ce(1, 5, 97)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "forward_loss(1, 5, 97)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "last_dist(2, 7, 1000)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "batch_ce(2, 7, 1000)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "forward_loss(2, 7, 1000)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "last_dist(1, 1, 31)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "batch_ce(1, 1, 31)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "forward_loss(1, 1, 31)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "js_torch[rand]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[rand]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "js_torch[zero-vec]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[zero-vec]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "js_torch[onehot]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[onehot]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "js_torch[clamp-edge]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[clamp-edge]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "js_torch[V=151936-tail]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[V=151936-tail]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "pearson[rand]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "pearson[n<2]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "pearson[zero-var]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "pearson[exact]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "total_grad_norm[carrier+step]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "total_grad_norm[three]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "total_grad_norm[empty]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "JsonlWriter[bytes]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "main()[file-set]",
+      "bit_equal": true,
+      "note": "12 件·剔除键=['avail_cap_b', 'base_dir', 'cgroup_memory_max_b', 'credit_ledger_ref', 'disk_b', 'load_s', 'mem_available_b', 'ts', 'ts_end', 'ts_start', 'wall_s']"
+    },
+    {
+      "case": "main()a55_best/m152_best_effect.pt",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "main()a55_latest/m152_g3_end_buffers.pt",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "main()out/ledgers/credit_ledger_C1.jsonl",
+      "bit_equal": true,
+      "note": "规范串 2968 字符"
+    },
+    {
+      "case": "main()out/ledgers/credit_ledger_C2.jsonl",
+      "bit_equal": true,
+      "note": "规范串 2967 字符"
+    },
+    {
+      "case": "main()out/logs/logits_G1end.pt",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "main()out/logs/logits_G2end.pt",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "main()out/logs/logits_G3end.pt",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "main()out/logs/m152_progress.jsonl",
+      "bit_equal": true,
+      "note": "规范串 1305 字符"
+    },
+    {
+      "case": "main()out/registry/cell_registry.jsonl",
+      "bit_equal": true,
+      "note": "规范串 956 字符"
+    },
+    {
+      "case": "main()out/run_summary.json",
+      "bit_equal": true,
+      "note": "规范串 8007 字符"
+    },
+    {
+      "case": "main()pt_dir/m152_g2_end_buffers.pt",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "main()pt_dir/m152_g3_end_buffers.pt",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "main()[stdout-final]",
+      "bit_equal": true,
+      "note": ""
+    }
+  ],
+  "timing": [
+    {
+      "bench": "js_torch[V=151936]",
+      "reps": 20,
+      "rounds": 7,
+      "pre_s_med": "0.00102089",
+      "pre_s_all": [
+        "0.0274446",
+        "0.00101078",
+        "0.00102089",
+        "0.00101382",
+        "0.00102529",
+        "0.00101363",
+        "0.00261076"
+      ],
+      "r1_s_med": "0.00103115",
+      "r1_s_all": [
+        "0.0243521",
+        "0.00102706",
+        "0.00103115",
+        "0.00102474",
+        "0.00100981",
+        "0.00105432",
+        "0.00148141"
+      ],
+      "post_s_med": "0.00102651",
+      "post_s_all": [
+        "0.00103579",
+        "0.00100864",
+        "0.00103378",
+        "0.001009",
+        "0.00100989",
+        "0.00102651",
+        "0.00167575"
+      ],
+      "ratio_post_over_pre": "1.0055",
+      "ratio_post_over_r1": "0.9955"
+    },
+    {
+      "bench": "batch_ce[2x64xV]",
+      "reps": 3,
+      "rounds": 7,
+      "pre_s_med": "0.0960978",
+      "pre_s_all": [
+        "0.094672",
+        "0.0920384",
+        "0.0941595",
+        "0.116189",
+        "0.101104",
+        "0.0960978",
+        "0.101174"
+      ],
+      "r1_s_med": "0.0983728",
+      "r1_s_all": [
+        "0.0978972",
+        "0.1054",
+        "0.0925342",
+        "0.0983728",
+        "0.0957428",
+        "0.102247",
+        "0.145653"
+      ],
+      "post_s_med": "0.0940038",
+      "post_s_all": [
+        "0.0919521",
+        "0.0940949",
+        "0.0958321",
+        "0.0940038",
+        "0.0935154",
+        "0.0922833",
+        "0.170939"
+      ],
+      "ratio_post_over_pre": "0.9782",
+      "ratio_post_over_r1": "0.9556"
+    },
+    {
+      "bench": "pearson[n=100000]",
+      "reps": 5,
+      "rounds": 7,
+      "pre_s_med": "0.0352416",
+      "pre_s_all": [
+        "0.063039",
+        "0.0664332",
+        "0.0643913",
+        "0.0352416",
+        "0.0314499",
+        "0.0339558",
+        "0.0326721"
+      ],
+      "r1_s_med": "0.0338191",
+      "r1_s_all": [
+        "0.0658526",
+        "0.064806",
+        "0.0668875",
+        "0.0334611",
+        "0.0322775",
+        "0.0318709",
+        "0.0338191"
+      ],
+      "post_s_med": "0.0609446",
+      "post_s_all": [
+        "0.0632929",
+        "0.0650567",
+        "0.0649099",
+        "0.0609446",
+        "0.0314385",
+        "0.0318969",
+        "0.0337134"
+      ],
+      "ratio_post_over_pre": "1.7293",
+      "ratio_post_over_r1": "1.8021"
+    }
+  ]
+}

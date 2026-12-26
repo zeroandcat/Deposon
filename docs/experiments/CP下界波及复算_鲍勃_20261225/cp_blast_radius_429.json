@@ -1,0 +1,738 @@
+{
+ "item": "CP 下界缺陷波及面回捞（队429·机械件·0 判读）",
+ "skeleton_sha16": "eb72b753e5817f5e",
+ "py_files_scanned_note": "experiments/**/*.py（repos/ 与 __pycache__ 不计）",
+ "py_hits": [
+  {
+   "file": "C3回填落地_队417_鲍勃_20261225/run_c1_validity417.py",
+   "line": 116,
+   "text": "\"cp_known_k0_n40\": abs(sk.cp_interval(0, 40)[1] - (1 - 0.025 ** (1 / 40))) < 1e-9,"
+  },
+  {
+   "file": "C3回填落地_队417_鲍勃_20261225/run_c1_validity417.py",
+   "line": 215,
+   "text": "lo_int, hi_int = sk.cp_interval(k_int, n); lo_add, hi_add = sk.cp_interval(k_add, n)"
+  },
+  {
+   "file": "C3回填落地_队417_鲍勃_20261225/run_c1_validity417.py",
+   "line": 230,
+   "text": "\"rates_cp95\": {\"n\": n, \"injection_k\": k_int, \"injection_cp95\": [lo_int, hi_int], \"additive_false_k\": k_add,"
+  },
+  {
+   "file": "C3回填落地_队417_鲍勃_20261225/run_c1_validity417.py",
+   "line": 231,
+   "text": "\"additive_false_cp95\": [lo_add, hi_add], \"zero_injection_control_n\": len(n_ctrl),"
+  },
+  {
+   "file": "C3回填落地_队417_鲍勃_20261225/run_c417.py",
+   "line": 277,
+   "text": "def cp_interval(k, n, conf=0.95):"
+  },
+  {
+   "file": "C3回填落地_队417_鲍勃_20261225/run_c417.py",
+   "line": 311,
+   "text": "out[\"per_arm\"].setdefault(arm, {})[metric] = {\"k\": k, \"n\": len(v), \"acc\": k / len(v), \"cp95\": cp_interval(k, len(v))}"
+  },
+  {
+   "file": "C4运行器增段_队394_鲍勃_20261225/run_c4_confirm394.py",
+   "line": 168,
+   "text": "\"cp_known_k0_n40\": abs(sk.cp_interval(0, 40)[1] - (1 - 0.025 ** (1 / 40))) < 1e-9,"
+  },
+  {
+   "file": "C4运行器增段_队394_鲍勃_20261225/run_c4_confirm394.py",
+   "line": 265,
+   "text": "lo_int, hi_int = sk.cp_interval(k_int, n); lo_add, hi_add = sk.cp_interval(k_add, n)"
+  },
+  {
+   "file": "C4运行器增段_队394_鲍勃_20261225/run_c4_confirm394.py",
+   "line": 277,
+   "text": "\"rates_cp95\": {\"n\": n, \"injection_k\": k_int, \"injection_cp95\": [lo_int, hi_int], \"additive_false_k\": k_add,"
+  },
+  {
+   "file": "C4运行器增段_队394_鲍勃_20261225/run_c4_confirm394.py",
+   "line": 278,
+   "text": "\"additive_false_cp95\": [lo_add, hi_add], \"zero_injection_control_n\": len(n_ctrl),"
+  },
+  {
+   "file": "CP下界波及复算_鲍勃_20261225/scan_cp_blast_radius429.py",
+   "line": 5,
+   "text": "(a) 运行器族扫检：experiments/ 下 *.py（repos/ 镜像副本不计）中 `cp_interval(`／`cp95` 命中→逐件列调用位口径。"
+  },
+  {
+   "file": "CP下界波及复算_鲍勃_20261225/scan_cp_blast_radius429.py",
+   "line": 6,
+   "text": "(b) 读数件扫检：experiments/ 下 *.json 中 `*_cp95`／`cp95` 键径→凡同层可取 k／n 者·以正确式重算并列旧值→新值。"
+  },
+  {
+   "file": "CP下界波及复算_鲍勃_20261225/scan_cp_blast_radius429.py",
+   "line": 46,
+   "text": "pat = re.compile(r\"cp_interval\\(|cp95\")"
+  },
+  {
+   "file": "CP下界波及复算_鲍勃_20261225/scan_cp_blast_radius429.py",
+   "line": 65,
+   "text": "if not re.search(r\"cp95\", str(k)) or not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, (int, float)) for x in v)):"
+  },
+  {
+   "file": "CP下界波及复算_鲍勃_20261225/scan_cp_blast_radius429.py",
+   "line": 68,
+   "text": "pref = re.sub(r\"cp95.*$\", \"\", str(k)).rstrip(\"_\")"
+  },
+  {
+   "file": "CP下界波及复算_鲍勃_20261225/scan_cp_blast_radius429.py",
+   "line": 74,
+   "text": "o = old.cp_interval(k_, n_)"
+  },
+  {
+   "file": "CP下界波及复算_鲍勃_20261225/scan_cp_blast_radius429.py",
+   "line": 85,
+   "text": "\"json_files_scanned\": files_scan, \"json_files_with_cp95_key\": len(files_hit), \"reading_key_hits\": rd_rows,"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276.py",
+   "line": 6,
+   "text": "[修正·队276 U-08]（底本 run_pr_cell_r2_275.py 64682c59be922a14·由 make_variant276.py 纯文本替换生成·审计 diff run_pr_cell_r2_276_vs_275.diff）＝binom_ci_upper scipy 径 confidence_"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276.py",
+   "line": 886,
+   "text": "hi_cp95 = binom_ci_upper(kchg, N_PROBES, 0.05)   # [修正·队276 U-08] 正确 95% CP 上界（双侧 alpha=0.05·confidence_level=0.95）"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276.py",
+   "line": 889,
+   "text": "\"change_rate_ci95_upper_cp95_rev278\": hi_cp95,   # [修正·队276 U-08] 新键＝proportion_ci(0.95).high（条目表 U-08 行键名）"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276.py",
+   "line": 890,
+   "text": "\"change_rate_ci95_upper_note_rev278\": \"旧键 change_rate_ci95_upper＝5% 置信水平上界（scipy proportion_ci(alpha) 位置参数落入 confidence_level·X11）·正确 95% CP 上界见 change_rate_ci9"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276.py",
+   "line": 891,
+   "text": "\"change_lt_5pct_cp95_rev278\": bool(hi_cp95 < 0.05),   # 登记面伴生键（以新键为准的读法·旧键 change_lt_5pct 0 改）"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276.py",
+   "line": 955,
+   "text": "rs = {\"u08_readout_rev278\": {\"status\": \"已落码·队276 窗内先行（原队281 要件承入）\", \"new_key\": \"change_rate_ci95_upper_cp95_rev278\", \"old_key_kept\": \"change_rate_ci95_upper（5% "
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276b.py",
+   "line": 6,
+   "text": "[修正·队276 U-08]（底本 run_pr_cell_r2_275.py 64682c59be922a14·由 make_variant276.py 纯文本替换生成·审计 diff run_pr_cell_r2_276_vs_275.diff）＝binom_ci_upper scipy 径 confidence_"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276b.py",
+   "line": 886,
+   "text": "hi_cp95 = binom_ci_upper(kchg, N_PROBES, 0.05)   # [修正·队276 U-08] 正确 95% CP 上界（双侧 alpha=0.05·confidence_level=0.95）"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276b.py",
+   "line": 889,
+   "text": "\"change_rate_ci95_upper_cp95_rev278\": hi_cp95,   # [修正·队276 U-08] 新键＝proportion_ci(0.95).high（条目表 U-08 行键名）"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276b.py",
+   "line": 890,
+   "text": "\"change_rate_ci95_upper_note_rev278\": \"旧键 change_rate_ci95_upper＝5% 置信水平上界（scipy proportion_ci(alpha) 位置参数落入 confidence_level·X11）·正确 95% CP 上界见 change_rate_ci9"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276b.py",
+   "line": 891,
+   "text": "\"change_lt_5pct_cp95_rev278\": bool(hi_cp95 < 0.05),   # 登记面伴生键（以新键为准的读法·旧键 change_lt_5pct 0 改）"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276b.py",
+   "line": 955,
+   "text": "rs = {\"u08_readout_rev278\": {\"status\": \"已落码·队276 窗内先行（原队281 要件承入）\", \"new_key\": \"change_rate_ci95_upper_cp95_rev278\", \"old_key_kept\": \"change_rate_ci95_upper（5% "
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276c.py",
+   "line": 6,
+   "text": "[修正·队276 U-08]（底本 run_pr_cell_r2_275.py 64682c59be922a14·由 make_variant276.py 纯文本替换生成·审计 diff run_pr_cell_r2_276_vs_275.diff）＝binom_ci_upper scipy 径 confidence_"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276c.py",
+   "line": 886,
+   "text": "hi_cp95 = binom_ci_upper(kchg, N_PROBES, 0.05)   # [修正·队276 U-08] 正确 95% CP 上界（双侧 alpha=0.05·confidence_level=0.95）"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276c.py",
+   "line": 889,
+   "text": "\"change_rate_ci95_upper_cp95_rev278\": hi_cp95,   # [修正·队276 U-08] 新键＝proportion_ci(0.95).high（条目表 U-08 行键名）"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276c.py",
+   "line": 890,
+   "text": "\"change_rate_ci95_upper_note_rev278\": \"旧键 change_rate_ci95_upper＝5% 置信水平上界（scipy proportion_ci(alpha) 位置参数落入 confidence_level·X11）·正确 95% CP 上界见 change_rate_ci9"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276c.py",
+   "line": 891,
+   "text": "\"change_lt_5pct_cp95_rev278\": bool(hi_cp95 < 0.05),   # 登记面伴生键（以新键为准的读法·旧键 change_lt_5pct 0 改）"
+  },
+  {
+   "file": "PR_CELL_r2_runner_鲍勃_20261222/run_pr_cell_r2_276c.py",
+   "line": 955,
+   "text": "rs = {\"u08_readout_rev278\": {\"status\": \"已落码·队276 窗内先行（原队281 要件承入）\", \"new_key\": \"change_rate_ci95_upper_cp95_rev278\", \"old_key_kept\": \"change_rate_ci95_upper（5% "
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/readings_fire289_aborted/cmd/run_pr_cell_r2_290.py",
+   "line": 6,
+   "text": "[修正·队276 U-08]（底本 run_pr_cell_r2_275.py 64682c59be922a14·由 make_variant276.py 纯文本替换生成·审计 diff run_pr_cell_r2_276_vs_275.diff）＝binom_ci_upper scipy 径 confidence_"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/readings_fire289_aborted/cmd/run_pr_cell_r2_290.py",
+   "line": 892,
+   "text": "hi_cp95 = binom_ci_upper(kchg, N_PROBES, 0.05)   # [修正·队276 U-08] 正确 95% CP 上界（双侧 alpha=0.05·confidence_level=0.95）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/readings_fire289_aborted/cmd/run_pr_cell_r2_290.py",
+   "line": 895,
+   "text": "\"change_rate_ci95_upper_cp95_rev278\": hi_cp95,   # [修正·队276 U-08] 新键＝proportion_ci(0.95).high（条目表 U-08 行键名）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/readings_fire289_aborted/cmd/run_pr_cell_r2_290.py",
+   "line": 896,
+   "text": "\"change_rate_ci95_upper_note_rev278\": \"旧键 change_rate_ci95_upper＝5% 置信水平上界（scipy proportion_ci(alpha) 位置参数落入 confidence_level·X11）·正确 95% CP 上界见 change_rate_ci9"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/readings_fire289_aborted/cmd/run_pr_cell_r2_290.py",
+   "line": 897,
+   "text": "\"change_lt_5pct_cp95_rev278\": bool(hi_cp95 < 0.05),   # 登记面伴生键（以新键为准的读法·旧键 change_lt_5pct 0 改）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/readings_fire289_aborted/cmd/run_pr_cell_r2_290.py",
+   "line": 961,
+   "text": "rs = {\"u08_readout_rev278\": {\"status\": \"已落码·队276 窗内先行（原队281 要件承入）\", \"new_key\": \"change_rate_ci95_upper_cp95_rev278\", \"old_key_kept\": \"change_rate_ci95_upper（5% "
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/readings_fire300_done/cmd/run_pr_cell_r2_309.py",
+   "line": 7,
+   "text": "[修正·队276 U-08]（底本 run_pr_cell_r2_275.py 64682c59be922a14·由 make_variant276.py 纯文本替换生成·审计 diff run_pr_cell_r2_276_vs_275.diff）＝binom_ci_upper scipy 径 confidence_"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/readings_fire300_done/cmd/run_pr_cell_r2_309.py",
+   "line": 875,
+   "text": "hi_cp95 = binom_ci_upper(kchg, N_PROBES, 0.05)   # [修正·队276 U-08] 正确 95% CP 上界（双侧 alpha=0.05·confidence_level=0.95）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/readings_fire300_done/cmd/run_pr_cell_r2_309.py",
+   "line": 878,
+   "text": "\"change_rate_ci95_upper_cp95_rev278\": hi_cp95,   # [修正·队276 U-08] 新键＝proportion_ci(0.95).high（条目表 U-08 行键名）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/readings_fire300_done/cmd/run_pr_cell_r2_309.py",
+   "line": 879,
+   "text": "\"change_rate_ci95_upper_note_rev278\": \"旧键 change_rate_ci95_upper＝5% 置信水平上界（scipy proportion_ci(alpha) 位置参数落入 confidence_level·X11）·正确 95% CP 上界见 change_rate_ci9"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/readings_fire300_done/cmd/run_pr_cell_r2_309.py",
+   "line": 880,
+   "text": "\"change_lt_5pct_cp95_rev278\": bool(hi_cp95 < 0.05),   # 登记面伴生键（以新键为准的读法·旧键 change_lt_5pct 0 改）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/readings_fire300_done/cmd/run_pr_cell_r2_309.py",
+   "line": 994,
+   "text": "rs = {\"u08_readout_rev278\": {\"status\": \"已落码·队276 窗内先行（原队281 要件承入）\", \"new_key\": \"change_rate_ci95_upper_cp95_rev278\", \"old_key_kept\": \"change_rate_ci95_upper（5% "
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276.py",
+   "line": 6,
+   "text": "[修正·队276 U-08]（底本 run_pr_cell_r2_275.py 64682c59be922a14·由 make_variant276.py 纯文本替换生成·审计 diff run_pr_cell_r2_276_vs_275.diff）＝binom_ci_upper scipy 径 confidence_"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276.py",
+   "line": 886,
+   "text": "hi_cp95 = binom_ci_upper(kchg, N_PROBES, 0.05)   # [修正·队276 U-08] 正确 95% CP 上界（双侧 alpha=0.05·confidence_level=0.95）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276.py",
+   "line": 889,
+   "text": "\"change_rate_ci95_upper_cp95_rev278\": hi_cp95,   # [修正·队276 U-08] 新键＝proportion_ci(0.95).high（条目表 U-08 行键名）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276.py",
+   "line": 890,
+   "text": "\"change_rate_ci95_upper_note_rev278\": \"旧键 change_rate_ci95_upper＝5% 置信水平上界（scipy proportion_ci(alpha) 位置参数落入 confidence_level·X11）·正确 95% CP 上界见 change_rate_ci9"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276.py",
+   "line": 891,
+   "text": "\"change_lt_5pct_cp95_rev278\": bool(hi_cp95 < 0.05),   # 登记面伴生键（以新键为准的读法·旧键 change_lt_5pct 0 改）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276.py",
+   "line": 955,
+   "text": "rs = {\"u08_readout_rev278\": {\"status\": \"已落码·队276 窗内先行（原队281 要件承入）\", \"new_key\": \"change_rate_ci95_upper_cp95_rev278\", \"old_key_kept\": \"change_rate_ci95_upper（5% "
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276b.py",
+   "line": 6,
+   "text": "[修正·队276 U-08]（底本 run_pr_cell_r2_275.py 64682c59be922a14·由 make_variant276.py 纯文本替换生成·审计 diff run_pr_cell_r2_276_vs_275.diff）＝binom_ci_upper scipy 径 confidence_"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276b.py",
+   "line": 886,
+   "text": "hi_cp95 = binom_ci_upper(kchg, N_PROBES, 0.05)   # [修正·队276 U-08] 正确 95% CP 上界（双侧 alpha=0.05·confidence_level=0.95）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276b.py",
+   "line": 889,
+   "text": "\"change_rate_ci95_upper_cp95_rev278\": hi_cp95,   # [修正·队276 U-08] 新键＝proportion_ci(0.95).high（条目表 U-08 行键名）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276b.py",
+   "line": 890,
+   "text": "\"change_rate_ci95_upper_note_rev278\": \"旧键 change_rate_ci95_upper＝5% 置信水平上界（scipy proportion_ci(alpha) 位置参数落入 confidence_level·X11）·正确 95% CP 上界见 change_rate_ci9"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276b.py",
+   "line": 891,
+   "text": "\"change_lt_5pct_cp95_rev278\": bool(hi_cp95 < 0.05),   # 登记面伴生键（以新键为准的读法·旧键 change_lt_5pct 0 改）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276b.py",
+   "line": 955,
+   "text": "rs = {\"u08_readout_rev278\": {\"status\": \"已落码·队276 窗内先行（原队281 要件承入）\", \"new_key\": \"change_rate_ci95_upper_cp95_rev278\", \"old_key_kept\": \"change_rate_ci95_upper（5% "
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276c.py",
+   "line": 6,
+   "text": "[修正·队276 U-08]（底本 run_pr_cell_r2_275.py 64682c59be922a14·由 make_variant276.py 纯文本替换生成·审计 diff run_pr_cell_r2_276_vs_275.diff）＝binom_ci_upper scipy 径 confidence_"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276c.py",
+   "line": 886,
+   "text": "hi_cp95 = binom_ci_upper(kchg, N_PROBES, 0.05)   # [修正·队276 U-08] 正确 95% CP 上界（双侧 alpha=0.05·confidence_level=0.95）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276c.py",
+   "line": 889,
+   "text": "\"change_rate_ci95_upper_cp95_rev278\": hi_cp95,   # [修正·队276 U-08] 新键＝proportion_ci(0.95).high（条目表 U-08 行键名）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276c.py",
+   "line": 890,
+   "text": "\"change_rate_ci95_upper_note_rev278\": \"旧键 change_rate_ci95_upper＝5% 置信水平上界（scipy proportion_ci(alpha) 位置参数落入 confidence_level·X11）·正确 95% CP 上界见 change_rate_ci9"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276c.py",
+   "line": 891,
+   "text": "\"change_lt_5pct_cp95_rev278\": bool(hi_cp95 < 0.05),   # 登记面伴生键（以新键为准的读法·旧键 change_lt_5pct 0 改）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire275_含G3复测结果/fire275_r2_20261222/runners/run_pr_cell_r2_276c.py",
+   "line": 955,
+   "text": "rs = {\"u08_readout_rev278\": {\"status\": \"已落码·队276 窗内先行（原队281 要件承入）\", \"new_key\": \"change_rate_ci95_upper_cp95_rev278\", \"old_key_kept\": \"change_rate_ci95_upper（5% "
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire276b/fire276b_r2_20261223/runners/run_pr_cell_r2_276b.py",
+   "line": 6,
+   "text": "[修正·队276 U-08]（底本 run_pr_cell_r2_275.py 64682c59be922a14·由 make_variant276.py 纯文本替换生成·审计 diff run_pr_cell_r2_276_vs_275.diff）＝binom_ci_upper scipy 径 confidence_"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire276b/fire276b_r2_20261223/runners/run_pr_cell_r2_276b.py",
+   "line": 886,
+   "text": "hi_cp95 = binom_ci_upper(kchg, N_PROBES, 0.05)   # [修正·队276 U-08] 正确 95% CP 上界（双侧 alpha=0.05·confidence_level=0.95）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire276b/fire276b_r2_20261223/runners/run_pr_cell_r2_276b.py",
+   "line": 889,
+   "text": "\"change_rate_ci95_upper_cp95_rev278\": hi_cp95,   # [修正·队276 U-08] 新键＝proportion_ci(0.95).high（条目表 U-08 行键名）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire276b/fire276b_r2_20261223/runners/run_pr_cell_r2_276b.py",
+   "line": 890,
+   "text": "\"change_rate_ci95_upper_note_rev278\": \"旧键 change_rate_ci95_upper＝5% 置信水平上界（scipy proportion_ci(alpha) 位置参数落入 confidence_level·X11）·正确 95% CP 上界见 change_rate_ci9"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire276b/fire276b_r2_20261223/runners/run_pr_cell_r2_276b.py",
+   "line": 891,
+   "text": "\"change_lt_5pct_cp95_rev278\": bool(hi_cp95 < 0.05),   # 登记面伴生键（以新键为准的读法·旧键 change_lt_5pct 0 改）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/前两次aborted_fire276b/fire276b_r2_20261223/runners/run_pr_cell_r2_276b.py",
+   "line": 955,
+   "text": "rs = {\"u08_readout_rev278\": {\"status\": \"已落码·队276 窗内先行（原队281 要件承入）\", \"new_key\": \"change_rate_ci95_upper_cp95_rev278\", \"old_key_kept\": \"change_rate_ci95_upper（5% "
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/窗域根_fire276c_含prereg与runners/runners/run_pr_cell_r2_276c.py",
+   "line": 6,
+   "text": "[修正·队276 U-08]（底本 run_pr_cell_r2_275.py 64682c59be922a14·由 make_variant276.py 纯文本替换生成·审计 diff run_pr_cell_r2_276_vs_275.diff）＝binom_ci_upper scipy 径 confidence_"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/窗域根_fire276c_含prereg与runners/runners/run_pr_cell_r2_276c.py",
+   "line": 886,
+   "text": "hi_cp95 = binom_ci_upper(kchg, N_PROBES, 0.05)   # [修正·队276 U-08] 正确 95% CP 上界（双侧 alpha=0.05·confidence_level=0.95）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/窗域根_fire276c_含prereg与runners/runners/run_pr_cell_r2_276c.py",
+   "line": 889,
+   "text": "\"change_rate_ci95_upper_cp95_rev278\": hi_cp95,   # [修正·队276 U-08] 新键＝proportion_ci(0.95).high（条目表 U-08 行键名）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/窗域根_fire276c_含prereg与runners/runners/run_pr_cell_r2_276c.py",
+   "line": 890,
+   "text": "\"change_rate_ci95_upper_note_rev278\": \"旧键 change_rate_ci95_upper＝5% 置信水平上界（scipy proportion_ci(alpha) 位置参数落入 confidence_level·X11）·正确 95% CP 上界见 change_rate_ci9"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/窗域根_fire276c_含prereg与runners/runners/run_pr_cell_r2_276c.py",
+   "line": 891,
+   "text": "\"change_lt_5pct_cp95_rev278\": bool(hi_cp95 < 0.05),   # 登记面伴生键（以新键为准的读法·旧键 change_lt_5pct 0 改）"
+  },
+  {
+   "file": "PR_CELL第2轮读数_鲍勃_20261223/窗域根_fire276c_含prereg与runners/runners/run_pr_cell_r2_276c.py",
+   "line": 955,
+   "text": "rs = {\"u08_readout_rev278\": {\"status\": \"已落码·队276 窗内先行（原队281 要件承入）\", \"new_key\": \"change_rate_ci95_upper_cp95_rev278\", \"old_key_kept\": \"change_rate_ci95_upper（5% "
+  },
+  {
+   "file": "PR_展望06B4B_预注册_鲍勃_20261223/run_pr_outlook295.py",
+   "line": 85,
+   "text": "def cp_interval(k, n, alpha=0.05):"
+  },
+  {
+   "file": "PR_展望06B4B_预注册_鲍勃_20261223/run_pr_outlook295.py",
+   "line": 124,
+   "text": "lo, hi = cp_interval(0, 40)"
+  },
+  {
+   "file": "运行器修订候选_队393_鲍勃_20261224/run_c1_validity393.py",
+   "line": 107,
+   "text": "\"cp_known_k0_n40\": abs(sk.cp_interval(0, 40)[1] - (1 - 0.025 ** (1 / 40))) < 1e-9,"
+  },
+  {
+   "file": "运行器修订候选_队393_鲍勃_20261224/run_c1_validity393.py",
+   "line": 204,
+   "text": "lo_int, hi_int = sk.cp_interval(k_int, n); lo_add, hi_add = sk.cp_interval(k_add, n)"
+  },
+  {
+   "file": "运行器修订候选_队393_鲍勃_20261224/run_c1_validity393.py",
+   "line": 216,
+   "text": "\"rates_cp95\": {\"n\": n, \"injection_k\": k_int, \"injection_cp95\": [lo_int, hi_int], \"additive_false_k\": k_add,"
+  },
+  {
+   "file": "运行器修订候选_队393_鲍勃_20261224/run_c1_validity393.py",
+   "line": 217,
+   "text": "\"additive_false_cp95\": [lo_add, hi_add], \"zero_injection_control_n\": len(n_ctrl),"
+  },
+  {
+   "file": "运行器修订候选_队393_鲍勃_20261224/run_c2_cross393.py",
+   "line": 229,
+   "text": "\"cp_known_k0_n40\": abs(sk.cp_interval(0, 40)[1] - (1 - 0.025 ** (1 / 40))) < 1e-9,"
+  },
+  {
+   "file": "运行器修订候选_队393_鲍勃_20261224/run_c3_score393.py",
+   "line": 239,
+   "text": "def cp_interval(k, n, conf=0.95):"
+  },
+  {
+   "file": "运行器修订候选_队393_鲍勃_20261224/run_c3_score393.py",
+   "line": 273,
+   "text": "out[\"per_arm\"].setdefault(arm, {})[metric] = {\"k\": k, \"n\": len(v), \"acc\": k / len(v), \"cp95\": cp_interval(k, len(v))}"
+  },
+  {
+   "file": "运行器修订候选_队429_鲍勃_20261225/run_c2_cross429.py",
+   "line": 234,
+   "text": "\"cp_known_k0_n40\": abs(sk.cp_interval(0, 40)[1] - (1 - 0.025 ** (1 / 40))) < 1e-9,"
+  },
+  {
+   "file": "运行器修订候选_队429_鲍勃_20261225/selfcheck_cp429.py",
+   "line": 47,
+   "text": "o = old.cp_interval(k, n)"
+  },
+  {
+   "file": "预注册修订_不遗憾_鲍勃_20261223/C2增段_b4_队379_20261224/run_c2_cross379.py",
+   "line": 220,
+   "text": "\"cp_known_k0_n40\": abs(sk.cp_interval(0, 40)[1] - (1 - 0.025 ** (1 / 40))) < 1e-9,"
+  },
+  {
+   "file": "预注册修订_不遗憾_鲍勃_20261223/C3运行器成包_队382_20261224/run_c3_score382.py",
+   "line": 231,
+   "text": "def cp_interval(k, n, conf=0.95):"
+  },
+  {
+   "file": "预注册修订_不遗憾_鲍勃_20261223/C3运行器成包_队382_20261224/run_c3_score382.py",
+   "line": 265,
+   "text": "out[\"per_arm\"].setdefault(arm, {})[metric] = {\"k\": k, \"n\": len(v), \"acc\": k / len(v), \"cp95\": cp_interval(k, len(v))}"
+  },
+  {
+   "file": "预注册修订_不遗憾_鲍勃_20261223/生效前置_队371_20261224/run_c1_validity371.py",
+   "line": 191,
+   "text": "\"cp_known_k0_n40\": abs(sk.cp_interval(0, 40)[1] - (1 - 0.025 ** (1 / 40))) < 1e-9,"
+  },
+  {
+   "file": "预注册修订_不遗憾_鲍勃_20261223/生效前置_队371_20261224/run_c1_validity371.py",
+   "line": 234,
+   "text": "lo_int, hi_int = sk.cp_interval(k_int, n); lo_add, hi_add = sk.cp_interval(k_add, n)"
+  },
+  {
+   "file": "预注册修订_不遗憾_鲍勃_20261223/生效前置_队371_20261224/run_c1_validity371.py",
+   "line": 241,
+   "text": "\"rates_cp95\": {\"n\": n, \"injection_k\": k_int, \"injection_cp95\": [lo_int, hi_int], \"additive_false_k\": k_add, \"additive_false_cp95\": [lo_add, hi_add],"
+  },
+  {
+   "file": "预注册修订_不遗憾_鲍勃_20261223/生效收口_队378_20261224/run_c1_validity378.py",
+   "line": 98,
+   "text": "\"cp_known_k0_n40\": abs(sk.cp_interval(0, 40)[1] - (1 - 0.025 ** (1 / 40))) < 1e-9,"
+  },
+  {
+   "file": "预注册修订_不遗憾_鲍勃_20261223/生效收口_队378_20261224/run_c1_validity378.py",
+   "line": 193,
+   "text": "lo_int, hi_int = sk.cp_interval(k_int, n); lo_add, hi_add = sk.cp_interval(k_add, n)"
+  },
+  {
+   "file": "预注册修订_不遗憾_鲍勃_20261223/生效收口_队378_20261224/run_c1_validity378.py",
+   "line": 205,
+   "text": "\"rates_cp95\": {\"n\": n, \"injection_k\": k_int, \"injection_cp95\": [lo_int, hi_int], \"additive_false_k\": k_add,"
+  },
+  {
+   "file": "预注册修订_不遗憾_鲍勃_20261223/生效收口_队378_20261224/run_c1_validity378.py",
+   "line": 206,
+   "text": "\"additive_false_cp95\": [lo_add, hi_add], \"zero_injection_control_n\": len(n_ctrl),"
+  }
+ ],
+ "json_files_scanned": 1227,
+ "json_files_with_cp95_key": 5,
+ "reading_key_hits": [
+  {
+   "file": "C1C4读数_鲍勃_20261225_复入/c1/run_summary.json",
+   "key_path": "/rates_cp95/injection_cp95",
+   "old": [
+    0.39954511331202036,
+    0.41275932308137586
+   ],
+   "k": 24,
+   "n": 80,
+   "old_code": [
+    0.39954511331202036,
+    0.41275932308137586
+   ],
+   "new": [
+    0.2025739291466731,
+    0.41275932308137586
+   ],
+   "lower_from_skeleton_old_code": true,
+   "upper_equal": true,
+   "non_reading_dryrun_path": false,
+   "lower_changed": true
+  },
+  {
+   "file": "C1C4读数_鲍勃_20261225_复入/c1/run_summary.json",
+   "key_path": "/rates_cp95/additive_false_cp95",
+   "old": [
+    0.34577697114026773,
+    0.3593634759068499
+   ],
+   "k": 20,
+   "n": 80,
+   "old_code": [
+    0.34577697114026773,
+    0.3593634759068499
+   ],
+   "new": [
+    0.1598796445068556,
+    0.3593634759068499
+   ],
+   "lower_from_skeleton_old_code": true,
+   "upper_equal": true,
+   "non_reading_dryrun_path": false,
+   "lower_changed": true
+  },
+  {
+   "file": "C1有效性门裁定_主控_队395验收_20261225/validity_verdict.json",
+   "key_path": "/readings/injection_rate_cp95_runner出口件",
+   "old": [
+    0.39954511331202036,
+    0.41275932308137586
+   ],
+   "k": null,
+   "n": null,
+   "old_code": null,
+   "new": null,
+   "lower_from_skeleton_old_code": null,
+   "note": "同层无 k/n→不可机械复算（多为上界单值键或他径）",
+   "non_reading_dryrun_path": false
+  },
+  {
+   "file": "C1有效性门裁定_主控_队395验收_20261225/validity_verdict.json",
+   "key_path": "/readings/injection_rate_cp95_scipy_beta_主控复算",
+   "old": [
+    0.202574,
+    0.412759
+   ],
+   "k": null,
+   "n": null,
+   "old_code": null,
+   "new": null,
+   "lower_from_skeleton_old_code": null,
+   "note": "同层无 k/n→不可机械复算（多为上界单值键或他径）",
+   "non_reading_dryrun_path": false
+  },
+  {
+   "file": "C1有效性门裁定_主控_队395验收_20261225/validity_verdict.json",
+   "key_path": "/readings/additive_false_cp95_runner出口件",
+   "old": [
+    0.34577697114026773,
+    0.3593634759068499
+   ],
+   "k": 20,
+   "n": null,
+   "old_code": null,
+   "new": null,
+   "lower_from_skeleton_old_code": null,
+   "note": "同层无 k/n→不可机械复算（多为上界单值键或他径）",
+   "non_reading_dryrun_path": false
+  },
+  {
+   "file": "C1有效性门裁定_主控_队395验收_20261225/validity_verdict.json",
+   "key_path": "/readings/additive_false_cp95_scipy_beta_主控复算",
+   "old": [
+    0.15988,
+    0.359363
+   ],
+   "k": 20,
+   "n": null,
+   "old_code": null,
+   "new": null,
+   "lower_from_skeleton_old_code": null,
+   "note": "同层无 k/n→不可机械复算（多为上界单值键或他径）",
+   "non_reading_dryrun_path": false
+  },
+  {
+   "file": "运行器修订候选_队429_鲍勃_20261225/dryrun_非读数/c1_393_ref_tiny/run_summary.json",
+   "key_path": "/rates_cp95/injection_cp95",
+   "old": [
+    0.984486396184586,
+    0.998418888277234
+   ],
+   "k": 15,
+   "n": 16,
+   "old_code": [
+    0.984486396184586,
+    0.998418888277234
+   ],
+   "new": [
+    0.6976792615654679,
+    0.998418888277234
+   ],
+   "lower_from_skeleton_old_code": true,
+   "upper_equal": true,
+   "non_reading_dryrun_path": true,
+   "lower_changed": true
+  },
+  {
+   "file": "运行器修订候选_队429_鲍勃_20261225/dryrun_非读数/c1_393_ref_tiny/run_summary.json",
+   "key_path": "/rates_cp95/additive_false_cp95",
+   "old": [
+    0.998418888277234,
+    1.0
+   ],
+   "k": 16,
+   "n": 16,
+   "old_code": [
+    0.998418888277234,
+    1.0
+   ],
+   "new": [
+    0.7940927857921773,
+    1.0
+   ],
+   "lower_from_skeleton_old_code": true,
+   "upper_equal": true,
+   "non_reading_dryrun_path": true,
+   "lower_changed": true
+  },
+  {
+   "file": "运行器修订候选_队429_鲍勃_20261225/dryrun_非读数/c1_393_via429_tiny/run_summary.json",
+   "key_path": "/rates_cp95/injection_cp95",
+   "old": [
+    0.6976792615654679,
+    0.998418888277234
+   ],
+   "k": 15,
+   "n": 16,
+   "old_code": [
+    0.984486396184586,
+    0.998418888277234
+   ],
+   "new": [
+    0.6976792615654679,
+    0.998418888277234
+   ],
+   "lower_from_skeleton_old_code": false,
+   "upper_equal": true,
+   "non_reading_dryrun_path": true,
+   "lower_changed": false
+  },
+  {
+   "file": "运行器修订候选_队429_鲍勃_20261225/dryrun_非读数/c1_393_via429_tiny/run_summary.json",
+   "key_path": "/rates_cp95/additive_false_cp95",
+   "old": [
+    0.7940927857921773,
+    1.0
+   ],
+   "k": 16,
+   "n": 16,
+   "old_code": [
+    0.998418888277234,
+    1.0
+   ],
+   "new": [
+    0.7940927857921773,
+    1.0
+   ],
+   "lower_from_skeleton_old_code": false,
+   "upper_equal": true,
+   "non_reading_dryrun_path": true,
+   "lower_changed": false
+  },
+  {
+   "file": "运行器修订候选_队429_鲍勃_20261225/dryrun_非读数/c1_393_via429_tiny_run/run_summary.json",
+   "key_path": "/rates_cp95/injection_cp95",
+   "old": [
+    0.6976792615654679,
+    0.998418888277234
+   ],
+   "k": 15,
+   "n": 16,
+   "old_code": [
+    0.984486396184586,
+    0.998418888277234
+   ],
+   "new": [
+    0.6976792615654679,
+    0.998418888277234
+   ],
+   "lower_from_skeleton_old_code": false,
+   "upper_equal": true,
+   "non_reading_dryrun_path": true,
+   "lower_changed": false
+  },
+  {
+   "file": "运行器修订候选_队429_鲍勃_20261225/dryrun_非读数/c1_393_via429_tiny_run/run_summary.json",
+   "key_path": "/rates_cp95/additive_false_cp95",
+   "old": [
+    0.7940927857921773,
+    1.0
+   ],
+   "k": 16,
+   "n": 16,
+   "old_code": [
+    0.998418888277234,
+    1.0
+   ],
+   "new": [
+    0.7940927857921773,
+    1.0
+   ],
+   "lower_from_skeleton_old_code": false,
+   "upper_equal": true,
+   "non_reading_dryrun_path": true,
+   "lower_changed": false
+  }
+ ],
+ "t": "2026-12-25T13:42:59+0800"
+}

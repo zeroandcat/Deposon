@@ -1,0 +1,53 @@
+--- /home/z/my-project/agents/6af676c5ba1be9017e5fe8c7/win_fire395_20261225/chain395.sh	2026-12-25 08:37:57.972772436 +0800
++++ chain429.sh	2026-12-25 13:44:38.725310579 +0800
+@@ -1,10 +1,14 @@
+ #!/bin/bash
++# 队429 链脚本修订候选（底本＝chain395.sh `c946e41e3820afba`·只读 0 触·鲍勃·生效采认归主控〔A.45〕·0 自宣生效）
++# 改 3 处＝①止链后 CHAIN_END chain_rc＝首败 rc 文件实读值（底本 break 2 后落 return 0→chain_rc=0 失实·队395 实证）②wall= 缺位写 NA（0 依赖 bc）
++#           ③C2 改指 run_c2_cross429.py（b4 设备一致性修订件）·C1 段经 run_via429.py 内存态改指 cp_interval429（主控采认前 0 点火）
+ # 队395 一次性后台点火链〔A.60〕：首步 cuda 径核 → C1 → C2 六段（0 运行中硬帽〔A.59〕·首败即停 fail-loud·0 重试）
+ # 形制沿 chain372.sh `aff50c49521377d2`（只读参照）·改指采认修订运行器 393 包·S0 独立冒烟让位首步核（队393 验收 §三.3 乙读）
+-F=/root/autodl-tmp/fire395_20261225
+-O=/root/autodl-tmp/c1c4out_395
++F=/root/autodl-tmp/fire429_20261225
++O=/root/autodl-tmp/c1c4out_429
+ E=/root/autodl-tmp/exp_g3_318/预注册修订_不遗憾_鲍勃_20261223
+-C=/root/autodl-tmp/exp_g3_318/运行器修订候选_队393_鲍勃_20261224
++C=/root/autodl-tmp/exp_g3_318/运行器修订候选_队429_鲍勃_20261225
++C393=/root/autodl-tmp/exp_g3_318/运行器修订候选_队393_鲍勃_20261224
+ PY=/root/miniconda3/bin/python3
+ MP=/root/autodl-tmp/models/Qwen3-0.6B
+ MS=f47f71177f32bcd1
+@@ -40,11 +44,11 @@
+ # 首步同运行器调用序 cuda 径核（非读数）
+ gate || { log "CHAIN_ABORT gate"; return 9; }
+ T0=$(date +%s.%N)
+-run_item firststep "$C" $PY "$F/firststep395.py" "$O/firststep_nonreading"
+-FS=$?; log "FIRSTSTEP rc=$FS wall=$(echo "$(date +%s.%N) - $T0" | bc)"
++run_item firststep "$C" $PY "$F/firststep429.py" "$O/firststep_nonreading"
++FS=$?; FW=$(echo "$(date +%s.%N) - $T0" | bc 2>/dev/null); [ -n "$FW" ] || FW=NA; log "FIRSTSTEP rc=$FS wall=$FW"
+ [ $FS -eq 0 ] || { log "CHAIN_STOP firststep"; return 9; }
+ # C1（采认修订运行器 393）
+-run_item c1 "$C" $PY run_c1_validity393.py --backend cuda --out "$O/c1" --model-path $MP --model-sha16 $MS --data-dir $DD
++run_item c1 "$C" $PY "$C/run_via429.py" --runner "$C393/run_c1_validity393.py" --provenance-out "$O/c1" --backend cuda --out "$O/c1" --model-path $MP --model-sha16 $MS --data-dir $DD
+ RC=$?; log "C1 rc=$RC"
+ [ $RC -eq 0 ] || { log "CHAIN_STOP c1"; return 9; }
+ # C2 六段（3 臂×2 档·--c1-gate 默认 unjudged＝登记·判读归主控）
+@@ -52,12 +56,15 @@
+   n="c2_${arm}_S${tier}"
+   run_item $n "$C" $PY run_c2_cross393.py --backend cuda --arm $arm --tier $tier --out "$O/c2/${arm}_S${tier}" --model-path $MP --model-sha16 $MS --data-dir $DD
+   RC=$?; log "$n rc=$RC"
+-  [ $RC -eq 0 ] || { log "CHAIN_STOP $n"; break 2; }
++  [ $RC -eq 0 ] || { log "CHAIN_STOP $n"; echo "$n" > "$F/first_fail.txt"; break 2; }
+ done; done
++  [ -e "$F/first_fail.txt" ] && return 9   # [队429①] 首败即止→body 非零（底本落 return 0＝chain_rc 失实）
+   return 0
+ }
+ body; CR=$?
+-log "CHAIN_END chain_rc=$CR"
++FF=$(cat "$F/first_fail.txt" 2>/dev/null)
++if [ -n "$FF" ] && [ -f "$F/${FF}_rc.txt" ]; then CR=$(cat "$F/${FF}_rc.txt"); fi   # [队429①] rc 文件实读
++log "CHAIN_END chain_rc=$CR first_fail=${FF:-none}"
+ # 链毕最大空转窗口 W〔A.60③〕后自动关机〔B.2〕·HOLD 文件在位即不关机（拉回在途）
+ for i in $(seq 1 $((W/10))); do [ -e "$F/HOLD" ] && { log "SHUTDOWN_HOLD file present"; exit 0; }; sleep 10; done
+ [ -e "$F/HOLD" ] && { log "SHUTDOWN_HOLD file present"; exit 0; }

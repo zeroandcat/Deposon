@@ -1,0 +1,82 @@
+{
+ "item": "C1 有效性门·逐 probe 读出（队378 A6 复用落盘态件）",
+ "backend": "synthetic",
+ "dryrun_non_reading": true,
+ "readings": "dryrun_非读数",
+ "runner_sha16": "80ad8a1d883e6124",
+ "runner371_sha16": "688357a532d6ce48",
+ "runner337_sha16": "8a5b57fc057e6d8f",
+ "tokenizer_mount": {
+  "mode": "synthetic_char_hash_stub",
+  "form": "r337 ids_of dry 分支（ord(c)%96+1·[:60]）＝合成文本旁路径·非复验依据",
+  "model_sha16_matched": null,
+  "ids_projection": null
+ },
+ "freeze_file_sha16": "da6889b1558496de",
+ "freeze_payload_sha16": "6faf82b2cc59736b",
+ "selfcheck": {
+  "kappa_star_is_1.0": true,
+  "gate_mult_is_10": true,
+  "cp_known_k0_n40": true,
+  "probe_p07_g_zero": true,
+  "n_probes_is_8": true
+ },
+ "n_states": 2,
+ "seeds": [
+  20261222,
+  20265258
+ ],
+ "n_probes": 8,
+ "n_unit": 16,
+ "n_unit_planned": 80,
+ "n_unit_rule": "n＝probe×冻结态单元数（主控 [A.45] 钉定·回执_主控_队371验收 §三.3）",
+ "kappa_star": 1.0,
+ "gate_mult": 10.0,
+ "eps": 0.01,
+ "a6_reuse": {
+  "mode": "subproc_reuse_states_file",
+  "state_file": "states_c1.pt",
+  "state_file_sha16": "4c63712f80c3282f",
+  "state_file_bytes": 18111,
+  "state_save_s": 0.028,
+  "child_rc": {
+   "cublas_ws_4096x8": {
+    "returncode": 0,
+    "exit_rc_file": 0
+   },
+   "cublas_ws_16x8": {
+    "returncode": 0,
+    "exit_rc_file": 0
+   }
+  },
+  "perturbation_scope": "读出段（D_model）·训练段与 fp64 缓存段取基线环境落盘值＝0 扰动·全链扰动读法回退 371 件现码径"
+ },
+ "rates_cp95": {
+  "n": 16,
+  "injection_k": 15,
+  "injection_cp95": [
+   0.6976792615654679,
+   0.998418888277234
+  ],
+  "additive_false_k": 16,
+  "additive_false_cp95": [
+   0.7940927857921773,
+   1.0
+  ],
+  "zero_injection_control_n": 2,
+  "zero_injection_control_silent_k": 1,
+  "verdict": null,
+  "note": "判定（检出率 CP 下界＞0.80∧additive 假检出上界＜0.05∧A6/A7 validity）归主控〔A.45〕·本件 0 自宣"
+ },
+ "plan_gate_pre_ignition": {
+  "plan_upper_s_default": 6819.2,
+  "enforced": false,
+  "note": "预算冻结值由有卡窗 smoke 后写入（S2 §三）·运行中 0 硬帽派生自停〔A.59〕"
+ },
+ "wall_s_total": 62.0,
+ "t_start": "2026-12-25T13:41:26+0800",
+ "exit": {
+  "status": "done",
+  "rc": 0
+ }
+}

@@ -1,0 +1,1243 @@
+{
+  "window": "队490 habit-cell r3 修订轮·行为等价核扩面（CPU tiny·含 main() 路径）",
+  "pre_file": "/home/z/my-project/repos/Deposon/habit-cell-deposon/mvpv1/run_mvp152_fix195.py",
+  "post_file": "/home/z/my-project/experiments/habit_cell迭代_r3修订_爱丽丝_20261226/mvp152_r3.py",
+  "r2_file": "/home/z/my-project/experiments/habit_cell迭代_r2_爱丽丝_20261225/mvp152_r2.py",
+  "pre_ast_whole_file": {
+    "class": 2,
+    "top_func": 13
+  },
+  "post_ast_whole_file": {
+    "class": 9,
+    "top_func": 2
+  },
+  "pre_main_lines": 632,
+  "orig48": {
+    "n": 48,
+    "equal": 48,
+    "raw_unequal_but_intentional": [
+      "main()out/run_summary.json"
+    ],
+    "case_names_equal_r2_report": true
+  },
+  "new_cases": {
+    "n": 83,
+    "equal": 83,
+    "by_group": {
+      "r3-meta": [
+        2,
+        2
+      ],
+      "r3-dtype": [
+        38,
+        38
+      ],
+      "r3-jsonl": [
+        3,
+        3
+      ],
+      "r3-fileset": [
+        3,
+        3
+      ],
+      "r3-stdout": [
+        2,
+        2
+      ],
+      "r3-g3": [
+        8,
+        8
+      ],
+      "r3-isolate": [
+        4,
+        4
+      ],
+      "r3-fail": [
+        13,
+        13
+      ],
+      "r3-j1": [
+        5,
+        5
+      ],
+      "r3-order": [
+        1,
+        1
+      ],
+      "r3-alias": [
+        1,
+        1
+      ],
+      "r3-pkg": [
+        3,
+        3
+      ]
+    }
+  },
+  "n_cases": 131,
+  "n_equal": 131,
+  "all_equal": true,
+  "intentional_differences": [
+    {
+      "case": "main()out/logs/m152_progress.jsonl",
+      "kind": "新增键 meminfo_source",
+      "pre": null,
+      "post": "/proc/meminfo",
+      "note": "〔队490 c〕procfs 平台门控登记（pre 0 有）",
+      "ok": true
+    },
+    {
+      "case": "main()out/run_summary.json",
+      "kind": "runner 字面",
+      "pre": "run_mvp152_fix195.py",
+      "post": "mvp152_r3.py",
+      "note": "〔队490 c 改〕runnable_meta.runner＝实际文件名",
+      "ok": true
+    },
+    {
+      "case": "r3-fail[prereg-missing]",
+      "kind": "异常类型/文案",
+      "pre": [
+        "FileNotFoundError",
+        "[Errno 2] No such file or directory: '<root>/nope.json'"
+      ],
+      "post": [
+        "RuntimeError",
+        "[fail-loud] 预注册件缺位 <root>/nope.json"
+      ],
+      "note": "〔队490 c〕r3 缺位核前移＝RuntimeError fail-loud 文案（pre＝FileNotFoundError·该文案分支在 pre/r2 不可达）",
+      "ok": true
+    }
+  ],
+  "strip_keys_non_bitwise": {
+    "ts": "时间戳类",
+    "ts_start": "时间戳类",
+    "ts_end": "时间戳类",
+    "wall_s": "计时类",
+    "load_s": "计时类",
+    "mem_available_b": "宿主内存读数类",
+    "avail_cap_b": "宿主内存读数类",
+    "cgroup_memory_max_b": "宿主内存读数类",
+    "disk_b": "盘占用读数类（随时间戳字节长变）",
+    "base_dir": "路径类",
+    "credit_ledger_ref": "路径类",
+    "meminfo_source": "〔r3 新增·有意差异〕procfs 平台门控登记键（仅 post 有·norm_intent 登记后剔）"
+  },
+  "expected_files": [
+    "a55_best/m152_best_effect.pt",
+    "a55_latest/m152_g3_end_buffers.pt",
+    "out/ledgers/credit_ledger_C1.jsonl",
+    "out/ledgers/credit_ledger_C2.jsonl",
+    "out/logs/logits_G1end.pt",
+    "out/logs/logits_G2end.pt",
+    "out/logs/logits_G3end.pt",
+    "out/logs/m152_progress.jsonl",
+    "out/registry/cell_registry.jsonl",
+    "out/run_summary.json",
+    "pt_dir/m152_g2_end_buffers.pt",
+    "pt_dir/m152_g3_end_buffers.pt"
+  ],
+  "expected_dirs": [
+    "a55_best",
+    "a55_latest",
+    "out",
+    "out/ledgers",
+    "out/logs",
+    "out/registry",
+    "pt_dir"
+  ],
+  "expected_lines": {
+    "out/logs/m152_progress.jsonl": 13,
+    "out/registry/cell_registry.jsonl": 3,
+    "out/ledgers/credit_ledger_C1.jsonl": 31,
+    "out/ledgers/credit_ledger_C2.jsonl": 31
+  },
+  "torch": "2.7.0+cpu",
+  "threads": 2,
+  "rows": [
+    {
+      "case": "r3[ast class/func]",
+      "group": "r3-meta",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "pre 2/13·post 9/2"
+    },
+    {
+      "case": "sha256_file[0B]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "sha256_file[1B]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "sha256_file[1048581B]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "sha256_file[3145721B]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "dump[bytes]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "load_json[roundtrip]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "fail[raise-msg]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "last_dist(1, 5, 97)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "batch_ce(1, 5, 97)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "forward_loss(1, 5, 97)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "last_dist(2, 7, 1000)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "batch_ce(2, 7, 1000)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "forward_loss(2, 7, 1000)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "last_dist(1, 1, 31)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "batch_ce(1, 1, 31)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "forward_loss(1, 1, 31)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "js_torch[rand]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[rand]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "js_torch[zero-vec]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[zero-vec]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "js_torch[onehot]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[onehot]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "js_torch[clamp-edge]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[clamp-edge]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "js_torch[V=151936-tail]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[V=151936-tail]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "pearson[rand]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "pearson[n<2]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "pearson[zero-var]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "pearson[exact]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "total_grad_norm[carrier+step]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "total_grad_norm[three]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "total_grad_norm[empty]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "JsonlWriter[bytes]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "r3-dtype[fp32/contig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0542, 0.0071, 0.0229, 0.0165, 0.0057, 0."
+    },
+    {
+      "case": "r3-dtype[fp32/contig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(4.8650)"
+    },
+    {
+      "case": "r3-dtype[fp32/noncontig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0132, 0.0028, 0.0148, 0.0108, 0.2999, 0."
+    },
+    {
+      "case": "r3-dtype[fp32/noncontig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(5.2979)"
+    },
+    {
+      "case": "r3-dtype[fp32/contig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp32/contig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp32/noncontig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp32/noncontig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp64/contig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0012, 0.0071, 0.0141, 0.0110, 0.0221, 0."
+    },
+    {
+      "case": "r3-dtype[fp64/contig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(4.4175, dtype=torch.float64)"
+    },
+    {
+      "case": "r3-dtype[fp64/noncontig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0216, 0.0076, 0.0186, 0.0147, 0.0050, 0."
+    },
+    {
+      "case": "r3-dtype[fp64/noncontig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(4.2082, dtype=torch.float64)"
+    },
+    {
+      "case": "r3-dtype[fp64/contig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp64/contig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp64/noncontig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp64/noncontig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp16/contig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0193, 0.0020, 0.0046, 0.0072, 0.0067, 0."
+    },
+    {
+      "case": "r3-dtype[fp16/contig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(4.3398, dtype=torch.float16)"
+    },
+    {
+      "case": "r3-dtype[fp16/noncontig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0071, 0.0167, 0.0121, 0.0037, 0.0068, 0."
+    },
+    {
+      "case": "r3-dtype[fp16/noncontig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(5.4219, dtype=torch.float16)"
+    },
+    {
+      "case": "r3-dtype[fp16/contig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp16/contig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp16/noncontig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp16/noncontig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[bf16/contig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0068, 0.0050, 0.0030, 0.0116, 0.0081, 0."
+    },
+    {
+      "case": "r3-dtype[bf16/contig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(4.4688, dtype=torch.bfloat16)"
+    },
+    {
+      "case": "r3-dtype[bf16/noncontig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0176, 0.0013, 0.0055, 0.0195, 0.0293, 0."
+    },
+    {
+      "case": "r3-dtype[bf16/noncontig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(4.2188, dtype=torch.bfloat16)"
+    },
+    {
+      "case": "r3-dtype[bf16/contig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[bf16/contig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[bf16/noncontig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[bf16/noncontig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-special[nan].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "nan"
+    },
+    {
+      "case": "r3-special[nan].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "nan"
+    },
+    {
+      "case": "r3-special[inf].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "nan"
+    },
+    {
+      "case": "r3-special[inf].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "inf"
+    },
+    {
+      "case": "r3-special[neg].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "6.975399494171143"
+    },
+    {
+      "case": "r3-special[neg].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "2.7725887298583984"
+    },
+    {
+      "case": "r3-jsonl[no-header-new]",
+      "group": "r3-jsonl",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "1 行"
+    },
+    {
+      "case": "r3-jsonl[append-existing]",
+      "group": "r3-jsonl",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "2 行"
+    },
+    {
+      "case": "r3-jsonl[construct-twice]",
+      "group": "r3-jsonl",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "4 行"
+    },
+    {
+      "case": "main()[file-set]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "12 件·剔除键=['avail_cap_b', 'base_dir', 'cgroup_memory_max_b', 'credit_ledger_ref', 'disk_b', 'load_s', 'mem_available_b', 'meminfo_source', 'ts', 'ts_end', 'ts_start', 'wall_s']"
+    },
+    {
+      "case": "r3[file-set=期望清单]",
+      "group": "r3-fileset",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "硬编码 12 件（原例以 pre 实产出为基准→本例独立期望）"
+    },
+    {
+      "case": "r3[dir-structure]",
+      "group": "r3-fileset",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "['a55_best', 'a55_latest', 'out', 'out/ledgers', 'out/logs', 'out/registry', 'pt_dir']"
+    },
+    {
+      "case": "r3[jsonl-line-counts]",
+      "group": "r3-fileset",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "{'out/logs/m152_progress.jsonl': 13, 'out/registry/cell_registry.jsonl': 3, 'out/ledgers/credit_ledger_C1.jsonl': 31, 'out/ledgers/credit_ledger_C2.jsonl': 31}"
+    },
+    {
+      "case": "main()a55_best/m152_best_effect.pt",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "main()a55_latest/m152_g3_end_buffers.pt",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "main()out/ledgers/credit_ledger_C1.jsonl",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "规范串·含有意差异规范化"
+    },
+    {
+      "case": "main()out/ledgers/credit_ledger_C2.jsonl",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "规范串·含有意差异规范化"
+    },
+    {
+      "case": "main()out/logs/logits_G1end.pt",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "main()out/logs/logits_G2end.pt",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "main()out/logs/logits_G3end.pt",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "main()out/logs/m152_progress.jsonl",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "规范串·含有意差异规范化"
+    },
+    {
+      "case": "main()out/registry/cell_registry.jsonl",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "规范串·含有意差异规范化"
+    },
+    {
+      "case": "main()out/run_summary.json",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "规范串·含有意差异规范化"
+    },
+    {
+      "case": "main()pt_dir/m152_g2_end_buffers.pt",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "main()pt_dir/m152_g3_end_buffers.pt",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "main()[stdout-final]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "stdout 行数 pre 1"
+    },
+    {
+      "case": "r3[stderr 全量]",
+      "group": "r3-stdout",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "stderr 字节 pre 0／post 0"
+    },
+    {
+      "case": "r3[meminfo_source 键=post 独有]",
+      "group": "r3-stdout",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "{\"phase\": \"cpu_load_preflight\", \"ts\": \"2026-12-26T05:41:26\", \"safetensors_b\": 3079, \"est_need_b\": 268441614, \"cgroup_memory_max_b\": 4294967296, \"mem_available_b"
+    },
+    {
+      "case": "r3[orig48 例名=r2 报告逐名同]",
+      "group": "r3-meta",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "0 遗漏 0 增删"
+    },
+    {
+      "case": "r3-g3[s3 折叠训练步=遥测形状失配·pre/post 同崩]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "底本既有潜伏缺陷（0 修·归队491/492）：RuntimeError:The size of tensor a (21) must match the size of tensor b (12) at non-singleton dimension 0"
+    },
+    {
+      "case": "r3-g3[S1 u1-f2-s3folded]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "事件=[('unfold', 1), ('fold', 2), ('no_fire', 3)]·(step,action,opt_step)=[(1, 'UNFOLD', None), (2, 'FOLD', None), (3, 'none', True)]"
+    },
+    {
+      "case": "r3-g3[S2 none×3(opt)]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "事件=[('no_fire', 1), ('no_fire', 2), ('no_fire', 3)]·(step,action,opt_step)=[(1, 'none', None), (2, 'none', None), (3, 'none', True)]"
+    },
+    {
+      "case": "r3-g3[S3 u1-none-f3]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "事件=[('unfold', 1), ('no_fire', 2), ('fold', 3)]·(step,action,opt_step)=[(1, 'UNFOLD', None), (2, 'none', None), (3, 'FOLD', False)]"
+    },
+    {
+      "case": "r3-g3[S4 u1-none-none]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "事件=[('unfold', 1), ('no_fire', 2), ('no_fire', 3)]·(step,action,opt_step)=[(1, 'UNFOLD', None), (2, 'none', None), (3, 'none', False)]"
+    },
+    {
+      "case": "r3-g3[S5 none-none-u3]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "事件=[('no_fire', 1), ('no_fire', 2), ('unfold', 3)]·(step,action,opt_step)=[(1, 'none', None), (2, 'none', None), (3, 'UNFOLD_(cell_osc_watch)', True)]"
+    },
+    {
+      "case": "r3-g3[S6 high-theta-none]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "事件=[('no_fire', 1), ('no_fire', 2), ('no_fire', 3)]·(step,action,opt_step)=[(1, 'none', None), (2, 'none', None), (3, 'none', True)]"
+    },
+    {
+      "case": "r3-g3[分支命中登记]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "命中 action 集=['FOLD', 'UNFOLD', 'UNFOLD_(cell_osc_watch)', 'none']·opt_step T/F 双态见上列"
+    },
+    {
+      "case": "r3[same-OUT×2·pre=旧产物混入/判死]",
+      "group": "r3-isolate",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "pre 同 OUT 第二跑＝exc·RuntimeError:CELL-ALPHA-FAIL-LOUD: cell_id C1 already registered (append-only·0 覆盖)·progress 行数 21（追加写·旧产物混入危害实证）"
+    },
+    {
+      "case": "r3[same-OUT×2·r2=旧产物混入/判死]",
+      "group": "r3-isolate",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "r2 同 OUT 第二跑＝exc·RuntimeError:CELL-ALPHA-FAIL-LOUD: cell_id C1 already registered (append-only·0 覆盖)·progress 行数 21（追加写·旧产物混入危害实证）"
+    },
+    {
+      "case": "r3[同 WORKDIR×2=每运行独立子目录]",
+      "group": "r3-isolate",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "run_id=run_20261225T214127_137233_0009／run_20261225T214127_137233_0010·progress 行 [13, 13]"
+    },
+    {
+      "case": "r3[显式 OUT×2=同 OUT 复用·0 隔离如实列]",
+      "group": "r3-isolate",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "显式覆写＝照用（0 隔离自担）·第二跑＝RuntimeError:CELL-ALPHA-FAIL-LOUD: cell_id C1 already registered (append-only·0 ·progress 行 21"
+    },
+    {
+      "case": "r3-fail[prereg-missing]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "pre=FileNotFoundError·post=[fail-loud] 预注册件缺位 <root>/nope.json·产物面同=True"
+    },
+    {
+      "case": "r3-fail[prereg-sha-drift]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] 预注册件指纹漂移 sha16=863dbf29a418ceaa≠钉定 0000000000000000（path=<root>/prereg.json）·产物件数 0"
+    },
+    {
+      "case": "r3-fail[prereg-mtime]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] 预注册件 mtime 不早于运行启动（mtime 硬序 fail-loud）·产物件数 0"
+    },
+    {
+      "case": "r3-fail[device-invalid]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] MVP152_DEVICE 仅 cuda|cpu（现值=tpu）·产物件数 1"
+    },
+    {
+      "case": "r3-fail[cuda-unavailable]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] cuda unavailable（实机行使窗 GPU 域 fail-loud）·产物件数 1"
+    },
+    {
+      "case": "r3-fail[base-dir-unset]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] MVP152_BASE_DIR 未设（队195 F3：底座目录须显式配置·0 缺省机器专属绝对路径）·export MVP152_BASE_DIR=<Q·产物件数 1"
+    },
+    {
+      "case": "r3-fail[base-dir-missing-file]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] 底座目录缺件 <root>/base/config.json（MVP152_BASE_DIR=<root>/base）·产物件数 1"
+    },
+    {
+      "case": "r3-fail[base-sha-drift]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] 底座指纹漂移 model.safetensors sha16=f27f26441ec7e71f≠钉定 0000000000000000·产物件数 1"
+    },
+    {
+      "case": "r3-fail[fresh-ce-nonfinite]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] fresh eval CE 非有限（ES4_NONFINITE）·产物件数 1"
+    },
+    {
+      "case": "r3-fail[train-g1-wgrad-none]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] G1 W.grad 缺位·产物件数 1"
+    },
+    {
+      "case": "r3-fail[train-g1-nonfinite]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] G1 非有限读数（ES4_NONFINITE kill line）·产物件数 1"
+    },
+    {
+      "case": "r3-fail[train-g2-nonfinite]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] G2 非有限读数（ES4_NONFINITE kill line）·产物件数 5"
+    },
+    {
+      "case": "r3-fail[train-bufs-not-4]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] 细胞 trainable buffers 数非 4 fail-loud·产物件数 3"
+    },
+    {
+      "case": "r3[j1 毕状态=调用前]",
+      "group": "r3-j1",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "{'folded': True, 'mode': 'normal', 'rows_delta': None, 'carrier_3': 0.0, 'steps': [4.000062942504883, 4.000100135803223]}"
+    },
+    {
+      "case": "r3[J_CELL_1 r2↔r3 逐位]",
+      "group": "r3-j1",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "成功轨迹读数 0 变"
+    },
+    {
+      "case": "r3[j1 初态 unfolded=fail-loud]",
+      "group": "r3-j1",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "r2＝跑完·末态 folded=True·real mean_D=0.0（r2 成功态 mean_D=8.45107243444924e-09）·r3=[fail-loud] 段序前置态〔j1〕：holder.folded=False≠True（须前段留态）"
+    },
+    {
+      "case": "r3[j1 异常注入=状态恢复]",
+      "group": "r3-j1",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "r2 异常=injected-r490·r2 留扰动={'folded': False, 'mode': 'rows_perturb', 'rows_delta': 0.1652737557888031}·r3 恢复=True"
+    },
+    {
+      "case": "r3[carrier_3 非零初态=恢复原值]",
+      "group": "r3-j1",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "r2 前/后=(8.0, 0.0)·r3 前/后=(8.0, 8.0)"
+    },
+    {
+      "case": "r3[段序前置缺位=fail-loud]",
+      "group": "r3-order",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "r3={'g3-before-g2': 'RuntimeError·段序前置', 'es_cell-before-cell_null': 'RuntimeError·段序前置', 'finish-first': 'RuntimeError·段序前置', 'g4-before-g2': 'RuntimeError·段序前置', 'j1-before-g2': 'RuntimeError·段序前置', 'g1': 'none'}·r2={'g3-before-g2': 'none', 'es_cell-before-cell_null': 'AttributeError', 'finish-first': 'AttributeError', 'g4-before-g2': 'FileNotFoundError', 'j1-before-g2': 'KeyError', 'g1': 'none'}"
+    },
+    {
+      "case": "r3[rec 深拷贝=0 别名]",
+      "group": "r3-alias",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "r2 rec['G2'] is ctx.g2＝True·r3＝False"
+    },
+    {
+      "case": "r3[包布局案头·路径解析]",
+      "group": "r3-pkg",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "PRESTRC/PREREG 由入包位 HERE 推导·BASE_DIR＝env·0 覆写"
+    },
+    {
+      "case": "r3[包布局案头·真实 prereg 指纹]",
+      "group": "r3-pkg",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "包内 prereg sha16=782b156a9e18446a＝钉定 782b156a9e18446a"
+    },
+    {
+      "case": "r3[包布局案头·启动链冒烟]",
+      "group": "r3-pkg",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "full-main-ok·OUT=run_20261225T214128_137233_0001/readings·0 入包"
+    }
+  ],
+  "timing": [
+    {
+      "bench": "js_torch[V=151936]",
+      "reps": 20,
+      "rounds": 7,
+      "pre_s_med": "0.00103174",
+      "pre_s_all": [
+        "0.00974012",
+        "0.00103292",
+        "0.00102608",
+        "0.00102951",
+        "0.00102936",
+        "0.00104499",
+        "0.00103174"
+      ],
+      "r1_s_med": "0.00103587",
+      "r1_s_all": [
+        "0.0528026",
+        "0.0010381",
+        "0.00103101",
+        "0.00103587",
+        "0.00103021",
+        "0.00104516",
+        "0.00101998"
+      ],
+      "post_s_med": "0.00102942",
+      "post_s_all": [
+        "0.0523876",
+        "0.00103587",
+        "0.00102821",
+        "0.00102961",
+        "0.00102514",
+        "0.00102574",
+        "0.00102942"
+      ],
+      "pre_s_all_sorted": [
+        "0.00102608",
+        "0.00102936",
+        "0.00102951",
+        "0.00103174",
+        "0.00103292",
+        "0.00104499",
+        "0.00974012"
+      ],
+      "post_s_all_sorted": [
+        "0.00102514",
+        "0.00102574",
+        "0.00102821",
+        "0.00102942",
+        "0.00102961",
+        "0.00103587",
+        "0.0523876"
+      ],
+      "ratio_post_over_pre": "0.9978",
+      "ratio_post_over_r1": "0.9938"
+    },
+    {
+      "bench": "batch_ce[2x64xV]",
+      "reps": 3,
+      "rounds": 7,
+      "pre_s_med": "0.0960323",
+      "pre_s_all": [
+        "0.0924312",
+        "0.0960323",
+        "0.0975168",
+        "0.0950897",
+        "0.0940512",
+        "0.0967873",
+        "0.0970346"
+      ],
+      "r1_s_med": "0.0966667",
+      "r1_s_all": [
+        "0.0958525",
+        "0.10257",
+        "0.0926356",
+        "0.0993344",
+        "0.0922805",
+        "0.0966667",
+        "0.136261"
+      ],
+      "post_s_med": "0.0955564",
+      "post_s_all": [
+        "0.0955579",
+        "0.0920826",
+        "0.092593",
+        "0.0926409",
+        "0.0966785",
+        "0.0955564",
+        "0.142113"
+      ],
+      "pre_s_all_sorted": [
+        "0.0924312",
+        "0.0940512",
+        "0.0950897",
+        "0.0960323",
+        "0.0967873",
+        "0.0970346",
+        "0.0975168"
+      ],
+      "post_s_all_sorted": [
+        "0.0920826",
+        "0.092593",
+        "0.0926409",
+        "0.0955564",
+        "0.0955579",
+        "0.0966785",
+        "0.142113"
+      ],
+      "ratio_post_over_pre": "0.9950",
+      "ratio_post_over_r1": "0.9885"
+    },
+    {
+      "bench": "pearson[n=100000]",
+      "reps": 5,
+      "rounds": 7,
+      "pre_s_med": "0.0316938",
+      "pre_s_all": [
+        "0.0677185",
+        "0.0647937",
+        "0.064454",
+        "0.0314705",
+        "0.0314518",
+        "0.0315287",
+        "0.0316938"
+      ],
+      "r1_s_med": "0.0548817",
+      "r1_s_all": [
+        "0.0628789",
+        "0.0661177",
+        "0.0636456",
+        "0.0548817",
+        "0.0336026",
+        "0.0319855",
+        "0.0317269"
+      ],
+      "post_s_med": "0.0639925",
+      "post_s_all": [
+        "0.0639925",
+        "0.0640534",
+        "0.0697425",
+        "0.0693758",
+        "0.0329887",
+        "0.0315687",
+        "0.0346752"
+      ],
+      "pre_s_all_sorted": [
+        "0.0314518",
+        "0.0314705",
+        "0.0315287",
+        "0.0316938",
+        "0.064454",
+        "0.0647937",
+        "0.0677185"
+      ],
+      "post_s_all_sorted": [
+        "0.0315687",
+        "0.0329887",
+        "0.0346752",
+        "0.0639925",
+        "0.0640534",
+        "0.0693758",
+        "0.0697425"
+      ],
+      "ratio_post_over_pre": "2.0191",
+      "ratio_post_over_r1": "1.1660"
+    }
+  ]
+}

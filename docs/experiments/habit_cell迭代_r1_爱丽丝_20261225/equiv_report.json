@@ -1,0 +1,236 @@
+{
+  "window": "队428 habit-cell-deposon 迭代 r1·行为等价核（CPU tiny）",
+  "pre_file": "/home/z/my-project/repos/Deposon/habit-cell-deposon/mvpv1/run_mvp152_fix195.py",
+  "pre_ast_whole_file": {
+    "class": 2,
+    "top_func": 13
+  },
+  "post_ast_whole_file": {
+    "class": 3,
+    "top_func": 0
+  },
+  "helper_scope_pre_top_func": 12,
+  "helper_scope_names": [
+    "batch_ce",
+    "dump",
+    "fail",
+    "forward_loss",
+    "js_torch",
+    "kl_torch",
+    "last_dist",
+    "load_json",
+    "now_iso",
+    "pearson",
+    "sha256_file",
+    "total_grad_norm"
+  ],
+  "helper_scope_post": {
+    "class": 3,
+    "top_func": 0
+  },
+  "torch": "2.7.0+cpu",
+  "threads": 2,
+  "n_cases": 29,
+  "n_equal": 29,
+  "all_equal": true,
+  "rows": [
+    {
+      "case": "sha256_file[0B]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "sha256_file[1B]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "sha256_file[1048581B]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "sha256_file[3145721B]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "dump[bytes]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "load_json[roundtrip]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "fail[raise-msg]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "last_dist(1, 5, 97)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "batch_ce(1, 5, 97)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "forward_loss(1, 5, 97)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "last_dist(2, 7, 1000)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "batch_ce(2, 7, 1000)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "forward_loss(2, 7, 1000)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "last_dist(1, 1, 31)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "batch_ce(1, 1, 31)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "forward_loss(1, 1, 31)",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "js_torch[rand]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[rand]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "js_torch[zero-vec]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[zero-vec]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "js_torch[onehot]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[onehot]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "pearson[rand]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "pearson[n<2]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "pearson[zero-var]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "pearson[exact]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "total_grad_norm[carrier+step]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "total_grad_norm[three]",
+      "bit_equal": true,
+      "note": ""
+    },
+    {
+      "case": "total_grad_norm[empty]",
+      "bit_equal": true,
+      "note": ""
+    }
+  ],
+  "timing": [
+    {
+      "bench": "js_torch[V=151936]",
+      "reps": 20,
+      "pre_s_med": "0.00104005",
+      "pre_s_3": [
+        "0.00105457",
+        "0.00104005",
+        "0.00102978"
+      ],
+      "post_s_med": "0.00115168",
+      "post_s_3": [
+        "0.00104918",
+        "0.00193802",
+        "0.00115168"
+      ],
+      "ratio_post_over_pre": "1.1073"
+    },
+    {
+      "bench": "batch_ce[2x64xV]",
+      "reps": 3,
+      "pre_s_med": "0.0973884",
+      "pre_s_3": [
+        "0.0973884",
+        "0.0967972",
+        "0.102024"
+      ],
+      "post_s_med": "0.0981429",
+      "post_s_3": [
+        "0.094904",
+        "0.0997394",
+        "0.0981429"
+      ],
+      "ratio_post_over_pre": "1.0077"
+    },
+    {
+      "bench": "pearson[n=100000]",
+      "reps": 5,
+      "pre_s_med": "0.0322179",
+      "pre_s_3": [
+        "0.0322179",
+        "0.0319074",
+        "0.0322356"
+      ],
+      "post_s_med": "0.0347661",
+      "post_s_3": [
+        "0.0320065",
+        "0.0350756",
+        "0.0347661"
+      ],
+      "ratio_post_over_pre": "1.0791"
+    }
+  ]
+}

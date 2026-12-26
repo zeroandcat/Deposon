@@ -1,0 +1,30 @@
+--- "\350\277\220\350\241\214\345\231\250\344\277\256\350\256\242\345\200\231\351\200\211_\351\230\237393_\351\262\215\345\213\203_20261224/run_c2_cross393.py"	2026-12-24 23:44:21.070089398 +0800
++++ "\350\277\220\350\241\214\345\231\250\344\277\256\350\256\242\345\200\231\351\200\211_\351\230\237429_\351\262\215\345\213\203_20261225/run_c2_cross429.py"	2026-12-25 13:37:11.118125085 +0800
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env python3
++# [队429 修订候选·鲍勃·缺陷位修订·生效采认归主控〔A.45〕·0 自宣生效] 底本＝run_c2_cross393.py `75860014c9194619`（393 件 0 触）·本件相对底本仅改 2 行＝
++#  (1) train_arm_c2 L130 缺陷位（cpu 噪声张量×cuda 载体·队395 真机首证 rc=2）→cn[j].to(ca0.device)〔b4 候选值 σ_c/c_seed 流 0 改〕；
++#  (2) 共用补丁件引用 runner_patch393→runner_patch429（内存态使骨架 cp_interval 调用改走 cp_interval429·判据/阈值 0 改）。
++#  diff 见窗域 diff/run_c2_cross_429.diff·cuda 径不可案头验证→归队430 首步 cuda 径核。
+ # [队393 修订候选·鲍勃·生效采认归主控〔A.45〕·0 自宣生效] 冻结件 run_c2_cross379.py `bb2f3a5896cc4cbb` 的修订候选（冻结件 0 触）。
+ #  改动三类＝(a) Machine 新建后挂载分词器〔runner_patch393.mount_tokenizer·形制沿 r337 L575〕＋复验口 --tokenizer-path；
+ #  (b) 未捕获异常路径同样闭合 exit_rc.json；(c) 底本引用 r336→r337 `8a5b57fc057e6d8f`（d_ci_nct 修正件）＋CI 已知值自检〔供料注③〕。
+@@ -43,7 +47,7 @@
+ import time
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-_sp = importlib.util.spec_from_file_location("runner_patch393", os.path.join(HERE, "runner_patch393.py"))   # [队393] 共用补丁函数件
++_sp = importlib.util.spec_from_file_location("runner_patch393", os.path.join(HERE, "runner_patch429.py"))   # [队429] 共用补丁函数件（393 件内存态改指版·见头注）
+ P = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(P)
+ EXP_ROOT = os.path.dirname(HERE)
+ RUN378_FILE = os.path.join(P.BASE_ROOT, "生效收口_队378_20261224", "run_c1_validity378.py")   # [队393·目录迁移锚位]
+@@ -127,7 +131,8 @@
+             st = (1.0 + SIGMA_INIT * g[j]).to(torch.float32).to(M.dev).clone().requires_grad_(True)
+         ca0 = W.detach()[rows].to(torch.float64).mean(0)
+         if cn is not None:      # [队379·b4] carrier initialisation 单独随机化（候选拟定值·乘性噪声·独立 seed 流）
+-            ca0 = ca0 * (1.0 + B4_SIGMA_C * cn[j])
++            # [队429 修订·缺陷位唯一改动] 队379 增段遗留＝cpu 噪声张量×cuda 载体（队395 真机首证 rc=2）→噪声张量乘前移至载体设备·dtype 沿 ca0（float64）
++            ca0 = ca0 * (1.0 + B4_SIGMA_C * cn[j].to(ca0.device))
+         ca = ca0.to(torch.float32).clone().requires_grad_(True)
+         holder["step"][cid], holder["carrier"][cid], holder["rows"][cid] = st, ca, rows
+         init_rec[cid] = {"step0": [float(v) for v in st.detach()], "carrier0_sha16": tensor_sha16(ca.detach().to(torch.float64))}

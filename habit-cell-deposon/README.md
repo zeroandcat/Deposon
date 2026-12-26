@@ -4,7 +4,7 @@
 >
 > **English summary.** Open-source package of the model-side modification line, working name `habit-cell-deposon` (carried from `habit-herald-deposon`): CELL-α architecture code, PR_STRC structure-edit patches, the MVP-V1 runner (fix195 revision), pre-registration files, startup / usage notes and probe readings. **Status: the start-up chain is verified, and §二 items 1–3 were additionally verified once in a single GPU window on machine 2 (readings cross-checked identical to the on-record machine-1 readings); §二 items 4–6 remain unverified** (original GPU-less CPU-host start-up chain: integrity gate → pre-registration fingerprint pin → tokenizer load → full-load feasibility pre-check, honest exit). **Effect faces are NOT verified** — see 「未验证项」 below; nothing in this package is claimed as validated beyond that scope. Weights and full checkpoints are not included. 0 SOTA claim.
 
-## 一、包内容清点（32 件＝30 清单件〔含本 README〕＋2 份 MANIFEST〔根与 `prestrc150/`·均不自列〕）
+## 一、包内容清点（32 件＝30 清单件〔含本 README〕＋2 份 MANIFEST〔根与 `prestrc150/`·均不自列〕）〔[修正·队416·12-26] 现数＝37 件＝35 清单件〔含本 README〕＋2 份 MANIFEST（队497 补证入包 5 件后实数·落笔前实算；前口径行原文 0 改＝增补注）〕
 
 | 目录 / 件 | 内容 | 来源（原件 0 改） |
 |---|---|---|
@@ -17,7 +17,7 @@
 | `fix195/readings/pull_41995/`、`pull_21730/`（各 3 件） | 两机启动链探针原始读数（`probe_summary.json`＋`probe_run1.log`＋`m152_progress.jsonl`）——机 1 汇总件字段误标见 §六 | 队195 拉回件原件 |
 | `README_ROLLBACK.md` | 预置包（premod172）部署 / 回滚记录件（原预置机口径·见 §五） | 队172 原件 |
 
-- 校验＝包根 `sha256sum -c MANIFEST.sha256`（30 件·两份 MANIFEST 不自列）＋`cd prestrc150 && sha256sum -c MANIFEST.sha256`（8/8）。
+- 校验＝包根 `sha256sum -c MANIFEST.sha256`（30 件·两份 MANIFEST 不自列）＋`cd prestrc150 && sha256sum -c MANIFEST.sha256`（8/8）。〔[修正·队416·12-26] 现数＝37 件＝35 清单件〔含本 README〕＋2 份 MANIFEST（队497 补证入包 5 件后实数·落笔前实算；前口径行原文 0 改＝增补注）〕
 - **不入包**＝原 runner `run_mvp152.py`（缺陷版：预注册路径读包内不存在的 `prereg/` 子目录＋PRESTRC / BASE_DIR 机 1 硬编码→两机均不能从包布局启动·队173 Q5 检出·已由修复版取代）＋原 `BUNDLE_MANIFEST.sha256`（其清单含原 runner·本包改以根 `MANIFEST.sha256` 为准）。原件在项目内部档 0 触。
 
 ## 二、未验证项（项 1–3 已于有卡窗补测·项 4–6 仍未验证）
@@ -70,3 +70,4 @@ CELL-α 机制面继承 Deposon canon——散射律 / 守恒账本 / habit 层 
 
 - `habit-cell-deposon`＝`habit-herald-deposon` 承转＋魔改缀（演形自择·PI 1216 2203 帧授权沿·追认攒批·**PI 一行可翻**·翻案权保留）；0 自称 SOTA。
 - 开源动作＝席侧行使（PI 11:18 帧授权·条件四项达致后·追认攒批·PI 一行可翻）；双审与测试记录＝队173 K1（外部考题回单＋逐题作答·考题直指的弱点 T2 语义未验 / T4 全量恒跳过 / T8 判定力弱＝本 README §二如实保留）；主控验收回执＝队172 / 173 / 195 三窗。
+- **[修正·队497 增补]** 双审回单／逐题作答／T10 读数／env 件原始副本现随包于 `evidence_raw_173_172/`（5 件·件名与字节同项目内部档原件·队497·根 `MANIFEST.sha256` 列入并校验通过；根清单条目 30→35＝§一 清点行与校验行所载「30／32」为增补前口径，原件行 0 触）；`env_premod172.sh` 仅含非密端点与路径字面（§五 机器专属字面注沿）·本包 0 凭据件；**未验证项 0 升格**·0 效果声明。

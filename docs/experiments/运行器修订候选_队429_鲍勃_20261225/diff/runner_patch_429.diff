@@ -1,0 +1,72 @@
+--- "../\350\277\220\350\241\214\345\231\250\344\277\256\350\256\242\345\200\231\351\200\211_\351\230\237393_\351\262\215\345\213\203_20261224/runner_patch393.py"	2026-12-24 23:36:41.142459332 +0800
++++ runner_patch429.py	2026-12-25 13:37:55.729738243 +0800
+@@ -1,6 +1,12 @@
+ #!/usr/bin/env python3
+ # -*- coding: utf-8 -*-
+-"""队393｜运行器修订共用补丁函数（鲍勃-实验分析师·纯案头 CPU 域·修订候选·生效采认归主控〔A.45〕·0 自宣生效）
++"""队429｜运行器修订共用补丁函数（鲍勃-实验分析师·纯案头 CPU 域·修订候选·生效采认归主控〔A.45〕·0 自宣生效）
++
++[队429 增改·底本＝runner_patch393.py `5f6dbb7edecf3c67`（393 件 0 触）·以下 (a)(b)(c) 三类说明＝队393 原文逐字留档]
++  (d) cp_interval 内存态改指：凡经本件取得的 r337 模块对象·其 load_skeleton() 返回的骨架模块在内存态把 cp_interval 改指
++      stats_patch429.cp_interval429（下界反演正确式·`917c99f73dbcf3ea`）·骨架 295 文件 0 触·上界与骨架既有式同值·判据/阈值 0 改。
++      调用方＝run_c2_cross429.py（直接引用本件）／393 系运行器（run_c1_validity393／run_c3_score393／run_c2_cross393）与
++      C4 增段 run_c4_confirm394 经 run_via429.py 内存态改指（0 改原文件·出处见 provenance_429.json）。
+ 
+ 三运行器修订件（run_c1_validity393／run_c2_cross393／run_c3_score393）同径引用·冻结生效件（371／378／379／382）与 r336 原件 0 触。
+ 
+@@ -34,6 +40,9 @@
+ RC_FAIL = 2
+ CI_KNOWN = {"n": 40, "t": 6.440546596217002, "ci": [0.6309003877844179, 1.3971013191282369]}
+ _ACTIVE = {"out": None}   # 段级 running 态登记（仅内存）
++STATS429_FILE = os.path.join(HERE, "stats_patch429.py")   # [队429 (d)]
++STATS429_SHA16 = "917c99f73dbcf3ea"
++SKEL295_SHA16 = "eb72b753e5817f5e"
+ 
+ 
+ def sha16(path):
+@@ -49,7 +58,7 @@
+     sys.exit(code)
+ 
+ 
+-def load_runner337():
++def _load_runner337_base():
+     """r337 件（只读·启动核指纹·漂移 rc=2）＝经 import 复用·Machine／paired_prod／d_ci_nct／digest／jdump。"""
+     got = sha16(RUN337_FILE) if os.path.exists(RUN337_FILE) else None
+     if got != RUN337_SHA16:
+@@ -60,6 +69,36 @@
+     return mod
+ 
+ 
++def _install_cp429(R337):
++    """[队429 (d)] r337 模块对象（内存态）load_skeleton 包装→骨架模块 cp_interval 改指 cp_interval429·文件 0 触·幂等。"""
++    if getattr(R337, "_cp429_installed", False):
++        return R337
++    got = sha16(STATS429_FILE) if os.path.exists(STATS429_FILE) else None
++    if got != STATS429_SHA16:
++        fail("stats_patch429 指纹漂移/缺位 %s!=%s" % (got, STATS429_SHA16))
++    _s = importlib.util.spec_from_file_location("stats_patch429", STATS429_FILE)
++    st = importlib.util.module_from_spec(_s); _s.loader.exec_module(st)
++    orig = R337.load_skeleton
++
++    def load_skeleton_cp429(_orig=orig, _st=st):
++        sk = _orig()
++        if not getattr(sk, "_cp429_installed", False):
++            if not callable(getattr(sk, "cp_interval", None)) or getattr(sk, "SKEL_SHA16", None) == "NEVER":
++                fail("骨架模块形态异常→0 改指")
++            sk.cp_interval = _st.cp_interval429
++            sk._cp429_installed = {"cp_interval": "cp_interval429（下界反演正确式）", "stats429_sha16": STATS429_SHA16,
++                                   "skeleton_file_sha16": sha16(sk.__file__) if os.path.exists(sk.__file__) else None}
++        return sk
++    R337.load_skeleton = load_skeleton_cp429
++    R337._cp429_installed = True
++    return R337
++
++
++def load_runner337():
++    """[队429 (d)] =队393 原径取 r337 模块（只读·启动核指纹）＋内存态装 cp_interval429 改指。"""
++    return _install_cp429(_load_runner337_base())
++
++
+ def repoint_336_to_337(R371):
+     """(c) 371 模块对象（内存态）底本引用 r336→r337·改指前核原钉·371 文件 0 触。返回 r337 模块。"""
+     if getattr(R371, "RUN336_SHA16", None) != R336_SHA16_ORIG or not callable(getattr(R371, "load_runner336", None)):

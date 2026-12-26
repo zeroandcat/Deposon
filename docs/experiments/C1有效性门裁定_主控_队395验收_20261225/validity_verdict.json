@@ -1,0 +1,139 @@
+{
+ "item": "C1 同型有效性门裁定件（主控落盘〔A.45〕·队395 验收例 649·C4 运行器增段 --c1-verdict-file 接口件）",
+ "t": "2026-12-25T09:12:19+0800",
+ "source": {
+  "run_summary.json": "9dc27b14726175e8",
+  "c1_validity_per_probe.json": "a49d82f7a48e0088",
+  "reading_domain_MANIFEST": "ec4f67f084cbcb59",
+  "K1": "c1f7b5e45e6d63c8/69",
+  "criterion_file": "experiments/预注册修订_不遗憾_鲍勃_20261223/C1-C4成包_队322_20261224/C1_统计量有效性门_队322_20261224.md 判死线行"
+ },
+ "criteria_verbatim": "检出率 95% CP 下界＞0.80 且 additive 假检出率 95% 上界＜0.05；A7 实现相对差＞1e-6 或 A6 扰动使 additive/zero control 越过预注册检测门→validity kill；任一未达→写 `statistic validity not established`·后续 J1 不得判死只能未决",
+ "readings": {
+  "n_unit": 80,
+  "injection_k": 24,
+  "injection_rate_cp95_runner出口件": [
+   0.39954511331202036,
+   0.41275932308137586
+  ],
+  "injection_rate_cp95_scipy_beta_主控复算": [
+   0.202574,
+   0.412759
+  ],
+  "additive_false_k": 20,
+  "additive_false_cp95_runner出口件": [
+   0.34577697114026773,
+   0.3593634759068499
+  ],
+  "additive_false_cp95_scipy_beta_主控复算": [
+   0.15988,
+   0.359363
+  ],
+  "A7_impl_diff_abs_max": 1.8003134722474438e-16,
+  "A6_max_abs_delta_D_max": 0.0,
+  "zero_injection_control_silent_k/n": "6/10",
+  "per_probe_(n,hit,additive_false)": {
+   "P00": [
+    10,
+    10,
+    0
+   ],
+   "P01": [
+    10,
+    0,
+    0
+   ],
+   "P02": [
+    10,
+    0,
+    0
+   ],
+   "P03": [
+    10,
+    10,
+    10
+   ],
+   "P04": [
+    10,
+    0,
+    0
+   ],
+   "P05": [
+    10,
+    0,
+    0
+   ],
+   "P06": [
+    10,
+    0,
+    0
+   ],
+   "P07": [
+    10,
+    4,
+    10
+   ]
+  },
+  "hit_and_additive_false_units": 14
+ },
+ "checks": {
+  "injection_cp_lower_gt_0.80": false,
+  "injection_note": "两值同判：出口件载下界 0.3995 亦＜0.80；scipy 正确下界 0.2026＜0.80",
+  "additive_cp_upper_lt_0.05": false,
+  "additive_note": "上界 0.3594＞0.05（两式同值）",
+  "A7_impl_rel_diff_gt_1e-6_kill": false,
+  "A6_cross_gate_kill": "0 越门（A6_max_abs_delta_D 全单元＝0）"
+ },
+ "validity_verdict": "statistic validity not established",
+ "consequence_verbatim": "后续 J1 不得判死只能未决",
+ "consequence_applied": [
+  "C2 两臂四段读数＝未决（0 dead）",
+  "C4 硬门拒点火（validity_verdict≠pass·--c1-verdict-file 门 rc=4 沿）",
+  "修订候选→队429·有卡复入Ⅱ→队430（条件件）"
+ ],
+ "runner_lower_bound_defect": {
+  "site": "experiments/PR_展望06B4B_预注册_鲍勃_20261223/run_pr_outlook295.py L91 `lo = _solve(lambda p: 1 - tail(p, k - 1), 1 - alpha / 2)`（骨架 eb72b753e5817f5e）",
+  "defect": "解 P(X≤k−1|p)=α/2＝非下置信界（k/n 内点位恒≥点估计）；正确式＝P(X≥k|p)=α/2",
+  "skeleton_vs_scipy(k/n:[lo,hi]_旧·[lo,hi]_scipy)": {
+   "24/80": [
+    0.399545,
+    0.412759,
+    0.202574,
+    0.412759
+   ],
+   "20/80": [
+    0.345777,
+    0.359363,
+    0.15988,
+    0.359363
+   ],
+   "79/80": [
+    0.996958,
+    0.999684,
+    0.932312,
+    0.999684
+   ],
+   "0/80": [
+    0.0,
+    0.045064,
+    0.0,
+    0.045064
+   ],
+   "80/80": [
+    0.999684,
+    1.0,
+    0.954936,
+    1.0
+   ],
+   "0/40": [
+    0.0,
+    0.088097,
+    0.0,
+    0.088097
+   ]
+  },
+  "known_value_selfcheck": "仅核上界 cp(0,40)[1]（run_c2_cross393 L229 selfcheck cp_known_k0_n40）＝下界无自检"
+ },
+ "judge_note": "主控独立实算硬锚〔A.48②〕·dsh 供裁 0 呼（理由＝预注册阈值机械对位无两义·下界缺陷两值同判·C2 判读受判死线原文硬约束＝C1 未过只能未决）",
+ "rights": "定谳＝主控验收位〔A.45〕·终裁/翻案权 PI〔A.46〕·追认攒批"
+}

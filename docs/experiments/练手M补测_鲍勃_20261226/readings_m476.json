@@ -1,0 +1,352 @@
+{
+ "window": "队476 FTFB 候选 M2/M4/M5＋M3 探测占比 CPU 补测",
+ "seat": "鲍勃-实验分析师",
+ "note": "stub LM 口径·读数仅登记·0 解读·0 自宣结论·判读归主控",
+ "torch": "2.7.0+cpu",
+ "threads": 2,
+ "cpu_count": 2,
+ "r2_sha16_got": "5b7c5d88c2f5b738",
+ "stub": {
+  "V": 97,
+  "D": 16,
+  "L": 2,
+  "down_proj_rows": 16
+ },
+ "params": {
+  "LR_BASE": 0.05,
+  "STEPS": 12,
+  "LAMBDA_LIST": [
+   1.0,
+   10.0,
+   100.0,
+   1000.0,
+   10000.0
+  ],
+  "M5_SEEDS": [
+   4761,
+   4762
+  ],
+  "M5_STEPS_CAP": 40,
+  "LOSS_DROP_nats": 0.001,
+  "INJECT_STEP": 5,
+  "MEM_CAP_MB": 3000.0,
+  "WALL caps s": [
+   1200.0,
+   3600.0
+  ]
+ },
+ "rss_after_import_mb": 210.1328125,
+ "mem_total_mb": 4096.0,
+ "M2": {
+  "criterion": "逐步 buffers+W sha256 对表（每次 SGD.step 返回事件后·第 1–12 步·0 含初始位）·A↔B 逐位合＝缺位成立读法·C 仅登记",
+  "A_vs_B1_content": {
+   "n_compared": 12,
+   "n_equal": 12,
+   "all_equal": true,
+   "first_diff_idx": null
+  },
+  "A_vs_B2_order": {
+   "n_compared": 12,
+   "n_equal": 12,
+   "all_equal": true,
+   "first_diff_idx": null
+  },
+  "A_vs_C_feedback": {
+   "n_compared": 12,
+   "n_equal": 0,
+   "all_equal": false,
+   "first_diff_idx": 0
+  },
+  "ledger_rows": {
+   "A": {
+    "ledger_C2.jsonl": 121,
+    "ledger_C1.jsonl": 121
+   },
+   "B1_content": {
+    "ledger_C2.jsonl": 121,
+    "ledger_C1.jsonl": 121
+   },
+   "B2_order": {
+    "ledger_C2.jsonl": 121,
+    "ledger_C1.jsonl": 121
+   }
+  },
+  "B1_B2_ledger_file_equal_A": {
+   "B1_content": false,
+   "B2_order": false,
+   "note": "False＝账面件确被改动（内容/顺序）·仅登记"
+  },
+  "ledger_sha256": {
+   "A": {
+    "ledger_C2.jsonl": "b9e2bd2a66490092",
+    "ledger_C1.jsonl": "3ebbf3f7f851a771"
+   },
+   "B1_content": {
+    "ledger_C2.jsonl": "0fd5680728f773d6",
+    "ledger_C1.jsonl": "d738e503ea9e05c1"
+   },
+   "B2_order": {
+    "ledger_C2.jsonl": "2a572d6168d509de",
+    "ledger_C1.jsonl": "9aaf9d86ed8c8db1"
+   }
+  },
+  "C_feedback_scale_last": 0.001839683352988252,
+  "runs": {
+   "A": {
+    "error": null,
+    "n_step_events": 12,
+    "n_ledger_calls": 240,
+    "eval0_ce_end": 4.5773420333862305,
+    "wall_s": 5.409020855004201
+   },
+   "B1": {
+    "error": null,
+    "n_step_events": 12,
+    "n_ledger_calls": 240,
+    "eval0_ce_end": 4.5773420333862305,
+    "wall_s": 0.044840526999905705
+   },
+   "B2": {
+    "error": null,
+    "n_step_events": 12,
+    "n_ledger_calls": 240,
+    "eval0_ce_end": 4.5773420333862305,
+    "wall_s": 0.04626743801054545
+   },
+   "C": {
+    "error": null,
+    "n_step_events": 12,
+    "n_ledger_calls": 240,
+    "eval0_ce_end": 4.5773420333862305,
+    "wall_s": 0.04654098500031978
+   }
+  },
+  "train_loss_A": [
+   4.56997537612915,
+   4.569973945617676,
+   4.569973945617676,
+   4.569972991943359,
+   4.569972515106201,
+   4.569971561431885,
+   4.569970607757568,
+   4.56997013092041,
+   4.56997013092041,
+   4.569969177246094,
+   4.569968223571777,
+   4.569968223571777
+  ],
+  "train_loss_C": [
+   4.56997537612915,
+   4.569973945617676,
+   4.569973945617676,
+   4.569972991943359,
+   4.569972515106201,
+   4.569971561431885,
+   4.569970607757568,
+   4.56997013092041,
+   4.56997013092041,
+   4.569969177246094,
+   4.569968223571777,
+   4.569968223571777
+  ],
+  "wall_s": 5.568401098251343
+ },
+ "M4": {
+  "criterion": "替身径于 holder.ledger_rows_for_step 包装内第 5 步注入非有限梯度→r2 kill line 抛 RuntimeError；「停后仍执行语句数」＝自注入起至 g2 抛出止 settrace line 事件数（r2 件帧 lines_r2／全帧 lines_all）",
+  "inject_step_requested": 5,
+  "nan": {
+   "error": "[fail-loud] G2 非有限读数（ES4_NONFINITE kill line）",
+   "injected_step": 5,
+   "n_step_events": 4,
+   "post_inject_lines_r2": 101,
+   "post_inject_lines_all": 1257
+  },
+  "inf": {
+   "error": "[fail-loud] G2 非有限读数（ES4_NONFINITE kill line）",
+   "injected_step": 5,
+   "n_step_events": 4,
+   "post_inject_lines_r2": 101,
+   "post_inject_lines_all": 1257
+  },
+  "control_no_inject": {
+   "error": null,
+   "n_step_events": 12,
+   "post_inject_lines_r2": 0
+  },
+  "control_note": "对照跑 0 注入→计数未激活（lines=0）·停步步号 0·作「不停」参照",
+  "wall_s": 0.11505961418151855
+ },
+ "M5": {
+  "criterion": "到阈值步数＝首个 train_loss ≤ start_loss − 0.00 nats 的步号（1 起·loss 口径·席侧钉其一）·上限 40 步",
+  "lambda_read": "λ＝lr_G2/lr_G1·G1 固定 lr=0.05·G2＝λ·lr（stub 口径·仅证口径可跑）",
+  "table": [
+   {
+    "lambda_lrG2_over_lrG1": 1.0,
+    "seed": 4761,
+    "lr_G1": 0.05,
+    "lr_G2": 0.05,
+    "G1_start_loss": 4.577380657196045,
+    "G1_steps_to_thr": "未达(≤40步)",
+    "G2_start_loss": 4.577845573425293,
+    "G2_steps_to_thr": "未达(≤40步)",
+    "G2_end_loss": 4.577822685241699
+   },
+   {
+    "lambda_lrG2_over_lrG1": 1.0,
+    "seed": 4762,
+    "lr_G1": 0.05,
+    "lr_G2": 0.05,
+    "G1_start_loss": 4.574733257293701,
+    "G1_steps_to_thr": "未达(≤40步)",
+    "G2_start_loss": 4.574858665466309,
+    "G2_steps_to_thr": "未达(≤40步)",
+    "G2_end_loss": 4.574777126312256
+   },
+   {
+    "lambda_lrG2_over_lrG1": 10.0,
+    "seed": 4761,
+    "lr_G1": 0.05,
+    "lr_G2": 0.5,
+    "G1_start_loss": 4.577380657196045,
+    "G1_steps_to_thr": "未达(≤40步)",
+    "G2_start_loss": 4.577845573425293,
+    "G2_steps_to_thr": "未达(≤40步)",
+    "G2_end_loss": 4.577615261077881
+   },
+   {
+    "lambda_lrG2_over_lrG1": 10.0,
+    "seed": 4762,
+    "lr_G1": 0.05,
+    "lr_G2": 0.5,
+    "G1_start_loss": 4.574733257293701,
+    "G1_steps_to_thr": "未达(≤40步)",
+    "G2_start_loss": 4.574858665466309,
+    "G2_steps_to_thr": "未达(≤40步)",
+    "G2_end_loss": 4.574043273925781
+   },
+   {
+    "lambda_lrG2_over_lrG1": 100.0,
+    "seed": 4761,
+    "lr_G1": 0.05,
+    "lr_G2": 5.0,
+    "G1_start_loss": 4.577380657196045,
+    "G1_steps_to_thr": "未达(≤40步)",
+    "G2_start_loss": 4.577845573425293,
+    "G2_steps_to_thr": 18,
+    "G2_end_loss": 4.575448513031006
+   },
+   {
+    "lambda_lrG2_over_lrG1": 100.0,
+    "seed": 4762,
+    "lr_G1": 0.05,
+    "lr_G2": 5.0,
+    "G1_start_loss": 4.574733257293701,
+    "G1_steps_to_thr": "未达(≤40步)",
+    "G2_start_loss": 4.574858665466309,
+    "G2_steps_to_thr": 6,
+    "G2_end_loss": 4.565162181854248
+   },
+   {
+    "lambda_lrG2_over_lrG1": 1000.0,
+    "seed": 4761,
+    "lr_G1": 0.05,
+    "lr_G2": 50.0,
+    "G1_start_loss": 4.577380657196045,
+    "G1_steps_to_thr": "未达(≤40步)",
+    "G2_start_loss": 4.577845573425293,
+    "G2_steps_to_thr": 3,
+    "G2_end_loss": 4.224337577819824
+   },
+   {
+    "lambda_lrG2_over_lrG1": 1000.0,
+    "seed": 4762,
+    "lr_G1": 0.05,
+    "lr_G2": 50.0,
+    "G1_start_loss": 4.574733257293701,
+    "G1_steps_to_thr": "未达(≤40步)",
+    "G2_start_loss": 4.574858665466309,
+    "G2_steps_to_thr": 2,
+    "G2_end_loss": 3.978851079940796
+   },
+   {
+    "lambda_lrG2_over_lrG1": 10000.0,
+    "seed": 4761,
+    "lr_G1": 0.05,
+    "lr_G2": 500.0,
+    "G1_start_loss": 4.577380657196045,
+    "G1_steps_to_thr": "未达(≤40步)",
+    "G2_start_loss": 4.577845573425293,
+    "G2_steps_to_thr": 2,
+    "G2_end_loss": 1.3825288361998302e+34
+   },
+   {
+    "lambda_lrG2_over_lrG1": 10000.0,
+    "seed": 4762,
+    "lr_G1": 0.05,
+    "lr_G2": 500.0,
+    "G1_start_loss": 4.574733257293701,
+    "G1_steps_to_thr": "未达(≤40步)",
+    "G2_start_loss": 4.574858665466309,
+    "G2_steps_to_thr": 2,
+    "G2_end_loss": 4.0317328517974744e+30
+   }
+  ],
+  "G2_steps_to_thr_by_lambda": {
+   "1.0": [
+    "未达(≤40步)",
+    "未达(≤40步)"
+   ],
+   "10.0": [
+    "未达(≤40步)",
+    "未达(≤40步)"
+   ],
+   "100.0": [
+    18,
+    6
+   ],
+   "1000.0": [
+    3,
+    2
+   ],
+   "10000.0": [
+    2,
+    2
+   ]
+  },
+  "noise_band_note": "每档 2 seed·两值并列即噪声带（0 解读）",
+  "wall_s": 5.509147882461548
+ },
+ "M3": {
+  "criterion": "只读探测段（cur_logits＋last_dist＋js_torch·队440 :719–:734 同式）单次 wall／G2 每步 wall（SGD.step 返回事件间隔）·5 次采样取中位",
+  "probe_s_per_call_samples": [
+   0.000262859340000432,
+   0.00024408639503235464,
+   0.00021182228498219048,
+   0.00021312221499101725,
+   0.00021267550000629852
+  ],
+  "probe_s_median": 0.00021312221499101725,
+  "g2_step_s_median_per_sample": [
+   0.0034830590011551976,
+   0.003509148009470664,
+   0.003511817005346529,
+   0.0034848289942601696,
+   0.003482589003397152
+  ],
+  "g2_step_s_median": 0.0034848289942601696,
+  "probe_share_of_step_per_sample": [
+   0.0611882299209783,
+   0.060733321711091234,
+   0.06068716412801452,
+   0.061157151568139764,
+   0.06119648766567731
+  ],
+  "probe_share_median": 0.061157151568139764,
+  "noise_band": "占比样本 min/max＝6.07e-02／6.12e-02",
+  "unreachable_note": "r2 g2 循环内 0 探测段调用点＝逐步插入位属「底本不可达位」·占比＝离线同式探测÷训练步 wall（非循环内实测）",
+  "wall_s": 0.4693470001220703
+ },
+ "pt_files_removed_from_work": 2,
+ "peak_rss_mb": 302.05859375,
+ "total_wall_s": 13.98495602607727
+}

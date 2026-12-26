@@ -1,0 +1,40 @@
+{
+  "_status": "候队414 dsh 复核·未生效·生效以回执_主控_队414验收 后主控定谳为准",
+  "_source": "回执_主控_队412验收_20261225.md §三（sha16 385a026268c43fe2）·值面逐字取值·0 改写 0 补值",
+  "n": 20,
+  "base_seed": 20251225,
+  "seed_rule": "seeds＝base_seed 起连续整数 base_seed+i（i=0…n−1）〔队412 迹冻结 F-05·回执 §三.2〕",
+  "r_grid": [0.10, 0.20, 0.30, 0.40, 0.50],
+  "L_min": 20,
+  "tau_jump": 0.50,
+  "delta": 0.05,
+  "jump_form": "形乙（mean d）为主读出量→F1（TOST·同 seed×r 配对）；形甲（跳跃步占比·τ=0.50）→F3（趋势·随机径对 r）；F2 方向形弃用；F4 机械帽恒在",
+  "forms": {
+    "mean_d": "F1 等价界（TOST）·主读出量",
+    "frac_jump": "F3 趋势形·随机径对 r",
+    "direction": "F2 方向形·弃用（「优」方向无锚）",
+    "F4": "机械帽恒在·非假设判死（fail-loud 停·rc≠0）",
+    "rule_D_D3": "每读出量↔唯一形"
+  },
+  "step_unit": "序列内 token 位置",
+  "rounding": "half_up",
+  "sampler": "stdlib.random.Random(Mersenne Twister)",
+  "pair_id_rule": "每 (seed, r 点) 一对·随机径 run 与诱导径 run 共用〔队412 迹冻结 F-11〕",
+  "stat_unit": "以 seed 为独立单位",
+  "trend_stat": "seed 内 Spearman ρ_i 单样本检验取显著正值·α=0.05",
+  "f1_stat": "按 seed 聚合 Δ 后 90% CI（t 分布）·完全落入 (−delta, +delta) 即等价→两径分离主张判死",
+  "R5": "模型自身表示空间内取「输入嵌入矩阵行」（甲-1）；末层隐状态列备选",
+  "R3": "「随机」＝选取随机（席侧自择钉甲）",
+  "R2_diag": {
+    "readout": "output_hit_count",
+    "role": "诊断读出位",
+    "method": "CPU 字符串匹配",
+    "in_fatality_readout": false,
+    "threshold": null,
+    "threshold_note": "阈值 0 预填＝未钉（非取值 0）"
+  },
+  "R1": "B1 唯一承载（独立检出器）",
+  "signal_source_domain": ["prompt_text", "plugin_event", "other_model"],
+  "signal_source_tiny": "prompt_text",
+  "_signal_source_tiny_note": "仅 tiny 干跑验路径用·非 R4 取值主张（R4 读法归 PI·未钉＝诱导径段拒进）"
+}

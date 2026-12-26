@@ -1,0 +1,17 @@
+22:48:23
+[i] 模型档 9 件·1519183120 B·sha16=f47f71177f32bcd1＝在册钉定 OK
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<02:07,  2.43it/s]Loading weights:   8%|▊         | 26/311 [00:00<00:04, 66.08it/s]Loading weights:  18%|█▊        | 56/311 [00:00<00:02, 124.96it/s]Loading weights:  25%|██▍       | 77/311 [00:00<00:01, 141.00it/s]Loading weights:  31%|███       | 97/311 [00:00<00:01, 128.36it/s]Loading weights:  37%|███▋      | 114/311 [00:01<00:01, 112.94it/s]Loading weights:  42%|████▏     | 131/311 [00:01<00:01, 125.27it/s]Loading weights:  49%|████▉     | 153/311 [00:01<00:01, 145.57it/s]Loading weights:  57%|█████▋    | 177/311 [00:01<00:00, 169.03it/s]Loading weights:  63%|██████▎   | 196/311 [00:01<00:00, 166.72it/s]Loading weights:  69%|██████▉   | 215/311 [00:01<00:00, 155.18it/s]Loading weights:  76%|███████▌  | 236/311 [00:01<00:00, 168.24it/s]Loading weights:  82%|████████▏ | 254/311 [00:02<00:00, 124.15it/s]Loading weights:  86%|████████▋ | 269/311 [00:02<00:00, 86.61it/s] Loading weights:  90%|█████████ | 281/311 [00:02<00:00, 70.66it/s]Loading weights:  94%|█████████▎| 291/311 [00:02<00:00, 67.65it/s]Loading weights:  96%|█████████▋| 300/311 [00:02<00:00, 68.11it/s]Loading weights:  99%|█████████▉| 308/311 [00:03<00:00, 60.20it/s]Loading weights: 100%|██████████| 311/311 [00:03<00:00, 98.58it/s]
+[i] 加载毕 load=12.5s params=596049920 rss=2675MB
+[i] smoke 毕 forward=25 seg=21.4s peak_rss=3786MB
+Traceback (most recent call last):
+  File "/home/z/my-project/experiments/练手05B_鲍勃_20261225/prac05b_smoke.py", line 334, in <module>
+    main()
+  File "/home/z/my-project/experiments/练手05B_鲍勃_20261225/prac05b_smoke.py", line 289, in main
+    d0 = param_digest(p)
+         ^^^^^^^^^^^^^^^
+  File "/home/z/my-project/experiments/练手05B_鲍勃_20261225/prac05b_smoke.py", line 137, in param_digest
+    a = p.detach().reshape(-1).contiguous().view(torch.uint8).numpy()
+                                                 ^^^^^
+NameError: name 'torch' is not defined
+RC=1
+22:49:12

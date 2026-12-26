@@ -1,0 +1,34 @@
+{
+ "window": "队395",
+ "kind": "firststep_cuda_path_check",
+ "non_reading": true,
+ "criterion_read": false,
+ "call_order": "r337 Machine 新建 → mount_tokenizer → ids_of → cache_seq → 单次前向",
+ "pins": {
+  "run_c1_validity393.py": "80ad8a1d883e6124",
+  "runner_patch393.py": "5f6dbb7edecf3c67"
+ },
+ "r337_sha16": "8a5b57fc057e6d8f",
+ "tokrec": {
+  "mode": "cuda_model_path",
+  "form": "AutoTokenizer.from_pretrained(model_path, local_files_only=True)",
+  "model_sha16_matched": "f47f71177f32bcd1",
+  "ids_projection": null
+ },
+ "has_tok_after_mount": true,
+ "ids_shape": [
+  1,
+  7
+ ],
+ "cache_keys": [
+  "dev0"
+ ],
+ "num_hidden_layers": 28,
+ "dev": "cuda",
+ "t_machine_s": 6.739,
+ "t_fwd_s": 0.1826,
+ "peak_MiB": 3540.5,
+ "kappa_star": 1.0,
+ "gate_mult": 10.0,
+ "t": "2026-12-25T08:38:25+0800"
+}

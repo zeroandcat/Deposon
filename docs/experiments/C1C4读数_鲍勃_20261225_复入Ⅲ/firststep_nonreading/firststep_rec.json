@@ -1,0 +1,34 @@
+{
+ "window": "队458",
+ "kind": "firststep_cuda_path_check",
+ "non_reading": true,
+ "criterion_read": false,
+ "call_order": "r337 Machine 新建 → mount_tokenizer → ids_of → cache_seq → 单次前向",
+ "pins": {
+  "/root/autodl-tmp/exp_g3_318/运行器修订候选_队393_鲍勃_20261224/run_c1_validity393.py": "80ad8a1d883e6124",
+  "/root/autodl-tmp/exp_g3_318/运行器修订候选_队429_鲍勃_20261225/runner_patch429.py": "97ace1c7976db73e"
+ },
+ "r337_sha16": "8a5b57fc057e6d8f",
+ "tokrec": {
+  "mode": "cuda_model_path",
+  "form": "AutoTokenizer.from_pretrained(model_path, local_files_only=True)",
+  "model_sha16_matched": "f47f71177f32bcd1",
+  "ids_projection": null
+ },
+ "has_tok_after_mount": true,
+ "ids_shape": [
+  1,
+  7
+ ],
+ "cache_keys": [
+  "dev0"
+ ],
+ "num_hidden_layers": 28,
+ "dev": "cuda",
+ "t_machine_s": 6.935,
+ "t_fwd_s": 0.1587,
+ "peak_MiB": 3540.5,
+ "kappa_star": 1.0,
+ "gate_mult": 10.0,
+ "t": "2026-12-25T15:04:23+0800"
+}

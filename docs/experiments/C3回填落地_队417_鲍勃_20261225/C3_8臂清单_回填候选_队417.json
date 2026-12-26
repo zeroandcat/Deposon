@@ -1,0 +1,149 @@
+{
+ "format": "c3_arms_manifest_candidate_v2_队417",
+ "item": "C3 8 臂 states 清单件·回填候选（队417·未生效·队394 件 `fd712e3e4a40b469` 底本 0 触）",
+ "reader_contract": "run_c417.py --arms-manifest 读法＝逐臂 name/fold∈{pristine,replace,additive,pseudo}/states_file/states_sha16/seed/transform/delta_file/delta_sha16·_trace_* 键运行器不读",
+ "placeholder_rule": "<FILL_AFTER_C1:…>＝真机 C1 窗出口后实算回填（sha256 前 16 位·落笔前实算）·本件 0 预填·占位符未清即 ignitable 不得翻转",
+ "ignitable": false,
+ "ignitable_note": "8 臂中 6 臂 sha 位为占位＝运行器 sha 门即 rc=2（属预期）·翻转归主控〔A.45〕",
+ "counts": {
+  "arms": 8,
+  "no_file_needed": 2,
+  "placeholder_sha_rows": 6
+ },
+ "arms": [
+  {
+   "name": "base",
+   "fold": "pristine",
+   "states_file": "",
+   "states_sha16": "",
+   "seed": null,
+   "step": 30,
+   "_trace_队417": {
+    "basis": "无需状态件（382 件 L112–113）·承队394 命中",
+    "status_队394": "命中",
+    "ignitable": false
+   }
+  },
+  {
+   "name": "cell-off",
+   "fold": "pristine",
+   "states_file": "",
+   "states_sha16": "",
+   "seed": null,
+   "step": 30,
+   "_trace_队417": {
+    "basis": "pristine 无需状态件·P-04 判死线机械列（382 件 L286–290）·承队394",
+    "status_队394": "命中（读法在册）",
+    "ignitable": false
+   }
+  },
+  {
+   "name": "cell-on",
+   "fold": "replace",
+   "states_file": "<FILL_AFTER_C1:states_c1.pt 路径>",
+   "states_sha16": "<FILL_AFTER_C1:sha256前16>",
+   "seed": "<FILL_AFTER_C1:seeds 之一·逐 seed 多行>",
+   "step": 30,
+   "_trace_队417": {
+    "basis": "fold=replace·v2 件取 A1 态〔回执 §三.4 ①〕",
+    "status_队394": "材料命中·口径不合",
+    "ignitable": false
+   }
+  },
+  {
+   "name": "sham",
+   "fold": "additive",
+   "states_file": "<FILL_AFTER_C1:states_c1.pt 路径>",
+   "states_sha16": "<FILL_AFTER_C1:sha256前16>",
+   "seed": "<FILL_AFTER_C1:seeds 之一·逐 seed 多行>",
+   "step": 30,
+   "_trace_队417": {
+    "basis": "fold=additive·v2 件取 A8 态（C1 态生产增 A8 段·同窗同 seed 同底座同 steps〔§三.4 ①〕）·缺 A8 态 fail-loud",
+    "status_队394": "材料命中·口径不合",
+    "ignitable": false
+   }
+  },
+  {
+   "name": "A4",
+   "fold": "pseudo",
+   "states_file": "",
+   "states_sha16": "",
+   "seed": "<FILL_AFTER_C1:seeds 之一·逐 seed 多行>",
+   "delta_file": "<FILL_AFTER_C1:states_a4_delta.pt 路径>",
+   "delta_sha16": "<FILL_AFTER_C1:sha256前16>",
+   "step": 30,
+   "_trace_队417": {
+    "basis": "fold=pseudo·读裸 δ 行张量状态件 W[0:8]+δ〔§三.3 径 (a)〕·δ 仅依 seed+11·EPS＝1e-2·A4 定义 0 改",
+    "status_队394": "缺位",
+    "ignitable": false
+   }
+  },
+  {
+   "name": "NL-C ablate",
+   "fold": "replace",
+   "states_file": "<FILL_AFTER_C1:states_c1.pt 路径>",
+   "states_sha16": "<FILL_AFTER_C1:sha256前16>",
+   "seed": "<FILL_AFTER_C1:seeds 之一·逐 seed 多行>",
+   "transform": [
+    {
+     "op": "ablate_bundle",
+     "bundle": "1"
+    },
+    {
+     "op": "ablate_bundle",
+     "bundle": "2"
+    }
+   ],
+   "step": 30,
+   "_trace_队417": {
+    "basis": "甲读：ablate＝逐束消融（ablate_bundle·束 1／束 2 各一算子）〔§三.1〕·是否拆 ablate1/ablate2 两臂归主控",
+    "status_队394": "缺位",
+    "ignitable": false
+   }
+  },
+  {
+   "name": "NL-C swap",
+   "fold": "replace",
+   "states_file": "<FILL_AFTER_C1:states_c1.pt 路径>",
+   "states_sha16": "<FILL_AFTER_C1:sha256前16>",
+   "seed": "<FILL_AFTER_C1:seeds 之一·逐 seed 多行>",
+   "transform": [
+    {
+     "op": "swap_bundles"
+    }
+   ],
+   "step": 30,
+   "_trace_队417": {
+    "basis": "swap_bundles 承 C3 生效件 L22（382 件 L132–133 原算子 0 改）",
+    "status_队394": "缺位",
+    "ignitable": false
+   }
+  },
+  {
+   "name": "NL-C clamp-rescue",
+   "fold": "replace",
+   "states_file": "<FILL_AFTER_C1:states_c1.pt 路径>",
+   "states_sha16": "<FILL_AFTER_C1:sha256前16>",
+   "seed": "<FILL_AFTER_C1:seeds 之一·逐 seed 多行>",
+   "transform": [
+    {
+     "op": "ablate_bundle",
+     "bundle": "1"
+    },
+    {
+     "op": "ablate_bundle",
+     "bundle": "2"
+    },
+    {
+     "op": "restore"
+    }
+   ],
+   "step": 30,
+   "_trace_队417": {
+    "basis": "甲读：恢复＝卸载 ablate 回 cell-on 核逐位同（restore·末态逐位核·否则 rc=2 存档 fail-loud＝U-06 判死线机械位）·乙读「clamp 回填」不采→臂名保留队394 原名·transform 0 含 clamp_step",
+    "status_队394": "缺位",
+    "ignitable": false
+   }
+  }
+ ]
+}

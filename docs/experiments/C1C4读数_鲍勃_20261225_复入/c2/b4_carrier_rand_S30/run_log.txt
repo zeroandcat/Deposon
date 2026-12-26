@@ -1,0 +1,14 @@
+
+[队393 出口段·未捕获异常 rc=2]
+Traceback (most recent call last):
+  File "/root/autodl-tmp/exp_g3_318/运行器修订候选_队393_鲍勃_20261224/run_c2_cross393.py", line 418, in main
+    rc = combine(a) if a.combine else run_segment(a)
+                                      ^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/exp_g3_318/运行器修订候选_队393_鲍勃_20261224/run_c2_cross393.py", line 244, in run_segment
+    s1, _, _, init1 = train_arm_c2(M, "A1", seed, a.steps, train_ids, 1e-5, a.arm, r); M.fresh_state()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/exp_g3_318/运行器修订候选_队393_鲍勃_20261224/run_c2_cross393.py", line 130, in train_arm_c2
+    ca0 = ca0 * (1.0 + B4_SIGMA_C * cn[j])
+          ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+

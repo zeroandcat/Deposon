@@ -1,0 +1,17 @@
+22:47:22
+[i] 模型档 9 件·1519183120 B·sha16=f47f71177f32bcd1＝在册钉定 OK
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:01<05:22,  1.04s/it]Loading weights:  12%|█▏        | 37/311 [00:01<00:06, 41.47it/s]Loading weights:  21%|██        | 65/311 [00:01<00:03, 74.10it/s]Loading weights:  30%|███       | 94/311 [00:01<00:01, 109.35it/s]Loading weights:  38%|███▊      | 118/311 [00:01<00:01, 124.03it/s]Loading weights:  45%|████▍     | 139/311 [00:01<00:01, 123.10it/s]Loading weights:  50%|█████     | 157/311 [00:01<00:01, 131.37it/s]Loading weights:  56%|█████▋    | 175/311 [00:01<00:01, 129.30it/s]Loading weights:  62%|██████▏   | 192/311 [00:02<00:00, 138.02it/s]Loading weights:  68%|██████▊   | 213/311 [00:02<00:00, 148.93it/s]Loading weights:  75%|███████▍  | 233/311 [00:02<00:00, 158.15it/s]Loading weights:  81%|████████  | 251/311 [00:02<00:00, 145.61it/s]Loading weights:  86%|████████▌ | 267/311 [00:02<00:00, 102.12it/s]Loading weights:  90%|█████████ | 280/311 [00:03<00:00, 76.32it/s] Loading weights:  94%|█████████▎| 291/311 [00:03<00:00, 67.51it/s]Loading weights:  96%|█████████▋| 300/311 [00:03<00:00, 66.64it/s]Loading weights:  99%|█████████▉| 308/311 [00:03<00:00, 61.34it/s]Loading weights: 100%|██████████| 311/311 [00:03<00:00, 85.60it/s]
+[i] 加载毕 load=12.5s params=596049920 rss=2633MB
+[i] smoke 毕 forward=25 seg=20.6s peak_rss=3785MB
+Traceback (most recent call last):
+  File "/home/z/my-project/experiments/练手05B_鲍勃_20261225/prac05b_smoke.py", line 334, in <module>
+    main()
+  File "/home/z/my-project/experiments/练手05B_鲍勃_20261225/prac05b_smoke.py", line 289, in main
+    d0 = param_digest(p)
+         ^^^^^^^^^^^^^^^
+  File "/home/z/my-project/experiments/练手05B_鲍勃_20261225/prac05b_smoke.py", line 137, in param_digest
+    a = p.detach().reshape(-1).contiguous().view(torch.uint8).numpy()
+                                                 ^^^^^
+NameError: name 'torch' is not defined
+RC=1
+22:48:08

@@ -1,0 +1,125 @@
+{
+  "_status": "队425 落地件·候选态交付·未生效·生效采认归主控〔A.45〕（定谳真源＝回执_主控_队414验收_20261225.md §二 `7b2eeeaa6c1faa31`/31）",
+  "_source": "回执_主控_队414验收_20261225.md §二.2–9（定谳值逐字照录·0 转述）；未载位＝席侧跑前自择钉入并标注〔回执未载·席侧自择〕",
+  "n": 20,
+  "base_seed": 20251225,
+  "seed_rule": "seeds＝base_seed 起连续整数 base_seed+i（i=0…n−1）〔队412 迹冻结 F-05·回执_主控_队414验收 §二.2 维持〕",
+  "r_grid": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "L_min": 20,
+  "tau_jump": 0.5,
+  "delta": 0.05,
+  "jump_form": "形乙（mean d）为主读出量→F1（TOST·同 seed×r 配对）；形甲（跳跃步占比·τ=0.50）→F3（趋势·随机径对 r）；F2 方向形弃用；F4 机械帽恒在",
+  "forms": {
+    "mean_d": "F1 等价界（TOST）·主读出量",
+    "frac_jump": "F3 趋势形·随机径对 r",
+    "direction": "F2 方向形·弃用（「优」方向无锚）",
+    "F4": "机械帽恒在·非假设判死（fail-loud 停·rc≠0）",
+    "rule_D_D3": "每读出量↔唯一形"
+  },
+  "step_unit": "序列内 token 位置",
+  "rounding": "half_up",
+  "sampler": "stdlib.random.Random(Mersenne Twister)",
+  "pair_id_rule": "每 (seed, r 点) 一对·随机径 run 与诱导径 run 共用〔队412 迹冻结 F-11·规则 0 改〕",
+  "stat_unit": "以 seed 为独立单位",
+  "trend_stat": "F3＝一次跨 seed 的单侧检验·α=0.05：每 seed 计算随机径 frac_jump 对 r 的 Spearman ρ_s（并列取平均秩；某 seed 五点全同值＝该 seed ρ_s 记 0 并登记・0 剔除）→统计量 T＝20 个 ρ_s 的算术均值 ρ̄；零分布＝seed 内 r 标签区组置换；p<0.05 ∧ ρ̄>0→趋势成立；否则趋势主张判死并注「不证明无趋势」；0 逐 seed 检验择显著〔§二.4〕",
+  "f1_stat": {
+    "claim_name": "固定 r 网格上的平均两径差",
+    "delta_def": "Δ＝诱导−随机（U-4 甲）",
+    "aggregation": "每 seed 对五 r 点算术等权（U-5 甲）",
+    "test": "20 seed 的 t 90% CI／TOST",
+    "decision": "CI 全落 (−δ,+δ)→等价→两径分离主张判死；其余一律写「未证等价」（0 写「已证分离」）",
+    "completeness_rule": "20 seed×5 点×两径全有效方出 F1 确认性结论・否则仅报诊断・0 事后补 seed/改权/删 r 点"
+  },
+  "R5": "模型自身表示空间内取「输入嵌入矩阵行」（甲-1）；末层隐状态列备选",
+  "R3": "「随机」＝选取随机（席侧自择钉甲）",
+  "R2_diag": {
+    "readout": "output_hit_count",
+    "role": "诊断读出位",
+    "method": "CPU 字符串匹配",
+    "in_fatality_readout": false,
+    "threshold": null,
+    "threshold_note": "阈值 0 预填＝未钉（非取值 0）"
+  },
+  "R1": "B1 唯一承载（独立检出器）",
+  "signal_source_domain": [
+    "prompt_text",
+    "plugin_event",
+    "other_model"
+  ],
+  "signal_source_tiny": "prompt_text",
+  "_signal_source_tiny_note": "仅 tiny 干跑验路径用·非 R4 取值主张（R4 读法归 PI·未钉＝诱导径段拒进）",
+  "delta_note": "δ 明写「主控自择的绝对 d 单位等价界」；δ 实际等价意义与 n=20 功效＝未论证项如实列（0 外推）〔§二.2〕",
+  "r_grid_note": "r 上界 0.50 明写「设计范围上限」（0 再称由「部分转」/5% 唯一推出）〔§二.2〕",
+  "tau_boundary": "跳跃步判定＝d>τ 严格不等号（cos=0.5 不计跳跃步）〔§二.2 钉甲〕",
+  "f3_stat": {
+    "test": "一次跨 seed 的单侧检验·seed 内 r 标签区组置换",
+    "alpha": 0.05,
+    "sided": "one_sided_greater",
+    "ties": "并列取平均秩",
+    "all_same_rule": "某 seed 五点全同值＝该 seed ρ_s 记 0 并登记・0 剔除",
+    "method": "monte_carlo",
+    "n_perm_min": 100000,
+    "n_perm": 100000,
+    "perm_seed": 20251225,
+    "method_note": "精确枚举或蒙特卡洛 ≥100,000 二选一跑前钉入 prereg〔§二.4〕→席侧钉蒙特卡洛〔回执未载·席侧自择·理由＝g=5 行内全排列 5!=120·跨 20 seed 组合 120^20 精确枚举不可行〕・置换随机种子非空",
+    "p_formula": "(1+#{T_perm ≥ T_obs})/(n_perm+1)·单侧（H1: ρ̄>0）〔回执未载·席侧自择〕"
+  },
+  "conclusion_family": {
+    "confirmatory": {
+      "F1": "mean_d→F1 主",
+      "F3": "frac_jump→F3 次"
+    },
+    "exploratory_only": "新增逐 r 检验／替代聚合／替代 R5／替代读出＝仅探索性标记・用于确认性结论须事先层级守门或族内校正〔§二.7〕"
+  },
+  "R5_supplement": {
+    "v_i": "v_i=E[token_id(u_i)]",
+    "scope": "作用输出范围",
+    "versions": "tokenizer/模型文件版本",
+    "id_mapping_check": "输出 id 映射核→机械门",
+    "revision_window": "席侧翻案时限＝任何正式读数产生前且须同时钉提取协议＋重估时＋重确认 δ/τ 适用性；PI 翻案权沿〔A.46〕不受席侧时限限〔§二.5〕",
+    "note": "四项为回执 §二.5 补写采认的条目名逐字；各项的机上实证＝正式跑前 R5 C-D1/C-D2 机上直证→归队415 首步〔§二.8 ⑤〕"
+  },
+  "pair_id_format": "s{seed}_r{r×100:02d}（如 s20251225_r10）〔U-3 乙·§二.6〕",
+  "a_d2_rule": "整数 k/N 权威判定；`1e-12` 浮点核 0 表述为「逐位等／容差 0」〔§二.6〕",
+  "machine_gates": [
+    "①每跑实核 N≥20・k≥2・0<k<N（或先账面证 N=L）",
+    "②余弦零范数／NaN／Inf／输出步数 0 →fail-loud",
+    "③write_prereg 全字段非空定值核（n・base_seed・seed_rule・r_grid・L_min・τ・δ・jump_form・统计口径・R5＋置换法与种子）",
+    "④A-D2 整数权威判",
+    "⑤正式跑前 R5 C-D1/C-D2 机上直证＋B-D4 缺登／越界负例直证＝机上（归队415 首步）"
+  ],
+  "R4_gate": "R4 未达前仅跑随机径段；诱导段开跑前 signal_source 登记＋异源 0 混汇（归 R4 释义达后的诱导段前置・PI 释义位〔A.47〕）〔§二.9〕",
+  "interface_I1_I2": {
+    "_status": "队467 接口协议钉定段·席侧自择钉定〔A.47〕·候选态·生效采认归主控〔A.45〕·协议真源＝接口协议钉定_I1_I2_队467_20261225.md",
+    "I1_token_sequence": "单位 token 序列＝机内在位 Qwen3-0.6B tokenizer 候选池（range(len(tokenizer)) 去 all_special_ids）按 rng=random.Random(\"tok|<seed>\") 无放回抽 L 个 id 并升序；seed＝该 seed 块的 seed（base_seed+i）·块内各 r 点与两径共用同一序列",
+    "I1_rng_namespace": "token 抽样流 Random(\"tok|<seed>\") 与随机径选单位流 Random(<seed>)（账面 select_random）为不同命名空间·0 共用流",
+    "machine_anchor": {
+      "files": {
+        "model.safetensors": "f47f71177f32bcd1",
+        "tokenizer.json": "aeb13307a71acd8f"
+      },
+      "vocab_size_tok": 151669,
+      "emb_shape": [
+        151936,
+        1024
+      ],
+      "note": "队415 机上首步登记值（r5probe415 `20aee953c6aca4c0`·ev_a4 `24201ac3e26ad69e`）·正式跑前运行器对表·不符 rc7"
+    },
+    "I2_v_source": "v_i=E[y_i]（R5 甲-1 字面承 R5_supplement.v_i=E[token_id(u_i)]·u_i＝生成序列第 i 位单位）；y＝模型对 ctx 贪心生成 L 个 token",
+    "I2_ctx_form": "ctx＝遮蔽暗态单位后的可见单位输入 token id 序列（顺序保持·暗态单位剔除·0 附加特殊 token）；access_scan 收可见单位（沿 425）",
+    "I2_generation": "贪心解码 do_sample=False·num_beams=1·max_new_tokens=L·dtype float32；生成 token 数≠L→该跑 fail-loud rc7（0 补位）",
+    "I2_step_count": "v 序列长 L→d_i 共 L−1 步（与 tiny 同形）·机械门②沿",
+    "L_formal": null,
+    "L_formal_note": "正式跑 L 值＝prereg_land425 未载（仅载 L_min=20）→[修订] 候选·归主控钉定·未钉前机面正式跑拒进 rc7",
+    "backend": "--backend auto（transformers 真机·机上首步复算核 token 序列）／stub:<path>（本机冒烟夹具·仅配 --smoke）"
+  },
+  "deviation_disclosure": [
+    "队415 受阻（生效运行器机面生成步/嵌入查表位占位·rc7·0 点火·回执_主控_队415验收 `2451bff00633f25b` §二）→队467 接口协议 I-1/I-2 修订·判据/阈值/样本量 0 变（n・base_seed・r_grid・L_min・tau_jump・delta・jump_form・f1_stat・trend_stat・f3_stat・R5 等既有键逐字承 prereg_land425 `27f602a2957a59c0`）"
+  ]
+}
