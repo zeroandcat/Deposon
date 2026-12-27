@@ -2,9 +2,9 @@
 
 > 开源窗＝队174（爱丽丝-算法架构师·2026-12-20）·令源＝PI 2026-12-20 11:18:58 帧「…魔改完成且补全配置并通过双审与各项测试后即可开源」·开源门〔A.56〕四项由主控验收位定谳达致（队172/173/195 三窗验收回执）后席侧行使〔A.33/A.34/A.52〕·追认攒批·PI 一行可翻。
 >
-> **English summary.** Open-source package of the model-side modification line, working name `habit-cell-deposon` (carried from `habit-herald-deposon`): CELL-α architecture code, PR_STRC structure-edit patches, the MVP-V1 runner (fix195 revision), pre-registration files, startup / usage notes and probe readings. **Status: the start-up chain is verified, and §二 items 1–3 were additionally verified once in a single GPU window on machine 2 (readings cross-checked identical to the on-record machine-1 readings); §二 items 4–6 remain unverified** (original GPU-less CPU-host start-up chain: integrity gate → pre-registration fingerprint pin → tokenizer load → full-load feasibility pre-check, honest exit). **Effect faces are NOT verified** — see 「未验证项」 below; nothing in this package is claimed as validated beyond that scope. Weights and full checkpoints are not included. 0 SOTA claim.
+> **English summary.** Open-source package of the model-side modification line, working name `habit-cell-deposon` (carried from `habit-herald-deposon`): CELL-α architecture code, PR_STRC structure-edit patches, the MVP-V1 runner (fix195 revision), pre-registration files, startup / usage notes and probe readings. **Status: the start-up chain is verified, and §二 items 1–3 were additionally verified once in a single GPU window on machine 2 (readings cross-checked identical to the on-record machine-1 readings); §二 items 4–6 remain unverified** (original GPU-less CPU-host start-up chain: integrity gate → pre-registration fingerprint pin → tokenizer load → full-load feasibility pre-check, honest exit). > **Append (team-496, 2026-12-28, candidate uptake).** The habit-cell iterative revision **r7 candidate** is now shipped in this package as `mvpv1/mvp152_r7.py` (byte-identical to the reviewed candidate; sha256-16 `c918f1bc19f09af4`) together with its CPU test/equivalence suite, **carrying the open-items list from dual-review gate VI as-is** (see §九). It is a candidate uptake, not a claim of convergence or of verified effect; the previous runner `run_mvp152_fix195.py` stays in the package as the equivalence baseline. Weights / full checkpoints are still not included. 0 SOTA claim.
 
-## 一、包内容清点（32 件＝30 清单件〔含本 README〕＋2 份 MANIFEST〔根与 `prestrc150/`·均不自列〕）〔[修正·队416·12-26] 现数＝37 件＝35 清单件〔含本 README〕＋2 份 MANIFEST（队497 补证入包 5 件后实数·落笔前实算；前口径行原文 0 改＝增补注）〕
+## 一、包内容清点（32 件＝30 清单件〔含本 README〕＋2 份 MANIFEST〔根与 `prestrc150/`·均不自列〕）〔[修正·队416·12-26] 现数＝37 件＝35 清单件〔含本 README〕＋2 份 MANIFEST（队497 补证入包 5 件后实数·落笔前实算；前口径行原文 0 改＝增补注）〕〔[队496 增补·12-28] 现数＝**43 件＝41 清单件〔含本 README〕＋2 份 MANIFEST**（r7 候选 6 件入包后实数·落笔前实算；前口径原文 0 改）〕
 
 | 目录 / 件 | 内容 | 来源（原件 0 改） |
 |---|---|---|
@@ -16,8 +16,10 @@
 | `fix195/run_mvp152_fix195.diff`＋`修复说明_fix195.md` | 原 runner → 修复版的逐处改动（F1–F5）与修复说明 | 队195 |
 | `fix195/readings/pull_41995/`、`pull_21730/`（各 3 件） | 两机启动链探针原始读数（`probe_summary.json`＋`probe_run1.log`＋`m152_progress.jsonl`）——机 1 汇总件字段误标见 §六 | 队195 拉回件原件 |
 | `README_ROLLBACK.md` | 预置包（premod172）部署 / 回滚记录件（原预置机口径·见 §五） | 队172 原件 |
+| `mvpv1/mvp152_r7.py`〔队496 增补〕 | **r7 迭代修订候选 runner**（字节同候选件·sha256 前 16 位 `c918f1bc19f09af4`·1382 行·`runnable_meta.candidate_round="r7"`）＝候选态入包·非生效自宣·余缺清单见 §九 | experiments/habit_cell迭代_r7修订_爱丽丝_20261227/ 队542 件 |
+| `mvpv1/stubkit_r7.py`・`mvpv1/equiv_r7.py`・`mvpv1/equiv_report_r7.json`・`mvpv1/tests/{conftest.py,test_r7.py}`〔队496 增补〕 | r7 候选 CPU 测试套＋行为等价核（pre＝`run_mvp152_fix195.py`）＋等价报告（包布局复跑件）＝非读数面·0 凭据·路径按包布局适配（行内 `[队496 入包适配]` 标注） | 同上·派生适配件 |
 
-- 校验＝包根 `sha256sum -c MANIFEST.sha256`（30 件·两份 MANIFEST 不自列）＋`cd prestrc150 && sha256sum -c MANIFEST.sha256`（8/8）。〔[修正·队416·12-26] 现数＝37 件＝35 清单件〔含本 README〕＋2 份 MANIFEST（队497 补证入包 5 件后实数·落笔前实算；前口径行原文 0 改＝增补注）〕
+- 〔[队496 增补] 现数＝41 件·两份 MANIFEST 不自列〕校验＝包根 `sha256sum -c MANIFEST.sha256`（30 件·两份 MANIFEST 不自列）＋`cd prestrc150 && sha256sum -c MANIFEST.sha256`（8/8）。〔[修正·队416·12-26] 现数＝37 件＝35 清单件〔含本 README〕＋2 份 MANIFEST（队497 补证入包 5 件后实数·落笔前实算；前口径行原文 0 改＝增补注）〕
 - **不入包**＝原 runner `run_mvp152.py`（缺陷版：预注册路径读包内不存在的 `prereg/` 子目录＋PRESTRC / BASE_DIR 机 1 硬编码→两机均不能从包布局启动·队173 Q5 检出·已由修复版取代）＋原 `BUNDLE_MANIFEST.sha256`（其清单含原 runner·本包改以根 `MANIFEST.sha256` 为准）。原件在项目内部档 0 触。
 
 ## 二、未验证项（项 1–3 已于有卡窗补测·项 4–6 仍未验证）
@@ -49,6 +51,8 @@
 - runner 包内相对布局＝`mvpv1/` 与 `prestrc150/` 须同级（`PRESTRC` 缺省 `../prestrc150`·`cell_alpha` / `es_cell` 在位核缺位即 fail-loud）；其余可覆写 env：`MVP152_PREREG`／`MVP152_PRESTRC`／`MVP152_OUT`／`MVP152_PT_DIR`／`MVP152_A55_LATEST`／`MVP152_A55_BEST`／`MVP152_DEVICE`。runner 运行期自设 HF 离线（`HF_HUB_OFFLINE=1`／`TRANSFORMERS_OFFLINE=1`）＝0 网络拉取。
 - **无卡机启动链探针形**（进入配置/模型加载阶段后如实退出·非读数面）：`cd <包根> && sha256sum -c MANIFEST.sha256 && MVP152_BASE_DIR=<目录> MVP152_DEVICE=cpu python3 mvpv1/run_mvp152_fix195.py`；CPU 全量加载预检不可行时以 `CPU_FULL_LOAD_INFEASIBLE` fail-loud 退出 rc=1＝预期行为（需放宽 cgroup 或换有卡机）。
 - 运行环境实测口径（两机·供对照）：Python 3.12／torch 2.7.0+cu128／tokenizers 0.23.3／accelerate 1.16.0；transformers 5.24.1 与 5.26.0 双版。统计面另需 scipy。
+- **[队496 增补] r7 候选 runner 包内入口**＝`mvpv1/mvp152_r7.py`（`HERE`＝`mvpv1/`·`PRESTRC` 缺省 `../prestrc150`·预注册件同目录·包布局案头模拟例在 `mvpv1/tests/test_r7.py` 内达）·路径/配置形制沿 fix195（env 覆写族同）；r7 相对 fix195 的改向＝缺省输出转 `MVP152_WORKDIR/run_<id>/` 每运行独立子目录＋每运行拒绝续跑等工程卫生面（逐条见项目内档队496 入包差异落点表）·0 新增运行时依赖。
+- **[队496 增补] 测试套/等价核在包布局的运行形**（纯 CPU·需 torch；CI 无 torch＝整套 skip）＝`cd <包根> && python3 -m pytest -q mvpv1/tests`（r3 对照腿 2 例须设 `HABITCELL_R3_FILE` 指向项目内档 `mvp152_r3.py`·缺位 skip）＋`HABITCELL_EXP_ROOT=<含 experiments/ 的工作区根> python3 mvpv1/equiv_r7.py`（r1–r5 对照腿底本＝项目内档·0 随包·缺位即 fail-loud）；本包实测读数见 §九。
 
 ## 五、机器专属字面注（原件 0 改）
 
@@ -71,3 +75,12 @@ CELL-α 机制面继承 Deposon canon——散射律 / 守恒账本 / habit 层 
 - `habit-cell-deposon`＝`habit-herald-deposon` 承转＋魔改缀（演形自择·PI 1216 2203 帧授权沿·追认攒批·**PI 一行可翻**·翻案权保留）；0 自称 SOTA。
 - 开源动作＝席侧行使（PI 11:18 帧授权·条件四项达致后·追认攒批·PI 一行可翻）；双审与测试记录＝队173 K1（外部考题回单＋逐题作答·考题直指的弱点 T2 语义未验 / T4 全量恒跳过 / T8 判定力弱＝本 README §二如实保留）；主控验收回执＝队172 / 173 / 195 三窗。
 - **[修正·队497 增补]** 双审回单／逐题作答／T10 读数／env 件原始副本现随包于 `evidence_raw_173_172/`（5 件·件名与字节同项目内部档原件·队497·根 `MANIFEST.sha256` 列入并校验通过；根清单条目 30→35＝§一 清点行与校验行所载「30／32」为增补前口径，原件行 0 触）；`env_premod172.sh` 仅含非密端点与路径字面（§五 机器专属字面注沿）·本包 0 凭据件；**未验证项 0 升格**·0 效果声明。
+
+## 九、r7 迭代修订候选入包注〔队496·爱丽丝·2026-12-28·append-only·0 效果声明·0 SOTA 自称〕
+
+- **状态＝候选态入包（丁支＝r7 候选带门Ⅵ余缺清单直接入包）**：主控 A.28 第 7 轮案头收敛判定＝**不成立**（回执_主控_队554验收_20261228 §二·两腿「有条件可」·令源沿 PI 1228 0112 明晨开源令）→本包 `mvpv1/mvp152_r7.py`＝双审门Ⅵ所审候选件字节同件（sha256 前 16 位 `c918f1bc19f09af4`·1382 行）。**0 自宣生效／0 自宣收敛／0 自宣开源**——A.56 开源门四项成立与否的定谳与开源收口归主控/收口窗（项目内档队566）·本注仅列证据位。
+- **修订链（项目内档·只读底本）**＝`run_mvp152_fix195.py`（队195·`9d5b3cd704341dfa`·937 行·仍在包＝等价核 pre 底本·本包「未验证项」口径所附的启动链读数仍属该 runner）→ r2 → r3（`62a61abbf57a9df1`·修订 60 条）→ r4 → r5 → r6 → **r7**；diff 实数（逐轮 `+增/−删` 行·本窗实算）＝fix195→r2 +810/−722・r2→r3 +146/−45・r3→r4 +28/−6・r4→r5 +49/−9・r5→r6 +161/−14・r6→r7 +60/−13・**fix195→r7 合计 +1182/−737（34 hunk）**；改向性质＝工程卫生/元数据/路径/失败面（主控历轮验收口径＝机制面 0 改〔A.27〕·等价核逐位 0 容差直证）。
+- **门Ⅵ余缺清单（6 位·候选态·如实注·0 掩饰）**：① **N7 勘误位**＝`mvpv1/mvp152_r7.py:232` 类 docstring「置病实例 close＝仅释放句柄 0 再抛」与 `:294-298` close-only 置病径（原样外抛）自述矛盾——docstring 刷正候选·本窗件 0 改（钉定值须＝字节同件）；② **N2 余盲位**＝`_reload_prestrc`（`:506` 起）提交段回滚后「二次异步中断」覆盖面未声明（限界声明位）；③ **N8 余盲位**＝N4 旧件缺位形态未覆盖（测试面·`mvpv1/tests/test_r7.py` `_bad_prestrc` 坏件例组）；④ **N9 余盲位**＝`:297` 置病实例 close 路径直接赋值覆盖原 `_broken`（无「＋close:」缀记·对照 `:291`）；⑤ **N6**＝跨进程互斥＝维持「声明域外」（0 改判据面）；⑥ **N5**＝回单自报尾段溢出 7 行（`tests/test_r7.py:1358-1372` 引用键尾行越界·实读 1365 行）＝回单自报面·**非候选缺陷**。去向＝差异落点表同落＋开源收口窗对表（项目内档队566）。
+- **包布局实测读数（本窗·CPU·2026-12-28·rc〔实读〕）**＝`pytest -q mvpv1/tests`：**86 passed・2 skipped（r3 对照腿缺位 skip）rc=0**／设 `HABITCELL_R3_FILE` 后 **88 passed rc=0**；`equiv_r7.py`（`HABITCELL_EXP_ROOT` 指向项目工作区）：**rc=0・169/169 all_equal・INTENT 37/37**（报告＝`mvpv1/equiv_report_r7.json` 包布局复跑件·计时字段随跑变）。读数仅证「工程等价与负例覆盖」·**0 效果声明·§二 未验证项 0 升格**。
+- **跨仓钉定同步**＝插件仓 dsh-plugin-deposon `harness/cell_bridge.py` `RUNNER_SHA16_PIN` r3 `62a61abbf57a9df1`→r7 `c918f1bc19f09af4`（队496 改写·子进程桥指纹门）。
+- **权重与完整 ckpt 仍 0 随包 0 占位**〔开源判据沿 §四〕；本包 0 凭据件。

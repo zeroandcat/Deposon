@@ -1,0 +1,1940 @@
+{
+  "window": "队525 habit-cell r6 修订候选轮·行为等价核（CPU tiny·含 main() 路径·自 equiv_r5 派生）",
+  "pre_file": "/home/z/my-project/repos/Deposon/habit-cell-deposon/mvpv1/run_mvp152_fix195.py",
+  "post_file": "/home/z/my-project/repos/Deposon/habit-cell-deposon/mvpv1/mvp152_r7.py",
+  "r2_file": "/home/z/my-project/experiments/habit_cell迭代_r2_爱丽丝_20261225/mvp152_r2.py",
+  "r3_file": "/home/z/my-project/experiments/habit_cell迭代_r3修订_爱丽丝_20261226/mvp152_r3.py",
+  "r4_file": "/home/z/my-project/experiments/habit_cell迭代_r4修订_爱丽丝_20261226/equiv_r4.py",
+  "r5_file": "/home/z/my-project/experiments/habit_cell迭代_r5修订_爱丽丝_20261226/mvp152_r5.py",
+  "pre_ast_whole_file": {
+    "class": 2,
+    "top_func": 13
+  },
+  "post_ast_whole_file": {
+    "class": 9,
+    "top_func": 2
+  },
+  "pre_main_lines": 632,
+  "orig48": {
+    "n": 48,
+    "equal": 48,
+    "raw_unequal_but_intentional": [
+      "main()out/run_summary.json"
+    ],
+    "case_names_equal_r2_report": true
+  },
+  "new_cases": {
+    "n": 121,
+    "equal": 121,
+    "by_group": {
+      "r3-meta": [
+        2,
+        2
+      ],
+      "r3-dtype": [
+        38,
+        38
+      ],
+      "r3-jsonl": [
+        3,
+        3
+      ],
+      "r3-fileset": [
+        3,
+        3
+      ],
+      "r3-stdout": [
+        2,
+        2
+      ],
+      "r5-eq": [
+        13,
+        13
+      ],
+      "r3-g3": [
+        8,
+        8
+      ],
+      "r4-n1": [
+        9,
+        9
+      ],
+      "r3-isolate": [
+        4,
+        4
+      ],
+      "r6-eq": [
+        9,
+        9
+      ],
+      "r3-fail": [
+        17,
+        17
+      ],
+      "r3-j1": [
+        5,
+        5
+      ],
+      "r3-order": [
+        1,
+        1
+      ],
+      "r3-alias": [
+        1,
+        1
+      ],
+      "r3-pkg": [
+        3,
+        3
+      ],
+      "r4-meta": [
+        1,
+        1
+      ],
+      "r5-meta": [
+        1,
+        1
+      ],
+      "r6-meta": [
+        1,
+        1
+      ]
+    }
+  },
+  "new_cases_semantics": "new_cases.n＝非 orig48 组合计（沿 r3/r4 字段语义＝相对 pre 原 48 例的扩面数·非相对前轮新增）",
+  "new_vs_prev": {
+    "baseline": "equiv_report_r5.json（r5 159 例名）",
+    "n": 10,
+    "names": [
+      "r6-eq[拒绝续跑·G2 中断后同显式 OUT 重入＝r6 setup 首位 fail-loud・产物面 0 追加 0 删]",
+      "r6-eq[拒绝续跑·r5 对照腿＝同景重入后产物面变（追加写）＝r5↔r6 有意差异实证]",
+      "r6-eq[prestrc 注入异常原子·坏 es_cell.py→旧 ca/esc・sys.modules・sys.path・PRESTRC 全保留 0 半重绑]",
+      "r6-eq[prestrc 注入异常・r5 对照腿＝半重绑（ca 已换新・esc 仍旧・sys.modules es_cell 残缺・sys.path 残留）＝kimi N1 实证]",
+      "r6-eq[JsonlWriter·序列化失败 0 半行・close 幂等・已关闭写 fail-loud・双线程 400 行完整]",
+      "r6-eq[JsonlWriter·r5↔r6 成功写字节面同（header＋2 行＝3 行・序列化失败同 0 半行）・并发行数同]",
+      "r6-eq[退化词表门·单 token 词表→启动链 fail-loud（fresh-eval 前向前＝0 前向）]",
+      "r6-eq[退化词表门·batch_ce V=1＝CE 恒 0（r5/r6 同值＝batch_ce 自身 0 改实证）]",
+      "r6-eq[退化词表门·token id 越界→前置 fail-loud（r5＝IndexError 于首次前向）]",
+      "r6[例集=r5 159 例名逐名同·0 遗漏 0 改名]"
+    ],
+    "note": "〔队525〕相对前轮（r5）新增＝终值（含 r6 meta 例）·与 new_cases.n 语义分列（〔队495〕N9 沿）"
+  },
+  "n_cases": 169,
+  "n_equal": 169,
+  "all_equal": true,
+  "intentional_differences": [
+    {
+      "case": "main()out/logs/m152_progress.jsonl",
+      "kind": "新增键 meminfo_source",
+      "pre": null,
+      "post": "/proc/meminfo",
+      "note": "〔队490 c〕procfs 平台门控登记（pre 0 有）",
+      "ok": true
+    },
+    {
+      "case": "main()out/run_summary.json",
+      "kind": "runner 字面",
+      "pre": "run_mvp152_fix195.py",
+      "post": "mvp152_r7.py",
+      "note": "〔队490 c 改〕runnable_meta.runner＝实际文件名",
+      "ok": true
+    },
+    {
+      "case": "main()out/run_summary.json",
+      "kind": "新增键 runnable_meta.candidate_round",
+      "pre": null,
+      "post": "r7",
+      "note": "〔队494 c 沿・队525 r6・队542 r7〕候选轮次登记（pre/r3 无）",
+      "ok": true
+    },
+    {
+      "case": "main()out/run_summary.json",
+      "kind": "A55 路径登记（写死字面→实际落盘）",
+      "pre": [
+        "WORK/latest_pt/m152_g3_end_buffers.pt",
+        "WORK/a55_best_pt/m152_best_effect.pt"
+      ],
+      "post": [
+        "m152_g3_end_buffers.pt",
+        "m152_best_effect.pt"
+      ],
+      "note": "〔队512 a〕pre/r4＝WORK/… 写死＝元数据缺陷（〔队495〕Q kimi:N2／deepseek:N2・N5・N10）→r5＝torch.save 实参路径登记",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[s3 折叠训练步=遥测形状失配·pre/post 同崩]",
+      "kind": "N1 修复（形状失配崩→不崩）",
+      "pre": [
+        "RuntimeError",
+        "The size of tensor a (21) must match the size of tensor b (12) at non-singleton dimension 0"
+      ],
+      "post": [
+        "none",
+        ""
+      ],
+      "note": "〔队494 a〕pre/r3＝崩（底本既有潜伏缺陷·r3 0 修）→r4＝账面取训练图成对快照·不崩·step4 账面 8＋12",
+      "ok": true
+    },
+    {
+      "case": "r4-n1[S2 等长景·账面 step4 flow 值]",
+      "kind": "N1 修复（账面行值变：r3 eval y×训练 gy→r4 训练 y×训练 gy）",
+      "pre": [
+        [
+          "r0",
+          0.0005369559512473643
+        ],
+        [
+          "r1",
+          0.0001939071953529492
+        ],
+        [
+          "r2",
+          -0.0014593485975638032
+        ],
+        [
+          "r3",
+          -0.00022020188043825328
+        ],
+        [
+          "r4",
+          0.00022714713122695684
+        ],
+        [
+          "r5",
+          -0.00011417176574468613
+        ],
+        [
+          "r6",
+          0.00027268787380307913
+        ],
+        [
+          "r7",
+          5.0025410018861294e-05
+        ]
+      ],
+      "post": [
+        [
+          "r0",
+          0.0005236874567344785
+        ],
+        [
+          "r1",
+          -0.0001787559740478173
+        ],
+        [
+          "r2",
+          -0.0014747936511412263
+        ],
+        [
+          "r3",
+          -0.0001821893674787134
+        ],
+        [
+          "r4",
+          0.0004187807790003717
+        ],
+        [
+          "r5",
+          -0.0007356223068200052
+        ],
+        [
+          "r6",
+          -0.00026633869856595993
+        ],
+        [
+          "r7",
+          8.341314969584346e-05
+        ]
+      ],
+      "note": "〔队494 a〕遥测/账面面有意差异（机制面 0 改＝mech_face_r3_r4 另证）",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S1 u1-f2-s3folded]|out/logs/m152_progress.jsonl",
+      "kind": "新增键 meminfo_source",
+      "pre": null,
+      "post": "/proc/meminfo",
+      "note": "〔队490 c〕procfs 平台门控登记（pre 0 有）",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S1 u1-f2-s3folded]|out/run_summary.json",
+      "kind": "runner 字面",
+      "pre": "run_mvp152_fix195.py",
+      "post": "mvp152_r7.py",
+      "note": "〔队490 c 改〕runnable_meta.runner＝实际文件名",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S1 u1-f2-s3folded]|out/run_summary.json",
+      "kind": "新增键 runnable_meta.candidate_round",
+      "pre": null,
+      "post": "r7",
+      "note": "〔队494 c 沿・队525 r6・队542 r7〕候选轮次登记（pre/r3 无）",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S1 u1-f2-s3folded]|out/run_summary.json",
+      "kind": "A55 路径登记（写死字面→实际落盘）",
+      "pre": [
+        "WORK/latest_pt/m152_g3_end_buffers.pt",
+        "WORK/a55_best_pt/m152_best_effect.pt"
+      ],
+      "post": [
+        "m152_g3_end_buffers.pt",
+        "m152_best_effect.pt"
+      ],
+      "note": "〔队512 a〕pre/r4＝WORK/… 写死＝元数据缺陷（〔队495〕Q kimi:N2／deepseek:N2・N5・N10）→r5＝torch.save 实参路径登记",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S2 none×3(opt)]|out/logs/m152_progress.jsonl",
+      "kind": "新增键 meminfo_source",
+      "pre": null,
+      "post": "/proc/meminfo",
+      "note": "〔队490 c〕procfs 平台门控登记（pre 0 有）",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S2 none×3(opt)]|out/run_summary.json",
+      "kind": "runner 字面",
+      "pre": "run_mvp152_fix195.py",
+      "post": "mvp152_r7.py",
+      "note": "〔队490 c 改〕runnable_meta.runner＝实际文件名",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S2 none×3(opt)]|out/run_summary.json",
+      "kind": "新增键 runnable_meta.candidate_round",
+      "pre": null,
+      "post": "r7",
+      "note": "〔队494 c 沿・队525 r6・队542 r7〕候选轮次登记（pre/r3 无）",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S2 none×3(opt)]|out/run_summary.json",
+      "kind": "A55 路径登记（写死字面→实际落盘）",
+      "pre": [
+        "WORK/latest_pt/m152_g3_end_buffers.pt",
+        "WORK/a55_best_pt/m152_best_effect.pt"
+      ],
+      "post": [
+        "m152_g3_end_buffers.pt",
+        "m152_best_effect.pt"
+      ],
+      "note": "〔队512 a〕pre/r4＝WORK/… 写死＝元数据缺陷（〔队495〕Q kimi:N2／deepseek:N2・N5・N10）→r5＝torch.save 实参路径登记",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S3 u1-none-f3]|out/logs/m152_progress.jsonl",
+      "kind": "新增键 meminfo_source",
+      "pre": null,
+      "post": "/proc/meminfo",
+      "note": "〔队490 c〕procfs 平台门控登记（pre 0 有）",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S3 u1-none-f3]|out/run_summary.json",
+      "kind": "runner 字面",
+      "pre": "run_mvp152_fix195.py",
+      "post": "mvp152_r7.py",
+      "note": "〔队490 c 改〕runnable_meta.runner＝实际文件名",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S3 u1-none-f3]|out/run_summary.json",
+      "kind": "新增键 runnable_meta.candidate_round",
+      "pre": null,
+      "post": "r7",
+      "note": "〔队494 c 沿・队525 r6・队542 r7〕候选轮次登记（pre/r3 无）",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S3 u1-none-f3]|out/run_summary.json",
+      "kind": "A55 路径登记（写死字面→实际落盘）",
+      "pre": [
+        "WORK/latest_pt/m152_g3_end_buffers.pt",
+        "WORK/a55_best_pt/m152_best_effect.pt"
+      ],
+      "post": [
+        "m152_g3_end_buffers.pt",
+        "m152_best_effect.pt"
+      ],
+      "note": "〔队512 a〕pre/r4＝WORK/… 写死＝元数据缺陷（〔队495〕Q kimi:N2／deepseek:N2・N5・N10）→r5＝torch.save 实参路径登记",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S4 u1-none-none]|out/logs/m152_progress.jsonl",
+      "kind": "新增键 meminfo_source",
+      "pre": null,
+      "post": "/proc/meminfo",
+      "note": "〔队490 c〕procfs 平台门控登记（pre 0 有）",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S4 u1-none-none]|out/run_summary.json",
+      "kind": "runner 字面",
+      "pre": "run_mvp152_fix195.py",
+      "post": "mvp152_r7.py",
+      "note": "〔队490 c 改〕runnable_meta.runner＝实际文件名",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S4 u1-none-none]|out/run_summary.json",
+      "kind": "新增键 runnable_meta.candidate_round",
+      "pre": null,
+      "post": "r7",
+      "note": "〔队494 c 沿・队525 r6・队542 r7〕候选轮次登记（pre/r3 无）",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S4 u1-none-none]|out/run_summary.json",
+      "kind": "A55 路径登记（写死字面→实际落盘）",
+      "pre": [
+        "WORK/latest_pt/m152_g3_end_buffers.pt",
+        "WORK/a55_best_pt/m152_best_effect.pt"
+      ],
+      "post": [
+        "m152_g3_end_buffers.pt",
+        "m152_best_effect.pt"
+      ],
+      "note": "〔队512 a〕pre/r4＝WORK/… 写死＝元数据缺陷（〔队495〕Q kimi:N2／deepseek:N2・N5・N10）→r5＝torch.save 实参路径登记",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S5 none-none-u3]|out/logs/m152_progress.jsonl",
+      "kind": "新增键 meminfo_source",
+      "pre": null,
+      "post": "/proc/meminfo",
+      "note": "〔队490 c〕procfs 平台门控登记（pre 0 有）",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S5 none-none-u3]|out/run_summary.json",
+      "kind": "runner 字面",
+      "pre": "run_mvp152_fix195.py",
+      "post": "mvp152_r7.py",
+      "note": "〔队490 c 改〕runnable_meta.runner＝实际文件名",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S5 none-none-u3]|out/run_summary.json",
+      "kind": "新增键 runnable_meta.candidate_round",
+      "pre": null,
+      "post": "r7",
+      "note": "〔队494 c 沿・队525 r6・队542 r7〕候选轮次登记（pre/r3 无）",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S5 none-none-u3]|out/run_summary.json",
+      "kind": "A55 路径登记（写死字面→实际落盘）",
+      "pre": [
+        "WORK/latest_pt/m152_g3_end_buffers.pt",
+        "WORK/a55_best_pt/m152_best_effect.pt"
+      ],
+      "post": [
+        "m152_g3_end_buffers.pt",
+        "m152_best_effect.pt"
+      ],
+      "note": "〔队512 a〕pre/r4＝WORK/… 写死＝元数据缺陷（〔队495〕Q kimi:N2／deepseek:N2・N5・N10）→r5＝torch.save 实参路径登记",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S6 high-theta-none]|out/logs/m152_progress.jsonl",
+      "kind": "新增键 meminfo_source",
+      "pre": null,
+      "post": "/proc/meminfo",
+      "note": "〔队490 c〕procfs 平台门控登记（pre 0 有）",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S6 high-theta-none]|out/run_summary.json",
+      "kind": "runner 字面",
+      "pre": "run_mvp152_fix195.py",
+      "post": "mvp152_r7.py",
+      "note": "〔队490 c 改〕runnable_meta.runner＝实际文件名",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S6 high-theta-none]|out/run_summary.json",
+      "kind": "新增键 runnable_meta.candidate_round",
+      "pre": null,
+      "post": "r7",
+      "note": "〔队494 c 沿・队525 r6・队542 r7〕候选轮次登记（pre/r3 无）",
+      "ok": true
+    },
+    {
+      "case": "r3-g3[S6 high-theta-none]|out/run_summary.json",
+      "kind": "A55 路径登记（写死字面→实际落盘）",
+      "pre": [
+        "WORK/latest_pt/m152_g3_end_buffers.pt",
+        "WORK/a55_best_pt/m152_best_effect.pt"
+      ],
+      "post": [
+        "m152_g3_end_buffers.pt",
+        "m152_best_effect.pt"
+      ],
+      "note": "〔队512 a〕pre/r4＝WORK/… 写死＝元数据缺陷（〔队495〕Q kimi:N2／deepseek:N2・N5・N10）→r5＝torch.save 实参路径登记",
+      "ok": true
+    },
+    {
+      "case": "r3[显式 OUT×2=同 OUT 复用·0 隔离如实列]",
+      "kind": "拒绝续跑门（中断续跑语义＝拒绝续跑）",
+      "pre": "r5＝第二跑追加写至 registry 重注册判死（progress 行 >13）",
+      "post": "r6＝setup 首位 RESUME_REFUSED・progress 行 13",
+      "note": "〔队525 d〕案头可补实质缺陷 (d) 补闭（kimi N6）＝有意差异（机制面 0 改＝mech_face_r5_r6 另证）",
+      "ok": true
+    },
+    {
+      "case": "r6-eq[拒绝续跑·G2 中断后同显式 OUT 重入]",
+      "kind": "拒绝续跑门（中断续跑语义＝拒绝续跑）",
+      "pre": "r5＝重入 ok・产物面变=True",
+      "post": "r6＝重入 exc・RESUME_REFUSED・产物面不变",
+      "note": "〔队525 d〕案头可补实质缺陷 (d)（kimi N6）＝有意差异（机制面 0 改）",
+      "ok": true
+    },
+    {
+      "case": "r6-eq[prestrc 注入异常原子]",
+      "kind": "prestrc 注入重载异常原子（半重绑→旧态全保留）",
+      "pre": "r5＝ca 换新 True・sys.modules es_cell 残缺 True・sys.path 残留 True",
+      "post": "r6＝旧态全保留（ca/esc・sys.modules・sys.path・PRESTRC）",
+      "note": "〔队525 a〕案头可补实质缺陷 (a)（kimi N1・队524 X:N:1）＝有意差异（机制面 0 改＝mech_face_r5_r6 另证）",
+      "ok": true
+    },
+    {
+      "case": "r6-eq[JsonlWriter·关闭语义与异常后状态]",
+      "kind": "JsonlWriter API 新增（close/上下文管理器/closed・置病）＋已关闭写异常类型",
+      "pre": "r5＝无 close API・已关闭写 exc:ValueError:I/O operation on cl",
+      "post": "r6＝close 幂等・已关闭写 RuntimeError:[fail-loud] JsonlWriter.write＝已关闭（pat",
+      "note": "〔队525 b〕案头可补实质缺陷 (b)（kimi N4）＝健壮性面有意差异（成功轨迹字节面 0 变＝orig48/r3-jsonl 同证・机制面 0 改）",
+      "ok": true
+    },
+    {
+      "case": "r6-eq[退化词表门·单 token 词表]",
+      "kind": "退化词表门（静默放行→启动链 fail-loud）",
+      "pre": "r5＝main ok（len(tok)=1 静默放行・stub 前向维未随 len 变＝仅证放行）",
+      "post": "r6＝DEGENERATE_VOCAB_SINGLE・0 前向",
+      "note": "〔队525 c〕案头可补实质缺陷 (c)（kimi N5）＝有意差异（batch_ce/forward_loss 自身 0 改＝机制面守正）",
+      "ok": true
+    },
+    {
+      "case": "r6-eq[退化词表门·token id 越界]",
+      "kind": "退化词表门（torch 自身 IndexError／CUDA device assert→前置 fail-loud）",
+      "pre": "r5＝IndexError:index out of range in self",
+      "post": "r6＝DEGENERATE_VOCAB_IDS_OOR",
+      "note": "〔队525 c〕同上＝有意差异（机制面 0 改）",
+      "ok": true
+    },
+    {
+      "case": "r3-fail[prereg-missing]",
+      "kind": "异常类型/文案",
+      "pre": [
+        "FileNotFoundError",
+        "[Errno 2] No such file or directory: '<root>/nope.json'"
+      ],
+      "post": [
+        "RuntimeError",
+        "[fail-loud] 预注册件缺位 <root>/nope.json"
+      ],
+      "note": "〔队490 c〕r3 缺位核前移＝RuntimeError fail-loud 文案（pre＝FileNotFoundError·该文案分支在 pre/r2 不可达）",
+      "ok": true
+    }
+  ],
+  "strip_keys_non_bitwise": {
+    "ts": "时间戳类",
+    "ts_start": "时间戳类",
+    "ts_end": "时间戳类",
+    "wall_s": "计时类",
+    "load_s": "计时类",
+    "mem_available_b": "宿主内存读数类",
+    "avail_cap_b": "宿主内存读数类",
+    "cgroup_memory_max_b": "宿主内存读数类",
+    "disk_b": "盘占用读数类（随时间戳字节长变）",
+    "base_dir": "路径类",
+    "credit_ledger_ref": "路径类",
+    "meminfo_source": "〔r3 新增·有意差异〕procfs 平台门控登记键（仅 post 有·norm_intent 登记后剔）"
+  },
+  "expected_files": [
+    "a55_best/m152_best_effect.pt",
+    "a55_latest/m152_g3_end_buffers.pt",
+    "out/ledgers/credit_ledger_C1.jsonl",
+    "out/ledgers/credit_ledger_C2.jsonl",
+    "out/logs/logits_G1end.pt",
+    "out/logs/logits_G2end.pt",
+    "out/logs/logits_G3end.pt",
+    "out/logs/m152_progress.jsonl",
+    "out/registry/cell_registry.jsonl",
+    "out/run_summary.json",
+    "pt_dir/m152_g2_end_buffers.pt",
+    "pt_dir/m152_g3_end_buffers.pt"
+  ],
+  "expected_dirs": [
+    "a55_best",
+    "a55_latest",
+    "out",
+    "out/ledgers",
+    "out/logs",
+    "out/registry",
+    "pt_dir"
+  ],
+  "expected_lines": {
+    "out/logs/m152_progress.jsonl": 13,
+    "out/registry/cell_registry.jsonl": 3,
+    "out/ledgers/credit_ledger_C1.jsonl": 31,
+    "out/ledgers/credit_ledger_C2.jsonl": 31
+  },
+  "torch": "2.7.0+cpu",
+  "threads": 2,
+  "rows": [
+    {
+      "case": "r3[ast class/func]",
+      "group": "r3-meta",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "pre 2/13·post 9/2"
+    },
+    {
+      "case": "sha256_file[0B]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "sha256_file[1B]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "sha256_file[1048581B]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "sha256_file[3145721B]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "dump[bytes]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "load_json[roundtrip]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "fail[raise-msg]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "last_dist(1, 5, 97)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "batch_ce(1, 5, 97)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "forward_loss(1, 5, 97)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "last_dist(2, 7, 1000)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "batch_ce(2, 7, 1000)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "forward_loss(2, 7, 1000)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "last_dist(1, 1, 31)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "batch_ce(1, 1, 31)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "forward_loss(1, 1, 31)",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "js_torch[rand]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[rand]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "js_torch[zero-vec]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[zero-vec]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "js_torch[onehot]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[onehot]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "js_torch[clamp-edge]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[clamp-edge]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "js_torch[V=151936-tail]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "kl_torch[V=151936-tail]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "pearson[rand]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "pearson[n<2]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "pearson[zero-var]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "pearson[exact]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "total_grad_norm[carrier+step]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "total_grad_norm[three]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "total_grad_norm[empty]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "JsonlWriter[bytes]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "r3-dtype[fp32/contig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0542, 0.0071, 0.0229, 0.0165, 0.0057, 0."
+    },
+    {
+      "case": "r3-dtype[fp32/contig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(4.8650)"
+    },
+    {
+      "case": "r3-dtype[fp32/noncontig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0132, 0.0028, 0.0148, 0.0108, 0.2999, 0."
+    },
+    {
+      "case": "r3-dtype[fp32/noncontig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(5.2979)"
+    },
+    {
+      "case": "r3-dtype[fp32/contig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp32/contig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp32/noncontig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp32/noncontig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp64/contig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0012, 0.0071, 0.0141, 0.0110, 0.0221, 0."
+    },
+    {
+      "case": "r3-dtype[fp64/contig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(4.4175, dtype=torch.float64)"
+    },
+    {
+      "case": "r3-dtype[fp64/noncontig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0216, 0.0076, 0.0186, 0.0147, 0.0050, 0."
+    },
+    {
+      "case": "r3-dtype[fp64/noncontig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(4.2082, dtype=torch.float64)"
+    },
+    {
+      "case": "r3-dtype[fp64/contig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp64/contig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp64/noncontig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp64/noncontig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp16/contig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0193, 0.0020, 0.0046, 0.0072, 0.0067, 0."
+    },
+    {
+      "case": "r3-dtype[fp16/contig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(4.3398, dtype=torch.float16)"
+    },
+    {
+      "case": "r3-dtype[fp16/noncontig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0071, 0.0167, 0.0121, 0.0037, 0.0068, 0."
+    },
+    {
+      "case": "r3-dtype[fp16/noncontig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(5.4219, dtype=torch.float16)"
+    },
+    {
+      "case": "r3-dtype[fp16/contig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp16/contig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp16/noncontig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[fp16/noncontig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[bf16/contig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0068, 0.0050, 0.0030, 0.0116, 0.0081, 0."
+    },
+    {
+      "case": "r3-dtype[bf16/contig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(4.4688, dtype=torch.bfloat16)"
+    },
+    {
+      "case": "r3-dtype[bf16/noncontig].last_dist",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor([0.0176, 0.0013, 0.0055, 0.0195, 0.0293, 0."
+    },
+    {
+      "case": "r3-dtype[bf16/noncontig].batch_ce",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok·tensor(4.2188, dtype=torch.bfloat16)"
+    },
+    {
+      "case": "r3-dtype[bf16/contig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[bf16/contig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[bf16/noncontig].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-dtype[bf16/noncontig].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ok"
+    },
+    {
+      "case": "r3-special[nan].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "nan"
+    },
+    {
+      "case": "r3-special[nan].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "nan"
+    },
+    {
+      "case": "r3-special[inf].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "nan"
+    },
+    {
+      "case": "r3-special[inf].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "inf"
+    },
+    {
+      "case": "r3-special[neg].js_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "6.975399494171143"
+    },
+    {
+      "case": "r3-special[neg].kl_torch",
+      "group": "r3-dtype",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "2.7725887298583984"
+    },
+    {
+      "case": "r3-jsonl[no-header-new]",
+      "group": "r3-jsonl",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "1 行"
+    },
+    {
+      "case": "r3-jsonl[append-existing]",
+      "group": "r3-jsonl",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "2 行"
+    },
+    {
+      "case": "r3-jsonl[construct-twice]",
+      "group": "r3-jsonl",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "4 行"
+    },
+    {
+      "case": "main()[file-set]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "12 件·剔除键=['avail_cap_b', 'base_dir', 'cgroup_memory_max_b', 'credit_ledger_ref', 'disk_b', 'load_s', 'mem_available_b', 'meminfo_source', 'ts', 'ts_end', 'ts_start', 'wall_s']"
+    },
+    {
+      "case": "r3[file-set=期望清单]",
+      "group": "r3-fileset",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "硬编码 12 件（原例以 pre 实产出为基准→本例独立期望）"
+    },
+    {
+      "case": "r3[dir-structure]",
+      "group": "r3-fileset",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "['a55_best', 'a55_latest', 'out', 'out/ledgers', 'out/logs', 'out/registry', 'pt_dir']"
+    },
+    {
+      "case": "r3[jsonl-line-counts]",
+      "group": "r3-fileset",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "{'out/logs/m152_progress.jsonl': 13, 'out/registry/cell_registry.jsonl': 3, 'out/ledgers/credit_ledger_C1.jsonl': 31, 'out/ledgers/credit_ledger_C2.jsonl': 31}"
+    },
+    {
+      "case": "main()a55_best/m152_best_effect.pt",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "main()a55_latest/m152_g3_end_buffers.pt",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "main()out/ledgers/credit_ledger_C1.jsonl",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "规范串·含有意差异规范化"
+    },
+    {
+      "case": "main()out/ledgers/credit_ledger_C2.jsonl",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "规范串·含有意差异规范化"
+    },
+    {
+      "case": "main()out/logs/logits_G1end.pt",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "main()out/logs/logits_G2end.pt",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "main()out/logs/logits_G3end.pt",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "main()out/logs/m152_progress.jsonl",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "规范串·含有意差异规范化"
+    },
+    {
+      "case": "main()out/registry/cell_registry.jsonl",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "规范串·含有意差异规范化"
+    },
+    {
+      "case": "main()out/run_summary.json",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "规范串·含有意差异规范化"
+    },
+    {
+      "case": "main()pt_dir/m152_g2_end_buffers.pt",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "main()pt_dir/m152_g3_end_buffers.pt",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": ""
+    },
+    {
+      "case": "main()[stdout-final]",
+      "group": "orig48",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "stdout 行数 pre 1"
+    },
+    {
+      "case": "r3[stderr 全量]",
+      "group": "r3-stdout",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "stderr 字节 pre 0／post 0"
+    },
+    {
+      "case": "r3[meminfo_source 键=post 独有]",
+      "group": "r3-stdout",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "{\"phase\": \"cpu_load_preflight\", \"ts\": \"2026-12-28T06:59:12\", \"safetensors_b\": 3079, \"est_need_b\": 268441614, \"cgroup_memory_max_b\": 4294967296, \"mem_available_b"
+    },
+    {
+      "case": "r5-eq[strip 剔键存在性对称·pre↔post]",
+      "group": "r5-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "剔键位 112（meminfo_source post 独有 1）·不对称位=[]"
+    },
+    {
+      "case": "r5-eq[strip 剔键类型全等·pre↔post]",
+      "group": "r5-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "类型不等位=[]"
+    },
+    {
+      "case": "r5-eq[strip 剔键值对表·值不等位限随运行而异类]",
+      "group": "r5-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "值等/不等计数（键:[等,不等]）={\"avail_cap_b\": [0, 1], \"base_dir\": [0, 2], \"cgroup_memory_max_b\": [1, 0], \"credit_ledger_ref\": [1, 2], \"disk_b\": [0, 1], \"load_s\": [1, 0], \"mem_available_b\": [0, 1], \"ts\": [90, 7], \"ts_end\": [1, 0], \"ts_start\": [0, 1], \"wall_s\": [0, 2]}"
+    },
+    {
+      "case": "r5-eq[float 存储位级·run_summary＋账本 jsonl·pre↔post]",
+      "group": "r5-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "run_summary float 数 pre 137／post 137·账本 60／60（剔键后 IEEE754 字节逐位）"
+    },
+    {
+      "case": "r5-eq[JSON 重复键·全产物 0 重复＋检出器自检]",
+      "group": "r5-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "产物 json/jsonl 10 件·重复键命中={}·自检=['a', 'c']"
+    },
+    {
+      "case": "r5-eq[A55 rec 路径=实际落盘·存在性＋samefile]",
+      "group": "r5-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "latest=a55_latest/m152_g3_end_buffers.pt·best.path=a55_best/m152_best_effect.pt·arm=G1"
+    },
+    {
+      "case": "r5-eq[norm_intent 长度差/缺键=fail-loud 不遮蔽·自检]",
+      "group": "r5-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "嵌套 list 长度差＝RuntimeError:[fail-loud] norm_intent 嵌套 list 长度差〔r5-self〕：2≠1｜缺键＝RuntimeError:[fail-loud] norm_intent 键集不对称〔r5-self〕：['k']｜对称样本照归＝True"
+    },
+    {
+      "case": "r3[orig48 例名=r2 报告逐名同]",
+      "group": "r3-meta",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "0 遗漏 0 增删"
+    },
+    {
+      "case": "r3-g3[s3 折叠训练步=遥测形状失配·pre/post 同崩]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "〔队494 判据改·例名保持〕pre=RuntimeError·The size of tensor a (21) must match the size of tensor b (12) at non-singleton dimension 0｜r3 同崩=RuntimeError｜r4 不等长=('none', '')·step4 行 (8, 12)"
+    },
+    {
+      "case": "r4-n1[train_len≠eval0_len·s3 折叠·不崩·账面 step4＝8＋12]",
+      "group": "r4-n1",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "r4=('none', '')·(contribution,interaction)=(8, 12)（r3 同景＝The size of tensor a (21) must match the size of tensor b (1）"
+    },
+    {
+      "case": "r4-n1[train_len≠eval0_len·账面 y 逐位=训练前向 y·≠eval 前向 y]",
+      "group": "r4-n1",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "步序尾二元 requires_grad=(True,False)·y=训练前向 y? True·y=eval 前向 y? False·形状 (1, 21, 16)·train_len 21／eval0_len 12"
+    },
+    {
+      "case": "r4-n1[train_len=eval0_len·s3 折叠·不崩·账面 step4＝8＋12]",
+      "group": "r4-n1",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "r4=('none', '')·(8, 12)｜r3=('none', '')·(8, 12)"
+    },
+    {
+      "case": "r4-n1[train_len=eval0_len·账面 y 逐位=训练前向 y·≠eval 前向 y]",
+      "group": "r4-n1",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "步序尾二元 requires_grad=(True,False)·y=训练前向 y? True·y=eval 前向 y? False·形状 (1, 12, 16)·train_len 12／eval0_len 12"
+    },
+    {
+      "case": "r4-n1[r3 同景直证＝账面 y 取自 eval 前向（N1 原状·只读腿）]",
+      "group": "r4-n1",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "步序尾二元 requires_grad=(True,False)·y=训练前向 y? False·y=eval 前向 y? True·形状 (1, 12, 16)·train_len 12／eval0_len 12"
+    },
+    {
+      "case": "r4-n1[eval 前向 0 触账面快照·_last_y 语义位沿 r3]",
+      "group": "r4-n1",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "账面调用时刻 _last_y=eval 前向 y（沿 r3 覆写语义）=True·训练快照 y≠_last_y=True"
+    },
+    {
+      "case": "r4-n1[账面行独立重算复现·r4=训练 y×训练 gy／r3=eval y×训练 gy]",
+      "group": "r4-n1",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "r4 等长 8 行复现=True·r4 不等长=True·r3 等长=True"
+    },
+    {
+      "case": "r4-n1[S2 等长景·账面 step4 flow 值 r3≠r4（有意差异登记）]",
+      "group": "r4-n1",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "8 行 flow r3↔r4 不等行数=8"
+    },
+    {
+      "case": "r4-n1[默认成功轨迹账面 jsonl r3↔r4 逐位同（ts 剔·g2 步序 0 波及）]",
+      "group": "r4-n1",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "行数 r3=62／r4=62"
+    },
+    {
+      "case": "r3-g3[S1 u1-f2-s3folded]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "事件=[('unfold', 1), ('fold', 2), ('no_fire', 3)]·(step,action,opt_step)=[(1, 'UNFOLD', None), (2, 'FOLD', None), (3, 'none', True)]"
+    },
+    {
+      "case": "r5-eq[G3 全产物·S1 u1-f2-s3folded]",
+      "group": "r5-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "{\"file-set\": true, \"dirs\": true, \"lines\": true, \"files\": {\"a55_best/m152_best_effect.pt\": true, \"a55_latest/m152_g3_end_buffers.pt\": true, \"out/ledgers/credit_ledger_C1.jsonl\": true, \"out/ledgers/credit_ledger_C2.jsonl\": true, \"out/logs/log"
+    },
+    {
+      "case": "r3-g3[S2 none×3(opt)]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "事件=[('no_fire', 1), ('no_fire', 2), ('no_fire', 3)]·(step,action,opt_step)=[(1, 'none', None), (2, 'none', None), (3, 'none', True)]"
+    },
+    {
+      "case": "r5-eq[G3 全产物·S2 none×3(opt)]",
+      "group": "r5-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "{\"file-set\": true, \"dirs\": true, \"lines\": true, \"files\": {\"a55_best/m152_best_effect.pt\": true, \"a55_latest/m152_g3_end_buffers.pt\": true, \"out/ledgers/credit_ledger_C1.jsonl\": true, \"out/ledgers/credit_ledger_C2.jsonl\": true, \"out/logs/log"
+    },
+    {
+      "case": "r3-g3[S3 u1-none-f3]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "事件=[('unfold', 1), ('no_fire', 2), ('fold', 3)]·(step,action,opt_step)=[(1, 'UNFOLD', None), (2, 'none', None), (3, 'FOLD', False)]"
+    },
+    {
+      "case": "r5-eq[G3 全产物·S3 u1-none-f3]",
+      "group": "r5-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "{\"file-set\": true, \"dirs\": true, \"lines\": true, \"files\": {\"a55_best/m152_best_effect.pt\": true, \"a55_latest/m152_g3_end_buffers.pt\": true, \"out/ledgers/credit_ledger_C1.jsonl\": true, \"out/ledgers/credit_ledger_C2.jsonl\": true, \"out/logs/log"
+    },
+    {
+      "case": "r3-g3[S4 u1-none-none]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "事件=[('unfold', 1), ('no_fire', 2), ('no_fire', 3)]·(step,action,opt_step)=[(1, 'UNFOLD', None), (2, 'none', None), (3, 'none', False)]"
+    },
+    {
+      "case": "r5-eq[G3 全产物·S4 u1-none-none]",
+      "group": "r5-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "{\"file-set\": true, \"dirs\": true, \"lines\": true, \"files\": {\"a55_best/m152_best_effect.pt\": true, \"a55_latest/m152_g3_end_buffers.pt\": true, \"out/ledgers/credit_ledger_C1.jsonl\": true, \"out/ledgers/credit_ledger_C2.jsonl\": true, \"out/logs/log"
+    },
+    {
+      "case": "r3-g3[S5 none-none-u3]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "事件=[('no_fire', 1), ('no_fire', 2), ('unfold', 3)]·(step,action,opt_step)=[(1, 'none', None), (2, 'none', None), (3, 'UNFOLD_(cell_osc_watch)', True)]"
+    },
+    {
+      "case": "r5-eq[G3 全产物·S5 none-none-u3]",
+      "group": "r5-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "{\"file-set\": true, \"dirs\": true, \"lines\": true, \"files\": {\"a55_best/m152_best_effect.pt\": true, \"a55_latest/m152_g3_end_buffers.pt\": true, \"out/ledgers/credit_ledger_C1.jsonl\": true, \"out/ledgers/credit_ledger_C2.jsonl\": true, \"out/logs/log"
+    },
+    {
+      "case": "r3-g3[S6 high-theta-none]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "事件=[('no_fire', 1), ('no_fire', 2), ('no_fire', 3)]·(step,action,opt_step)=[(1, 'none', None), (2, 'none', None), (3, 'none', True)]"
+    },
+    {
+      "case": "r5-eq[G3 全产物·S6 high-theta-none]",
+      "group": "r5-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "{\"file-set\": true, \"dirs\": true, \"lines\": true, \"files\": {\"a55_best/m152_best_effect.pt\": true, \"a55_latest/m152_g3_end_buffers.pt\": true, \"out/ledgers/credit_ledger_C1.jsonl\": true, \"out/ledgers/credit_ledger_C2.jsonl\": true, \"out/logs/log"
+    },
+    {
+      "case": "r3-g3[分支命中登记]",
+      "group": "r3-g3",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "命中 action 集=['FOLD', 'UNFOLD', 'UNFOLD_(cell_osc_watch)', 'none']·opt_step T/F 双态见上列"
+    },
+    {
+      "case": "r3[same-OUT×2·pre=旧产物混入/判死]",
+      "group": "r3-isolate",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "pre 同 OUT 第二跑＝exc·RuntimeError:CELL-ALPHA-FAIL-LOUD: cell_id C1 already registered (append-only·0 覆盖)·progress 行数 21（追加写·旧产物混入危害实证）"
+    },
+    {
+      "case": "r3[same-OUT×2·r2=旧产物混入/判死]",
+      "group": "r3-isolate",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "r2 同 OUT 第二跑＝exc·RuntimeError:CELL-ALPHA-FAIL-LOUD: cell_id C1 already registered (append-only·0 覆盖)·progress 行数 21（追加写·旧产物混入危害实证）"
+    },
+    {
+      "case": "r3[同 WORKDIR×2=每运行独立子目录]",
+      "group": "r3-isolate",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "run_id=run_20261227T225916_681_0010／run_20261227T225916_681_0011·progress 行 [13, 13]"
+    },
+    {
+      "case": "r3[显式 OUT×2=同 OUT 复用·0 隔离如实列]",
+      "group": "r3-isolate",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "显式覆写＝照用（0 隔离自担）〔队525 d 判据改・例名保持〕·第二跑＝RuntimeError:[fail-loud] 拒绝续跑（RESUME_REFUSED）：OUT=/tmp/tmpm53hogro/r3env/out 已有前·progress 行 13（0 追加）"
+    },
+    {
+      "case": "r6-eq[拒绝续跑·G2 中断后同显式 OUT 重入＝r6 setup 首位 fail-loud・产物面 0 追加 0 删]",
+      "group": "r6-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "r6＝中断 exc（progress 行 8）→重入 RuntimeError:[fail-loud] 拒绝续跑（RESUME_REFUSED）：OUT=/tmp/tmpm53hogro/res·产物面不变=True"
+    },
+    {
+      "case": "r6-eq[拒绝续跑·r5 对照腿＝同景重入后产物面变（追加写）＝r5↔r6 有意差异实证]",
+      "group": "r6-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "r5＝中断 exc→重入 None·产物面变=True（progress 行 21）"
+    },
+    {
+      "case": "r6-eq[prestrc 注入异常原子·坏 es_cell.py→旧 ca/esc・sys.modules・sys.path・PRESTRC 全保留 0 半重绑]",
+      "group": "r6-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "r6＝RuntimeError:[fail-loud] prestrc 注入重装失败（RuntimeError: bad-es-cell-import）·旧 ca/esc・sys.mod｜state_kept=True"
+    },
+    {
+      "case": "r6-eq[prestrc 注入异常・r5 对照腿＝半重绑（ca 已换新・esc 仍旧・sys.modules es_cell 残缺・sys.path 残留）＝kimi N1 实证]",
+      "group": "r6-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "r5＝RuntimeError:bad-es-cell-import｜ca_kept=False·esc_kept=True·mod_es_kept=False·path_kept=False"
+    },
+    {
+      "case": "r6-eq[JsonlWriter·序列化失败 0 半行・close 幂等・已关闭写 fail-loud・双线程 400 行完整]",
+      "group": "r6-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "ser=exc·lines=3·closed=True·w_closed=RuntimeError:[fail-loud] JsonlWriter.write＝已关闭（path=/tmp/tmp·conc=(400, 400)"
+    },
+    {
+      "case": "r6-eq[JsonlWriter·r5↔r6 成功写字节面同（header＋2 行＝3 行・序列化失败同 0 半行）・并发行数同]",
+      "group": "r6-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "r5 lines=3·ser=TypeError:Object of type set i·conc=(400, 400)｜r6 conc=(400, 400)"
+    },
+    {
+      "case": "r6-eq[退化词表门·单 token 词表→启动链 fail-loud（fresh-eval 前向前＝0 前向）]",
+      "group": "r6-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "r6＝RuntimeError:[fail-loud] 退化词表-单 token（DEGENERATE_VOCAB_SINGLE）vocab_si·n_fwd=0"
+    },
+    {
+      "case": "r6-eq[退化词表门·batch_ce V=1＝CE 恒 0（r5/r6 同值＝batch_ce 自身 0 改实证）]",
+      "group": "r6-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "r5=0.0·r6=0.0"
+    },
+    {
+      "case": "r6-eq[退化词表门·token id 越界→前置 fail-loud（r5＝IndexError 于首次前向）]",
+      "group": "r6-eq",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "r5＝IndexError:index out of range in self·n_fwd=1｜r6＝RuntimeError:[fail-loud] 退化词表-token id 越界（DEGENERATE_VOCAB_I·n_fwd=0"
+    },
+    {
+      "case": "r3-fail[prereg-missing]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "pre=FileNotFoundError·post=[fail-loud] 预注册件缺位 <root>/nope.json·产物面同=True"
+    },
+    {
+      "case": "r3-fail[prereg-sha-drift]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] 预注册件指纹漂移 sha16=863dbf29a418ceaa≠钉定 0000000000000000（path=<root>/prereg.json）·产物件数 0"
+    },
+    {
+      "case": "r3-fail[prereg-mtime]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] 预注册件 mtime 不早于运行启动（mtime 硬序 fail-loud）·产物件数 0"
+    },
+    {
+      "case": "r3-fail[device-invalid]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] MVP152_DEVICE 仅 cuda|cpu（现值=tpu）·产物件数 1"
+    },
+    {
+      "case": "r3-fail[cuda-unavailable]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] cuda unavailable（实机行使窗 GPU 域 fail-loud）·产物件数 1"
+    },
+    {
+      "case": "r3-fail[base-dir-unset]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] MVP152_BASE_DIR 未设（队195 F3：底座目录须显式配置·0 缺省机器专属绝对路径）·export MVP152_BASE_DIR=<Q·产物件数 1"
+    },
+    {
+      "case": "r3-fail[base-dir-missing-file]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] 底座目录缺件 <root>/base/config.json（MVP152_BASE_DIR=<root>/base）·产物件数 1"
+    },
+    {
+      "case": "r3-fail[base-sha-drift]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] 底座指纹漂移 model.safetensors sha16=f27f26441ec7e71f≠钉定 0000000000000000·产物件数 1"
+    },
+    {
+      "case": "r3-fail[fresh-ce-nonfinite]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] fresh eval CE 非有限（ES4_NONFINITE）·产物件数 1"
+    },
+    {
+      "case": "r3-fail[train-g1-wgrad-none]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] G1 W.grad 缺位·产物件数 1"
+    },
+    {
+      "case": "r3-fail[train-g1-nonfinite]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] G1 非有限读数（ES4_NONFINITE kill line）·产物件数 1"
+    },
+    {
+      "case": "r3-fail[train-g2-nonfinite]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] G2 非有限读数（ES4_NONFINITE kill line）·产物件数 5"
+    },
+    {
+      "case": "r3-fail[train-bufs-not-4]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] 细胞 trainable buffers 数非 4 fail-loud·产物件数 3"
+    },
+    {
+      "case": "r3-fail[cpu-full-load-infeasible]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] CPU_FULL_LOAD_INFEASIBLE 全量加载不可行：估算需 ≈2000268435456 B > 可用上限 1048576 B（cgrou·产物件数 1"
+    },
+    {
+      "case": "r3-fail[train-g1-inf-loss]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] G1 非有限读数（ES4_NONFINITE kill line）·产物件数 1"
+    },
+    {
+      "case": "r3-fail[train-g2-buffer-grad-nonfinite]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=RuntimeError·[fail-loud] G2 非有限读数（ES4_NONFINITE kill line）·产物件数 5"
+    },
+    {
+      "case": "r3-fail[main-ledger-write-failure]",
+      "group": "r3-fail",
+      "bit_equal": true,
+      "raw_equal": true,
+      "note": "异常=OSError·injected-ledger-write-512·产物件数 3"
+    },
+    {
+      "case": "r3[j1 毕状态=调用前]",
+      "group": "r3-j1",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "{'folded': True, 'mode': 'normal', 'rows_delta': None, 'carrier_3': 0.0, 'steps': [4.000062942504883, 4.000100135803223]}"
+    },
+    {
+      "case": "r3[J_CELL_1 r2↔r3 逐位]",
+      "group": "r3-j1",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "成功轨迹读数 0 变"
+    },
+    {
+      "case": "r3[j1 初态 unfolded=fail-loud]",
+      "group": "r3-j1",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "r2＝跑完·末态 folded=True·real mean_D=0.0（r2 成功态 mean_D=8.45107243444924e-09）·r3=[fail-loud] 段序前置态〔j1〕：holder.folded=False≠True（须前段留态）"
+    },
+    {
+      "case": "r3[j1 异常注入=状态恢复]",
+      "group": "r3-j1",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "r2 异常=injected-r490·r2 留扰动={'folded': False, 'mode': 'rows_perturb', 'rows_delta': 0.1652737557888031}·r3 恢复=True"
+    },
+    {
+      "case": "r3[carrier_3 非零初态=恢复原值]",
+      "group": "r3-j1",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "r2 前/后=(8.0, 0.0)·r3 前/后=(8.0, 8.0)"
+    },
+    {
+      "case": "r3[段序前置缺位=fail-loud]",
+      "group": "r3-order",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "r3={'g3-before-g2': 'RuntimeError·段序前置', 'es_cell-before-cell_null': 'RuntimeError·段序前置', 'finish-first': 'RuntimeError·段序前置', 'g4-before-g2': 'RuntimeError·段序前置', 'j1-before-g2': 'RuntimeError·段序前置', 'g1': 'none'}·r2={'g3-before-g2': 'none', 'es_cell-before-cell_null': 'AttributeError', 'finish-first': 'AttributeError', 'g4-before-g2': 'FileNotFoundError', 'j1-before-g2': 'KeyError', 'g1': 'none'}"
+    },
+    {
+      "case": "r3[rec 深拷贝=0 别名]",
+      "group": "r3-alias",
+      "bit_equal": true,
+      "raw_equal": false,
+      "note": "r2 rec['G2'] is ctx.g2＝True·r3＝False"
+    },
+    {
+      "case": "r3[包布局案头·路径解析]",
+      "group": "r3-pkg",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "PRESTRC/PREREG 由入包位 HERE 推导·BASE_DIR＝env·0 覆写"
+    },
+    {
+      "case": "r3[包布局案头·真实 prereg 指纹]",
+      "group": "r3-pkg",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "包内 prereg sha16=782b156a9e18446a＝钉定 782b156a9e18446a"
+    },
+    {
+      "case": "r3[包布局案头·启动链冒烟]",
+      "group": "r3-pkg",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "full-main-ok·OUT=run_20261227T225917_681_0001/readings·0 入包"
+    },
+    {
+      "case": "r4[例集=r3 131 例名逐名同·0 遗漏 0 改名]",
+      "group": "r4-meta",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "保持 131／r3 报告 131·本例时刻非 r3 例名 35（不含本例＝非终值·终值见 r5[相对 r4 新增计数]）"
+    },
+    {
+      "case": "r5[例集=r4 141 例名逐名同·0 遗漏 0 改名]",
+      "group": "r5-meta",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "保持 141／r4 报告 141·本例时刻相对 r4 新增 26（不含本例）"
+    },
+    {
+      "case": "r6[例集=r5 159 例名逐名同·0 遗漏 0 改名]",
+      "group": "r6-meta",
+      "bit_equal": true,
+      "raw_equal": null,
+      "note": "保持 159／r5 报告 159·本例时刻相对 r5 新增 9（不含本例＝非终值·终值见 new_vs_prev）"
+    }
+  ],
+  "timing": [
+    {
+      "bench": "js_torch[V=151936]",
+      "reps": 20,
+      "rounds": 7,
+      "pre_s_med": "0.00102769",
+      "pre_s_all": [
+        "0.00104803",
+        "0.00102769",
+        "0.00111862",
+        "0.00100575",
+        "0.00102596",
+        "0.00117046",
+        "0.00100106"
+      ],
+      "r1_s_med": "0.00101357",
+      "r1_s_all": [
+        "0.00101357",
+        "0.00100473",
+        "0.0011501",
+        "0.00103552",
+        "0.0010008",
+        "0.0016881",
+        "0.00100129"
+      ],
+      "post_s_med": "0.00100732",
+      "post_s_all": [
+        "0.00100732",
+        "0.000999312",
+        "0.000998429",
+        "0.00102776",
+        "0.000998293",
+        "0.00100853",
+        "0.00104231"
+      ],
+      "pre_s_all_sorted": [
+        "0.00100106",
+        "0.00100575",
+        "0.00102596",
+        "0.00102769",
+        "0.00104803",
+        "0.00111862",
+        "0.00117046"
+      ],
+      "post_s_all_sorted": [
+        "0.000998293",
+        "0.000998429",
+        "0.000999312",
+        "0.00100732",
+        "0.00100853",
+        "0.00102776",
+        "0.00104231"
+      ],
+      "ratio_post_over_pre": "0.9802",
+      "ratio_post_over_r1": "0.9938"
+    },
+    {
+      "bench": "batch_ce[2x64xV]",
+      "reps": 3,
+      "rounds": 7,
+      "pre_s_med": "0.143359",
+      "pre_s_all": [
+        "0.0893022",
+        "0.0881487",
+        "0.0951017",
+        "0.143359",
+        "0.159885",
+        "0.171448",
+        "0.157437"
+      ],
+      "r1_s_med": "0.126058",
+      "r1_s_all": [
+        "0.092068",
+        "0.0879447",
+        "0.0883786",
+        "0.126058",
+        "0.163256",
+        "0.16844",
+        "0.172044"
+      ],
+      "post_s_med": "0.0894943",
+      "post_s_all": [
+        "0.0894943",
+        "0.0883969",
+        "0.0882652",
+        "0.0877782",
+        "0.144369",
+        "0.165814",
+        "0.166305"
+      ],
+      "pre_s_all_sorted": [
+        "0.0881487",
+        "0.0893022",
+        "0.0951017",
+        "0.143359",
+        "0.157437",
+        "0.159885",
+        "0.171448"
+      ],
+      "post_s_all_sorted": [
+        "0.0877782",
+        "0.0882652",
+        "0.0883969",
+        "0.0894943",
+        "0.144369",
+        "0.165814",
+        "0.166305"
+      ],
+      "ratio_post_over_pre": "0.6243",
+      "ratio_post_over_r1": "0.7099"
+    },
+    {
+      "bench": "pearson[n=100000]",
+      "reps": 5,
+      "rounds": 7,
+      "pre_s_med": "0.0332811",
+      "pre_s_all": [
+        "0.0534227",
+        "0.0335254",
+        "0.0354581",
+        "0.0332811",
+        "0.0316718",
+        "0.0315221",
+        "0.0315024"
+      ],
+      "r1_s_med": "0.031517",
+      "r1_s_all": [
+        "0.031274",
+        "0.0338056",
+        "0.0342571",
+        "0.031517",
+        "0.0327493",
+        "0.03138",
+        "0.0312388"
+      ],
+      "post_s_med": "0.0313631",
+      "post_s_all": [
+        "0.0323926",
+        "0.0312527",
+        "0.031337",
+        "0.031658",
+        "0.0332959",
+        "0.0311949",
+        "0.0313631"
+      ],
+      "pre_s_all_sorted": [
+        "0.0315024",
+        "0.0315221",
+        "0.0316718",
+        "0.0332811",
+        "0.0335254",
+        "0.0354581",
+        "0.0534227"
+      ],
+      "post_s_all_sorted": [
+        "0.0311949",
+        "0.0312527",
+        "0.031337",
+        "0.0313631",
+        "0.031658",
+        "0.0323926",
+        "0.0332959"
+      ],
+      "ratio_post_over_pre": "0.9424",
+      "ratio_post_over_r1": "0.9951"
+    }
+  ]
+}
