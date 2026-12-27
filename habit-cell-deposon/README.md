@@ -54,6 +54,7 @@
 - 运行环境实测口径（两机·供对照）：Python 3.12／torch 2.7.0+cu128／tokenizers 0.23.3／accelerate 1.16.0；transformers 5.24.1 与 5.26.0 双版。统计面另需 scipy。
 - **[队496 增补] r7 候选 runner 包内入口**＝`mvpv1/mvp152_r7.py`（`HERE`＝`mvpv1/`·`PRESTRC` 缺省 `../prestrc150`·预注册件同目录·包布局案头模拟例在 `mvpv1/tests/test_r7.py` 内达）·路径/配置形制沿 fix195（env 覆写族同）；r7 相对 fix195 的改向＝缺省输出转 `MVP152_WORKDIR/run_<id>/` 每运行独立子目录＋每运行拒绝续跑等工程卫生面（逐条见项目内档队496 入包差异落点表）·0 新增运行时依赖。
 - **[队496 增补] 测试套/等价核在包布局的运行形**（纯 CPU·需 torch；CI 无 torch＝整套 skip）＝`cd <包根> && python3 -m pytest -q mvpv1/tests`（r3 对照腿 2 例须设 `HABITCELL_R3_FILE` 指向项目内档 `mvp152_r3.py`·缺位 skip）＋`HABITCELL_EXP_ROOT=<含 experiments/ 的工作区根> python3 mvpv1/equiv_r7.py`（r1–r5 对照腿底本＝项目内档·0 随包·缺位即 fail-loud）；本包实测读数见 §九。
+- **[队571 增补·2026-12-28] 依赖声明件补位**＝`requirements.txt`（包根新增·上句「Python 依赖见 `requirements`」所指件此前**缺位**＝配置缺位如实注）：运行时 5 项下界声明（torch／transformers／tokenizers／accelerate／safetensors）＋测试项 pytest；读数口径＝机 1 实测 Python 3.12.3／torch 2.7.0+cu128／transformers 5.24.1／tokenizers 0.23.3／accelerate 1.16.0／safetensors 0.8.0（transformers 5.26.0 沿 §三 双版本口径）·机 1 该 python 下 pytest 缺位如实注；分词器检查读数＝机 1 CPU 加载 tokenizer（0 前向）`len(tok)=151669`・特殊 token 14 个・编码冒烟 3 例确定性＋回环 ok・底座指纹钉 `f47f71177f32bcd1` 合（项目内档队571 K1）·**0 效果声明・§二 未验证项 0 升格**。
 
 ## 五、机器专属字面注（原件 0 改）
 

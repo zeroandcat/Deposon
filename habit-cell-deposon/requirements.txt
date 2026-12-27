@@ -1,0 +1,11 @@
+# habit-cell-deposon — Python 依赖声明（队571 增补·2026-12-28·爱丽丝席·0 效果声明·§二 未验证项 0 升格）
+# 运行时依赖（mvpv1/ runner 与 prestrc150/ 骨架 import 面＋README §四 运行前提沿）
+# 实测口径（机 1·2026-12-28·CPU 仅加载分词器·无前向）：Python 3.12.3 / torch 2.7.0+cu128 / transformers 5.24.1 /
+#   tokenizers 0.23.3 / accelerate 1.16.0 / safetensors 0.8.0；transformers 5.26.0 亦在册实测（README §三 双版本口径）
+torch>=2.7.0
+transformers>=5.24.1,<6
+tokenizers>=0.23.3
+accelerate>=1.16.0
+safetensors>=0.8.0
+# 测试项（mvpv1/tests·CI 无 torch＝整套 skip）·非运行时必需·机 1 实测 python 下缺位如实注
+pytest
