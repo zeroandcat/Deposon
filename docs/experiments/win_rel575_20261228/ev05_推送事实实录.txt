@@ -1,0 +1,14 @@
+ev05 三仓推送事实〔载具 carrier_push575.py 输出实录·2026-12-29 03:4x〕
+EXTRACT shape_candidates=1 uniq=1 shape_ok=True len=40 prefix_class=ghp
+PROBE api.github.com/user http=200 (1试·AUTHFAIL 0·401/403 0)
+PRE_main rc=0 main=a1bd590b8d… heads=1 tags=0
+PRE_v5 rc=0 main=f9af469509… heads=13 tags=9
+PRE_plugin rc=0 main=448766cbfb… heads=4 tags=18
+PUSH_MAIN rc=0 (1试·0 force·0 rebase)
+PUSH_PLUGIN_MAIN rc=0 (1试·0 force)
+PUSH_PLUGIN_TAGS missing=9 pushed preview.9/10/11/12/13/14/15/16/18 全 rc=0
+POST main local=fc45d9f818… remote=fc45d9f818… three_way=True
+POST plugin local=45eff53f1d… remote=45eff53f1d… three_way=True
+POST v5 local=f9af469509… remote=f9af469509… parity=True (0 push)
+REFS_SNAPSHOTS ev/refs_{main,v5,plugin}_{pre,post}.txt = 6 件在位
+载具自错承录：首版 -c credential.helper argv 散列拆分错→全仓 rc=1（非 AUTHFAIL）→列表形制即修重行使达（0 值面外溢）
