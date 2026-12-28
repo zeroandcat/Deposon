@@ -1,0 +1,92 @@
+{
+  "prereg_id": "PR-CELL-1-mvp152",
+  "note_first": "本件＝队152 机1 MVP-V1 实机行使窗预注册件（先钉后跑 mtime 硬序锚·落盘时点必须先于运行启动）。设计 canon 真源＝handover/爱丽丝_魔改主干级实现算法与最小实现验证方案_20261219.md sha256_16=cf4aca333089bf6e 行数254（队147 K1·CELL-α PI 2113 追认达定案·canon 本体 0 改）。值面钉定权随预注册落盘行使（队147 K1 §3.2 沿·0 结果调线）。练手先例＝队151 本地0.5B 练手窗 prereg（流程等价·练手≠实机消融判定面〔A.31〕·本件为实机判定面首行使）。",
+  "window": {
+    "task": "队152 机1 MVP-V1 实机行使窗 task_id=6b26af4e4655114cd66b5073 order1 第193例",
+    "order_source": "PI 1220 0005「既有资源全开放，含41995有卡开机…全线门控并update & upgrade」＋「卡时优先，勿候我令而条件满足即排程」＋PI 1220 0008「不应空转，watchdag、守护等都上，清垃圾」verbatim·帧存 b7b0e0cf02bb13d7＋8404b1d152103c9c",
+    "machine": "机1 :41995（PI 0005 亲报有卡开机态〔B.9〕·RTX 4090 24564MiB 实锚 00:49:44〔实算〕）",
+    "base_asset": "在位资产先核复用〔PI 2332/2337〕＝机1 /root/autodl-tmp/models/Qwen3-0.6B（9 件·model.safetensors 1,503,300,328 B sha256_16=f47f71177f32bcd1〔实算 00:52〕）＝work_cell150/base_qwen3_06b/ 同指纹逐位合（队150 复制径产物·0 重下 0 冗余下载）"
+  },
+  "frozen_values": {
+    "seed": 20261219,
+    "steps_per_grid": 3,
+    "lr": 1e-05,
+    "optimizer": "SGD momentum=0（PR-CELL-1 冻结值面·队147 K1 §3.2 verbatim 承引·正式窗 AdamW 面＝ALG-CELL-6 W-5 沿后续正式 CELL 训练窗另编）",
+    "perturb_eps": 0.01,
+    "perturb_seeds_x3": [20261219, 20261220, 20261221],
+    "wall_cap_min": 45,
+    "disk_cap_mb": 500,
+    "domain": "机1 GPU 域 fp32（C3 形 fp32 参数沿·cuda device 0·torch 2.7.0+cu128 实锚）"
+  },
+  "cell_structure": {
+    "member_layer_rule": "member_layer＝末层 mlp.down_proj.weight（层索引＝num_hidden_layers-1·Qwen3-0.6B 实锚 28 层→model.layers.27.mlp.down_proj.weight·运行时按 config 解析·形不符 fail-loud）",
+    "member_rows": "r0..r7（连续 8 行·down_proj.weight 形 [hidden=1024, intermediate=3072]·行向量长 3072·运行时实算复核 0 预填）",
+    "k_cells": 2,
+    "bundle_rank": 1,
+    "bundles": "C1＝r0..r3（4 成员）·C2＝r4..r7（4 成员）·各束一细胞·C3＝0 成员空束对照细胞",
+    "carrier_init": "c_k = member rows 均值（fp32·形 [3072]·pristine 行恢复后现算）·钉定",
+    "step_init": "s_i = 1.0（标量·每成员）·钉定",
+    "modulation_form": "折叠态 W_eff[i] = s_i × c_k（调制形制钉定·承队151 本地练手钉定同形·设计真源 ALG-CELL-2「调制形制值面 0 预填」→本预注册钉定）；展开态 W_eff[i] = w_i（pristine 原行恢复·绑定关系 0 删·registry 保留）",
+    "empty_cell": "C3＝0 成员对照细胞（carrier_3 独立 buffer·不连前向＝空束对照 0 伪响应机械域·registry append-only 登记 0 删）",
+    "membrane_keys_whitelist": ["habit_cell_carrier_1", "habit_cell_step_1", "habit_cell_carrier_2", "habit_cell_step_2", "habit_cell_carrier_3"],
+    "buffer_register": "模型根 register_buffer persistent=True（丙形结构编辑位形沿·0 新参数＝0 新 nn.Parameter·buffers only·KEYMIX=added⊆白名单∧gone=0）",
+    "train_scope": {
+      "G1": "成员行 r0..r7（梯度掩码钉定＝W.grad[8:,:]=0·仅成员行·非成员行 0 更新）",
+      "G2": "细胞 buffers only（c1,s1,c2,s2 requires_grad·全模型其余冻结·W requires_grad False）",
+      "G3": "同 G2·G3 起点＝G2 终态（承 PR-CELL-1 G3 定义「G2 基础」）"
+    }
+  },
+  "pressure_governor": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "p_form": "p_t = |loss_t − loss_{t−1}| + KL(末位softmax‖base末位softmax)（全模型内部可计算态·禁外部标签〔dsh 位2 致命处采断沿〕）",
+    "theta_rule": "θ_hi=μ+3σ·θ_lo=μ+0.5σ（公式预注册钉定·μ/σ 对 3 次无脉冲静读校准数据现算·0 事后调线·GPU 域 σ 非零如实录）",
+    "pulse": "s1 步预置内部状态脉冲＝carrier 增益 γ=3.0 一步（对模型自身状态量合法注入·仍系内部可计算态·非外部标签·队151 钉定同形）",
+    "window_T": 2,
+    "osc_cap": 1
+  },
+  "metrics": {
+    "scatter_js": "散射分配变化可测槽＝末位 token softmax 分布 JS 散度（nats·torch 实算·clamp 1e-12）",
+    "kl_vs_base": "同形 KL（nats）",
+    "noise_band_rule": "CELL-NULL 噪声带＝2 × max(JS) over 3 次同态重复前向读数（运行时现算·0 预填 0 事后调线·σ=0 简并如实注〔队151 CPU 简并带先例沿〕）",
+    "coupling_init_rule": "账-行为耦合度初值＝Pearson r（G2 逐步 Σcontribution 流 vs G2 逐步 buffer_grad_norm·n=3·3 步帽结论边界如实注）"
+  },
+  "data": {
+    "train_text": ["The habit cell folds when pressure is low and unfolds when pressure rises.", "Deposon canon: scattering T plus R plus A equals one."],
+    "eval_set_x8": [
+      "The cell folds under low pressure.",
+      "Rivers deposit sediment into the riverbed.",
+      "Habit runs deeper than memory.",
+      "The carrier binds four rows into one bundle.",
+      "Pressure drives the fold and unfold switch.",
+      "A withered cell wakes when demand returns.",
+      "The ledger records every member contribution.",
+      "Scattering splits into task repair and abstraction."
+    ],
+    "eval_anchor_index": 0,
+    "seq_trunc": 64
+  },
+  "j_cell_plan": {
+    "J1_real_bundle": "折叠态 s_i → s_i(1+ε·u_i)（相对量纲统一形·种子×3）·R_joint vs ΣR_i（JS nats）·|mean_D|>2σ_band→非可加性候选证·n=3 小样本边界如实注",
+    "J1_pseudo_bundle": "展开态行直接独立扰动 δ=ε·L2normalize(randn[8,3072])·无真实折叠逻辑·非可加性应≈0/显著低于真束（灵敏度检验·dsh 位1 采断沿）",
+    "J1_empty_cell": "carrier_3 随机填充→logits bitwise identical→R=0 机械直证（dsh 位1 沿）",
+    "J2_slots": "绑定量变化（active_carriers/routed_members）＋散射分配 JS（切换前后）·CELL-NULL 判死线在挂",
+    "J3_groups": "组①打乱束 ID 保留绑定（C1↔C2 标签互换·熵不变性核）＋组②打乱绑定关系（成员集↔carrier 交叉）·缺任一组结论无效〔dsh 位3 采断沿〕·dense 承载位＝束激活频率分布（内部阈值 θ_act=a 矩阵中位数）",
+    "boundary": "3 步冒烟档结论仅限机制存在性·0 外推训练动态〔dsh 位5 条款⑥·边界条款六条沿〕"
+  },
+  "es_cell_plan": {
+    "families": ["KEYMIX", "BASEDRIFT", "NONFINITE", "WALL-DISK", "CELL-NULL", "CELL-ABORT", "CELL-OSC"],
+    "pressure_sources_allowed": ["loss_rate", "logit_kl", "internal_pulse"],
+    "base_files": "model.safetensors＋config.json（sha256 前后 IDENTICAL 核）"
+  },
+  "a55_plan": {
+    "latest_pt": "G3 终态 buffers 快照（habit_cell_carrier/step 1·2·3）→ WORK/a55 域 latest_pt/＋窗域回拉",
+    "best_effect_rule": "最优效果判优＝G1/G2 两臂 eval0_ce_end 较低者为最优任务效果候选臂·快照对应臂终态（G1＝成员行增量·G2＝buffers 终态）→ WORK/a55 域 a55_best_pt/·判不准留列候选 0 删〔A.55·PI 1219 1342 帧沿〕",
+    "note": "MVP-V1 冒烟产物系机制存在性验证件·沿队147 K1 §3.5 弃置径前提＝指纹先录后弃·本窗 0 删只增（保守侧〔A.25〕）"
+  },
+  "outputs": {
+    "machine_domain": "/root/autodl-tmp/work_cell152/",
+    "readings": "grid_G1..G4.jsonl＋run_summary.json＋registry/＋ledgers/＋logs/＋pt/（全〔实算〕现算 0 预填）",
+    "pullback": "全量 SFTP 回拉窗域 agents/6af675ea2ac8b49dca4b0351/win_mvpv1152_20261220/machine_readings/"
+  }
+}

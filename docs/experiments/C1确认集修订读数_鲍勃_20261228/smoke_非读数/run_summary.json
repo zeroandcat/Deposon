@@ -1,0 +1,176 @@
+{
+ "item": "C1 有效性门·逐 probe 读出（队378 A6 复用落盘态件）",
+ "backend": "synthetic",
+ "dryrun_non_reading": true,
+ "readings": "dryrun_非读数",
+ "runner_sha16": "80ad8a1d883e6124",
+ "runner371_sha16": "688357a532d6ce48",
+ "runner337_sha16": "8a5b57fc057e6d8f",
+ "tokenizer_mount": {
+  "mode": "synthetic_char_hash_stub",
+  "form": "r337 ids_of dry 分支（ord(c)%96+1·[:60]）＝合成文本旁路径·非复验依据",
+  "model_sha16_matched": null,
+  "ids_projection": null
+ },
+ "freeze_file_sha16": "99304b450f381ef4",
+ "freeze_payload_sha16": "58e85709c8ee74df",
+ "selfcheck": {
+  "kappa_star_is_1.0": true,
+  "gate_mult_effective_is_5": true,
+  "cp_known_k0_n40": true,
+  "s2_n_cells_is_32": true,
+  "s2_n_main_is_16": true,
+  "s2_n_probes_field_absent": true
+ },
+ "n_states": 1,
+ "seeds": [
+  20262231
+ ],
+ "n_probes": 32,
+ "n_unit": 32,
+ "n_unit_planned": 32,
+ "n_unit_rule": "n＝probe×冻结态单元数（主控 [A.45] 钉定·回执_主控_队371验收 §三.3）",
+ "kappa_star": 1.0,
+ "gate_mult": 5.0,
+ "eps": 0.01,
+ "a6_reuse": {
+  "mode": "subproc_reuse_states_file",
+  "state_file": "states_c1.pt",
+  "state_file_sha16": "7c71e906f7b28dca",
+  "state_file_bytes": 24909,
+  "state_save_s": 0.004,
+  "child_rc": {
+   "cublas_ws_4096x8": {
+    "returncode": 0,
+    "exit_rc_file": 0
+   },
+   "cublas_ws_16x8": {
+    "returncode": 0,
+    "exit_rc_file": 0
+   }
+  },
+  "perturbation_scope": "读出段（D_model）·训练段与 fp64 缓存段取基线环境落盘值＝0 扰动·全链扰动读法回退 371 件现码径"
+ },
+ "rates_cp95": {
+  "n": 32,
+  "injection_k": 3,
+  "injection_cp95": [
+   0.20806942989500737,
+   0.25022695068379475
+  ],
+  "additive_false_k": 0,
+  "additive_false_cp95": [
+   0.0,
+   0.10888116067935288
+  ],
+  "zero_injection_control_n": 16,
+  "zero_injection_control_silent_k": 10,
+  "verdict": null,
+  "mechanical_exit_eval558": {
+   "pass": false,
+   "status": "statistic validity not established",
+   "terms": {
+    "E-inj 下界>0.80": false,
+    "E-add 上界<0.05": false,
+    "E-zero 越门上界<0.05": false,
+    "A6/A7 未触发 kill": true
+   },
+   "ci": {
+    "inj": [
+     0.0031597235312519067,
+     0.5265096708752065
+    ],
+    "add": [
+     0.0,
+     0.3694166475528192
+    ],
+    "zero": [
+     0.08523341413725354,
+     0.7551367836334484
+    ]
+   },
+   "counts_ok": {
+    "miss<=8": true,
+    "false<=0": true,
+    "overgate<=0": false
+   },
+   "independence_diag": {
+    "triggered": false,
+    "p": 1.0,
+    "obs": 1.0,
+    "R": 1999,
+    "seed": 20270202,
+    "statistic": "max-min probe hit rate (permutation)",
+    "position": "确认运行后・揭盲前・出口判定前",
+    "input": "逐 g_u>0 probe 主侧格命中矩阵",
+    "on_trigger": "cluster bootstrap (i)·B=10000·seed=20270201"
+   },
+   "interval_method": "pooled CP",
+   "counts": {
+    "k_inj": 1,
+    "k_add": 0,
+    "k_zero": 3,
+    "n": [
+     8,
+     8,
+     8
+    ]
+   },
+   "n_main_cells": 16,
+   "n_rows": 32,
+   "state_seeds": [
+    20262231
+   ],
+   "e_zero_two_columns": {
+    "with_Z01": {
+     "k_overgate": 3,
+     "n": 8,
+     "role": "主终点（N_ZERO=80 不变）",
+     "cp95_pooled": [
+      0.08523341413725354,
+      0.7551367836334484
+     ],
+     "ci_used": null
+    },
+    "without_Z01_sensitivity": {
+     "k_overgate": 3,
+     "n": 7,
+     "role": "敏感性列・0 入判据",
+     "cp95_pooled": [
+      0.09898827844250786,
+      0.815948432359917
+     ]
+    }
+   },
+   "cosine_criterion": {
+    "reading": "甲读（主控钉）：余弦判据向量＝生成向量 u_raw（mask 前）・乙读 u_eff 仅列示 0 作重抽判据",
+    "vector": "u_raw",
+    "limit": 0.999,
+    "reading_b_note": "乙读 u_eff 命中 1 对＝Z01×S1 P07｜cos｜=1.0＝结构性・仅披露 0 作重抽判据"
+   },
+   "z01_axis_disclosure": "Z01 有效刺激轴＝S1 P07 轴 0（8 个单坐标 zero 控制饱和全部 8 轴＝结构性・换 seed 不解）・态 seed 与 gen_seed 均新",
+   "g_u_accept": {
+    "gpos": "g_u＞0",
+    "zero": "g_u=0.0 精确"
+   },
+   "g_u_measured_state": "首冻结态（states[seeds[0]]）・M.D_a9(...)['g_u']（371 读出口径同式）",
+   "disclosure": {
+    "kappa_eps_binding_break": "甲读：ε 取冻结件值 0 改（0.01）·κ*=1.0 仅作纯合成非可加放大幅度·κ–ε 绑定断裂披露入预注册与出口件",
+    "expected_exit": "预期出口可能为 statistic validity not established（fail-closed）"
+   },
+   "verdict_authority": "机械四项合取输出・定谳归主控验收位〔A.45〕・席侧 0 自宣"
+  },
+  "note": "判定（检出率 CP 下界＞0.80∧additive 假检出上界＜0.05∧A6/A7 validity）归主控〔A.45〕·本件 0 自宣"
+ },
+ "plan_gate_pre_ignition": {
+  "plan_upper_s_default": 6819.2,
+  "enforced": false,
+  "note": "预算冻结值由有卡窗 smoke 后写入（S2 §三）·运行中 0 硬帽派生自停〔A.59〕"
+ },
+ "wall_s_total": 16.446,
+ "t_start": "2026-12-29T01:11:34+0800",
+ "exit": {
+  "status": "done",
+  "rc": 0
+ }
+}

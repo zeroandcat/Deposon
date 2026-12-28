@@ -1,0 +1,32 @@
+.........F..........................s.s................................. [ 81%]
+................                                                         [100%]
+=================================== FAILURES ===================================
+__________ test_fail_loud[cuda-unavailable-<lambda>-cuda unavailable] __________
+
+sk = <module 'stubkit_r7' from '/root/autodl-tmp/ign573_20261228/mvpv1/stubkit_r7.py'>
+r7 = <module 'mvp152_r7_t10' from '/root/autodl-tmp/ign573_20261228/mvpv1/mvp152_r7.py'>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_fail_loud_cuda_unavailabl0')
+tag = 'cuda-unavailable', fault = <function <lambda> at 0x7fb5a50b3ba0>
+key = 'cuda unavailable'
+
+    @pytest.mark.parametrize("tag,fault,key", FAULTS)
+    def test_fail_loud(sk, r7, tmp_path, tag, fault, key):
+        conftest.sk_module = sk
+        sk.prep(r7, str(tmp_path))
+        undo = None
+        if tag == "g1-wgrad-none":
+            undo = _wgrad_patch()
+        elif tag == "bufs-not-4":
+            orig = r7.FoldedHolder.trainable
+            r7.FoldedHolder.trainable = lambda self: orig(self)[:-1]
+            undo = ("trainable", orig)
+        else:
+            fault(r7, str(tmp_path))
+        try:
+>           with pytest.raises(RuntimeError, match=key):
+E           Failed: DID NOT RAISE RuntimeError
+
+mvpv1/tests/test_r7.py:163: Failed
+=========================== short test summary info ============================
+FAILED mvpv1/tests/test_r7.py::test_fail_loud[cuda-unavailable-<lambda>-cuda unavailable]
+1 failed, 85 passed, 2 skipped in 6.41s
