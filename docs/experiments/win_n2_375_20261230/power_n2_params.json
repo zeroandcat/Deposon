@@ -1,0 +1,82 @@
+{
+  "appendix_id": "N-2_power_rule_round2_v1",
+  "team": "队375（令源 D-06·队330 指示清单 `8607722f6ae4f2cd`）",
+  "seat": "鲍勃-实验分析师（6af676c5ba1be9017e5fe8c7）",
+  "date": "2026-12-30",
+  "status": "定稿候选·采认归主控〔A.45〕·翻案权 PI〔A.46〕",
+  "rule": {
+    "candidates_n": {"start": 10, "step": 10, "description": "n 取 10 的整数倍（规则先于计算钉定·修订件 R2-2）"},
+    "gate_1": {"name": "判死线可达性", "quantity": "P(d_CI_upper < d_bound | d_true = 0)", "threshold": 0.80, "comparison": ">="},
+    "gate_2": {"name": "子项(b)配对检验条件功效", "quantity": "pow_b(n, d_true = 0.8)", "threshold": 0.90, "comparison": ">="},
+    "selection": "同时满足两门的最小 n",
+    "in_register_n": 40,
+    "in_register_value_n40": 0.8798,
+    "kill_rule_on_mismatch": "复算不能重现 0.8798 → 只标「数值核对位」呈主控·不改 n·不改 verdict"
+  },
+  "model": {
+    "statistic": "d_hat = mean(dD)/sd(dD) = t_obs/sqrt(n)（修订件 R2-5 #2–#4·v2 §四.1 原文式）",
+    "null_distribution": "H0: d_true = 0 ⇔ t_obs ~ Student t, df = n-1",
+    "general_distribution": "t_obs ~ noncentral t: df = n-1, noncentrality = d_true*sqrt(n)",
+    "assumptions": [
+      "dD_i（逐 seed 配对差 ΔD）独立同分布·iid 正态（均值 μ·标准差 σ）",
+      "seed = 独立训练重复（R2-1 步缓冲初值噪声注入·σ_init=1e-2）",
+      "探针固定 u0 = uvec(SEEDS2[0])（R2-3·探针方差被固定项吸收·0 入 sd）",
+      "n = 训练重复数·非数据抽样重复·0 外推为数据抽样重复"
+    ]
+  },
+  "interval": {
+    "type": "双侧 95% 置信区间·非中心 t 反演（甲读·本件钉定·修订件 R2-5 #2）",
+    "confidence": 0.95,
+    "construction": [
+      "delta_L: nct.cdf(t_obs; df, delta_L) = 0.975",
+      "delta_U: nct.cdf(t_obs; df, delta_U) = 0.025",
+      "d_CI = [delta_L/sqrt(n), delta_U/sqrt(n)]"
+    ],
+    "monotonicity": "nct.cdf(t; df, delta) 关于 delta 单调递减 → 区间下界 < 上界",
+    "root_finder": {"method": "bisection", "bracket": [-50.0, 50.0], "iterations": 300},
+    "registered_alternative_not_used": "乙读近似式 d_hat ± t_{0.975,n-1}·sqrt(1/n + d_hat^2/(2n))（仅登记·0 代判）"
+  },
+  "numerics": {
+    "library": "scipy.stats.nct / scipy.stats.t",
+    "reference_environment": {"scipy": "1.14.1", "numpy": "2.1.3", "python": "3.12.x"},
+    "quantile_calls": ["nct.ppf(0.025, df, 0.5*sqrt(n))  → t_star(n)", "t.ppf(0.975, df)  → t_crit"],
+    "t_star_identity": "d_up < 0.5 ⇔ delta_U < 0.5*sqrt(n) ⇔ t_obs <= nct.ppf(0.025, df, 0.5*sqrt(n))",
+    "power_b": "pow_b(n,d) = 1 − [nct.cdf(t_crit; df, d*sqrt(n)) − nct.cdf(−t_crit; df, d*sqrt(n))]"
+  },
+  "tolerance": {
+    "register_rounding_decimals": 4,
+    "abs_tol_probability_vs_register": 1e-4,
+    "rule_threshold_comparison": "在未取整值上比较（0.80/0.90）",
+    "identity_check": "P(up<0.5 | d_true=0.5) 必等于 α/2 = 0.025（构造恒等式）",
+    "synthetic_selfcheck": {
+      "monte_carlo_reps": 200000,
+      "inversion_mc_reps": 2000,
+      "inversion_note": "逐点非中心 t 反演（二分 300 步）开销大→判死可达性 MC 取独立计数 2,000（如实注·容差随之按 4·SE 放宽）",
+      "mc_abs_tol": 0.02,
+      "mc_tol_rule": "max(mc_abs_tol, 4·SE_binomial)",
+      "seed": 20261230,
+      "checks": [
+        "MC(P(d_up<0.5 | d=0, n=40))·反演逐点 2,000 次 vs 解析 0.8798",
+        "MC(pow_b(n=40, d=0.8)) vs 解析 0.9985",
+        "CI 包含点估计（多 t_obs）",
+        "CI 反演对称性 d_CI(−t) = −reverse(d_CI(t))",
+        "复现 power255_rows.json 全 12 行×7 列（容差 1e-4）",
+        "规则最小 n 复现 = 40"
+      ]
+    }
+  },
+  "in_register_inputs": [
+    {"file": "experiments/PR_CELL对照系臂_预注册修订_鲍勃_20261220/预注册_PR_CELL_第2轮修订_队255_20261222.md", "sha16": "16da55c65a2046e7", "role": "规则/区间/判死线定义真源（R2-2·R2-5）"},
+    {"file": "agents/6af676c5ba1be9017e5fe8c7/win_pr255_20261222/power255.py", "sha16": "64a4fa65f4591ed2", "role": "在册功效脚本（只读对表·本附录 0 import）"},
+    {"file": "agents/6af676c5ba1be9017e5fe8c7/win_pr255_20261222/power255_rows.json", "sha16": "dd31c65047ffe54e", "role": "在册功效表（对表基准）"}
+  ],
+  "public_freeze": {
+    "repo": "repos/Deposon（GitHub zeroandcat/Deposon·队324 推送）",
+    "commit": "2e7975b883a2",
+    "contains": ["docs/experiments/PR_CELL对照系臂_预注册修订_鲍勃_20261220/预注册_PR_CELL_第2轮修订_队255_20261222.md", "docs/experiments/win_pr255_20261222/power255.py", "docs/experiments/win_pr255_20261222/power255_rows.json"]
+  },
+  "readings": {
+    "quoted_reading_count": 0,
+    "note": "本附录为设计输入功效面·0 读数位；第 2 轮读数域 experiments/PR_CELL第2轮读数_鲍勃_20261223/ 仅登记指针（MANIFEST `410406afa9fa5305`）·verdict/n 0 触"
+  }
+}
