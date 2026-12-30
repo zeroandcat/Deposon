@@ -111,6 +111,7 @@ defers to the plan-of-record).
   registers (JSON) · `paper/` manuscript sources & figures (CN/EN) ·
   `mindmap_corpus_v20.py` / `scripts/` / `run_*.py` mind-map corpus & experiment
   runners.
+- **Public appendix pointer**: `docs/experiments/win_n2_375_20261230/` — N-2 power re-computation appendix (round-375, order D-06): the round-2 power rule's minimum n=40 re-computed from public frozen inputs (n=40 P(d_up<0.5|d=0)=0.8798 reproduced; script + parameter table + re-run output + notebook; third-party reproduction path in MIRROR_NOTE). Design-input power face — 0 experiment readings, 0 effect claim, 0 SOTA claim.
 - **Modified-model line (`habiter/`)**: code + documentation face of the deposon v6
   modified-model line (habit-herald architecture, `architecture/` + `rounds/`, and the
   exercised R1–R5 chain; plus the **structural whitelist line** `structure/` —
